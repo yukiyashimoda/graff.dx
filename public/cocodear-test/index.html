@@ -44,6 +44,9 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 .pt td{padding:9px 0;border-bottom:1.5px dashed rgba(20,20,20,.25);font-weight:700}
 .pt td:last-child{text-align:right;font-family:"Montserrat";font-weight:800;font-size:16px}
 .pt td small{font-family:"Zen Kaku Gothic New";font-size:12px}
+.ptabs{margin-bottom:4px}
+.ptabs button{font-size:14px;padding:12px 4px}
+.pcap{font-size:12.5px;font-weight:900;margin:12px 0 2px;color:#555}
 .ph3{font-weight:900;font-size:15px;margin:16px 0 4px;display:inline-block;background:var(--ink);color:#fff;padding:3px 10px}
 .note{font-size:12px;line-height:1.7;margin-top:8px;font-weight:500}
 .chk{font-size:11.5px;color:var(--pink);font-weight:700;margin-top:6px}
@@ -154,11 +157,19 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 <section class="sec">
   <div class="hd"><canvas class="dots" data-t="PRICE" data-w="170" data-sy="1.6" data-p="4.2" data-r="1.6" data-ls="6"></canvas><span class="wb">料金</span></div>
   <div class="card">
-    <span class="ph3">通常プラン（1名から・時間制限なし）</span>
-    <table class="pt"><tr><td>チャームチャージ</td><td>4,500<small>円</small></td></tr><tr><td>焼酎ボトル</td><td>4,200<small>円〜</small></td></tr><tr><td>ウイスキーボトル</td><td>5,000<small>円〜</small></td></tr><tr><td>サービス料</td><td>23<small>%</small></td></tr></table>
-    <span class="ph3">飲み放題プラン（3名から・90分）</span>
-    <table class="pt"><tr><td>3〜4名</td><td><small>1人</small> 7,000<small>円</small></td></tr><tr><td>5名から</td><td><small>1人</small> 6,000<small>円</small></td></tr></table>
-    <p class="note">ビール・焼酎・ウイスキー・お茶類が飲み放題。女の子の飲み物も入っています。ハイボール（炭酸）は+1,000円。混んでいるときは延長できないことがあります。</p>
+    <div class="seg ptabs" id="ptabs" role="tablist">
+      <button class="on" data-t="n" role="tab">通常プラン</button>
+      <button data-t="p" role="tab">飲み放題プラン</button>
+    </div>
+    <div class="ppane" id="pane-n">
+      <p class="pcap">1名から・時間制限なし</p>
+      <table class="pt"><tr><td>チャームチャージ</td><td>4,500<small>円</small></td></tr><tr><td>焼酎ボトル</td><td>4,200<small>円〜</small></td></tr><tr><td>ウイスキーボトル</td><td>5,000<small>円〜</small></td></tr><tr><td>サービス料</td><td>23<small>%</small></td></tr></table>
+    </div>
+    <div class="ppane" id="pane-p" hidden>
+      <p class="pcap">3名から・90分</p>
+      <table class="pt"><tr><td>3〜4名</td><td><small>1人</small> 7,000<small>円</small></td></tr><tr><td>5名から</td><td><small>1人</small> 6,000<small>円</small></td></tr></table>
+      <p class="note">ビール・焼酎・ウイスキー・お茶類が飲み放題。女の子の飲み物も入っています。ハイボール（炭酸）は+1,000円。混んでいるときは延長できないことがあります。</p>
+    </div>
     <span class="ph3">そのほか</span>
     <table class="pt"><tr><td>指名料</td><td>1,000<small>円</small></td></tr><tr><td>場内指名</td><td>500<small>円</small></td></tr></table>
   </div>
@@ -289,6 +300,12 @@ function lightUp(c,dur=900){
   for(;i<n;i++){const [x,y]=order[i];g.beginPath();g.arc(x,y,r,0,7);g.fill()}
   if(k<1)requestAnimationFrame(step);})(t0);
 }
+// 料金のタブ
+document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['n','p'].forEach(k=>{const el=document.getElementById('pane-'+k);const show=k===b.dataset.t;el.hidden=!show;
+    if(show&&window.gsap&&!REDUCE)gsap.fromTo(el,{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:'power2.out'})});
+});
 // 料金シミュレーター
 const S={ppl:2,plan:'n',bottle:4200,hb:0,nom:0};
 const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
