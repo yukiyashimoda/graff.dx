@@ -47,7 +47,7 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 .hlogo3{left:0;right:0;top:26px;text-align:center;z-index:20}
 .lg3{display:block;width:190px;margin:0 auto;aspect-ratio:2580/840;background:var(--gold);-webkit-mask:url(/cocodear-test/img/logo.svg) center/contain no-repeat;mask:url(/cocodear-test/img/logo.svg) center/contain no-repeat}
 .hlogo3 small{display:block;font-family:"Montserrat";font-weight:700;font-size:9px;letter-spacing:.34em;margin-top:6px;color:#6b6258}
-.slides{-webkit-mask:url(/cocodear-test/img/mk_banner.png) center/100% 100% no-repeat;mask:url(/cocodear-test/img/mk_banner.png) center/100% 100% no-repeat;background:#141a2e}
+.slides{clip-path:url(#heroBlob);-webkit-clip-path:url(#heroBlob);background:#141a2e}
 .slides .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}
 .slides .sl.on{opacity:1}
 .sky-panel{background:#0d1520 url(/cocodear-test/img/sky_tile.jpg) 0 0/430px auto;-webkit-mask:url(/cocodear-test/img/mk_banner.png) center/100% 100% no-repeat;mask:url(/cocodear-test/img/mk_banner.png) center/100% 100% no-repeat}
@@ -153,12 +153,13 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
     <div class="spark"><i style="transform:rotate(-60deg) translateY(-16px)"></i><i style="transform:rotate(-30deg) translateY(-18px)"></i><i style="transform:translateY(-20px)"></i><i style="transform:rotate(30deg) translateY(-18px)"></i><i style="transform:rotate(60deg) translateY(-16px)"></i></div>
   </div>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="heroBlob" clipPathUnits="objectBoundingBox"><path d="M.52 .03C.66 .01 .80 .05 .88 .15C.96 .25 .99 .38 .97 .52C.95 .66 .93 .78 .84 .87C.74 .96 .60 .99 .46 .98C.32 .97 .19 .93 .11 .83C.03 .73 .01 .60 .03 .47C.05 .34 .10 .22 .20 .13C.29 .06 .40 .04 .52 .03Z"/></clipPath></svg>
 <div class="ph">
 
 <!-- ===== hero ===== -->
 <section class="hero" style="height:1070px">
   <div class="a an-h hlogo3"><span class="lg3" role="img" aria-label="ココディア"></span><small>SUSUKINO SNACK</small></div>
-  <div class="a an-h slides" style="left:-85px;top:92px;width:560px;height:600px;z-index:1">
+  <div class="a an-h slides" style="left:-60px;top:100px;width:510px;height:580px;z-index:1">
     <div class="sl on" style="background-image:url(/cocodear-test/img/sl_bldg.jpg);background-position:50% 30%"></div>
     <div class="sl" style="background-image:url(/cocodear-test/img/rc_group.jpg);background-position:44% 40%"></div>
     <div class="sl" style="background-image:url(/cocodear-test/img/sl_cast.jpg);background-position:50% 78%"></div>
