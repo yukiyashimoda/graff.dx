@@ -40,6 +40,8 @@ const nextConfig: NextConfig = {
       { source: "/cocodear-test/", destination: "/cocodear-test/index.html" },
       { source: "/cocodear-test/recruit", destination: "/cocodear-test/recruit/index.html" },
       { source: "/cocodear-test/recruit/", destination: "/cocodear-test/recruit/index.html" },
+      { source: "/cocodear-test/v2", destination: "/cocodear-test/v2/index.html" },
+      { source: "/cocodear-test/v2/", destination: "/cocodear-test/v2/index.html" },
     ];
   },
 
