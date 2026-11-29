@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
       { source: "/lc-building-test/office/", destination: "/lc-building-test/office/index.html" },
       { source: "/cocodear-test", destination: "/cocodear-test/index.html" },
       { source: "/cocodear-test/", destination: "/cocodear-test/index.html" },
+      { source: "/cocodear-test/recruit", destination: "/cocodear-test/recruit/index.html" },
+      { source: "/cocodear-test/recruit/", destination: "/cocodear-test/recruit/index.html" },
     ];
   },
 
