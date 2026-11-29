@@ -32,6 +32,13 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 .drawer .dsub{color:#fff;font-size:11.5px;font-weight:700;margin-top:18px;line-height:1.7;opacity:.85}
 .lg{display:block;aspect-ratio:2580/840;background:#fff;-webkit-mask:url(/cocodear-test/img/logo.svg) left center/contain no-repeat;mask:url(/cocodear-test/img/logo.svg) left center/contain no-repeat}
 .lg.c{-webkit-mask-position:center;mask-position:center;margin-left:auto;margin-right:auto}
+.loader{position:fixed;inset:0;z-index:1000;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.loader .gl{position:relative;width:220px;height:200px}
+.loader img{position:absolute;bottom:0;height:180px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.loader .l{left:38px;transform-origin:50% 100%}
+.loader .r{right:38px;transform-origin:50% 100%}
+.loader .spark{position:absolute;left:50%;top:6px;width:60px;height:40px;margin-left:-30px;opacity:0}
+.loader .spark i{position:absolute;left:50%;top:50%;width:3px;height:12px;margin:-6px 0 0 -1.5px;background:var(--yellow);border-radius:2px}
 .star{position:absolute;fill:var(--yellow)}
 .js .an-pre{opacity:0}
 /* hero */
@@ -105,13 +112,17 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 <body>
 <svg width="0" height="0" style="position:absolute"><symbol id="st" viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14l-5.3-5 7.2-.9z"/></symbol>
 <symbol id="cr" viewBox="0 0 32 24"><path d="M2 20L4 6l7 6 5-10 5 10 7-6 2 14z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></symbol></svg>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="gl">
+    <img class="l" src="/cocodear-test/img/flute.png" alt="">
+    <img class="r" src="/cocodear-test/img/flute_r.png" alt="">
+    <div class="spark"><i style="transform:rotate(-60deg) translateY(-16px)"></i><i style="transform:rotate(-30deg) translateY(-18px)"></i><i style="transform:translateY(-20px)"></i><i style="transform:rotate(30deg) translateY(-18px)"></i><i style="transform:rotate(60deg) translateY(-16px)"></i></div>
+  </div>
+</div>
 <div class="ph">
 
 <!-- ===== hero ===== -->
 <section class="hero">
-  <img class="a an-fw" src="/cocodear-test/img/pt_fw2.png" style="left:250px;top:40px;width:150px;opacity:.55;z-index:3">
-  <img class="a an-fw" src="/cocodear-test/img/pt_fw1.png" style="left:6px;top:128px;width:80px;opacity:.6;z-index:3">
-  <img class="a an-garland" src="/cocodear-test/img/pt_garland.png" style="left:-20px;top:-34px;width:430px;z-index:4;opacity:.95">
   <canvas class="a dots an-title" data-t="COCODEAR" data-w="300" data-sy="2.0" data-p="5.4" data-r="2.1" data-ls="10" style="left:14px;top:82px;z-index:5"></canvas>
   <img class="a sh an-bldg" src="/cocodear-test/img/bldg.png" style="left:-40px;top:158px;width:320px;z-index:4;transform:rotate(-3deg)">
   <img class="a sh an-mic" src="/cocodear-test/img/hand_mic.png" style="left:312px;top:240px;width:112px;transform:rotate(-30deg);z-index:19">
@@ -304,6 +315,7 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 // 点の文字
 const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches||!window.gsap;
 if(!REDUCE)document.documentElement.classList.add("js");
+if(REDUCE){const l=document.getElementById('loader');l&&l.remove();}
 // サイドメニュー
 (function(){const hb=document.getElementById('menuBtn'),dr=document.getElementById('drawer'),ov=document.getElementById('dov');
  const set=o=>{hb.classList.toggle('open',o);dr.classList.toggle('open',o);ov.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);dr.setAttribute('aria-hidden',!o);
@@ -377,28 +389,28 @@ if(!REDUCE){
  gsap.registerPlugin(ScrollTrigger);
  const ease='power2.out';
  // hero：開いたとき
- const heroEls='.an-bldg,.an-group,.an-owner,.an-mic,.an-bottle,.an-yellow,.an-hours,.an-bands .wb,.an-star,.an-garland,.an-fw';
- gsap.set(heroEls,{opacity:0}); gsap.set('#bnav',{yPercent:110,xPercent:-50,left:'50%'});
- const tl=gsap.timeline({delay:.15});
- tl.fromTo('.an-bldg',{scale:1.12,opacity:0,transformOrigin:'50% 70%'},{scale:1,opacity:1,duration:1.2,ease})
-   .fromTo('.an-yellow',{y:28,opacity:0},{y:0,opacity:1,duration:.9,ease},'-=.8')
-   .fromTo(['.an-group','.an-owner'],{scale:1.08,opacity:0,transformOrigin:'50% 100%'},{scale:1,opacity:1,duration:1,ease,stagger:.12},'-=.6')
-   .fromTo('.an-bands .wb',{clipPath:'inset(0 100% 0 0)',opacity:1},{clipPath:'inset(0 0% 0 0)',opacity:1,duration:.6,ease:'power3.out',stagger:.15},'-=.5')
-   .fromTo('.an-mic',{x:36,opacity:0},{x:0,opacity:1,duration:.9,ease},'-=.5')
-   .fromTo('.an-bottle',{y:30,opacity:0},{y:0,opacity:1,duration:.9,ease},'<.1')
-   .fromTo('.an-garland',{y:-20,opacity:0},{y:0,opacity:.95,duration:.9,ease},'<')
-   .fromTo('.an-fw',{scale:.6,opacity:0},{scale:1,opacity:.6,duration:1.1,ease,stagger:.15},'<')
-   .fromTo('.an-hours',{y:10,opacity:0},{y:0,opacity:1,duration:.6,ease},'-=.4')
-   .to('.an-star',{opacity:1,duration:.4,stagger:.08},'-=.3')
-   .fromTo('#bnav',{yPercent:110},{yPercent:0,duration:.6,ease},'-=.2')
-   .add(()=>{const c=document.querySelector('.an-title'); const go=()=>lightUp(c,1000); c._dots?go():addEventListener('dotsready',go,{once:true})},'-=1.2');
- // ずっと続く小さな動き
- gsap.to('.an-mic',{rotation:'-=2',duration:3.4,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.2});
- gsap.utils.toArray('.an-star').forEach((st,i)=>gsap.to(st,{scale:.88,opacity:.8,duration:2.2+i*.3,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.4+i*.2,transformOrigin:'50% 50%'}));
- // スクロールで層ごとに動く（奥行き）
- const hero=document.querySelector('.hero');
- [['.an-bldg',-24],['.an-title',-10],['.an-bands',-38],['.an-group',-52],['.an-owner',-60],['.an-mic',-70],['.an-bottle',-70],['.an-garland',-14]]
-  .forEach(([sel,y])=>gsap.to(sel,{y,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.6}}));
+ const heroEls='.an-bldg,.an-group,.an-owner,.an-mic,.an-bottle,.an-yellow,.an-hours,.an-bands,.an-star,.an-title';
+ gsap.set(heroEls,{opacity:0}); gsap.set('#bnav',{opacity:0});
+ window.startHero=()=>{
+  const c=document.querySelector('.an-title'); const draw=()=>lightAll(c); c._dots?draw():addEventListener('dotsready',draw,{once:true});
+  gsap.to(heroEls,{opacity:1,duration:1.2,ease:'power1.out',stagger:.06});
+  gsap.to('#bnav',{opacity:1,duration:.8,ease:'power1.out',delay:.6});
+ };
+ // ローディング：グラス2つで乾杯
+(function(){const ld=document.getElementById('loader');
+ const done=()=>{ld.remove(); window.startHero&&window.startHero();};
+ if(REDUCE||!window.gsap){ld.remove();return;}
+ const t=gsap.timeline({onComplete:done});
+ t.set('#loader .l',{x:-70,rotation:-14}).set('#loader .r',{x:70,rotation:14})
+  .from('#loader .gl',{opacity:0,duration:.4,ease:'power1.out'})
+  .to('#loader .l',{x:-2,rotation:10,duration:.7,ease:'power2.in'},'+=.1')
+  .to('#loader .r',{x:2,rotation:-10,duration:.7,ease:'power2.in'},'<')
+  .to('#loader .spark',{opacity:1,scale:1.3,duration:.18,ease:'power2.out'})
+  .to('#loader .l',{x:-12,rotation:4,duration:.35,ease:'power2.out'},'<')
+  .to('#loader .r',{x:12,rotation:-4,duration:.35,ease:'power2.out'},'<')
+  .to('#loader .spark',{opacity:0,duration:.3},'-=.1')
+  .to('#loader',{opacity:0,duration:.6,ease:'power1.inOut'},'+=.35');
+})();
  // 各章
  document.querySelectorAll('.sec').forEach(sec=>{
   const c=sec.querySelector('.hd canvas'), band=sec.querySelector('.hd .wb');
