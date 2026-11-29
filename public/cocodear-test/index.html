@@ -39,6 +39,9 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 .loader .r{right:38px;transform-origin:50% 100%}
 .loader .spark{position:absolute;left:50%;top:6px;width:60px;height:40px;margin-left:-30px;opacity:0}
 .loader .spark i{position:absolute;left:50%;top:50%;width:3px;height:12px;margin:-6px 0 0 -1.5px;background:var(--yellow);border-radius:2px}
+.doo{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.doo circle{fill:#fff;stroke:none}
+.cb{display:inline-block;background-size:100% 100%;background-repeat:no-repeat;font-weight:900;letter-spacing:.06em;color:var(--ink);line-height:1.05;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
 .star{position:absolute;fill:var(--yellow)}
 .js .an-pre{opacity:0}
 /* hero */
@@ -122,16 +125,48 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 <div class="ph">
 
 <!-- ===== hero ===== -->
-<section class="hero">
-  <canvas class="a dots an-title" data-t="COCODEAR" data-w="300" data-sy="2.0" data-p="5.4" data-r="2.1" data-ls="10" style="left:14px;top:82px;z-index:5"></canvas>
-  <img class="a sh an-bldg" src="/cocodear-test/img/bldg.png" style="left:-40px;top:158px;width:320px;z-index:4;transform:rotate(-3deg)">
-  <img class="a sh an-mic" src="/cocodear-test/img/hand_mic.png" style="left:312px;top:240px;width:112px;transform:rotate(-30deg);z-index:19">
-  <div class="a an-bands" style="left:-6px;top:344px;z-index:11;transform:rotate(-8deg);transform-origin:left top;line-height:1">
-    <div class="wb" style="font-size:25px;padding:6px 14px 7px 20px">サイバーシティビル<span class="num" style="font-size:36px;margin-left:4px">11F</span></div><br>
-    <div class="wb" style="font-size:25px;margin:6px 0 0 70px;padding:6px 60px 7px 18px">収容<span class="num" style="font-size:36px;margin:0 2px">60</span>名</div>
+<section class="hero" style="height:1010px">
+  <!-- 紙とテープ -->
+  <img class="a an-sb" src="/cocodear-test/img/sb_paper_tl.png" style="left:-46px;top:-34px;width:250px;transform:rotate(-5deg);z-index:1">
+  <img class="a an-sb" src="/cocodear-test/img/sb_tape_pink.png" style="left:16px;top:36px;width:140px;transform:rotate(-14deg);z-index:7">
+  <img class="a an-sb" src="/cocodear-test/img/sb_paper_r.png" style="right:-30px;top:420px;width:170px;transform:rotate(8deg);z-index:2">
+  <img class="a an-sb" src="/cocodear-test/img/sb_tape_pink2.png" style="right:-24px;top:478px;width:130px;transform:rotate(22deg);z-index:9">
+  <img class="a an-sb" src="/cocodear-test/img/sb_paper_strip.png" style="left:-40px;top:300px;width:200px;transform:rotate(-16deg);z-index:2">
+  <img class="a an-sb" src="/cocodear-test/img/sb_tape_stripe.png" style="left:-26px;top:748px;width:170px;transform:rotate(-18deg);z-index:15">
+
+  <!-- 落書き -->
+  <svg class="a doo an-doo" style="left:206px;top:34px;width:52px;height:40px;z-index:8" viewBox="0 0 58 44"><path d="M6 38L9 10l13 12 8-18 8 18 13-12 3 28z"/><circle cx="9" cy="8" r="2.5"/><circle cx="30" cy="3" r="2.5"/><circle cx="51" cy="8" r="2.5"/></svg>
+  <svg class="a doo an-doo" style="left:262px;top:28px;width:34px;height:34px;z-index:8" viewBox="0 0 34 34"><path d="M17 2C18 13 21 16 32 17 21 18 18 21 17 32 16 21 13 18 2 17 13 16 16 13 17 2z"/></svg>
+  <svg class="a doo an-doo" style="left:300px;top:66px;width:18px;height:18px;z-index:8" viewBox="0 0 34 34"><path d="M17 2C18 13 21 16 32 17 21 18 18 21 17 32 16 21 13 18 2 17 13 16 16 13 17 2z"/></svg>
+  <svg class="a an-doo" style="left:20px;top:150px;width:350px;height:40px;z-index:8" viewBox="0 0 350 40"><path d="M4 32C70 18 150 12 190 14" fill="none" stroke="#f5c62a" stroke-width="5" stroke-linecap="round"/><path d="M182 24C240 12 300 8 344 12" fill="none" stroke="#f5c62a" stroke-width="4" stroke-linecap="round"/></svg>
+  <svg class="a doo an-doo" style="left:52px;top:186px;width:30px;height:30px;z-index:8" viewBox="0 0 34 34"><path d="M17 2C18 13 21 16 32 17 21 18 18 21 17 32 16 21 13 18 2 17 13 16 16 13 17 2z"/></svg>
+  <svg class="a an-doo" style="left:326px;top:182px;width:44px;height:44px;z-index:8" viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.4l-6.2 3.4 1.3-6.9L2 9.1l7-.9z" fill="none" stroke="#f5c62a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  <svg class="a doo an-doo" style="left:276px;top:212px;width:46px;height:40px;z-index:8" viewBox="0 0 46 40"><path d="M6 6l12 10M2 22l16 2M10 36l10-6"/></svg>
+  <svg class="a an-doo" style="left:258px;top:286px;width:40px;height:36px;z-index:8" viewBox="0 0 40 36"><path d="M20 32C6 22 2 14 6 8c4-6 12-4 14 3 2-7 10-9 14-3 4 6 0 14-14 24z" fill="none" stroke="#ec5c97" stroke-width="2.6" stroke-linejoin="round"/></svg>
+  <svg class="a an-doo" style="left:56px;top:474px;width:60px;height:40px;z-index:14" viewBox="0 0 60 40"><path d="M14 30L6 14M30 26V4M44 30l10-14" fill="none" stroke="#f5c62a" stroke-width="3.5" stroke-linecap="round"/></svg>
+  <svg class="a doo an-doo" style="left:112px;top:548px;width:20px;height:20px;z-index:14" viewBox="0 0 34 34"><path d="M17 2C18 13 21 16 32 17 21 18 18 21 17 32 16 21 13 18 2 17 13 16 16 13 17 2z" fill="#f5c62a" stroke="none"/></svg>
+  <svg class="a doo an-doo" style="left:26px;top:690px;width:26px;height:26px;z-index:14" viewBox="0 0 34 34"><path d="M17 2C18 13 21 16 32 17 21 18 18 21 17 32 16 21 13 18 2 17 13 16 16 13 17 2z"/></svg>
+
+  <!-- 主役 -->
+  <canvas class="a dots an-title" data-t="COCODEAR" data-w="300" data-sy="2.0" data-p="5.4" data-r="2.1" data-ls="10" style="left:16px;top:86px;z-index:6"></canvas>
+  <img class="a sh an-bldg" src="/cocodear-test/img/bldg.png" style="left:-14px;top:176px;width:300px;z-index:4;transform:rotate(-3deg)">
+  <img class="a sh an-mic" src="/cocodear-test/img/hand_mic.png" style="left:300px;top:236px;width:118px;transform:rotate(-30deg);z-index:19">
+
+  <!-- 帯：シワの紙＋黄色い紙 -->
+  <div class="a an-bands" style="left:-10px;top:376px;z-index:11;transform:rotate(-6deg);transform-origin:left top">
+    <div class="cb" style="background-image:url(/cocodear-test/img/sb_band1.png);padding:10px 18px 12px 26px;font-size:27px">サイバーシティビル<span class="num" style="font-size:38px;margin-left:4px">11F</span></div>
+    <div style="position:relative;margin:4px 0 0 92px;width:max-content">
+      <div class="cb" style="position:absolute;inset:8px -10px -10px 8px;background-image:url(/cocodear-test/img/sb_yellow.png);transform:rotate(2deg)"></div>
+      <div class="cb" style="position:relative;background-image:url(/cocodear-test/img/sb_band2.png);padding:8px 30px 10px 20px;font-size:27px">収容<span class="num" style="font-size:38px;margin:0 3px">60</span>名</div>
+    </div>
   </div>
-  <img class="a sh an-yellow" src="/cocodear-test/img/yellow.png" style="left:-24px;top:612px;width:440px;z-index:10;transform:rotate(-2deg)">
-  <div class="a an-hours" style="left:24px;top:690px;z-index:16;transform:rotate(-2deg);width:290px">
+
+  <img class="a sh an-group" src="/cocodear-test/img/group.png" style="left:104px;top:500px;width:310px;z-index:12">
+  <img class="a sh an-owner" src="/cocodear-test/img/flute.png" style="left:26px;top:520px;height:236px;transform:rotate(-8deg);z-index:13">
+
+  <!-- 営業時間 -->
+  <img class="a sh an-yellow" src="/cocodear-test/img/yellow.png" style="left:-24px;top:788px;width:440px;z-index:10;transform:rotate(-2deg)">
+  <div class="a an-hours" style="left:24px;top:852px;z-index:16;transform:rotate(-2deg);width:290px">
     <div style="font-size:13px;font-weight:900;letter-spacing:.08em">営業時間</div>
     <div style="font-family:'Montserrat';font-weight:900;font-size:40px;line-height:1.05;letter-spacing:-.01em">19:30–25:00</div>
     <div style="font-size:14px;font-weight:900;margin-top:4px">日曜・祝日休み</div>
@@ -140,13 +175,7 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
       <a href="tel:0115125797" style="flex:1;background:var(--ink);color:#fff;font-weight:900;font-size:15px;text-align:center;padding:11px 0;text-decoration:none">電話</a>
     </div>
   </div>
-  <img class="a sh an-group" src="/cocodear-test/img/group.png" style="left:112px;top:412px;width:296px;z-index:12">
-  <img class="a sh an-owner" src="/cocodear-test/img/flute.png" style="left:34px;top:450px;height:220px;transform:rotate(-10deg);z-index:13">
-  <img class="a sh an-bottle" src="/cocodear-test/img/bottle.png" style="left:322px;top:640px;height:150px;transform:rotate(10deg);z-index:17">
-  <svg class="star an-star" style="left:252px;top:420px;width:22px;height:22px;z-index:12"><use href="#st"/></svg>
-  <svg class="star an-star" style="left:340px;top:226px;width:26px;height:26px;z-index:14"><use href="#st"/></svg>
-  <svg class="star an-star" style="left:196px;top:76px;width:18px;height:18px;z-index:9"><use href="#st"/></svg>
-  <svg class="a" style="left:236px;top:384px;width:34px;height:26px;z-index:14"><use href="#cr"/></svg>
+  <img class="a sh an-bottle" src="/cocodear-test/img/bottle.png" style="left:322px;top:800px;height:150px;transform:rotate(10deg);z-index:17">
 </section>
 
 <!-- ===== お店について ===== -->
@@ -389,7 +418,7 @@ if(!REDUCE){
  gsap.registerPlugin(ScrollTrigger);
  const ease='power2.out';
  // hero：開いたとき
- const heroEls='.an-bldg,.an-group,.an-owner,.an-mic,.an-bottle,.an-yellow,.an-hours,.an-bands,.an-star,.an-title';
+ const heroEls='.an-sb,.an-bldg,.an-group,.an-owner,.an-mic,.an-bottle,.an-yellow,.an-hours,.an-bands,.an-doo,.an-title';
  gsap.set(heroEls,{opacity:0}); gsap.set('#bnav',{opacity:0});
  window.startHero=()=>{
   const c=document.querySelector('.an-title'); const draw=()=>lightAll(c); c._dots?draw():addEventListener('dotsready',draw,{once:true});
