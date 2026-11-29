@@ -127,13 +127,8 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 <!-- ===== hero ===== -->
 <section class="hero" style="height:1010px">
 
-  <!-- 手描きの矢印（Freepik） -->
-  <img class="a an-doo" src="/cocodear-test/img/ar10y.png" style="left:204px;top:20px;width:110px;transform:rotate(8deg);z-index:8">
-  <img class="a an-doo" src="/cocodear-test/img/ar11w.png" style="left:56px;top:448px;width:46px;transform:rotate(-14deg);z-index:14">
-  <img class="a an-doo" src="/cocodear-test/img/ar6w.png" style="left:276px;top:208px;width:56px;transform:rotate(-70deg) scaleX(-1);z-index:8">
 
   <!-- 主役 -->
-  <canvas class="a dots an-title" data-t="COCODEAR" data-w="300" data-sy="2.0" data-p="5.4" data-r="2.1" data-ls="10" style="left:16px;top:86px;z-index:6"></canvas>
   <img class="a sh an-bldg" src="/cocodear-test/img/bldg.png" style="left:-14px;top:176px;width:300px;z-index:4;transform:rotate(-3deg)">
   <img class="a sh an-mic" src="/cocodear-test/img/hand_mic.png" style="left:300px;top:236px;width:118px;transform:rotate(-30deg);z-index:19">
 
@@ -403,10 +398,9 @@ if(!REDUCE){
  gsap.registerPlugin(ScrollTrigger);
  const ease='power2.out';
  // hero：開いたとき
- const heroEls='.an-sb,.an-bldg,.an-group,.an-owner,.an-mic,.an-bottle,.an-yellow,.an-hours,.an-bands,.an-doo,.an-title';
+ const heroEls='.an-sb,.an-bldg,.an-group,.an-owner,.an-mic,.an-bottle,.an-yellow,.an-hours,.an-bands';
  gsap.set(heroEls,{opacity:0}); gsap.set('#bnav',{opacity:0});
  window.startHero=()=>{
-  const c=document.querySelector('.an-title'); const draw=()=>lightAll(c); c._dots?draw():addEventListener('dotsready',draw,{once:true});
   gsap.to(heroEls,{opacity:1,duration:1.2,ease:'power1.out',stagger:.06});
   gsap.to('#bnav',{opacity:1,duration:.8,ease:'power1.out',delay:.6});
  };
