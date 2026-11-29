@@ -283,37 +283,24 @@ if(!REDUCE){
  // hero：開いたとき
  const heroEls='.an-bldg,.an-mic,.an-yellow,.an-hours,.an-bands .wb,.an-star';
  gsap.set(heroEls,{opacity:0}); gsap.set('#bnav',{yPercent:110,xPercent:-50,left:'50%'});
- const tl=gsap.timeline({delay:.15});
- tl.fromTo('.an-bldg',{scale:1.2,opacity:0,transformOrigin:'50% 70%'},{scale:1,opacity:1,duration:1.1,ease})
-   .fromTo('.an-yellow',{y:70,opacity:0},{y:0,opacity:1,duration:.8,ease},'-=.7')
-   .fromTo('.an-bands .wb',{clipPath:'inset(0 100% 0 0)',opacity:1},{clipPath:'inset(0 0% 0 0)',opacity:1,duration:.6,ease:'power3.out',stagger:.15},'-=.5')
-   .fromTo('.an-mic',{x:90,opacity:0},{x:0,opacity:1,duration:.8,ease},'-=.5')
-   .fromTo('.an-hours',{y:16,opacity:0},{y:0,opacity:1,duration:.5,ease},'-=.4')
-   .to('.an-star',{opacity:1,duration:.4,stagger:.08},'-=.3')
-   .fromTo('#bnav',{yPercent:110},{yPercent:0,duration:.6,ease},'-=.2')
-   .add(()=>{const c=document.querySelector('.an-title'); const go=()=>lightUp(c,1000); c._dots?go():addEventListener('dotsready',go,{once:true})},'-=1.2');
- // ずっと続く小さな動き
- gsap.to('.an-mic',{rotation:'-=4',duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.2});
- gsap.utils.toArray('.an-star').forEach((st,i)=>gsap.to(st,{scale:.75,opacity:.6,duration:1.6+i*.3,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.4+i*.2,transformOrigin:'50% 50%'}));
- // スクロールで層ごとに動く（奥行き）
- const hero=document.querySelector('.hero');
- [['.an-bldg',-50],['.an-title',-20],['.an-bands',-80],['.an-mic',-150]]
-  .forEach(([sel,y])=>gsap.to(sel,{y,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.6}}));
+ gsap.to(heroEls,{opacity:1,duration:.6,ease:'power1.out',stagger:.03,delay:.1});
+ {const c=document.querySelector('.an-title'); if(c){const go=()=>lightAll(c); c._dots?go():addEventListener('dotsready',go,{once:true});}}
+ gsap.fromTo('#bnav',{yPercent:110},{yPercent:0,duration:.5,ease,delay:.3});
  // 各章
  document.querySelectorAll('.sec').forEach(sec=>{
   const c=sec.querySelector('.hd canvas'), band=sec.querySelector('.hd .wb');
-  ScrollTrigger.create({trigger:sec,start:'top 82%',once:true,onEnter:()=>{
+  ScrollTrigger.create({trigger:sec,start:'top 96%',once:true,onEnter:()=>{
     const go=()=>lightUp(c,800); c&&(c._dots?go():addEventListener('dotsready',go,{once:true}));
-    band&&gsap.fromTo(band,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.6,ease:'power3.out',delay:.25});
+    band&&gsap.fromTo(band,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.4,ease:'power3.out'});
   }});
   const items=[...sec.querySelectorAll(':scope > .card, :scope > .grid, :scope > .staff > div, :scope > .chk, :scope > .room p')];
-  items.forEach(el=>gsap.fromTo(el,{y:36,opacity:0},{y:0,opacity:1,duration:.8,ease,scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+  items.forEach(el=>gsap.fromTo(el,{y:8,opacity:0},{y:0,opacity:1,duration:.5,ease,scrollTrigger:{trigger:el,start:'top 96%',once:true}}));
   sec.querySelectorAll('.photo, .room .wb').forEach(el=>{
     const rot=getComputedStyle(el).transform;
-    gsap.fromTo(el,{y:40,opacity:0,rotation:el.classList.contains('tilt-l')?-7:el.classList.contains('tilt-r')?7:0},
-      {y:0,opacity:1,rotation:el.classList.contains('tilt-l')?-2:el.classList.contains('tilt-r')?2:(el.classList.contains('wb')?-3:0),duration:.9,ease:'back.out(1.5)',scrollTrigger:{trigger:el,start:'top 90%',once:true}});
+    gsap.fromTo(el,{y:8,opacity:0,rotation:el.classList.contains('tilt-l')?-2.5:el.classList.contains('tilt-r')?2.5:0},
+      {y:0,opacity:1,rotation:el.classList.contains('tilt-l')?-2:el.classList.contains('tilt-r')?2:(el.classList.contains('wb')?-3:0),duration:.55,ease,scrollTrigger:{trigger:el,start:'top 96%',once:true}});
   });
-  sec.querySelectorAll(':scope .a.sh').forEach(el=>gsap.fromTo(el,{scale:1.15,opacity:0,transformOrigin:'50% 100%'},{scale:1,opacity:1,duration:1,ease,scrollTrigger:{trigger:el,start:'top 85%',once:true}}));
+  sec.querySelectorAll(':scope .a.sh').forEach(el=>gsap.fromTo(el,{scale:1.02,opacity:0,transformOrigin:'50% 100%'},{scale:1,opacity:1,duration:.6,ease,scrollTrigger:{trigger:el,start:'top 96%',once:true}}));
  });
 }
 </script>
