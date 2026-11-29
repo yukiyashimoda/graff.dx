@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
 <title>ココディア｜すすきの スナック サイバーシティビル11F</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -13,6 +14,7 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 .wb{display:inline-block;background:#fff;padding:7px 12px 8px;font-weight:900;letter-spacing:.06em;box-shadow:0 4px 10px rgba(0,0,0,.35)}
 .num{font-family:"Montserrat";color:var(--pink)}
 .star{position:absolute;fill:var(--yellow)}
+.js .an-pre{opacity:0}
 /* hero */
 .hero{position:relative;height:844px}
 /* 章 */
@@ -44,11 +46,11 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 .sim{padding:20px 18px 22px}
 .sim .lab{font-weight:900;font-size:13px;margin:14px 0 6px}
 .seg{display:flex;gap:6px}
-.seg button{flex:1;font:inherit;font-weight:900;font-size:13px;padding:10px 4px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:0;cursor:pointer}
+.seg button{-webkit-appearance:none;appearance:none;flex:1;font:inherit;font-weight:900;font-size:13px;padding:10px 4px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:0;cursor:pointer}
 .seg button.on{background:var(--ink);color:#fff}
 .seg button:disabled{opacity:.3;cursor:default}
 .step{display:flex;align-items:center;gap:16px}
-.step button{width:44px;height:44px;border:2.5px solid var(--ink);background:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.step button{-webkit-appearance:none;appearance:none;color:var(--ink);padding:0;width:44px;height:44px;border:2.5px solid var(--ink);background:#fff;font-size:22px;font-weight:900;cursor:pointer}
 .step b{font-family:"Montserrat";font-size:30px;min-width:70px;text-align:center}
 .res{margin-top:18px;background:var(--ink);color:#fff;padding:16px 18px}
 .res .k{font-size:12px;font-weight:700;opacity:.8}
@@ -86,15 +88,15 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 <!-- ===== hero ===== -->
 <section class="hero">
   <div class="a" style="right:12px;top:12px;width:54px;height:54px;border-radius:16px;background:var(--yellow);z-index:40;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px"><i style="width:22px;height:2.5px;background:var(--ink)"></i><i style="width:22px;height:2.5px;background:var(--ink)"></i><i style="width:22px;height:2.5px;background:var(--ink)"></i></div>
-  <canvas class="a dots" data-t="COCODEAR" data-w="300" data-sy="2.0" data-p="5.4" data-r="2.1" data-ls="10" style="left:14px;top:82px;z-index:5"></canvas>
-  <img class="a sh" src="/cocodear-test/img/bldg.png" style="left:-40px;top:158px;width:320px;z-index:4;transform:rotate(-3deg)">
-  <img class="a sh" src="/cocodear-test/img/hand_mic.png" style="left:312px;top:240px;width:112px;transform:rotate(-30deg);z-index:19">
-  <div class="a" style="left:-6px;top:344px;z-index:11;transform:rotate(-8deg);transform-origin:left top;line-height:1">
+  <canvas class="a dots an-title" data-t="COCODEAR" data-w="300" data-sy="2.0" data-p="5.4" data-r="2.1" data-ls="10" style="left:14px;top:82px;z-index:5"></canvas>
+  <img class="a sh an-bldg" src="/cocodear-test/img/bldg.png" style="left:-40px;top:158px;width:320px;z-index:4;transform:rotate(-3deg)">
+  <img class="a sh an-mic" src="/cocodear-test/img/hand_mic.png" style="left:312px;top:240px;width:112px;transform:rotate(-30deg);z-index:19">
+  <div class="a an-bands" style="left:-6px;top:344px;z-index:11;transform:rotate(-8deg);transform-origin:left top;line-height:1">
     <div class="wb" style="font-size:25px;padding:6px 14px 7px 20px">サイバーシティビル<span class="num" style="font-size:36px;margin-left:4px">11F</span></div><br>
     <div class="wb" style="font-size:25px;margin:6px 0 0 70px;padding:6px 60px 7px 18px">収容<span class="num" style="font-size:36px;margin:0 2px">60</span>名</div>
   </div>
-  <img class="a sh" src="/cocodear-test/img/yellow.png" style="left:-24px;top:612px;width:440px;z-index:10;transform:rotate(-2deg)">
-  <div class="a" style="left:182px;top:672px;z-index:16;transform:rotate(-2deg);width:150px">
+  <img class="a sh an-yellow" src="/cocodear-test/img/yellow.png" style="left:-24px;top:612px;width:440px;z-index:10;transform:rotate(-2deg)">
+  <div class="a an-hours" style="left:182px;top:672px;z-index:16;transform:rotate(-2deg);width:150px">
     <div style="font-size:11px;font-weight:900">営業時間</div>
     <div style="font-family:'Montserrat';font-weight:900;font-size:24px;line-height:1.05">19:30–25:00</div>
     <div style="font-size:11.5px;font-weight:900;margin-top:4px">日曜・祝日休み</div>
@@ -103,20 +105,20 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
       <span style="flex:1;background:var(--ink);color:#fff;font-weight:900;font-size:12px;text-align:center;padding:7px 0">電話</span>
     </div>
   </div>
-  <img class="a sh" src="/cocodear-test/img/group.png" style="left:112px;top:412px;width:296px;z-index:12">
-  <img class="a sh" src="/cocodear-test/img/owner.png" style="left:-24px;top:548px;width:190px;z-index:13">
-  <img class="a sh" src="/cocodear-test/img/hand_wine.png" style="left:42px;top:722px;width:132px;transform:rotate(-12deg);z-index:18">
-  <img class="a sh" src="/cocodear-test/img/bottle.png" style="left:330px;top:700px;height:150px;transform:rotate(10deg);z-index:17">
-  <svg class="star" style="left:252px;top:420px;width:22px;height:22px;z-index:12"><use href="#st"/></svg>
-  <svg class="star" style="left:340px;top:226px;width:26px;height:26px;z-index:14"><use href="#st"/></svg>
-  <svg class="star" style="left:196px;top:76px;width:18px;height:18px;z-index:9"><use href="#st"/></svg>
+  <img class="a sh an-group" src="/cocodear-test/img/group.png" style="left:112px;top:412px;width:296px;z-index:12">
+  <img class="a sh an-owner" src="/cocodear-test/img/owner.png" style="left:-24px;top:548px;width:190px;z-index:13">
+  <img class="a sh an-wine" src="/cocodear-test/img/hand_wine.png" style="left:42px;top:722px;width:132px;transform:rotate(-12deg);z-index:18">
+  <img class="a sh an-bottle" src="/cocodear-test/img/bottle.png" style="left:330px;top:700px;height:150px;transform:rotate(10deg);z-index:17">
+  <svg class="star an-star" style="left:252px;top:420px;width:22px;height:22px;z-index:12"><use href="#st"/></svg>
+  <svg class="star an-star" style="left:340px;top:226px;width:26px;height:26px;z-index:14"><use href="#st"/></svg>
+  <svg class="star an-star" style="left:196px;top:76px;width:18px;height:18px;z-index:9"><use href="#st"/></svg>
   <svg class="a" style="left:236px;top:384px;width:34px;height:26px;z-index:14"><use href="#cr"/></svg>
 </section>
 
 <!-- ===== お店について ===== -->
 <section class="sec">
   <div class="hd"><canvas class="dots" data-t="ABOUT" data-w="170" data-sy="1.6" data-p="4.2" data-r="1.6" data-ls="6"></canvas><span class="wb">お店について</span></div>
-  <div class="card tilt-l">すすきの・南5条西2丁目、<b>サイバーシティビルの11階</b>にあるスナックです。<br>ソファ席、カウンター席、カラオケルームがあり、<b>60名まで</b>入れます。<br>おひとりでも、会社の飲み会でも使えます。</div>
+  <div class="card">すすきの・南5条西2丁目、<b>サイバーシティビルの11階</b>にあるスナックです。<br>ソファ席、カウンター席、カラオケルームがあり、<b>60名まで</b>入れます。<br>おひとりでも、会社の飲み会でも使えます。</div>
   <img class="photo tilt-r" src="/cocodear-test/img/floor.jpg" style="width:300px;height:170px;margin:18px 0 0 40px">
 </section>
 
@@ -157,7 +159,7 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
   </div>
 
   <!-- シミュレーター -->
-  <div class="grid sim tilt-r" style="margin-top:26px" id="sim">
+  <div class="grid sim" style="margin-top:26px" id="sim">
     <div style="font-weight:900;font-size:20px"><span class="wb" style="box-shadow:none;padding:4px 10px">いくらかかるか計算する</span></div>
     <div class="lab">人数</div>
     <div class="step"><button data-d="-1">−</button><b id="ppl">2名</b><button data-d="1">＋</button></div>
@@ -191,9 +193,9 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
   <div class="hd"><canvas class="dots" data-t="STAFF" data-w="170" data-sy="1.6" data-p="4.2" data-r="1.6" data-ls="6"></canvas><span class="wb">スタッフ</span></div>
   <div style="position:relative;height:250px">
     <img class="a sh" src="/cocodear-test/img/group.png" style="left:-10px;top:0;width:330px">
-    <svg class="star" style="left:320px;top:30px;width:26px;height:26px"><use href="#st"/></svg>
+    <svg class="star an-star" style="left:320px;top:30px;width:26px;height:26px"><use href="#st"/></svg>
   </div>
-  <div class="card tilt-l" style="margin-top:10px">20代から40代のスタッフ、<b>約40名</b>で営業しています。</div>
+  <div class="card" style="margin-top:10px">20代から40代のスタッフ、<b>約40名</b>で営業しています。</div>
   <div class="staff">
     <div><b>舘崎 仁美</b>オーナー</div><div><b>百瀬 つばさ</b>ママ</div>
     <div><b>大崎 ゆか</b>マネージャー</div><div><b>綾織 さや</b>チーフ</div>
@@ -222,10 +224,10 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 <!-- ===== 予約 ===== -->
 <section class="sec" style="padding-bottom:56px">
   <div class="hd"><canvas class="dots" data-t="RESERVE" data-w="210" data-sy="1.6" data-p="4.2" data-r="1.6" data-ls="6"></canvas><span class="wb">予約・お問い合わせ</span></div>
-  <div class="grid tilt-l" style="padding:20px 18px">
+  <div class="grid" style="padding:20px 18px">
     <p style="font-weight:900;font-size:15px">LINEか電話でご連絡ください。</p>
     <span class="btn line">LINEで予約・問い合わせ</span>
-    <span class="btn tel" style="border:2.5px solid var(--ink)">電話 <span style="font-family:'Montserrat';font-weight:900">011-512-5797</span></span>
+    <a class="btn tel" href="tel:0115125797" style="border:2.5px solid var(--ink);text-decoration:none">電話 <span style="font-family:'Montserrat';font-weight:900">011-512-5797</span></a>
     <p class="chk">※要確認：電話の受付時間（18:00〜）</p>
   </div>
 </section>
@@ -240,10 +242,14 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 // 画面幅に合わせて拡大縮小（390px基準）
 (function(){const f=()=>{const ph=document.querySelector(".ph");const z=Math.min(window.innerWidth,520)/390;ph.style.zoom=z};f();addEventListener("resize",f)})();
 // 点の文字
+const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches||!window.gsap;
+if(!REDUCE)document.documentElement.classList.add("js");
 document.fonts.load('900 150px Montserrat').then(()=>{
  document.querySelectorAll('canvas.dots').forEach(c=>{
   const t=c.dataset.t, W=+c.dataset.w, sy=+(c.dataset.sy||1), pitch=+(c.dataset.p||7), r=+(c.dataset.r||2.7), dpr=2; let fs=150;
@@ -254,10 +260,25 @@ document.fonts.load('900 150px Montserrat').then(()=>{
   const inside=(x,y)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=w||y>=h)return false;return d[(y*w+x)*4+3]>128};
   c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';
   const g=c.getContext('2d');g.scale(dpr,dpr);g.fillStyle='#fff';g.shadowColor='rgba(255,255,255,.55)';g.shadowBlur=4;
+  const pts=[];
   for(let y=pitch/2;y<h;y+=pitch)for(let x=pitch/2;x<w;x+=pitch){
-   if(inside(x,y)&&inside(x-r*.6,y)&&inside(x+r*.6,y)&&inside(x,y-r*.6)&&inside(x,y+r*.6)){g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
+   if(inside(x,y)&&inside(x-r*.6,y)&&inside(x+r*.6,y)&&inside(x,y-r*.6)&&inside(x,y+r*.6))pts.push([x,y])}
+  c._dots={g,pts,r,w,h};
+  if(REDUCE)lightAll(c);
  });
+ window.dispatchEvent(new Event('dotsready'));
 });
+function lightAll(c){const {g,pts,r}=c._dots;pts.forEach(([x,y])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()})}
+// 左から順に灯す（0.9秒）
+function lightUp(c,dur=900){
+ if(!c._dots||c._lit)return; c._lit=1;
+ const {g,pts,r,w}=c._dots; const t0=performance.now();
+ const order=pts.map(p=>[p[0]+Math.random()*w*.12,p]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+ let i=0;
+ (function step(t){const k=Math.min(1,(t-t0)/dur); const e=1-Math.pow(1-k,2); const n=Math.floor(order.length*e);
+  for(;i<n;i++){const [x,y]=order[i];g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+  if(k<1)requestAnimationFrame(step);})(t0);
+}
 // 料金シミュレーター
 const S={ppl:2,plan:'n',bottle:4200,hb:0,nom:0};
 const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
@@ -273,10 +294,58 @@ function draw(){
   let t,note;
   if(S.plan==='n'){t=(4500*S.ppl+S.bottle+S.nom)*1.23;note='通常プラン：チャームチャージ×人数＋ボトル＋指名料に、サービス料23%を足した額。女の子の飲み物代は入っていません。'}
   else{const u=S.ppl>=5?6000:7000;t=(u+S.hb*1000)*S.ppl+S.nom;note='飲み放題：1人'+u.toLocaleString()+'円（'+(S.ppl>=5?'5名から':'3〜4名')+'）×人数＋指名料。女の子の飲み物込み。'}
-  document.getElementById('tot').textContent=yen(t);
+  countTo(document.getElementById('tot'),t);
   document.getElementById('per').textContent='1人あたり 約'+yen(t/S.ppl);
   document.getElementById('note').textContent=note;
 }
+let _cur=0;
+function countTo(el,v){
+ if(REDUCE||!window.gsap){el.textContent=yen(v);_cur=v;return}
+ const o={n:_cur}; gsap.to(o,{n:v,duration:.45,ease:'power2.out',onUpdate:()=>el.textContent=yen(o.n)}); _cur=v;
+}
 draw();
+
+// ===== 動き =====
+if(!REDUCE){
+ gsap.registerPlugin(ScrollTrigger);
+ const ease='power2.out';
+ // hero：開いたとき
+ const heroEls='.an-bldg,.an-group,.an-owner,.an-mic,.an-wine,.an-bottle,.an-yellow,.an-hours,.an-bands .wb,.an-star';
+ gsap.set(heroEls,{opacity:0});
+ const tl=gsap.timeline({delay:.15});
+ tl.fromTo('.an-bldg',{scale:1.35,opacity:0,transformOrigin:'50% 70%'},{scale:1,opacity:1,duration:1.1,ease})
+   .fromTo('.an-yellow',{y:70,opacity:0},{y:0,opacity:1,duration:.8,ease},'-=.7')
+   .fromTo(['.an-group','.an-owner'],{scale:1.25,opacity:0,transformOrigin:'50% 100%'},{scale:1,opacity:1,duration:.9,ease,stagger:.12},'-=.6')
+   .fromTo('.an-bands .wb',{clipPath:'inset(0 100% 0 0)',opacity:1},{clipPath:'inset(0 0% 0 0)',opacity:1,duration:.6,ease:'power3.out',stagger:.15},'-=.5')
+   .fromTo('.an-mic',{x:90,opacity:0},{x:0,opacity:1,duration:.8,ease},'-=.5')
+   .fromTo('.an-wine',{x:-90,y:30,opacity:0},{x:0,y:0,opacity:1,duration:.8,ease},'<')
+   .fromTo('.an-bottle',{y:90,opacity:0},{y:0,opacity:1,duration:.8,ease},'<.1')
+   .fromTo('.an-hours',{y:16,opacity:0},{y:0,opacity:1,duration:.5,ease},'-=.4')
+   .to('.an-star',{opacity:1,duration:.4,stagger:.08},'-=.3')
+   .add(()=>{const c=document.querySelector('.an-title'); const go=()=>lightUp(c,1000); c._dots?go():addEventListener('dotsready',go,{once:true})},'-=1.2');
+ // ずっと続く小さな動き
+ gsap.to('.an-mic',{rotation:'-=4',duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.2});
+ gsap.utils.toArray('.an-star').forEach((st,i)=>gsap.to(st,{scale:.75,opacity:.6,duration:1.6+i*.3,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.4+i*.2,transformOrigin:'50% 50%'}));
+ // スクロールで層ごとに動く（奥行き）
+ const hero=document.querySelector('.hero');
+ [['.an-bldg',-50],['.an-title',-20],['.an-bands',-80],['.an-group',-110],['.an-owner',-130],['.an-mic',-150],['.an-wine',-170],['.an-bottle',-160]]
+  .forEach(([sel,y])=>gsap.to(sel,{y,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.6}}));
+ // 各章
+ document.querySelectorAll('.sec').forEach(sec=>{
+  const c=sec.querySelector('.hd canvas'), band=sec.querySelector('.hd .wb');
+  ScrollTrigger.create({trigger:sec,start:'top 82%',once:true,onEnter:()=>{
+    const go=()=>lightUp(c,800); c&&(c._dots?go():addEventListener('dotsready',go,{once:true}));
+    band&&gsap.fromTo(band,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.6,ease:'power3.out',delay:.25});
+  }});
+  const items=[...sec.querySelectorAll(':scope > .card, :scope > .grid, :scope > .staff > div, :scope > .chk, :scope > .room p')];
+  items.forEach(el=>gsap.fromTo(el,{y:36,opacity:0},{y:0,opacity:1,duration:.8,ease,scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+  sec.querySelectorAll('.photo, .room .wb').forEach(el=>{
+    const rot=getComputedStyle(el).transform;
+    gsap.fromTo(el,{y:40,opacity:0,rotation:el.classList.contains('tilt-l')?-7:el.classList.contains('tilt-r')?7:0},
+      {y:0,opacity:1,rotation:el.classList.contains('tilt-l')?-2:el.classList.contains('tilt-r')?2:(el.classList.contains('wb')?-3:0),duration:.9,ease:'back.out(1.5)',scrollTrigger:{trigger:el,start:'top 90%',once:true}});
+  });
+  sec.querySelectorAll(':scope .a.sh').forEach(el=>gsap.fromTo(el,{scale:1.15,opacity:0,transformOrigin:'50% 100%'},{scale:1,opacity:1,duration:1,ease,scrollTrigger:{trigger:el,start:'top 85%',once:true}}));
+ });
+}
 </script>
 </body></html>
