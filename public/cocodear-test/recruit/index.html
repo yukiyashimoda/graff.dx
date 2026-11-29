@@ -210,7 +210,7 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
   <small>Designed by Freepik（夜空・手の素材）</small>
 </footer>
 </div>
-<button class="hb" id="hb" aria-label="メニュー" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+<button class="hb" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
 <div class="dov" id="dov"></div>
 <aside class="drawer" id="drawer" aria-hidden="true">
   <ul class="dl">
@@ -237,7 +237,7 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches||!window.gsap;
 if(!REDUCE)document.documentElement.classList.add("js");
 // サイドメニュー
-(function(){const hb=document.getElementById('hb'),dr=document.getElementById('drawer'),ov=document.getElementById('dov');
+(function(){const hb=document.getElementById('menuBtn'),dr=document.getElementById('drawer'),ov=document.getElementById('dov');
  const set=o=>{hb.classList.toggle('open',o);dr.classList.toggle('open',o);ov.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);dr.setAttribute('aria-hidden',!o);
   if(o&&window.gsap&&!REDUCE)gsap.fromTo('#drawer .dl li',{x:30,opacity:0},{x:0,opacity:1,duration:.45,ease:'power2.out',stagger:.04,delay:.12})};
  hb.onclick=()=>set(!dr.classList.contains('open')); ov.onclick=()=>set(false);
