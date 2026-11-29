@@ -46,6 +46,9 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 .hlogo3{left:0;right:0;top:26px;text-align:center;z-index:20}
 .lg3{display:block;width:190px;margin:0 auto;aspect-ratio:2580/840;background:var(--ink);-webkit-mask:url(/cocodear-test/img/logo.svg) center/contain no-repeat;mask:url(/cocodear-test/img/logo.svg) center/contain no-repeat}
 .hlogo3 small{display:block;font-family:"Montserrat";font-weight:700;font-size:9px;letter-spacing:.34em;margin-top:6px;color:#6b6258}
+.slides{-webkit-mask:url(/cocodear-test/img/mk_banner.png) center/100% 100% no-repeat;mask:url(/cocodear-test/img/mk_banner.png) center/100% 100% no-repeat;background:#141a2e}
+.slides .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}
+.slides .sl.on{opacity:1}
 .sky-panel{background:#0d1520 url(/cocodear-test/img/sky_tile.jpg) 0 0/430px auto;-webkit-mask:url(/cocodear-test/img/mk_banner.png) center/100% 100% no-repeat;mask:url(/cocodear-test/img/mk_banner.png) center/100% 100% no-repeat}
 .ph-mask,.mp{-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-size:cover;background-position:center}
 .mp{display:block}
@@ -54,7 +57,7 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 .hd3 h2{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:30px;letter-spacing:.1em;line-height:1.4;margin-top:4px}
 .hours3 .t{font-family:"Montserrat";font-weight:800;font-size:40px;line-height:1.05;margin-top:2px}
 .hours3 .s{font-size:13px;font-weight:700;margin-top:4px;color:#5b524a}
-.hours3 .bt{display:flex;gap:10px;margin-top:14px}
+.hours3 .bt{display:flex;gap:10px;margin-top:14px;margin-left:-72px}
 .hours3 .b{flex:1;text-align:center;text-decoration:none;font-weight:900;font-size:15px;padding:12px 0;border-radius:40px}
 .hours3 .line{background:#06c755;color:#fff}
 .hours3 .tel3{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
@@ -152,22 +155,27 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 <div class="ph">
 
 <!-- ===== hero ===== -->
-<section class="hero" style="height:1010px">
+<section class="hero" style="height:830px">
   <div class="a an-h hlogo3"><span class="lg3" role="img" aria-label="ココディア"></span><small>SUSUKINO SNACK</small></div>
-  <div class="a an-h sky-panel" style="left:-24px;top:120px;width:438px;height:330px;z-index:1"></div>
-  <img class="a sh an-h" src="/cocodear-test/img/bldg.png" style="left:26px;top:134px;width:270px;z-index:3;transform:rotate(-3deg)">
-  <img class="a sh an-h" src="/cocodear-test/img/hand_mic.png" style="left:298px;top:248px;width:118px;transform:rotate(-30deg);z-index:19">
-  <div class="a an-bands an-h" style="left:-10px;top:388px;z-index:11;transform:rotate(-6deg);transform-origin:left top">
+  <div class="a an-h slides" style="left:-34px;top:96px;width:458px;height:480px;z-index:1">
+    <div class="sl on" style="background-image:url(/cocodear-test/img/sl_bldg.jpg);background-position:50% 30%"></div>
+    <div class="sl" style="background-image:url(/cocodear-test/img/rc_group.jpg);background-position:44% 40%"></div>
+    <div class="sl" style="background-image:url(/cocodear-test/img/sl_cast.jpg);background-position:50% 40%"></div>
+    <div class="sl" style="background-image:url(/cocodear-test/img/floor.jpg)"></div>
+    <div class="sl" style="background-image:url(/cocodear-test/img/counter.jpg)"></div>
+    <div class="sl" style="background-image:url(/cocodear-test/img/karaoke.jpg)"></div>
+  </div>
+  <img class="a sh an-h" src="/cocodear-test/img/hand_mic.png" style="left:300px;top:380px;width:118px;transform:rotate(-30deg);z-index:19">
+  <div class="a an-bands an-h" style="left:-10px;top:500px;z-index:11;transform:rotate(-6deg);transform-origin:left top">
     <div class="cb" style="background-image:url(/cocodear-test/img/sb_band1.png);padding:10px 18px 12px 26px;font-size:27px">サイバーシティビル<span class="num" style="font-size:38px;margin-left:4px">11F</span></div>
     <div style="position:relative;margin:4px 0 0 92px;width:max-content">
       <div class="cb" style="position:absolute;inset:8px -10px -10px 8px;background-image:url(/cocodear-test/img/sb_yellow.png);transform:rotate(2deg)"></div>
       <div class="cb" style="position:relative;background-image:url(/cocodear-test/img/sb_band2.png);padding:8px 30px 10px 20px;font-size:27px">収容<span class="num" style="font-size:38px;margin:0 3px">60</span>名</div>
     </div>
   </div>
-  <div class="a an-h ph-mask" style="left:-14px;top:486px;width:418px;height:318px;z-index:5;-webkit-mask-image:url(/cocodear-test/img/mk_grunge.png);mask-image:url(/cocodear-test/img/mk_grunge.png);background:url(/cocodear-test/img/rc_group.jpg) 44% 40%/cover"></div>
-  <img class="a sh an-h" src="/cocodear-test/img/flute.png" style="left:10px;top:640px;height:200px;transform:rotate(-8deg);z-index:12">
-  <img class="a sh an-h" src="/cocodear-test/img/bottle.png" style="left:322px;top:690px;height:150px;transform:rotate(10deg);z-index:12">
-  <div class="a an-h hours3" style="left:24px;top:846px;width:342px;z-index:16">
+  <img class="a sh an-h" src="/cocodear-test/img/flute.png" style="left:14px;top:610px;height:190px;transform:rotate(-8deg);z-index:12">
+  <img class="a sh an-h" src="/cocodear-test/img/bottle.png" style="left:322px;top:640px;height:150px;transform:rotate(10deg);z-index:12">
+  <div class="a an-h hours3" style="left:96px;top:640px;width:342px;z-index:16">
     <p class="en3">Open</p>
     <div class="t">19:30–25:00</div>
     <div class="s">日曜・祝日休み</div>
@@ -385,6 +393,10 @@ document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{
   ['n','p'].forEach(k=>{const el=document.getElementById('pane-'+k);const show=k===b.dataset.t;el.hidden=!show;
     if(show&&window.gsap&&!REDUCE)gsap.fromTo(el,{opacity:0,y:10},{opacity:1,y:0,duration:.35,ease:'power2.out'})});
 });
+// heroのスライドショー
+(function(){const sl=[...document.querySelectorAll('.slides .sl')];let i=0;
+ if(sl.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ setInterval(()=>{sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on')},5000);})();
 // 料金シミュレーター
 const S={ppl:2,plan:'n',bottle:4200,hb:0,nom:0};
 const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
