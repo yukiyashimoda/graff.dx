@@ -18,6 +18,18 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 .bnav a{flex:1;text-align:center;text-decoration:none;font-weight:900;font-size:15px;letter-spacing:.08em;padding:13px 0;background:#fff;color:var(--ink)}
 .bnav a.main{background:var(--yellow)}
 .ft{padding-bottom:96px!important}
+.hb{position:fixed;top:12px;right:12px;width:54px;height:54px;border-radius:16px;background:var(--yellow);z-index:300;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border:0;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.hb i{width:22px;height:2.5px;background:var(--ink);transition:transform .3s,opacity .3s}
+.hb.open i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.hb.open i:nth-child(2){opacity:0}.hb.open i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.dov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;opacity:0;pointer-events:none;transition:opacity .35s}
+.dov.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(84vw,340px);z-index:250;background:var(--navy) url(/cocodear-test/img/sky_tile.jpg) 0 0/340px auto;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:84px 22px calc(28px + env(safe-area-inset-bottom));box-shadow:-10px 0 30px rgba(0,0,0,.4)}
+.drawer.open{transform:none}
+.drawer .dl{list-style:none}
+.drawer .dl a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;text-decoration:none;color:#fff;padding:13px 2px;border-bottom:1.5px dashed rgba(255,255,255,.25);font-weight:900;font-size:17px;letter-spacing:.06em}
+.drawer .dl a small{font-family:"Montserrat";font-weight:800;font-size:10.5px;letter-spacing:.16em;color:var(--yellow)}
+.drawer .btn{font-size:14px;padding:13px}
+.drawer .dsub{color:#fff;font-size:11.5px;font-weight:700;margin-top:18px;line-height:1.7;opacity:.85}
 .star{position:absolute;fill:var(--yellow)}
 .js .an-pre{opacity:0}
 /* hero */
@@ -121,7 +133,7 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 </section>
 
 <!-- ===== キャスト ===== -->
-<section class="sec">
+<section class="sec" id="cast">
   <div class="hd"><canvas class="dots" data-t="CAST" data-w="150" data-sy="1.6" data-p="4.2" data-r="1.6" data-ls="6"></canvas><span class="wb">キャスト募集</span></div>
   <div class="card">
     <p style="font-weight:900;font-size:15.5px;margin-bottom:8px">一緒に働いてくれる女の子を探しています。<br>今は20代〜40代の女の子が働いています。</p>
@@ -148,7 +160,7 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 </section>
 
 <!-- ===== 黒服 ===== -->
-<section class="sec">
+<section class="sec" id="kurofuku">
   <div class="hd"><canvas class="dots" data-t="STAFF" data-w="170" data-sy="1.6" data-p="4.2" data-r="1.6" data-ls="6"></canvas><span class="wb">黒服募集</span></div>
   <img class="photo tilt-r" src="/cocodear-test/img/rc_floor.jpg" style="width:100%;height:200px;margin-bottom:18px">
   <div class="card">
@@ -163,7 +175,7 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 </section>
 
 <!-- ===== 応募の流れ ===== -->
-<section class="sec">
+<section class="sec" id="flow">
   <div class="hd"><canvas class="dots" data-t="FLOW" data-w="150" data-sy="1.6" data-p="4.2" data-r="1.6" data-ls="6"></canvas><span class="wb">応募の流れ</span><span class="kari" style="color:#fff;margin-left:8px">※仮</span></div>
   <div class="card">
     <ol class="flow">
@@ -198,6 +210,19 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
   <small>Designed by Freepik（夜空・手の素材）</small>
 </footer>
 </div>
+<button class="hb" id="hb" aria-label="メニュー" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+<div class="dov" id="dov"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <ul class="dl">
+    <li><a href="#cast">キャスト募集<small>CAST</small></a></li>
+    <li><a href="#kurofuku">黒服募集<small>STAFF</small></a></li>
+    <li><a href="#flow">応募の流れ<small>FLOW</small></a></li>
+    <li><a href="#apply">応募・お問い合わせ<small>ENTRY</small></a></li>
+    <li><a href="/cocodear-test">お店のトップへ<small>TOP</small></a></li>
+  </ul>
+  <div style="margin-top:20px"><span class="btn line" style="margin-top:0">LINEで応募する</span><a class="btn tel" href="tel:0115125797" style="text-decoration:none">電話 <span style="font-family:'Montserrat';font-weight:900">011-512-5797</span></a></div>
+  <p class="dsub">南5条西2丁目 サイバーシティビル11F<br>19:30〜翌1:00（日曜・祝日休み）</p>
+</aside>
 <nav class="bnav" id="bnav">
   <a class="main" href="#apply">応募</a>
   <a href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%97%EF%BC%95%E6%9D%A1%E8%A5%BF%EF%BC%92%E4%B8%81%E7%9B%AE+%E3%82%B5%E3%82%A4%E3%83%90%E3%83%BC%E3%82%B7%E3%83%86%E3%82%A3%E3%83%93%E3%83%AB" target="_blank" rel="noopener">マップ</a>
@@ -211,6 +236,13 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 // 点の文字
 const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches||!window.gsap;
 if(!REDUCE)document.documentElement.classList.add("js");
+// サイドメニュー
+(function(){const hb=document.getElementById('hb'),dr=document.getElementById('drawer'),ov=document.getElementById('dov');
+ const set=o=>{hb.classList.toggle('open',o);dr.classList.toggle('open',o);ov.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);dr.setAttribute('aria-hidden',!o);
+  if(o&&window.gsap&&!REDUCE)gsap.fromTo('#drawer .dl li',{x:30,opacity:0},{x:0,opacity:1,duration:.45,ease:'power2.out',stagger:.04,delay:.12})};
+ hb.onclick=()=>set(!dr.classList.contains('open')); ov.onclick=()=>set(false);
+ dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
 document.fonts.load('900 150px Montserrat').then(()=>{
  document.querySelectorAll('canvas.dots').forEach(c=>{
   const t=c.dataset.t, W=+c.dataset.w, sy=+(c.dataset.sy||1), pitch=+(c.dataset.p||7), r=+(c.dataset.r||2.7), dpr=2; let fs=150;
