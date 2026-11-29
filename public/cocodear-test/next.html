@@ -115,7 +115,7 @@ body{background:#0d1520;padding:0;display:flex;justify-content:center;font-famil
 <div class="loader" id="loader" aria-hidden="true">
   <div class="gl">
     <img class="l" src="/cocodear-test/img/flute.png" alt="">
-    <img class="r" src="/cocodear-test/img/flute.png" alt="" style="transform:scaleX(-1)">
+    <img class="r" src="/cocodear-test/img/flute_r.png" alt="">
     <div class="spark"><i style="transform:rotate(-60deg) translateY(-16px)"></i><i style="transform:rotate(-30deg) translateY(-18px)"></i><i style="transform:translateY(-20px)"></i><i style="transform:rotate(30deg) translateY(-18px)"></i><i style="transform:rotate(60deg) translateY(-16px)"></i></div>
   </div>
 </div>
@@ -401,7 +401,7 @@ if(!REDUCE){
  const done=()=>{ld.remove(); window.startHero&&window.startHero();};
  if(REDUCE||!window.gsap){ld.remove();return;}
  const t=gsap.timeline({onComplete:done});
- t.set('#loader .l',{x:-70,rotation:-14}).set('#loader .r',{x:70,rotation:14,scaleX:-1})
+ t.set('#loader .l',{x:-70,rotation:-14}).set('#loader .r',{x:70,rotation:14})
   .from('#loader .gl',{opacity:0,duration:.4,ease:'power1.out'})
   .to('#loader .l',{x:-2,rotation:10,duration:.7,ease:'power2.in'},'+=.1')
   .to('#loader .r',{x:2,rotation:-10,duration:.7,ease:'power2.in'},'<')
