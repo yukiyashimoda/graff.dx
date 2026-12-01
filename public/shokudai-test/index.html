@@ -91,6 +91,9 @@ img{display:block;width:100%}
 
 .hscroll{position:relative;height:100svh;max-height:820px;overflow:hidden;margin-top:26px}
 .htrack{display:flex;gap:14px;height:100%;align-items:center;padding:0 22px;width:max-content}
+.movie{position:relative;margin:22px 22px 0;border-radius:24px;overflow:hidden;background:#111}
+.movie video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.movie .snd{position:absolute;right:12px;bottom:12px;background:#fff;border:0;border-radius:999px;padding:5px 14px;font:inherit;font-weight:900;font-size:13px;color:#141414}
 .hcard{position:relative;width:76vw;max-width:330px;height:64%;border-radius:26px;overflow:hidden;flex:none}
 .hcard img{height:100%;object-fit:cover;filter:brightness(1.1) saturate(.92)}
 .hcard span{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:999px;padding:5px 14px;font-weight:900;font-size:13px}
@@ -182,7 +185,7 @@ img{display:block;width:100%}
 .shorts img{height:100%;object-fit:cover}
 
 .voices{display:grid;gap:16px;padding:24px 22px 0}
-.voice{position:relative;background:var(--soft);border-radius:24px;padding:18px 18px 18px 108px;min-height:172px;overflow:hidden}
+.voice{position:relative;background:var(--soft);border-radius:24px;padding:18px 20px;overflow:hidden}
 .voice .cut{width:84px;left:12px;bottom:-4px}
 .voice b{display:block;font-size:12px;color:var(--or)}
 .voice h3{font-size:16px;font-weight:900;line-height:1.5;margin-top:2px}
@@ -254,11 +257,12 @@ img{display:block;width:100%}
   <section class="chap" id="shop">
     <div class="chap-head"><span class="num" data-num>01</span><div class="ul" data-line><span data-chars>こんなお店</span></div></div>
     <p class="lead" data-up>すすきの駅から歩いて1分、N・Squareビルの8階にあります<br>営業は20時から25時まで、日曜はお休みです<br>窓のある明るい席と、ゆったり座れるソファ席があります</p>
+    <div class="movie" data-up><video src="img/shop.mp4" poster="img/shop_poster.jpg" muted autoplay loop playsinline preload="metadata"></video><button type="button" class="snd" aria-pressed="false">音を出す</button></div>
     <div class="hscroll">
       <div class="htrack">
         <div class="hcard txt"><img src="img/nsquare.jpg" alt="Club燭台が入るN・Squareビル"><small>N・SQUARE 8F</small><b>8Fの<br>紹介制クラブへ<br>ようこそ</b></div>
-        <div class="hcard"><img src="img/g6.jpg" alt=""><span>窓から光が入る席</span></div>
-        <div class="hcard"><img src="img/g11.jpg" alt=""><span>ソファ席</span></div>
+        <div class="hcard"><img src="img/g_fire_window.jpg" alt=""><span>夜空を眺めながらゆっくりと</span></div>
+        <div class="hcard"><img src="img/g_sofa_beige.jpg" alt=""><span>ソファ席</span></div>
         <div class="hcard"><img src="img/g3.jpg" alt=""><span>フロア</span></div>
         <div class="hcard"><img src="img/g5.jpg" alt=""><span>落ち着いた席</span></div>
       </div>
@@ -282,10 +286,10 @@ img{display:block;width:100%}
     <div class="faq">
       <details data-up><summary>ノルマはありますか</summary><div class="a">ありません</div></details>
       <details data-up><summary>お給料の受け取り方は</summary><div class="a">入店から3か月は、時給を保証しています<br>そのあとは、時給とバックのどちらが合うかを相談して決めます<br>毎月の賞与もあります<br>支払いの日と方法は、面談で説明します</div></details>
-      <details data-up><summary>体験入店でもお給料は出ますか</summary><div class="a">出ます<br>体験入店は時給4,000円からです<br>まず1日働いてみて、お店の雰囲気を見てから決めてください</div></details>
+      <details data-up><summary>体験入店でもお給料は出ますか</summary><div class="a">出ます<br>体験入店は時給0000円からです<br>まず1日働いてみて、お店の雰囲気を見てから決めてください</div></details>
       <details data-up><summary>送りはありますか</summary><div class="a">あります<br>終電までに上がりたい方は、その時間に合わせます</div></details>
       <details data-up><summary>お酒が弱くても大丈夫ですか</summary><div class="a">大丈夫です<br>飲めない方、弱い方は、面談のときに教えてください</div></details>
-      <details data-up><summary>ドレスやヘアメイクは</summary><div class="a">ドレスは貸し出しがあります<br>ヘアメイクもお店でできます<br>ロッカーはひとりずつあります</div></details>
+      <details data-up><summary>ドレスやヘアメイクは</summary><div class="a">ドレスは貸し出しがあります<br>ヘアメイク代のバックがあります<br>ロッカーはひとりずつあります</div></details>
       <details data-up><summary>昼の仕事や家庭と両立できますか</summary><div class="a">できます<br>出勤は週1日から、月に1日だけでもかまいません<br>出る日は自分で決めて申告します<br>終電までに上がることもできます<br>日曜はお店が休みです</div></details>
       <details data-up><summary>家族や知り合いに知られたくない</summary><div class="a">顔を出すか、SNSに載るかは、本人が決めます</div></details>
       <details data-up><summary>未経験でも大丈夫ですか</summary><div class="a">大丈夫です<br>夜の仕事が初めての方も、しばらく離れていた方も歓迎しています<br>体験入店で1日だけ試すこともできます</div></details>
@@ -302,7 +306,7 @@ img{display:block;width:100%}
     </div>
     <dl class="table" data-up>
       <div><dt>仕事内容</dt><dd>クラブでの接客</dd></div>
-      <div><dt>給与</dt><dd>時給3,500円以上可能・バック率は最大85%<br>体験入店は時給4,000円から<br>入店から3か月は時給を保証<br>賞与は毎月（当社規定による）</dd></div>
+      <div><dt>給与</dt><dd>時給3,500円以上可能・バック率は最大85%<br>体験入店は時給0000円から<br>入店から3か月は時給を保証<br>賞与は毎月（当社規定による）</dd></div>
       <div><dt>時間</dt><dd>20:00〜25:00（日曜定休）<br>週1日から<br>月1日でも可<br>出勤日は自分で申告<br>終電上がり可</dd></div>
       <div><dt>資格</dt><dd>20歳以上<br>未経験の方、ブランクのある方、30代以上の方も歓迎</dd></div>
       <div><dt>待遇</dt><dd>送迎・ドレスの貸し出し・ヘアメイク・個人ロッカー・ノルマなし<br>福利厚生は下の5つ</dd></div>
@@ -348,7 +352,7 @@ img{display:block;width:100%}
     </div>
     <div class="profile" data-up>
       <div class="nm"><small>橙環グループ代表</small><b>南 真白</b></div>
-      <p>自身もホステスとして働いてきました<br>そのとき感じたことをもとに、女性が働きやすいお店をつくっています<br>Club燭台のほか、BARや会員制サロン、ピラティススタジオ、子ども食堂も運営しています<br>料理のYouTubeも続けていて、Instagramは約2.6万人が見ています</p>
+      <p>私もホステスとして働いてきました<br>そのときに感じたことをもとに、女性が働きやすいお店を作っています！<br>燭台は、常連様とお客様からの紹介がメインの為客層がとても良いところが自慢です♪<br>しかも女の子同士がすごく仲が良いんです♪<br>経験者はもちろん、未経験でも独自のカリキュラムや研修制度により、成長できる環境を用意しています！<br>頑張ってみたい子是非待ってます〜</p>
       <div class="ytl">ホステスましろのモテ料理<a href="https://www.youtube.com/channel/UCrBlgj7K8WXBh0gPYU-Yv3w" target="_blank" rel="noopener">チャンネル →</a></div>
       <div class="yt" data-id="JhRppztaMb4" onclick="play(this)"><img src="https://i.ytimg.com/vi/JhRppztaMb4/hqdefault.jpg" alt=""><span class="play">▶</span></div>
       <div class="shorts">
@@ -364,9 +368,9 @@ img{display:block;width:100%}
   <section class="chap" id="voice">
     <div class="chap-head"><span class="num" data-num>06</span><div class="ul" data-line><span data-chars>働いている人の声</span></div></div>
     <div class="voices">
-      <div class="voice" data-side="l"><div class="cut"><img src="img/cut_c4.png" alt=""></div><b>夜は初めてで入店</b><h3>1日やってみて決めました</h3><p>夜の仕事は初めてで、最初は体験入店だけのつもりでした<br>面談でお給料のことを全部聞けたのと、人数が少なくて顔をすぐ覚えられたので、そのまま続けています</p></div>
-      <div class="voice" data-side="r"><div class="cut"><img src="img/cut_c3.png" alt=""></div><b>子育てと両立</b><h3>出る日は自分で決めています</h3><p>子どもの予定に合わせて、週に1日か2日だけ出ています<br>終電で上がれるのと、日曜がお休みなのが助かっています<br>子どもの手当があるのも、ここに決めた理由です</p></div>
-      <div class="voice" data-side="l"><div class="cut"><img src="img/cut_c2.png" alt=""></div><b>ほかのお店から移って</b><h3>自分のお客様とゆっくり話せます</h3><p>前のお店はノルマがきつくて、数字のことばかり考えていました<br>ここはノルマがなく、紹介のお客様が多いので、席でちゃんと話ができます<br>バックの割合も上がりました</p></div>
+      <div class="voice" data-side="l"><b>夜は初めてで入店</b><h3>1日やってみて決めました</h3><p>夜の仕事は初めてで、最初は体験入店だけのつもりでした<br>面談でお給料のことを全部聞けたのと、人数が少なくて顔をすぐ覚えられたので、そのまま続けています</p></div>
+      <div class="voice" data-side="r"><b>子育てと両立</b><h3>出る日は自分で決めています</h3><p>子どもの予定に合わせて、週に1日か2日だけ出ています<br>終電で上がれるのと、日曜がお休みなのが助かっています<br>子どもの手当があるのも、ここに決めた理由です</p></div>
+      <div class="voice" data-side="l"><b>ほかのお店から移って</b><h3>自分のお客様とゆっくり話せます</h3><p>前のお店はノルマがきつくて、数字のことばかり考えていました<br>ここはノルマがなく、紹介のお客様が多いので、席でちゃんと話ができます<br>バックの割合も上がりました</p></div>
     </div>
   </section>
 
@@ -472,13 +476,16 @@ function play(el){el.innerHTML='<iframe src="https://www.youtube-nocookie.com/em
   $$('.chap [data-draw]').forEach(function(el){var st={trigger:el,start:'top 88%'};gsap.from(el,{opacity:0,y:20,duration:.6,delay:.5,ease:E,scrollTrigger:st});gsap.from(el.querySelector('path'),{strokeDasharray:900,strokeDashoffset:900,duration:1.2,delay:.5,ease:'power2.out',scrollTrigger:st})});
 
   // 声：左右から
-  $$('[data-side]').forEach(function(v){gsap.from(v,{x:v.dataset.side==='l'?-60:60,opacity:0,duration:1,ease:E,scrollTrigger:{trigger:v,start:'top 90%'}});gsap.from(v.querySelector('.cut'),{y:50,opacity:0,rotate:-8,duration:1,delay:.2,ease:'back.out(1.6)',scrollTrigger:{trigger:v,start:'top 90%'}})});
+  $$('[data-side]').forEach(function(v){gsap.from(v,{x:v.dataset.side==='l'?-60:60,opacity:0,duration:1,ease:E,scrollTrigger:{trigger:v,start:'top 90%'}})});
 
   // メニュー：今いる章を示す
   $$('.nav a:not(.go)').forEach(function(a){var s=document.querySelector(a.getAttribute('href'));ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:function(self){a.classList.toggle('on',self.isActive)}})});
   gsap.from('.nav',{y:100,opacity:0,duration:.8,delay:1.8,ease:E});
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
+</script>
+<script>
+document.querySelectorAll('.movie').forEach(m=>{const v=m.querySelector('video'),b=m.querySelector('.snd');b.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted)v.play();b.textContent=v.muted?'音を出す':'音を消す';b.setAttribute('aria-pressed',String(!v.muted))})});
 </script>
 </body>
 </html>
