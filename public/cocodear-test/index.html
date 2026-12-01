@@ -420,21 +420,29 @@ if(!REDUCE){
   .to('#loader .spark',{opacity:0,duration:.3},'-=.1')
   .to('#loader',{opacity:0,duration:.4,ease:'power1.inOut'},'+=.15');
 })();
- // 各章
+ // 各章：画面に入ったら出す（ブラウザの判定を使う。zoom の計算ずれを受けない）
+ const pend=new Map();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&pend.has(e.target)){const f=pend.get(e.target);pend.delete(e.target);io.unobserve(e.target);f();}}),{threshold:0});
+ const reveal=(el,f)=>{pend.set(el,f);io.observe(el);};
+ // 保険：一番下まで来たら残りを全部出す
+ const flush=()=>{if(!pend.size)return;const de=document.documentElement;if(scrollY+innerHeight>=de.scrollHeight-8){[...pend.keys()].forEach(el=>{const f=pend.get(el);pend.delete(el);io.unobserve(el);f();});}};
+ addEventListener('scroll',flush,{passive:true}); addEventListener('touchend',flush,{passive:true});
  document.querySelectorAll('.sec').forEach(sec=>{
   const c=sec.querySelector('.hd canvas'), band=sec.querySelector('.hd .wb');
-  ScrollTrigger.create({trigger:sec,start:'top 95%',once:true,onEnter:()=>{
+  band&&gsap.set(band,{clipPath:'inset(0 100% 0 0)'});
+  reveal(sec,()=>{
     const go=()=>lightUp(c,800); c&&(c._dots?go():addEventListener('dotsready',go,{once:true}));
-    band&&gsap.fromTo(band,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.4,ease:'power3.out'});
-  }});
-  const items=[...sec.querySelectorAll(':scope > .card, :scope > .grid, :scope > .staff > div, :scope > .chk, :scope > .room p')];
-  items.forEach(el=>gsap.fromTo(el,{y:8,opacity:0},{y:0,opacity:1,duration:.5,ease,scrollTrigger:{trigger:el,start:'top 96%',once:true}}));
-  sec.querySelectorAll('.photo, .room .wb').forEach(el=>{
-    const rot=getComputedStyle(el).transform;
-    gsap.fromTo(el,{y:8,opacity:0,rotation:el.classList.contains('tilt-l')?-2.5:el.classList.contains('tilt-r')?2.5:0},
-      {y:0,opacity:1,rotation:el.classList.contains('tilt-l')?-2:el.classList.contains('tilt-r')?2:(el.classList.contains('wb')?-3:0),duration:.55,ease,scrollTrigger:{trigger:el,start:'top 96%',once:true}});
+    band&&gsap.to(band,{clipPath:'inset(0 0% 0 0)',duration:.4,ease:'power3.out'});
   });
-  sec.querySelectorAll(':scope .a.sh').forEach(el=>gsap.fromTo(el,{scale:1.02,opacity:0,transformOrigin:'50% 100%'},{scale:1,opacity:1,duration:.6,ease,scrollTrigger:{trigger:el,start:'top 95%',once:true}}));
+  const items=[...sec.querySelectorAll(':scope > .card, :scope > .grid, :scope > .staff > div, :scope > .chk, :scope > .room p')];
+  items.forEach(el=>{gsap.set(el,{y:8,opacity:0});reveal(el,()=>gsap.to(el,{y:0,opacity:1,duration:.5,ease}));});
+  sec.querySelectorAll('.photo, .room .wb').forEach(el=>{
+    const r0=el.classList.contains('tilt-l')?-2.5:el.classList.contains('tilt-r')?2.5:0;
+    const r1=el.classList.contains('tilt-l')?-2:el.classList.contains('tilt-r')?2:(el.classList.contains('wb')?-3:0);
+    gsap.set(el,{y:8,opacity:0,rotation:r0});
+    reveal(el,()=>gsap.to(el,{y:0,opacity:1,rotation:r1,duration:.55,ease}));
+  });
+  sec.querySelectorAll(':scope .a.sh').forEach(el=>{gsap.set(el,{scale:1.02,opacity:0,transformOrigin:'50% 100%'});reveal(el,()=>gsap.to(el,{scale:1,opacity:1,duration:.6,ease}));});
  });
 }
 </script>
