@@ -232,7 +232,7 @@ body.on-sky .logo span{color:#fff}
 .works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .works .pic{position:relative;aspect-ratio:1}
 .works .pic .blob{position:absolute;inset:0}
-.works div:nth-child(even){margin-top:40px}
+.works>div:nth-child(even){margin-top:40px}
 @media (max-width:860px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .info2 .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start}
@@ -337,10 +337,10 @@ body.on-sky .logo span{color:#fff}
 /* ---------- 出現の動き ---------- */
 .slides .ph{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .slides .ph.on{opacity:1}
-.rvi{opacity:0;translate:0 24px;transition:opacity 1.2s ease,translate 1.2s cubic-bezier(.25,.8,.25,1)}
+.rvi{opacity:0;translate:0 16px;transition:opacity .7s ease,translate .7s cubic-bezier(.25,.8,.25,1)}
 .rvi.on{opacity:1;translate:0 0}
 .slides.rvi .ph{transition:opacity 1.6s ease}
-.rv>*{opacity:0;translate:0 16px;transition:opacity 1s cubic-bezier(.22,1,.36,1),translate 1s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.rv>*{opacity:0;translate:0 16px;transition:opacity .7s ease,translate .7s cubic-bezier(.25,.8,.25,1);transition-delay:calc(var(--i,0)*90ms)}
 .rv.on>*{opacity:1;translate:0 0}
 .cover h1,.shero h1{opacity:0;translate:0 20px;transition:opacity 1.2s cubic-bezier(.22,1,.36,1) .5s,translate 1.2s cubic-bezier(.22,1,.36,1) .5s}
 body.ready .cover h1,body.ready .shero h1{opacity:1;translate:0 0}
@@ -377,6 +377,33 @@ body.dopen .drawer>*{opacity:1;translate:0 0;transition-delay:.15s}
 body.dopen .drawer>.dsalons{transition-delay:.24s}
 body.dopen .drawer>.dig{transition-delay:.32s}
 @media (max-width:860px){.mbtn{min-height:40px;padding:0 16px 0 14px;font-size:12px}}
-.rv-self{opacity:0;translate:0 16px;transition:opacity 1s cubic-bezier(.22,1,.36,1),translate 1s cubic-bezier(.22,1,.36,1)}
+.rv-self{opacity:0;translate:0 16px;transition:opacity .7s ease,translate .7s cubic-bezier(.25,.8,.25,1)}
 .rv-self.on{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.rv-self{opacity:1;translate:0 0;transition:none}}
+
+/* ---------- 会社概要・採用情報 ---------- */
+.phero{padding:40px 0 0}
+.phero .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:end}
+.phero h1{font-family:var(--jp-h);font-weight:700;font-size:clamp(40px,6vw,76px);letter-spacing:.06em;line-height:1.3;margin:0 0 clamp(10px,3vw,40px)}
+.phero .pic{position:relative;aspect-ratio:1/1}
+.phero .pic .blob{position:absolute;inset:0}
+.tbl{margin:0;display:grid;grid-template-columns:9em minmax(0,1fr);border-top:2px solid var(--ink)}
+.tbl dt,.tbl dd{margin:0;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tbl dt{color:var(--sub);font-size:13px}
+.tbl .tbd{color:var(--sub)}
+.wrap2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start}
+.slist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.slist li{border-bottom:1px solid var(--line)}
+.slist a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 0;text-decoration:none}
+.slist img{width:56px;height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px}
+.slist small{display:block;font-size:12px;color:var(--sky-d)}
+.slist b{display:block;font-size:17px}
+.slist span.ad{display:block;font-size:13px;color:var(--sub)}
+.slist i{font-style:normal;font-family:var(--label)}
+.lede2{font-size:16px;max-width:36em;margin:0}
+.shops4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.shops4 .pic{position:relative;aspect-ratio:1}
+.shops4 .pic .blob{position:absolute;inset:0}
+.shops4>div:nth-child(even){margin-top:40px}
+.shops4 p{position:relative;z-index:2;font-size:13px;line-height:1.6;margin:14px 0 0}
+@media (max-width:860px){.phero .inner,.wrap2{grid-template-columns:minmax(0,1fr)}.phero .pic{width:86%;justify-self:end}.tbl{grid-template-columns:6.5em minmax(0,1fr)}.shops4{grid-template-columns:repeat(2,minmax(0,1fr))}}
