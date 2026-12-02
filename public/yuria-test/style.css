@@ -11,11 +11,11 @@
   --en:"Playfair Display",serif;
   --label:"DM Sans",sans-serif;
   --jp-h:"Noto Serif JP",serif;
-  --jp:"Zen Kaku Gothic New",sans-serif;
+  --jp:"Zen Maru Gothic",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:#fff}
-body{margin:0;color:var(--ink);font-family:var(--jp);line-height:1.9;letter-spacing:0;-webkit-font-smoothing:antialiased;background:transparent}
+body{margin:0;color:var(--ink);font-family:var(--jp);line-height:2;letter-spacing:.08em;font-weight:500;-webkit-font-smoothing:antialiased;background:transparent}
 img{display:block;max-width:100%}
 a{color:inherit}
 .inner{width:min(1180px,100% - 48px);margin:0 auto}
@@ -79,10 +79,7 @@ body.on-sky .logo span{color:#fff}
 
 /* リード（数字を文の中に） */
 .lead{padding:clamp(100px,12vw,160px) 0 clamp(40px,6vw,80px)}
-.lead p{font-family:var(--jp-h);font-weight:500;font-size:clamp(24px,3.2vw,42px);line-height:1.7;letter-spacing:.02em;margin:0}
-.lead p b{font-family:var(--en);font-weight:500;font-size:2.1em;line-height:1;color:var(--sky);margin:0 .08em;vertical-align:-.12em;letter-spacing:0}
-.lead p.note{margin-top:22px;font-family:var(--jp);font-size:11.5px;line-height:1.7;letter-spacing:.04em}
-@media (max-width:860px){.lead p{font-size:23px;word-break:auto-phrase}}
+
 
 /* ---------- 4つの店 ---------- */
 .shead{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:24px;margin:0 0 clamp(60px,8vw,110px);border-bottom:1px solid currentColor;padding-bottom:18px}
@@ -322,3 +319,6 @@ body.on-sky .logo span{color:#fff}
   .p-a .pnum{right:0}.p-b .pnum{left:0}
   .p-a .ptag{left:4%;top:76px}.p-b .ptag{right:4%;top:76px}
 }
+.lead h2{font-family:var(--jp-h);font-weight:500;font-size:clamp(22px,2.6vw,32px);letter-spacing:.02em;line-height:1.6;margin:0 0 22px}
+.lead p{font-size:15px;margin:0 0 12px;max-width:52em;word-break:auto-phrase}
+.lead p.rev{font-size:13px;color:var(--sub);margin-top:20px}
