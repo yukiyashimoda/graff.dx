@@ -473,26 +473,9 @@ body.dopen .drawer>.dfoot{transition-delay:.32s}
 .motifs{display:flex;justify-content:center;gap:34px;overflow:hidden;white-space:nowrap;opacity:.45;height:22px}
 .motifs svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--sky-d);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
 .ma{position:relative}
-.ma-in{position:relative;height:clamp(900px,120vw,1500px);max-width:1280px;margin:0 auto}
-.ma2 .ma-in{height:clamp(600px,70vw,900px);margin-bottom:-160px;z-index:2}
-.ma-vt{position:absolute;left:50%;top:22%;translate:-50% 0;writing-mode:vertical-rl;font-size:clamp(18px,1.8vw,22px);letter-spacing:.5em;line-height:2.4;margin:0}
-.fl{position:absolute}
-.fl .blob{position:absolute;inset:0}
-.ma .motifs{position:absolute;left:0;right:0;bottom:4%}
-.f1{left:6%;top:6%;width:24%;aspect-ratio:1;--d:40}
-.f2{right:8%;top:14%;width:15%;aspect-ratio:1;--d:120}
-.f3{left:14%;top:52%;width:13%;aspect-ratio:1;--d:160}
-.f4{right:5%;top:50%;width:27%;aspect-ratio:4/5;--d:70}
-.f5{left:38%;top:76%;width:11%;aspect-ratio:1;--d:200}
-.g1{left:4%;top:4%;width:30%;aspect-ratio:4/5;--d:60}
-.g2{left:44%;top:30%;width:12%;aspect-ratio:1;--d:180}
-.g3{right:6%;top:12%;width:22%;aspect-ratio:1;--d:110}
-@keyframes fl{from{translate:0 calc(var(--d,60) * 1px)}to{translate:0 calc(var(--d,60) * -1px)}}
-@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
-  .fl{animation:fl linear both;animation-timeline:view()}
-  .fl .blob .ph{animation:none;translate:none}
-}}
-@media (max-width:860px){.ma-in{height:150vw}.f1{width:44%}.f2{width:26%;top:8%}.f3{width:24%;top:58%}.f4{width:40%;top:46%}.f5{width:20%;left:44%;top:82%}.ma-vt{top:18%}.g1{width:46%}.g2{width:22%;top:40%}.g3{width:34%}.ma2 .ma-in{height:90vw;margin-bottom:-60px}}
+.ma-in{position:relative;max-width:1280px;margin:0 auto;padding:clamp(80px,10vw,140px) 0 clamp(60px,8vw,110px);display:flex;justify-content:center}
+.ill{display:block;width:clamp(200px,24vw,320px);height:auto}
+.ma .motifs{position:static;margin-bottom:clamp(60px,8vw,100px)}
 .stk-pic{display:none}
 @media (min-width:861px){
   .stk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px)}
