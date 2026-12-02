@@ -470,12 +470,9 @@ body.dopen .drawer>.dfoot{transition-delay:.32s}
 .pg-top .shead{border-bottom:0;display:block;text-align:center;margin-bottom:clamp(70px,9vw,130px)}
 .pg-top .shead h2,.pg-top .ttl2,.pg-top .staffpop h2,.pg-top .corpig h2{font-size:clamp(20px,2.2vw,26px);font-weight:500;letter-spacing:.3em}
 .pg-top .sec{padding:clamp(120px,15vw,220px) 0}
-.motifs{display:flex;justify-content:center;gap:34px;overflow:hidden;white-space:nowrap;opacity:.45;height:22px}
-.motifs svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--sky-d);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
 .ma{position:relative}
-.ma-in{position:relative;max-width:1280px;margin:0 auto;padding:clamp(80px,10vw,140px) 0 clamp(60px,8vw,110px);display:flex;justify-content:center}
+.ma-in{position:relative;max-width:1280px;margin:0 auto;padding:clamp(80px,10vw,140px) 0;display:flex;justify-content:center}
 .ill{display:block;width:clamp(200px,24vw,320px);height:auto}
-.ma .motifs{position:static;margin-bottom:clamp(60px,8vw,100px)}
 .stk-pic{display:none}
 @media (min-width:861px){
   .stk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px)}
