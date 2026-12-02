@@ -99,8 +99,8 @@ body.on-sky .logo span{color:#fff}
 .spread .pic .blob{position:absolute;inset:0}
 .spread .area{font-size:13px;color:var(--sky-d);display:flex;align-items:center;gap:14px}
 .spread .area b{font-family:var(--serif);font-size:44px;letter-spacing:0;color:var(--ink);font-weight:400;line-height:1}
-.spread h3{font-family:var(--jp-h);font-size:clamp(28px,3.2vw,40px);font-weight:500;margin:14px 0 0;letter-spacing:.02em;line-height:1.4}
-.spread .en{font-family:var(--jp);font-size:18px;color:var(--sub);letter-spacing:.02em}
+.spread h3{font-family:var(--serif);font-size:clamp(30px,3.4vw,44px);font-weight:400;margin:14px 0 4px;letter-spacing:.01em;line-height:1.3}
+.spread .jpn{font-family:var(--jp);font-size:15px;color:var(--sub);letter-spacing:.06em}
 .genre{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .genre span{font-size:12px;border:1px solid var(--ink);border-radius:999px;padding:1px 12px}
 .spread p.desc{font-size:15px;margin:0 0 20px}
@@ -267,7 +267,7 @@ body.on-sky .logo span{color:#fff}
 
 .feature .src{font-size:11.5px;color:var(--sub);margin-top:12px}
 .desc.tbd{color:var(--sub)}
-.prow h4,.others b,.mlist b,.spread h3{font-weight:500}
+.prow h4,.others b,.mlist b{font-weight:500}
 
 
 .pop-b1{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M50%2C2%20C72%2C1%2092%2C12%2097%2C34%20C102%2C56%2093%2C80%2074%2C92%20C56%2C103%2030%2C99%2015%2C84%20C0%2C69%20-1%2C44%208%2C26%20C17%2C9%2031%2C3%2050%2C2%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,radial-gradient(closest-side,#000 98%,transparent 100%) top center/68% 50% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M50%2C2%20C72%2C1%2092%2C12%2097%2C34%20C102%2C56%2093%2C80%2074%2C92%20C56%2C103%2030%2C99%2015%2C84%20C0%2C69%20-1%2C44%208%2C26%20C17%2C9%2031%2C3%2050%2C2%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,radial-gradient(closest-side,#000 98%,transparent 100%) top center/68% 50% no-repeat}
