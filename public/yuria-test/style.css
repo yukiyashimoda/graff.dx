@@ -4,15 +4,15 @@
   --sky-d:#2584b9;    /* 文字に使う濃いめ */
   --sky-l:#dff1fb;    /* 後ろの blob */
   --pale:#eaf6fc;     /* スタッフの章で背景が変わる色 */
-  --ink:#1c2a36;
+  --ink:#36424d;
   --accent:#f08c6c;   /* 差し色：スカイブルーの補色をやわらげたコーラル */
-  --sub:#5d6d7a;
+  --sub:#6e7b87;
   --line:#dfe7ec;
   --stage:#ffffff;
   --en:"Playfair Display",serif;
-  --label:"DM Sans",sans-serif;
-  --serif:"Noto Serif JP",serif;--jp-h:"Zen Maru Gothic",sans-serif;--num:"Zen Maru Gothic",sans-serif;
-  --jp:"Zen Maru Gothic",sans-serif;
+  --label:"Almarai",sans-serif;
+  --serif:"Noto Serif JP",serif;--jp-h:"Zen Kaku Gothic New",sans-serif;--num:"Zen Kaku Gothic New",sans-serif;
+  --jp:"Zen Kaku Gothic New",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:#fff}
@@ -362,7 +362,7 @@ body.ready .cover h1,body.ready .shero h1{opacity:1;translate:0 0}
 .mbtn{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 22px 0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-size:13px;font-weight:700;letter-spacing:.08em;cursor:pointer}
 .mbtn .bars{position:relative;width:18px;height:8px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
 body.on-sky .mbtn{background:#fff;color:var(--ink)}
-.scrim{position:fixed;inset:0;z-index:40;background:rgba(28,42,54,.35);opacity:0;pointer-events:none;transition:opacity .5s ease}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(54,66,77,.35);opacity:0;pointer-events:none;transition:opacity .5s ease}
 .drawer{position:fixed;top:0;right:0;z-index:50;width:min(420px,100vw);height:100%;height:100dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--pale);color:var(--ink);padding:0 0 30px;translate:100% 0;transition:translate .7s cubic-bezier(.22,1,.36,1);visibility:hidden}
 body.dopen .scrim{opacity:1;pointer-events:auto}
 body.dopen .drawer{translate:0 0;visibility:visible}
