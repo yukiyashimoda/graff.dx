@@ -335,24 +335,17 @@ body.on-sky .logo span{color:#fff}
 @media (max-width:860px){.mgrid{grid-template-columns:1fr}}
 
 /* ---------- 出現の動き ---------- */
-.slides .ph{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease,scale 1.8s cubic-bezier(.22,1,.36,1)}
+.slides .ph{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .slides .ph.on{opacity:1}
-.rvi .win{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s cubic-bezier(.22,1,.36,1)}
-.rvi .ph{scale:1.2;transition:scale 1.8s cubic-bezier(.22,1,.36,1)}
-.slides.rvi .ph{transition:opacity 1.6s ease,scale 1.8s cubic-bezier(.22,1,.36,1)}
-.rvi .back,.rvi .ring{opacity:0;transition:opacity 1.2s ease .3s}
-.rvi.on .win{clip-path:inset(0 0 0 0)}
-.rvi.on .ph{scale:1.12}
-.rvi.on .back,.rvi.on .ring{opacity:1}
+.rvi{opacity:0;translate:0 24px;transition:opacity 1.2s ease,translate 1.2s cubic-bezier(.25,.8,.25,1)}
+.rvi.on{opacity:1;translate:0 0}
+.slides.rvi .ph{transition:opacity 1.6s ease}
 .rv>*{opacity:0;translate:0 16px;transition:opacity 1s cubic-bezier(.22,1,.36,1),translate 1s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0)*90ms)}
 .rv.on>*{opacity:1;translate:0 0}
-.person .clip img{translate:0 12%;transition:translate 1.6s cubic-bezier(.22,1,.36,1) .15s}
-.person.on .clip img{translate:0 0}
 .cover h1,.shero h1{opacity:0;translate:0 20px;transition:opacity 1.2s cubic-bezier(.22,1,.36,1) .5s,translate 1.2s cubic-bezier(.22,1,.36,1) .5s}
 body.ready .cover h1,body.ready .shero h1{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){
-  .rv>*,.rvi .win,.rvi .ph,.rvi .back,.rvi .ring,.person .clip img,.cover h1,.shero h1{opacity:1;translate:0 0;clip-path:none;transition:none}
-  .rvi .ph{scale:1}
+  .rv>*,.rvi,.cover h1,.shero h1{opacity:1;translate:0 0;clip-path:none;transition:none}
   .slides .ph{opacity:0}.slides .ph.on{opacity:1}
   .stage,.hd{transition:none}
 }
