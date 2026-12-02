@@ -93,12 +93,20 @@ img{display:block;width:100%}
 .md .dia p{font-size:15px}
 .md small{display:block;font-size:12px;color:var(--sub);margin-top:2px;line-height:1.5}
 
-/* お店：写真は元のまま、看板の額のように */
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:26px 22px 0}
-.shot{position:relative;aspect-ratio:3/4;overflow:hidden;background:#1a1a1d}
-.shot.w{grid-column:1/-1;aspect-ratio:4/3}
-.shot img{height:100%;object-fit:cover}
-.shot span{position:absolute;left:0;bottom:0;background:rgba(10,10,11,.82);padding:4px 12px;font-size:12px;font-weight:700;border-top:1px solid #55575e;border-right:1px solid #55575e}
+/* お店：写真はスライドショー（ゆっくり重ねて切り替え、少しずつ寄る）。指で左右にめくれる */
+.slides{position:relative;margin:26px 22px 0;aspect-ratio:4/3;overflow:hidden;background:#1a1a1d;touch-action:pan-y}
+.sl{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease}
+.sl.on{opacity:1}
+.sl img{height:100%;object-fit:cover;transform:scale(1.02)}
+.sl.on img{animation:kb 6s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.cap{position:absolute;left:0;bottom:0;z-index:2;background:rgba(10,10,11,.82);padding:4px 12px;font-size:12px;font-weight:700;border-top:1px solid #55575e;border-right:1px solid #55575e}
+.sdots{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.sdots button{width:9px;height:9px;border:1px solid #c9ccd3;background:transparent;transform:rotate(45deg);padding:0;cursor:pointer}
+.sdots button.on{background:var(--ruby);border-color:var(--ruby);box-shadow:0 0 8px rgba(227,37,58,.9)}
+.igv{margin:30px 22px 0}
+.igv h3{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:900;margin-bottom:10px}
+.igv h3 a{font-size:12px;color:var(--ruby)}
 .feats{display:grid;gap:10px;padding:26px 22px 0}
 .feat{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
 .feat .dia{width:52px;height:52px}
@@ -150,7 +158,7 @@ img{display:block;width:100%}
 .foot{padding:40px 22px 120px;text-align:center;font-size:11.5px;color:var(--sub)}
 .foot b{display:block;font-family:"Josefin Sans";font-size:20px;letter-spacing:.18em;margin-bottom:6px}
 
-.nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;display:grid;grid-template-columns:repeat(4,1fr) 1.25fr;gap:4px;padding:6px;background:rgba(18,18,20,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #5a5c63;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.55);z-index:50}
+.nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;display:grid;grid-template-columns:repeat(3,1fr) 1.25fr;gap:4px;padding:6px;background:rgba(18,18,20,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #5a5c63;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.55);z-index:50}
 .nav a{display:flex;align-items:center;justify-content:center;height:42px;border-radius:999px;font-size:12px;font-weight:700;transition:background .25s}
 .nav a.on{background:#2c2c31}
 .nav a.go{background:linear-gradient(180deg,#ff4658,var(--ruby) 50%,var(--ruby2));color:#fff;font-weight:900}
@@ -217,21 +225,20 @@ img{display:block;width:100%}
   <section class="sec" id="shop">
     <div class="head" data-head><span class="num">01</span><span class="en">SHOP</span><h2 class="dela neon" data-neon><span class="gem"></span>こんなお店</h2></div>
     <p class="txt" data-up>すすきの駅から歩いて2分、第3グリーンビルの4階にあります<br>落ち着いた雰囲気のスナックです<br>営業は20時から翌1時まで、日曜はお休みです</p>
-    <div class="shots">
-      <div class="shot w frame" data-shot><img src="img/07-floor-from-counter.webp" alt="カウンターから見たフロア"><span>フロア</span></div>
-      <div class="shot frame" data-shot><img src="img/06-counter.webp" alt="カウンター"><span>カウンター</span></div>
-      <div class="shot frame" data-shot><img src="img/04-bottles.webp" alt="ボトル棚"><span>ボトル棚</span></div>
-      <div class="shot w frame" data-shot><img src="img/02-booth-large.webp" alt="大人数のボックス席"><span>大人数のボックス席</span></div>
-      <div class="shot frame" data-shot><img src="img/03-booth-tv.webp" alt="ボックス席"><span>ボックス席</span></div>
-      <div class="shot frame" data-shot><img src="img/05-booth-blue.webp" alt="奥の席"><span>奥の席</span></div>
-      <div class="shot w frame" data-shot><img src="img/01-sign.webp" alt="エクランの看板"><span>入口の看板</span></div>
+    <div class="slides frame" data-up>
+      <figure class="sl on"><img src="img/07-floor-from-counter.webp" alt="フロア"></figure><figure class="sl"><img src="img/06-counter.webp" alt="カウンター" loading="lazy"></figure><figure class="sl"><img src="img/02-booth-large.webp" alt="大人数のボックス席" loading="lazy"></figure><figure class="sl"><img src="img/04-bottles.webp" alt="ボトル棚" loading="lazy"></figure><figure class="sl"><img src="img/03-booth-tv.webp" alt="ボックス席" loading="lazy"></figure><figure class="sl"><img src="img/05-booth-blue.webp" alt="奥の席" loading="lazy"></figure><figure class="sl"><img src="img/08-floor-long.webp" alt="フロアの奥" loading="lazy"></figure><figure class="sl"><img src="img/01-sign.webp" alt="入口の看板" loading="lazy"></figure>
+      <span class="cap">フロア</span>
     </div>
+    <div class="sdots"><button type="button" aria-label="フロア" class="on"></button><button type="button" aria-label="カウンター"></button><button type="button" aria-label="大人数のボックス席"></button><button type="button" aria-label="ボトル棚"></button><button type="button" aria-label="ボックス席"></button><button type="button" aria-label="奥の席"></button><button type="button" aria-label="フロアの奥"></button><button type="button" aria-label="入口の看板"></button></div>
     <div class="feats">
       <div class="feat" data-up><div class="dia"><p>1</p></div><div><h3>広い店内</h3><p>20人、30人の団体のお客様も入れる広さです</p></div></div>
       <div class="feat" data-up><div class="dia"><p>2</p></div><div><h3>カラオケ歌い放題</h3><p>お客様と一緒に歌って楽しめます</p></div></div>
       <div class="feat" data-up><div class="dia"><p>3</p></div><div><h3>2020年オープン</h3><p>リニューアル移転して、今の場所で営業しています</p></div></div>
     </div>
-    <div class="igl" data-up><span>Instagram</span><a href="https://www.instagram.com/ecrinsusukino/" target="_blank" rel="noopener">@ecrinsusukino →</a></div>
+    <div class="igv" data-up>
+      <h3>Instagram<a href="https://www.instagram.com/ecrinsusukino/" target="_blank" rel="noopener">@ecrinsusukino →</a></h3>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/CahOX8MpjzZ/?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;border-radius:12px;margin:0;max-width:540px;min-width:288px;width:100%"><a href="https://www.instagram.com/reel/CahOX8MpjzZ/" target="_blank" rel="noopener">Instagramで見る</a></blockquote>
+    </div>
   </section>
 
   <section class="sec" id="faq">
@@ -288,11 +295,12 @@ img{display:block;width:100%}
 </div>
 
 <nav class="nav" aria-label="ページ内メニュー">
-  <a href="#want">歓迎</a><a href="#shop">お店</a><a href="#faq">質問</a><a href="#terms">条件</a><a class="go" href="#entry">LINE</a>
+  <a href="#shop">お店</a><a href="#faq">質問</a><a href="#terms">条件</a><a class="go" href="#entry">LINE</a>
 </nav>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
+<script async src="https://www.instagram.com/embed.js"></script>
 <script>
 (function(){
   var $$=function(s){return [].slice.call(document.querySelectorAll(s))};
@@ -338,6 +346,19 @@ img{display:block;width:100%}
   $$('.nav a:not(.go)').forEach(function(a){var s=document.querySelector(a.getAttribute('href'));ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:function(self){a.classList.toggle('on',self.isActive)}})});
   gsap.from('.nav',{y:100,opacity:0,duration:.8,delay:2.6,ease:E});
   addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+<script>
+(function(){
+  var box=document.querySelector('.slides');if(!box)return;
+  var sl=[].slice.call(box.querySelectorAll('.sl')),dots=[].slice.call(document.querySelectorAll('.sdots button')),cap=box.querySelector('.cap'),n=0,timer;
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches||/still/.test(location.search);
+  function go(k){sl[n].classList.remove('on');dots[n].classList.remove('on');n=(k+sl.length)%sl.length;sl[n].classList.add('on');dots[n].classList.add('on');cap.textContent=sl[n].querySelector('img').alt;restart()}
+  function restart(){clearInterval(timer);if(!calm)timer=setInterval(function(){go(n+1)},4000)}
+  dots.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
+  var x0=null;box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  box.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(n+(dx<0?1:-1));x0=null},{passive:true});
+  restart();
 })();
 </script>
 </body>
