@@ -5,19 +5,21 @@
   var html = document.documentElement;
   var PH = {
     night: ['/taiki-test/img/night.jpg', 'linear-gradient(180deg, rgba(4,26,59,.9) 0%, rgba(4,26,59,.66) 50%, rgba(4,26,59,.86) 100%)', 'center'],
-    panel: ['/taiki-test/img/panel.jpg', 'linear-gradient(90deg, rgba(4,26,59,.92) 0%, rgba(4,26,59,.76) 55%, rgba(4,26,59,.6) 100%)', 'center'],
-    portrait: ['/taiki-test/img/portrait.jpg', 'linear-gradient(90deg, rgba(42,138,172,.94) 0%, rgba(42,138,172,.84) 50%, rgba(42,138,172,.6) 100%)', '70% 30%']
+        portrait: ['/taiki-test/img/portrait.jpg', 'linear-gradient(90deg, rgba(42,138,172,.94) 0%, rgba(42,138,172,.84) 50%, rgba(42,138,172,.6) 100%)', '70% 30%']
   };
   function isDark(rgb) {
     var m = rgb.match(/\d+(\.\d+)?/g); if (!m) return true;
     return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) < 140;
   }
-  // 冒頭（1つ目の区切り）以外の区切りに、もとの背景を覚えさせてから透明にする
-  var secs = [].slice.call(document.querySelectorAll('.page > section')).slice(1).map(function (s) {
+  // 冒頭以外の区切りのうち、白の区切りと写真の区切りだけを透明にして、うしろの背景1枚で見せる。
+  // 画面全体が入れかわるのは写真の区切り（停電・お問い合わせ）に来たときだけ。ほかは白のまま。
+  var all = [].slice.call(document.querySelectorAll('.page > section')).slice(1).map(function (s) {
     var photo = s.getAttribute('data-photo');
-    var color = photo ? (photo === 'portrait' ? 'rgb(42, 138, 172)' : 'rgb(4, 26, 59)') : getComputedStyle(s).backgroundColor;
-    return { el: s, photo: photo, color: color, dark: photo ? true : isDark(color) };
+    var bg = getComputedStyle(s).backgroundColor;
+    var white = !photo && /^rgb\(255, 255, 255\)$/.test(bg);
+    return { el: s, photo: photo, see: !!photo || white, dark: !!photo };
   });
+  var secs = all.filter(function (o) { return o.see; });
   html.classList.add('js');
   secs.forEach(function (o) { o.el.classList.add('tsec'); });
 
@@ -40,21 +42,21 @@
   var items = steps ? [].slice.call(steps.querySelectorAll('li')) : [];
   var current = null, ticking = false;
 
-  function setTheme(o) {
-    if (o === current) return;
-    current = o;
-    stage.style.backgroundColor = o ? o.color : 'rgb(4, 26, 59)';
-    Object.keys(layers).forEach(function (k) { layers[k].classList.toggle('on', !!(o && o.photo === k)); });
-    var dark = o ? o.dark : true;
-    secs.forEach(function (s) { s.el.classList.toggle('dim', s !== o && s.dark !== dark); });
+  // 冒頭のあたり（まだどの区切りにも来ていない）は紺、写真の区切りは写真、それ以外は白
+  function setTheme(key) {
+    if (key === current) return;
+    current = key;
+    var dark = key !== 'white';
+    stage.style.backgroundColor = key === 'white' ? '#ffffff' : (key === 'portrait' ? 'rgb(42, 138, 172)' : 'rgb(4, 26, 59)');
+    Object.keys(layers).forEach(function (k) { layers[k].classList.toggle('on', key === k); });
+    secs.forEach(function (s) { s.el.classList.toggle('dim', s.dark !== dark); });
   }
 
   function update() {
     ticking = false;
     var vh = window.innerHeight, mid = vh * 0.55, act = null;
-    secs.forEach(function (o) { if (o.el.getBoundingClientRect().top <= mid) act = o; });
-    if (act && act.el.getBoundingClientRect().bottom < mid * 0.2) act = null; // 足もと
-    setTheme(act);
+    all.forEach(function (o) { if (o.el.getBoundingClientRect().top <= mid) act = o; });
+    setTheme(!act ? 'navy' : (act.photo || 'white'));
     if (steps) {
       var sr = steps.getBoundingClientRect();
       var start = sr.top + 36, len = sr.height - 72;
