@@ -46,37 +46,26 @@
     rvs.concat(rvis).forEach(function(e){ e.classList.add('on'); });
   }
 
-  // 背景の色：読んでいる章に合わせて、画面に固定した層の色を変える
+  // 背景の色：画面の55%の線を越えた章のうち、いちばん下の章の色にする（スクロールごとに測らない）
   var COLORS = {white:'#ffffff', pale:'#eaf6fc', sky:'#5ab8e6'};
   var secs = [].slice.call(document.querySelectorAll('[data-bg]'));
-  var root = document.documentElement, cur = '';
-  function stage(){
-    var line = window.innerHeight*0.55, key = 'white';
-    for(var i=0;i<secs.length;i++){ if(secs[i].getBoundingClientRect().top <= line) key = secs[i].getAttribute('data-bg'); }
+  var root = document.documentElement, cur = '', past = secs.map(function(){ return false; });
+  function paint(){
+    var key = 'white';
+    for(var i=0;i<secs.length;i++){ if(past[i]) key = secs[i].getAttribute('data-bg'); }
     if(key === cur) return;
     cur = key;
     root.style.setProperty('--stage', COLORS[key]);
     body.classList.toggle('on-sky', key === 'sky');
   }
-
-  // 視差：形の中の写真だけを、スクロールより少し遅く動かす
-  var wins = reduce ? [] : [].slice.call(document.querySelectorAll('.blob .win'));
-  function parallax(){
-    var vh = window.innerHeight;
-    for(var i=0;i<wins.length;i++){
-      var r = wins[i].getBoundingClientRect();
-      if(r.bottom < -100 || r.top > vh + 100) continue;
-      var t = (r.top + r.height/2 - vh/2) / vh;          // 画面の中心で0
-      t = Math.max(-1, Math.min(1, t));
-      wins[i].style.setProperty('--py', (-t * r.height * 0.055).toFixed(1) + 'px');
-    }
-  }
-
-  var tick = false;
-  function frame(){ tick = false; stage(); parallax(); }
-  window.addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(frame); } }, {passive:true});
-  window.addEventListener('resize', frame);
-  frame();
+  if('IntersectionObserver' in window){
+    // 上へ大きく広げた枠：章の上端が55%の線より上にあれば「越えた」
+    var so = new IntersectionObserver(function(es){
+      es.forEach(function(e){ past[secs.indexOf(e.target)] = e.isIntersecting; });
+      paint();
+    },{rootMargin:'100000px 0px -45% 0px'});
+    secs.forEach(function(e){ so.observe(e); });
+  }else{ paint(); }
 
   // 表紙の写真を順に切り替える
   [].slice.call(document.querySelectorAll('.slides')).forEach(function(box){
