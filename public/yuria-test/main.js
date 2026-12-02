@@ -108,4 +108,13 @@
     row.addEventListener('scroll', function(){ requestAnimationFrame(mark); }, {passive:true});
     mark();
   }
+  // トップの店舗：写真を止めたまま、読んでいる店の写真に切り替える
+  var stk = document.querySelector('.stk');
+  if(stk && 'IntersectionObserver' in window){
+    var sp = [].slice.call(stk.querySelectorAll('.stk-pic .pic')), sa = [].slice.call(stk.querySelectorAll('.stk-txt>.spread'));
+    var so2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ var k = sa.indexOf(e.target); sp.forEach(function(p,j){ p.classList.toggle('on', j === k); }); } });
+    },{rootMargin:'-45% 0px -45% 0px'});
+    sa.forEach(function(a){ so2.observe(a); });
+  }
 })();
