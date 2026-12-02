@@ -94,4 +94,18 @@
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && body.classList.contains('dopen')) setOpen(false); });
     [].slice.call(drawer.querySelectorAll('a')).forEach(function(a){ a.addEventListener('click', function(){ setOpen(false); }); });
   }
+  // サイドバーの店のカード：矢印で次の店へ、点で今の位置
+  var row = document.querySelector('.drow'), arw = document.querySelector('.darw');
+  if(row && arw){
+    var cards = [].slice.call(row.children), dots = [].slice.call(document.querySelectorAll('.ddots i'));
+    function idx(){ var w = cards[0].offsetWidth + 16; return Math.round(row.scrollLeft / w); }
+    function mark(){ var i = row.scrollLeft >= row.scrollWidth - row.clientWidth - 4 ? dots.length-1 : Math.min(idx(), dots.length-1); dots.forEach(function(d,k){ d.classList.toggle('on', k === i); }); }
+    arw.addEventListener('click', function(){
+      var max = row.scrollWidth - row.clientWidth;
+      var next = row.scrollLeft >= max - 4 ? 0 : cards[Math.min(idx()+1, cards.length-1)].offsetLeft - cards[0].offsetLeft;
+      row.scrollTo({left: next, behavior: reduce ? 'auto' : 'smooth'});
+    });
+    row.addEventListener('scroll', function(){ requestAnimationFrame(mark); }, {passive:true});
+    mark();
+  }
 })();
