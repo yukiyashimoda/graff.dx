@@ -265,3 +265,60 @@ body.on-sky .logo span{color:#fff}
 .prow h4,.others b,.mlist b,.spread h3{font-weight:500}
 .slides .ph{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .slides .ph.on{opacity:1}
+.pop-b1{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M50%2C2%20C72%2C1%2092%2C12%2097%2C34%20C102%2C56%2093%2C80%2074%2C92%20C56%2C103%2030%2C99%2015%2C84%20C0%2C69%20-1%2C44%208%2C26%20C17%2C9%2031%2C3%2050%2C2%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,radial-gradient(closest-side,#000 98%,transparent 100%) top center/68% 50% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M50%2C2%20C72%2C1%2092%2C12%2097%2C34%20C102%2C56%2093%2C80%2074%2C92%20C56%2C103%2030%2C99%2015%2C84%20C0%2C69%20-1%2C44%208%2C26%20C17%2C9%2031%2C3%2050%2C2%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,radial-gradient(closest-side,#000 98%,transparent 100%) top center/68% 50% no-repeat}
+.pop-b2{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M44%2C3%20C64%2C-1%2086%2C6%2095%2C25%20C104%2C44%2098%2C63%2090%2C78%20C80%2C96%2058%2C101%2039%2C96%20C18%2C91%203%2C76%202%2C55%20C1%2C33%2022%2C7%2044%2C3%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,radial-gradient(closest-side,#000 98%,transparent 100%) top center/68% 50% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M44%2C3%20C64%2C-1%2086%2C6%2095%2C25%20C104%2C44%2098%2C63%2090%2C78%20C80%2C96%2058%2C101%2039%2C96%20C18%2C91%203%2C76%202%2C55%20C1%2C33%2022%2C7%2044%2C3%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,radial-gradient(closest-side,#000 98%,transparent 100%) top center/68% 50% no-repeat}
+.pop-b3{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M20%2C8%20C38%2C-2%2060%2C6%2078%2C4%20C94%2C3%20101%2C20%2098%2C38%20C95%2C55%20101%2C72%2090%2C86%20C78%2C100%2056%2C96%2038%2C97%20C18%2C98%202%2C90%202%2C70%20C2%2C52%20-3%2C34%206%2C20%20C9%2C14%2014%2C11%2020%2C8%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,radial-gradient(closest-side,#000 98%,transparent 100%) top center/68% 50% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M20%2C8%20C38%2C-2%2060%2C6%2078%2C4%20C94%2C3%20101%2C20%2098%2C38%20C95%2C55%20101%2C72%2090%2C86%20C78%2C100%2056%2C96%2038%2C97%20C18%2C98%202%2C90%202%2C70%20C2%2C52%20-3%2C34%206%2C20%20C9%2C14%2014%2C11%2020%2C8%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,radial-gradient(closest-side,#000 98%,transparent 100%) top center/68% 50% no-repeat}
+.pop-b4{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M58%2C3%20C79%2C6%2097%2C22%2098%2C45%20C99%2C66%2088%2C90%2064%2C97%20C42%2C103%2018%2C94%208%2C74%20C-2%2C54%204%2C28%2022%2C13%20C32%2C5%2045%2C1%2058%2C3%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,radial-gradient(closest-side,#000 98%,transparent 100%) top center/68% 50% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M58%2C3%20C79%2C6%2097%2C22%2098%2C45%20C99%2C66%2088%2C90%2064%2C97%20C42%2C103%2018%2C94%208%2C74%20C-2%2C54%204%2C28%2022%2C13%20C32%2C5%2045%2C1%2058%2C3%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,radial-gradient(closest-side,#000 98%,transparent 100%) top center/68% 50% no-repeat}
+.pop-b5{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M30%2C4%20C46%2C0%2058%2C8%2072%2C6%20C88%2C4%2099%2C16%2098%2C32%20C97%2C46%2092%2C54%2095%2C68%20C98%2C84%2086%2C98%2068%2C97%20C52%2C96%2044%2C92%2030%2C95%20C14%2C98%202%2C88%203%2C72%20C4%2C58%209%2C50%205%2C36%20C1%2C20%2012%2C8%2030%2C4%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,radial-gradient(closest-side,#000 98%,transparent 100%) top center/68% 50% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M30%2C4%20C46%2C0%2058%2C8%2072%2C6%20C88%2C4%2099%2C16%2098%2C32%20C97%2C46%2092%2C54%2095%2C68%20C98%2C84%2086%2C98%2068%2C97%20C52%2C96%2044%2C92%2030%2C95%20C14%2C98%202%2C88%203%2C72%20C4%2C58%209%2C50%205%2C36%20C1%2C20%2012%2C8%2030%2C4%20Z%27%20fill%3D%27black%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,radial-gradient(closest-side,#000 98%,transparent 100%) top center/68% 50% no-repeat}
+
+/* ---------- スタッフ：blob の中から人が出てくる形 ---------- */
+.staffpop{--pink:#f6e3e6}
+.staffpop .plane{position:absolute;background:var(--sky-l)}
+.staffpop .plane.pink{background:var(--pink)}
+.pop{position:absolute}
+.pop .bg{position:absolute;left:0;right:0;bottom:0;height:80%}
+.pop .clip{position:absolute;inset:0;z-index:2}
+.pop .clip img{position:absolute;left:0;top:2%;width:100%;height:auto;max-width:none}
+.mph{position:absolute;inset:0;overflow:hidden}
+.mph img{width:100%;height:100%;object-fit:cover}
+.ptag{position:absolute;z-index:5;background:var(--ink);color:#fff;font-size:12px;font-weight:500;padding:3px 12px;letter-spacing:.06em;transform:rotate(-6deg);white-space:nowrap;line-height:1.9}
+.ptag.sky{background:var(--sky-d)}
+.person .vcap{position:absolute;z-index:5;writing-mode:vertical-rl;font-family:var(--jp-h);font-weight:500;font-size:15px;letter-spacing:.08em;line-height:1.6;background:#fff;padding:12px 6px}
+.pnum{position:absolute;font-family:var(--jp-h);font-weight:200;line-height:.8;color:var(--ink);font-size:clamp(130px,17vw,230px);z-index:1}
+.stfhead{display:flex;align-items:flex-end;gap:16px;margin:0 0 20px}
+.stfhead h2{font-family:var(--jp-h);font-weight:500;font-size:clamp(30px,4vw,48px);margin:0;letter-spacing:.02em;line-height:1.3}
+.stfhead span{font-size:13px;color:var(--sub);padding-bottom:8px}
+.person{position:relative;height:720px;margin-bottom:30px}
+.person .stage2{position:absolute;inset:0}
+.person .popp{width:min(560px,58%);aspect-ratio:1/1.12;top:40px;z-index:2}
+.person .info{position:absolute;z-index:6;width:min(380px,44%)}
+.person .shop{font-size:12px;color:var(--sky-d);font-weight:500;letter-spacing:.06em}
+.person .name{font-family:var(--jp-h);font-weight:500;font-size:clamp(40px,5vw,60px);line-height:1.2;margin:4px 0 2px}
+.person .kana{font-size:12px;color:var(--sub);letter-spacing:.08em}
+.person .role{font-size:13.5px;margin-top:10px;line-height:1.8}
+.person .minis{position:absolute;z-index:4;display:flex;gap:12px}
+.person .pmini{position:relative;width:clamp(96px,11vw,140px);aspect-ratio:1}
+.p-a .popp{left:0}
+.p-a .pnum{right:2%;top:0}
+.p-a .info{right:0;top:220px}
+.p-a .minis{left:46%;bottom:20px}
+.p-a .ptag{left:6%;top:120px}
+.p-a .vcap{left:44%;top:120px}
+.p-b .popp{right:0}
+.p-b .pnum{left:0;top:0}
+.p-b .info{left:0;top:220px}
+.p-b .minis{right:44%;bottom:20px}
+.p-b .ptag{right:8%;top:120px}
+.p-b .vcap{right:46%;top:120px}
+@media (max-width:760px){
+  .person{height:auto;padding-bottom:20px}
+  .person .stage2{position:relative;height:470px}
+  .person .popp{width:92%;top:60px}
+  .pnum{font-size:150px}
+  .person .info{position:relative;width:auto;top:auto!important;left:auto!important;right:auto!important;margin-top:18px}
+  .person .minis{position:relative;left:auto!important;right:auto!important;bottom:auto;margin-top:18px}
+  .p-a .vcap{left:auto;right:0;top:auto;bottom:40px}
+  .p-b .vcap{right:auto;left:0;top:auto;bottom:40px}
+  .p-a .pnum{right:0}.p-b .pnum{left:0}
+  .p-a .ptag{left:4%;top:76px}.p-b .ptag{right:4%;top:76px}
+}
