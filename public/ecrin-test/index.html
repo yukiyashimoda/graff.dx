@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<base href="/ecrin-test/">
+<title>Écrin -エクラン- 求人</title>
+<meta name="description" content="すすきの駅から徒歩2分のスナック Écrin -エクラン- で一緒に働きませんか　時給1,800円〜・週1日1時間からOK・ノルマなし　未経験の方、30代・40代の方も歓迎">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Josefin+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* エクラン求人LP デモ 2026-12-02。路線は燭台の採用LP（/Users/graff/shokudai-lp）。
+   黒背景・白文字・ゴシックのみ。差し色は看板の赤い玉の赤（ボタン・番号だけ）。人の写真なし。
+   一緒に働きませんか → 歓迎する方・いいところ → 01お店 → 02質問 → 03条件 → 応募（公式LINEのボタン、リンクは空）
+   条件と文言は体入エミリーの掲載（2026-12-02時点）から。写真はユーザー提供の8枚。 */
+:root{ --bg:#0d0d0d; --ink:#f4f2ee; --red:#e0283a; --soft:#181818; --line:#2b2b2b; --sub:#9b978f; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;color:var(--ink);background:var(--bg);line-height:1.85;font-feature-settings:"palt";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%}
+.wrap{max-width:480px;margin:0 auto;background:var(--bg);position:relative;overflow-x:clip}
+.en{font-family:"Josefin Sans",sans-serif;font-weight:600;letter-spacing:.08em}
+.ch{display:inline-block;will-change:transform}
+
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:60}
+
+.photo{overflow:hidden;position:absolute}
+.photo img{height:100%;object-fit:cover}
+.ul{display:inline-block;position:relative;font-weight:900;line-height:1.1;padding:0 6px 11px}
+.ul .bar{position:absolute;left:-4px;right:-10px;bottom:0;height:2.5px;background:var(--ink);border-radius:2px;transform-origin:left}
+.bubble{position:absolute;z-index:5}
+.bubble svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bubble p{position:absolute;left:22px;top:16px;font-size:14.5px;line-height:1.55;color:#141414}
+
+.hero{position:relative;height:700px}
+.hero .p1{left:0;right:0;top:0;height:430px}
+.hero .p1 img{object-position:51% 40%}
+.hero .p1::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg,rgba(13,13,13,0),var(--bg))}
+.hero .bubble{left:14px;top:384px;width:276px;height:104px;rotate:-3deg}
+.hero .lines{position:absolute;left:22px;top:512px;z-index:8}
+.hero .ul{font-size:28px;margin-bottom:16px}
+.hero .l1{rotate:-2deg}.hero .l2{rotate:-5deg;margin-left:-6px}.hero .l3{rotate:2deg}
+.hero em{font-style:normal;color:var(--red)}
+.flash{position:fixed;inset:0;background:#fff;z-index:90;pointer-events:none}
+.still .flash{display:none}
+.vert{position:absolute;right:16px;top:520px;writing-mode:vertical-rl;font-size:12px;letter-spacing:.14em;z-index:5;color:var(--sub)}
+.vert::after{content:"";display:inline-block;width:1px;height:60px;background:var(--sub);margin-top:10px}
+
+.chap{position:relative;padding:96px 0 0}
+.chap-head{position:relative;padding:0 22px;z-index:8}
+.chap-head .num{font-family:"Josefin Sans";font-weight:700;font-size:60px;line-height:1;color:var(--red);display:block;overflow:hidden}
+.chap-head .ul{font-size:28px;margin-top:10px;rotate:-2deg}
+.lead{padding:18px 22px 0;font-size:15px}
+
+.want{position:relative;padding:90px 0 0}
+.want .big{padding:0 22px;font-size:30px;font-weight:900;line-height:1.45}
+.want .big em{font-style:normal;color:var(--red)}
+.wcards{position:relative;padding:26px 22px 1px}
+.wcard{position:sticky;top:90px;background:var(--soft);border:1.5px solid #3a3a3a;border-radius:24px;padding:22px 20px 24px;margin-bottom:18px;box-shadow:0 -6px 18px rgba(0,0,0,.5);transform-origin:center top}
+.wcard:nth-child(2){top:104px}.wcard:nth-child(3){top:118px}.wcard:nth-child(4){top:132px}
+.wcard:nth-child(1){margin-bottom:60px}.wcard:nth-child(2){margin-bottom:46px}.wcard:nth-child(3){margin-bottom:32px}.wcard:nth-child(4){margin-bottom:18px}
+.wcard .n{font-family:"Josefin Sans";font-weight:700;color:var(--red);font-size:14px}
+.wcard h3{font-size:21px;font-weight:900;line-height:1.45;margin-top:4px}
+.wcard p{font-size:14px;color:#c9c5bd;margin-top:8px}
+.merit{margin:30px 22px 0;border-radius:24px;background:var(--soft);padding:26px 20px 18px}
+.merit h3{font-size:20px;font-weight:900;margin-bottom:6px}
+.mrow{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.mrow b{font-family:"Josefin Sans";font-weight:700;font-size:20px;color:var(--red)}
+.mrow p{font-size:15px;font-weight:700;line-height:1.6}
+
+.reveal{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:26px 22px 30px}
+.rv{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#222}
+.rv.w{grid-column:1/-1;aspect-ratio:4/3}
+.rv img{height:100%;object-fit:cover}
+.rv span{position:absolute;left:10px;bottom:10px;background:rgba(13,13,13,.72);color:var(--ink);border-radius:999px;padding:3px 12px;font-weight:700;font-size:12px;z-index:2}
+.points{display:grid;gap:12px;padding:10px 22px 0}
+.point{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.point b{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Josefin Sans";font-weight:700;font-size:15px}
+.point h3{font-size:17px;font-weight:900;line-height:1.4;padding-top:10px}
+.point p{font-size:13.5px;color:#c9c5bd}
+.igl{display:flex;justify-content:space-between;align-items:baseline;margin:34px 22px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:900;font-size:15px}
+.igl a{font-size:12px;color:var(--red)}
+
+.faq{padding:18px 22px 0}
+.faq details{border-bottom:1.5px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:15px 30px 15px 0;font-weight:700;font-size:15px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-family:"Josefin Sans";font-weight:700;color:var(--red);margin-right:10px}
+.faq summary::after{content:"+";position:absolute;right:2px;top:11px;font-size:22px;transition:rotate .3s}
+.faq details[open] summary::after{rotate:45deg}
+.faq .a{padding:0 0 15px 22px;font-size:14px;color:#c9c5bd}
+
+.flow{position:relative;display:flex;gap:6px;padding:26px 22px 0;text-align:center}
+.flow .track{position:absolute;left:52px;right:52px;top:47px;height:2px;background:var(--line)}
+.flow .track i{position:absolute;inset:0;background:var(--red);transform-origin:left}
+.flow div.s{flex:1;font-weight:700;font-size:12.5px;line-height:1.5;position:relative}
+.flow b{display:flex;width:42px;height:42px;margin:0 auto 6px;border-radius:50%;background:var(--ink);color:#141414;align-items:center;justify-content:center;font-family:"Josefin Sans";font-size:16px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:26px 22px 0}
+.key{background:var(--soft);border-radius:20px;padding:14px 6px;text-align:center;line-height:1.35}
+.key small{display:block;font-size:11px;color:var(--sub);font-weight:700}
+.key b{display:block;font-family:"Josefin Sans";font-weight:700;font-size:21px;color:var(--red);margin:2px 0}
+.key span{font-size:11px;font-weight:700}
+.table{margin:24px 22px 0;border-top:2px solid var(--ink)}
+.table div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.table dt{font-weight:700;font-size:13px;color:var(--sub)}
+.sub-h{padding:34px 22px 0;font-size:20px;font-weight:900}
+.ids{display:flex;flex-wrap:wrap;gap:6px;padding:12px 22px 0}
+.ids span{border:1px solid #3a3a3a;border-radius:999px;padding:3px 12px;font-size:12.5px}
+.note{padding:10px 22px 0;font-size:12.5px;color:var(--sub)}
+
+.entry{position:relative;margin-top:100px;background:#000;color:#fff;padding:70px 22px 60px;border-top:1px solid var(--line);border-radius:32px 32px 0 0;overflow:hidden}
+.entry .ul{font-size:28px;rotate:-2deg}
+.entry .ul .bar{background:#fff}
+.entry p{font-size:14px;margin-top:14px;color:#ddd}
+.entry .line-note{margin-top:30px;color:#fff;font-weight:700;font-size:15px}
+.btns{display:grid;gap:10px;margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:space-between;height:58px;border-radius:999px;padding:0 10px 0 24px;font-weight:900;font-size:15.5px;border:2px solid #fff;color:#fff}
+.btn i{font-style:normal;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.btn.line{background:#06C755;border-color:#06C755}
+.btn.line i{color:#06C755}
+.foot{background:#000;color:var(--sub);padding:30px 22px 120px;text-align:center;font-size:11.5px}
+.foot b{display:block;font-family:"Josefin Sans";font-size:18px;letter-spacing:.1em;color:var(--ink);margin-bottom:6px}
+
+.nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;display:grid;grid-template-columns:repeat(4,1fr) 1.25fr;gap:4px;padding:6px;background:rgba(28,28,28,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #333;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.5);z-index:50}
+.nav a{display:flex;align-items:center;justify-content:center;height:42px;border-radius:999px;font-size:12px;font-weight:700;transition:background .25s,color .25s}
+.nav a.on{background:#333}
+.nav a.go{background:var(--red);color:#fff;font-weight:900}
+</style>
+</head>
+<body>
+<div class="flash" aria-hidden="true"></div>
+<div class="progress"></div>
+<div class="wrap">
+
+  <header class="hero" id="top">
+    <div class="vert en">ÉCRIN SUSUKINO　scroll</div>
+    <div class="photo p1"><img src="img/00-main.jpg" alt="Écrin -エクラン-"></div>
+    <div class="bubble">
+      <svg viewBox="0 0 276 104" preserveAspectRatio="none"><path d="M6 12 L270 5 L265 74 L136 79 L116 100 L111 79 L11 83 Z" fill="#f4f2ee" stroke="#f4f2ee" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      <p style="font-weight:900;font-size:16px;line-height:1.5">すすきの駅から<span style="color:var(--red)">徒歩2分</span><br>第3グリーンビル4F</p>
+    </div>
+    <div class="lines">
+      <div class="ul l1" data-line><span data-chars><em>エクラン</em>で</span></div><br>
+      <div class="ul l2" data-line><span data-chars>一緒に</span></div><br>
+      <div class="ul l3" data-line><span data-chars>働きませんか？</span></div>
+    </div>
+  </header>
+
+  <section class="want" id="want">
+    <p class="big" data-mask>こんな方を<br><em>歓迎しています</em></p>
+    <div class="wcards">
+      <div class="wcard"><span class="n">01</span><h3>スナックが<br>はじめての方</h3><p>「ちょっとやってみたい」くらいの気持ちで大丈夫です<br>未経験の方も安心して始められます</p></div>
+      <div class="wcard"><span class="n">02</span><h3>昼の仕事や学校と<br>両立したい方</h3><p>学生・OL・フリーター、Wワークの方も歓迎です<br>週1日、1時間から働けます</p></div>
+      <div class="wcard"><span class="n">03</span><h3>お酒が<br>飲めない方</h3><p>無理に飲む必要はありません<br>お酒が飲めなくてもOKです</p></div>
+      <div class="wcard"><span class="n">04</span><h3>30代・40代の方</h3><p>20代後半から30代の女の子が元気に働いています<br>家庭のある方、友達同士での応募も歓迎です</p></div>
+    </div>
+    <div class="merit" data-up>
+      <h3>エクランのいいところ</h3>
+      <div class="mrow" data-row><b>01</b><p>ノルマ・罰金はありません</p></div>
+      <div class="mrow" data-row><b>02</b><p>20時から翌1時の間で、好きな時間に出られます<br>終電上がりもOKです</p></div>
+      <div class="mrow" data-row><b>03</b><p>日払いOK<br>指名・同伴・ドリンクのバックがあります</p></div>
+      <div class="mrow" data-row><b>04</b><p>衣装は無料で貸し出し<br>手ぶらで来られます</p></div>
+    </div>
+  </section>
+
+  <section class="chap" id="shop">
+    <div class="chap-head"><span class="num" data-num>01</span><div class="ul" data-line><span data-chars>こんなお店</span></div></div>
+    <p class="lead" data-up>すすきの駅から歩いて2分、第3グリーンビルの4階にあります<br>落ち着いた雰囲気のスナックです<br>営業は20時から翌1時まで、日曜はお休みです</p>
+    <div class="reveal">
+      <div class="rv w" data-up><img src="img/graded/07-floor-from-counter.jpg" alt="カウンターから見たフロア"><span>フロア</span></div>
+      <div class="rv" data-up><img src="img/graded/06-counter.jpg" alt="カウンター"><span>カウンター</span></div>
+      <div class="rv" data-up><img src="img/graded/04-bottles.jpg" alt="ボトル棚"><span>ボトル棚</span></div>
+      <div class="rv w" data-up><img src="img/graded/02-booth-large.jpg" alt="大人数のボックス席"><span>大人数のボックス席</span></div>
+      <div class="rv" data-up><img src="img/graded/03-booth-tv.jpg" alt="ボックス席"><span>ボックス席</span></div>
+      <div class="rv" data-up><img src="img/graded/05-booth-blue.jpg" alt="奥の席"><span>奥の席</span></div>
+      <div class="rv w" data-up><img src="img/graded/01-sign.jpg" alt="エクランの看板"><span>入口の看板</span></div>
+    </div>
+    <div class="points">
+      <div class="point" data-up><b>1</b><div><h3>広い店内</h3><p>20人、30人の団体のお客様も入れる広さです</p></div></div>
+      <div class="point" data-up><b>2</b><div><h3>カラオケ歌い放題</h3><p>お客様と一緒に歌って楽しめます</p></div></div>
+      <div class="point" data-up><b>3</b><div><h3>2020年オープン</h3><p>リニューアル移転して、今の場所で営業しています</p></div></div>
+    </div>
+    <div class="igl" data-up><span>Instagram</span><a href="https://www.instagram.com/ecrinsusukino/" target="_blank" rel="noopener">@ecrinsusukino →</a></div>
+  </section>
+
+  <section class="chap" id="faq">
+    <div class="chap-head"><span class="num" data-num>02</span><div class="ul" data-line><span data-chars>よくある質問</span></div></div>
+    <div class="faq">
+      <details data-up><summary>未経験でも大丈夫ですか</summary><div class="a">大丈夫です<br>スナックが初めての方も歓迎しています</div></details>
+      <details data-up><summary>お酒が飲めなくても大丈夫ですか</summary><div class="a">大丈夫です<br>無理に飲む必要はありません</div></details>
+      <details data-up><summary>学生やWワークでも働けますか</summary><div class="a">働けます<br>週1日、1時間からOKです</div></details>
+      <details data-up><summary>終電で帰れますか</summary><div class="a">帰れます<br>終電上がりOKです</div></details>
+      <details data-up><summary>ノルマはありますか</summary><div class="a">ありません<br>罰金もありません</div></details>
+      <details data-up><summary>お給料はいつもらえますか</summary><div class="a">日払いOKです（一部）<br>手渡しでの受け取りもできます</div></details>
+      <details data-up><summary>服装はどうすればいいですか</summary><div class="a">衣装は無料で貸し出しています<br>ネイルもOKです</div></details>
+      <details data-up><summary>体験入店はできますか</summary><div class="a">できます<br>体験入店も時給1,800円からです<br>履歴書はいりません。手ぶらで来てください</div></details>
+    </div>
+  </section>
+
+  <section class="chap" id="terms">
+    <div class="chap-head"><span class="num" data-num>03</span><div class="ul" data-line><span data-chars>条件</span></div></div>
+    <div class="flow">
+      <div class="track"><i data-flowline></i></div>
+      <div class="s" data-up><b>1</b>LINEで<br>相談</div><div class="s" data-up><b>2</b>お店で<br>面接</div><div class="s" data-up><b>3</b>体験<br>入店</div><div class="s" data-up><b>4</b>入店</div>
+    </div>
+    <div class="keys" data-up>
+      <div class="key"><small>時給</small><b>1,800円</b><span>〜</span></div>
+      <div class="key"><small>出勤</small><b>週1日</b><span>1時間からOK</span></div>
+      <div class="key"><small>ノルマ</small><b>なし</b><span>罰金もなし</span></div>
+    </div>
+    <dl class="table" data-up>
+      <div><dt>仕事内容</dt><dd>スナックのカウンターレディ</dd></div>
+      <div><dt>雇用形態</dt><dd>アルバイト・パート</dd></div>
+      <div><dt>給与</dt><dd>体験入店 時給1,800円〜<br>入店後 時給1,800円〜<br>日払いOK（一部）・手渡しOK<br>指名・同伴・ドリンクバックあり<br>例）5時間で9,000円、3時間で5,400円</dd></div>
+      <div><dt>時間</dt><dd>20:00〜翌1:00の間で好きな時間<br>週1日・1日1時間からOK<br>終電上がりOK・週末のみOK</dd></div>
+      <div><dt>休日</dt><dd>日曜定休</dd></div>
+      <div><dt>資格</dt><dd>20歳以上<br>未経験・Wワーク・お酒が飲めない方も歓迎<br>30代・40代の方も歓迎</dd></div>
+      <div><dt>待遇</dt><dd>ノルマ・罰金なし<br>衣装の無料貸し出し<br>個人ロッカーあり<br>ネイルOK</dd></div>
+      <div><dt>交通費</dt><dd>なし（送りもありません）</dd></div>
+      <div><dt>場所</dt><dd>札幌市中央区南4条西3丁目 第3グリーンビル4F<br>すすきの駅から徒歩2分</dd></div>
+    </dl>
+    <h3 class="sub-h" data-up>面接に持ってくるもの</h3>
+    <p class="note" data-up>年齢を確かめるため、身分証を1つお持ちください</p>
+    <div class="ids" data-up><span>運転免許証</span><span>マイナンバーカード</span><span>パスポート</span><span>学生証</span><span>住民票</span><span>保険証</span></div>
+  </section>
+
+  <section class="entry" id="entry">
+    <div class="ul" data-line><span data-chars>話を聞いてみませんか</span></div>
+    <p data-up>聞きたいことだけでも大丈夫です</p>
+    <p class="line-note" data-up>公式LINEからお気軽にご相談ください</p>
+    <div class="btns">
+      <a class="btn line" href="#" data-up>体験入店・相談はこちら<i>→</i></a>
+    </div>
+  </section>
+  <footer class="foot"><b>Écrin</b>スナック エクラン<br>札幌市中央区南4条西3丁目 第3グリーンビル4F</footer>
+</div>
+
+<nav class="nav" aria-label="ページ内メニュー">
+  <a href="#want">歓迎</a><a href="#shop">お店</a><a href="#faq">質問</a><a href="#terms">条件</a><a class="go" href="#entry">LINE</a>
+</nav>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  $$('.nav a').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-10,behavior:'smooth'})})});
+  // 公式LINEはまだ無いので、ボタンは押しても移動しない（デモ）
+  $$('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+  var still=/still/.test(location.search);
+  var motion=!still&&window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('[data-chars]').forEach(function(el){
+    var out=[];[].slice.call(el.childNodes).forEach(function(n){
+      if(n.nodeType===3){n.textContent.split('').forEach(function(c){out.push('<span class="ch">'+c+'</span>')})}
+      else{n.innerHTML=n.textContent.split('').map(function(c){return '<span class="ch">'+c+'</span>'}).join('');out.push(n.outerHTML)}
+    });el.innerHTML=out.join('');
+  });
+  $$('[data-line]').forEach(function(el){var b=document.createElement('span');b.className='bar';el.appendChild(b)});
+  // 動きを止めている人・読み込めなかったときは、白い光を出さない
+  if(!motion){var f=document.querySelector('.flash');if(f)f.style.display='none';return}
+  gsap.registerPlugin(ScrollTrigger);
+  var E='expo.out';
+  gsap.to('.progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
+
+  // 白い光の中から写真が現れ、夜（黒）になる
+  var tl=gsap.timeline({delay:.2});
+  tl.fromTo('.hero .p1 img',{filter:'blur(18px) brightness(1.7)',scale:1.14},{filter:'blur(0px) brightness(1)',scale:1,duration:2.2,ease:'power2.out'},0)
+    .to('.flash',{opacity:0,duration:1.6,ease:'power2.inOut'},.25)
+    .set('.flash',{display:'none'})
+    .from('.hero .bubble',{y:20,opacity:0,duration:.6,ease:E},1.5)
+    .from('.hero .lines .ch',{yPercent:110,rotate:12,opacity:0,stagger:.04,duration:.8,ease:E},1.7)
+    .from('.hero .lines .bar',{scaleX:0,stagger:.15,duration:.6,ease:E},2.05)
+    .from('.vert',{opacity:0,y:10,duration:.6},2.2);
+  gsap.to('.hero .p1 img',{yPercent:10,ease:'none',force3D:true,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.6}});
+
+  $$('[data-num]').forEach(function(el){gsap.from(el,{yPercent:100,opacity:0,duration:1,ease:E,scrollTrigger:{trigger:el,start:'top 88%'}})});
+  $$('.chap [data-line], .entry [data-line]').forEach(function(el){
+    var st={trigger:el,start:'top 88%'};
+    gsap.from(el.querySelectorAll('.ch'),{yPercent:110,rotate:10,opacity:0,stagger:.035,duration:.9,ease:E,scrollTrigger:st});
+    gsap.from(el.querySelector('.bar'),{scaleX:0,duration:.8,delay:.25,ease:E,scrollTrigger:st});
+  });
+  $$('[data-mask]').forEach(function(el){gsap.from(el,{clipPath:'inset(0 0 100% 0)',y:30,duration:1.1,ease:E,scrollTrigger:{trigger:el,start:'top 85%'}})});
+  $$('[data-up]').forEach(function(el){gsap.from(el,{y:40,opacity:0,duration:.9,ease:E,scrollTrigger:{trigger:el,start:'top 90%'}})});
+
+  var syncCards=function(){var cs=$$('.wcard');cs.forEach(function(c){c.style.minHeight=''});var h=Math.max.apply(null,cs.map(function(c){return c.offsetHeight}));cs.forEach(function(c){c.style.minHeight=h+'px'})};
+  syncCards();addEventListener('resize',syncCards);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){syncCards();ScrollTrigger.refresh()});
+  addEventListener('load',syncCards);
+  $$('.wcard').forEach(function(c,i,all){
+    gsap.from(c,{y:80,rotate:i%2?3:-3,opacity:0,duration:1,ease:E,scrollTrigger:{trigger:c,start:'top 92%'}});
+    if(i<all.length-1)gsap.to(c,{scale:.93,ease:'none',scrollTrigger:{trigger:all[i+1],start:'top 85%',end:'top 30%',scrub:true}});
+  });
+  $$('[data-row]').forEach(function(r){
+    var st={trigger:r,start:'top 90%'};
+    gsap.from(r.querySelector('b'),{scale:0,rotate:-30,duration:.6,ease:'back.out(2)',scrollTrigger:st});
+    gsap.from(r.querySelector('p'),{x:30,opacity:0,duration:.8,delay:.15,ease:E,scrollTrigger:st});
+  });
+
+  gsap.from('[data-flowline]',{scaleX:0,ease:'none',scrollTrigger:{trigger:'.flow',start:'top 85%',end:'top 45%',scrub:true}});
+
+  $$('.nav a:not(.go)').forEach(function(a){var s=document.querySelector(a.getAttribute('href'));ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:function(self){a.classList.toggle('on',self.isActive)}})});
+  gsap.from('.nav',{y:100,opacity:0,duration:.8,delay:2.4,ease:E});
+  addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+<script>if(/still/.test(location.search))document.documentElement.classList.add('still')</script>
+</body>
+</html>
