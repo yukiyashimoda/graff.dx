@@ -467,8 +467,7 @@ body.dopen .drawer>.dfoot{transition-delay:.32s}
 .pg-top .lead p,.pg-top .spread p.desc,.pg-top .feature p,.pg-top .corpig p{font-size:13.5px;line-height:2.3}
 .pg-top .lead{padding-top:0}
 .pg-top .lead h2{font-size:clamp(18px,2vw,24px);font-weight:500;letter-spacing:.14em;margin-bottom:30px}
-.pg-top .shead{border-bottom:0;display:block;text-align:center;margin-bottom:clamp(70px,9vw,130px)}
-.pg-top .shead h2,.pg-top .ttl2,.pg-top .staffpop h2,.pg-top .corpig h2{font-size:clamp(20px,2.2vw,26px);font-weight:500;letter-spacing:.3em}
+.pg-top .shead{border-bottom:0;display:block;margin-bottom:clamp(40px,6vw,80px)}
 .pg-top .sec{padding:clamp(120px,15vw,220px) 0}
 .ma{position:relative}
 .ma-in{position:relative;max-width:1280px;margin:0 auto;padding:clamp(80px,10vw,140px) 0;display:flex;justify-content:center}
@@ -482,3 +481,8 @@ body.dopen .drawer>.dfoot{transition-delay:.32s}
   .stk-txt>.spread{display:flex;flex-direction:column;justify-content:center;min-height:76vh;margin:0}
   .stk-txt>.spread>.pic{display:none}
 }
+
+/* 章の名前：英語で大きく */
+h2.enh{font-family:var(--en);font-weight:500;font-size:clamp(48px,7vw,96px);letter-spacing:-.01em;line-height:1.05;margin:0 0 clamp(40px,6vw,80px)}
+.shead h2.enh,.stfhead h2.enh,.snaphead h2.enh,.end .reserve h2.enh{margin:0}
+.end .reserve h2.enh{font-family:var(--en);font-weight:500;font-size:clamp(48px,7vw,96px);letter-spacing:-.01em;line-height:1.05;margin:0 0 24px}
