@@ -435,3 +435,29 @@ body.dopen .drawer>.dfoot{transition-delay:.32s}
 .shops4>div:nth-child(even){margin-top:40px}
 .shops4 p{position:relative;z-index:2;font-size:13px;line-height:1.6;margin:14px 0 0}
 @media (max-width:860px){.phero .inner,.wrap2{grid-template-columns:minmax(0,1fr)}.phero .pic{width:86%;justify-self:end}.tbl{grid-template-columns:6.5em minmax(0,1fr)}.shops4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- スタッフ一覧 ---------- */
+.sthero{padding:40px 0 0}
+.sthero h1{font-family:var(--jp-h);font-weight:700;font-size:clamp(40px,6vw,76px);letter-spacing:.06em;line-height:1.3;margin:0}
+.sthero .en{font-family:var(--serif);font-size:15px;color:var(--sky-d);letter-spacing:.2em;margin-top:6px}
+.sthero p{font-size:14px;line-height:2;margin:22px 0 0;color:var(--sub)}
+.stchips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.stchips a{display:flex;align-items:center;gap:8px;background:var(--pale);border-radius:999px;padding:6px 18px 6px 6px;font-size:13px;font-weight:700;text-decoration:none}
+.stchips img{width:32px;height:32px;border-radius:50%;object-fit:contain;background:#fff}
+.stsec{scroll-margin-top:70px}
+.stsec+.stsec{padding-top:0}
+.sthead .area{font-size:13px;color:var(--sky-d);display:flex;align-items:center;gap:14px}
+.sthead .area b{font-family:var(--serif);font-size:44px;font-weight:400;color:var(--ink);line-height:1}
+.sthead h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,44px);margin:14px 0 4px;line-height:1.3;letter-spacing:.01em}
+.sthead .jpn{font-size:15px;color:var(--sub);letter-spacing:.06em}
+.stgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 32px;margin:44px 0 40px}
+.stc .ph{position:relative;aspect-ratio:4/5}
+.stc .ph .blob{position:absolute;inset:0}
+.stc .nm{display:flex;align-items:baseline;gap:8px;margin-top:20px}
+.stc .nm b{font-size:20px;font-weight:700}
+.stc .nm small{font-size:11px;color:var(--sub);letter-spacing:.1em}
+.stc .role{font-size:12px;color:var(--sky-d);line-height:1.6;margin-top:4px;word-break:auto-phrase;text-wrap:pretty}
+.stc .com{font-size:13px;line-height:1.8;margin:8px 0 0;word-break:auto-phrase;text-wrap:pretty}
+.stc .ig{display:inline-flex;gap:4px;margin-top:6px;font-size:12px;color:var(--sky-d);text-decoration:none}
+.stc .ig i{font-style:normal;font-family:var(--label)}
+@media (max-width:860px){.stgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 18px;margin:32px 0 30px}.stchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px}.stchips::-webkit-scrollbar{display:none}.stchips a{flex:none}}
