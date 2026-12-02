@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>非常用発電機の擬似負荷試験｜株式会社大輝</title>
+<meta name="description" content="建物を停電させずに、非常用発電機の負荷運転点検をおこないます。消防管理協会加盟店の株式会社大輝。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Noto+Serif+JP:wght@500;600;700&amp;family=Jost:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1a3458}a:hover{color:#041a3b}
+.grid-bg{background-color:#f7f9fb;background-image:linear-gradient(#e7edf4 1px,transparent 1px),linear-gradient(90deg,#e7edf4 1px,transparent 1px);background-size:28px 28px}
+.grid-dark{background-color:#041a3b;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px}
+.hex{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.serif{font-family:"Noto Serif JP",serif}
+.num{font-family:Jost,sans-serif;font-weight:300}
+.big-en{font-family:Jost,sans-serif;font-weight:600;letter-spacing:0.005em;line-height:0.92}
+.tate{writing-mode:vertical-rl;text-orientation:upright}
+
+/* hero */
+.standby{color:#8fe0ff;text-shadow:0 0 28px rgba(143,224,255,.55);animation:powerOn 2.6s .4s both}
+@keyframes powerOn{0%{color:transparent;-webkit-text-stroke:1.5px #3d5f8c;text-shadow:none}30%{color:transparent;-webkit-text-stroke:1.5px #8fe0ff}34%{color:#8fe0ff;text-shadow:0 0 28px rgba(143,224,255,.55)}37%{color:transparent;text-shadow:none}42%,100%{color:#8fe0ff;-webkit-text-stroke:0 transparent;text-shadow:0 0 28px rgba(143,224,255,.55)}}
+.citylight{position:absolute;width:5px;height:5px;border-radius:1px;background:#b9ecff;box-shadow:0 0 8px #8fe0ff;animation:lightOn .6s both}
+@keyframes lightOn{from{opacity:0}to{opacity:1}}
+.ring{animation:spin 22s linear infinite}
+.kb{animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.rise-in{animation:riseIn 1.2s .3s both}
+@keyframes riseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* wave */
+.wave-base{stroke:#2a8aac;stroke-width:1.5;fill:none;opacity:.35}
+.wave-pulse{stroke:#8fe0ff;stroke-width:2.5;fill:none;stroke-dasharray:160 2400;animation:pulse 4.5s linear infinite;filter:drop-shadow(0 0 6px #8fe0ff)}
+@keyframes pulse{from{stroke-dashoffset:2560}to{stroke-dashoffset:0}}
+
+/* 295 dots */
+.dot{width:100%;aspect-ratio:1/1;border-radius:50%;background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.8);animation:dotOff 9s infinite}
+@keyframes dotOff{0%,20%{background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.8)}27%,88%{background:#16345e;box-shadow:none}96%,100%{background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.8)}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:295}
+.count{--n:295;counter-reset:n var(--n);animation:countUp 9s infinite}
+.count::after{content:counter(n)}
+@keyframes countUp{0%,20%{--n:0}50%,88%{--n:295}96%,100%{--n:0}}
+.blk-label{animation:blkLabel 9s infinite}
+@keyframes blkLabel{0%,22%{opacity:.25}30%,88%{opacity:1}96%,100%{opacity:.25}}
+
+/* compare diagram */
+.win{border-radius:2px;background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.7)}
+.winA1{animation:winA1 7s infinite}
+.winA2{animation:winA2 7s infinite}
+@keyframes winA1{0%,30%{background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.7)}36%,86%{background:#0b2244;box-shadow:none}92%,100%{background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.7)}}
+@keyframes winA2{0%,30%{background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.7)}36%,48%{background:#0b2244;box-shadow:none}54%,86%{background:#5fa9c8;box-shadow:none}92%,100%{background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.7)}}
+.gridA{animation:gridA 7s infinite}
+@keyframes gridA{0%,30%{opacity:1}36%,86%{opacity:.12}92%,100%{opacity:1}}
+.cable{background:repeating-linear-gradient(90deg,#8fe0ff 0 10px,rgba(143,224,255,.15) 10px 20px);animation:flow .7s linear infinite}
+@keyframes flow{from{background-position:0 0}to{background-position:20px 0}}
+.cableA{animation:flow .7s linear infinite,cableOn 7s infinite}
+@keyframes cableOn{0%,46%{opacity:0}52%,86%{opacity:1}90%,100%{opacity:0}}
+.tagA1{animation:tagA1 7s infinite}
+@keyframes tagA1{0%,32%{opacity:0;transform:translateY(6px)}37%,50%{opacity:1;transform:none}54%,100%{opacity:0}}
+.tagA2{animation:tagA2 7s infinite}
+@keyframes tagA2{0%,52%{opacity:0;transform:translateY(6px)}57%,86%{opacity:1;transform:none}90%,100%{opacity:0}}
+.bar{animation:bar 1.4s ease-in-out infinite alternate}
+@keyframes bar{from{height:18%}to{height:82%}}
+
+/* gauge */
+.needle{transform:rotate(-9deg);animation:needle 6s cubic-bezier(.3,.7,.2,1) infinite}
+@keyframes needle{0%,6%{transform:rotate(-90deg)}38%{transform:rotate(4deg)}48%,86%{transform:rotate(-9deg)}94%,100%{transform:rotate(-90deg)}}
+@property --p{syntax:'<integer>';inherits:false;initial-value:45}
+.pct{--p:45;counter-reset:p var(--p);animation:pct 6s cubic-bezier(.3,.7,.2,1) infinite}
+.pct::after{content:counter(p) "%"}
+@keyframes pct{0%,6%{--p:0}38%{--p:52}48%,86%{--p:45}94%,100%{--p:0}}
+
+/* calendar */
+.yr{animation:yrOn 7s infinite both}
+@keyframes yrOn{0%{background:#e7edf4;color:#8a9bb3;box-shadow:none}6%,84%{background:#1a3458;color:#ffffff}100%{background:#e7edf4;color:#8a9bb3}}
+.yr2{animation:yr2On 7s infinite both}
+@keyframes yr2On{0%{background:#e7edf4;color:#8a9bb3}6%,84%{background:#2a8aac;color:#ffffff;box-shadow:0 0 14px rgba(42,138,172,.45)}100%{background:#e7edf4;color:#8a9bb3}}
+.hop{animation:hop 7s infinite}
+@keyframes hop{0%,12%{left:8%;opacity:0}16%{opacity:1}76%{left:94%;opacity:1}82%,100%{left:94%;opacity:0}}
+.next{animation:nextOn 7s infinite}
+@keyframes nextOn{0%,74%{background:#e7edf4;color:#8a9bb3}80%,96%{background:#2a8aac;color:#ffffff}100%{background:#e7edf4;color:#8a9bb3}}
+
+/* marquee */
+.marquee{animation:marquee 36s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* scroll-driven (full window view) */
+.mk-needle{transform:rotate(-20deg)}
+@supports (animation-timeline: view()){
+.flowline{transform-origin:top;animation:grow linear both;animation-timeline:view();animation-range:entry 20% cover 65%}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.mk-needle{animation:mk linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+@keyframes mk{from{transform:rotate(-90deg)}to{transform:rotate(-20deg)}}
+.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+}
+@container (max-width: 700px){.navlink{display:none !important}.navcta{padding:0 16px !important;font-size:12px;min-height:40px !important;white-space:nowrap}.hero-ring{display:none}.hero-side{top:108px !important}.hero-side p{font-size:18px !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<style>html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<div style="container-type: inline-size; width: 100%; font-family: 'Noto Sans JP', sans-serif; color: #1e2a3a; background: #ffffff; line-height: 2; font-size: 16px; letter-spacing: 0.04em; overflow: hidden">
+
+<!-- HERO -->
+<section style="position: relative; height: clamp(660px, 64cqi, 880px); overflow: hidden; background: #041a3b; color: #ffffff">
+<img class="kb" src="/taiki-test/img/hero.jpg" alt="屋上で発電機と擬似負荷装置をつなぐ作業（仮の画像）" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,26,59,.55) 0%, rgba(4,26,59,0) 22%, rgba(4,26,59,0) 42%, rgba(4,26,59,.9) 100%)"></div>
+<header style="position: relative; z-index: 2">
+<div style="max-width: 1240px; margin: 0 auto; padding: 22px clamp(16px, 2.5cqi, 32px); display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: clamp(10px, 1.7cqi, 22px)">
+<div style="display: flex; flex-direction: column; line-height: 1.25">
+<span style="font-family: Jost, sans-serif; font-size: 24px; letter-spacing: 0.16em; font-weight: 500">TAIKI</span>
+<span style="font-size: 10px; color: #d5deea; letter-spacing: 0.1em">株式会社大輝</span>
+</div>
+<span style="width: 1px; height: 32px; background: rgba(255,255,255,.4)"></span>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 30px; height: 30px; background: #ffffff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center"><img src="/taiki-test/img/kyokai-mark.jpg" alt="消防管理協会" style="width: 22px; height: 22px; object-fit: contain"></span>
+<span style="font-size: 11px; line-height: 1.5; white-space: nowrap">消防管理協会<br>加盟店</span>
+</div>
+</div>
+<nav style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 13px">
+<a class="navlink" href="#method" style="text-decoration: none; color: #ffffff">擬似負荷試験とは</a>
+<a class="navlink" href="#rules" style="text-decoration: none; color: #ffffff">点検の決まり</a>
+<a class="navlink" href="#flow" style="text-decoration: none; color: #ffffff">点検の流れ</a>
+<a class="navlink" href="#faq" style="text-decoration: none; color: #ffffff">よくあるご質問</a>
+<a class="navcta" href="#contact" style="text-decoration: none; background: #ffffff; color: #041a3b; padding: 0 24px; min-height: 46px; display: inline-flex; align-items: center; font-weight: 700; border-radius: 23px">見積りを依頼する</a>
+</nav>
+</div>
+</header>
+<div style="position: absolute; left: 0; right: 0; bottom: calc(19cqi + 28px)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+<div class="rise-in" style="flex: 1 1 340px; min-width: 0; max-width: 640px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 13px; color: #8fe0ff; font-weight: 700; letter-spacing: 0.14em">非常用発電機の擬似負荷試験</p>
+<h1 class="serif" style="margin: 0; font-size: clamp(26px, 3cqi, 40px); line-height: 1.6; font-weight: 600; text-shadow: 0 2px 18px rgba(4,26,59,.5)">建物を停電させずに<br>発電機の力を確かめます</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<a href="#contact" style="text-decoration: none; background: #ffffff; color: #041a3b; padding: 0 30px; min-height: 54px; display: inline-flex; align-items: center; gap: 14px; font-weight: 700; font-size: 15px; border-radius: 27px">無料で見積りを依頼する<span aria-hidden="true" style="font-family: Jost, sans-serif">→</span></a>
+<a href="tel:0115121550" style="text-decoration: none; color: #ffffff; display: flex; flex-direction: column; line-height: 1.35">
+<span class="num" style="font-size: 26px; letter-spacing: 0.06em">011-512-1550</span>
+<span style="font-size: 11px; color: #d5deea">受付時間（仮）○:00–○:00</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="hero-side" style="position: absolute; right: clamp(20px, 3.5cqi, 48px); top: 150px; display: flex; gap: clamp(16px, 2.5cqi, 40px); align-items: flex-start">
+<div class="hero-ring" aria-hidden="true" style="position: relative; width: clamp(96px, 11.5cqi, 150px); aspect-ratio: 1 / 1">
+<svg class="ring" viewBox="0 0 160 160" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs><path id="ringPath" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"></path></defs>
+<circle cx="80" cy="80" r="78" fill="#8fe0ff"></circle>
+<text font-family="Jost, sans-serif" font-size="12.5" letter-spacing="2.6" fill="#041a3b"><textPath href="#ringPath">NO BLACKOUT LOAD TEST · STAND BY POWER · </textPath></text>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #041a3b; line-height: 1.2">
+<span style="font-size: 11px; font-weight: 700">停電</span>
+<span style="font-family: Jost, sans-serif; font-weight: 600; font-size: clamp(20px, 2.3cqi, 30px)">ZERO</span>
+</div>
+</div>
+<p class="serif tate" style="margin: 0; font-size: clamp(20px, 2.3cqi, 30px); font-weight: 600; letter-spacing: 0.2em; line-height: 1.9; text-shadow: 0 2px 16px rgba(4,26,59,.6)">停電の日に<br>　動く発電機を</p>
+</div>
+<p aria-hidden="true" style="position: absolute; left: clamp(12px, 2.2cqi, 28px); bottom: -0.13em; margin: 0; font-family: Jost, sans-serif; font-weight: 600; font-size: 18.4cqi; line-height: 1; letter-spacing: 0.005em; color: #ffffff; white-space: nowrap">STAND BY.</p>
+</section>
+
+<!-- BLACKOUT -->
+<section style="background: #041a3b; color: #ffffff">
+<svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" style="display: block; width: 100%; height: 64px">
+<path class="wave-base" d="M0 40 Q 15 8 30 40 T 60 40 Q 75 72 90 40 T 120 40 Q 135 8 150 40 T 180 40 Q 195 72 210 40 T 240 40 Q 255 8 270 40 T 300 40 Q 315 72 330 40 T 360 40 Q 375 8 390 40 T 420 40 Q 435 72 450 40 T 480 40 Q 495 8 510 40 T 540 40 Q 555 72 570 40 T 600 40 Q 615 8 630 40 T 660 40 Q 675 72 690 40 T 720 40 Q 735 8 750 40 T 780 40 Q 795 72 810 40 T 840 40 Q 855 8 870 40 T 900 40 Q 915 72 930 40 T 960 40 Q 975 8 990 40 T 1020 40 Q 1035 72 1050 40 T 1080 40 Q 1095 8 1110 40 T 1140 40 Q 1155 72 1170 40 T 1200 40 Q 1215 8 1230 40 T 1260 40 Q 1275 72 1290 40 T 1320 40 Q 1335 8 1350 40 T 1380 40 Q 1395 72 1410 40 T 1440 40"></path>
+<path class="wave-pulse" d="M0 40 Q 15 8 30 40 T 60 40 Q 75 72 90 40 T 120 40 Q 135 8 150 40 T 180 40 Q 195 72 210 40 T 240 40 Q 255 8 270 40 T 300 40 Q 315 72 330 40 T 360 40 Q 375 8 390 40 T 420 40 Q 435 72 450 40 T 480 40 Q 495 8 510 40 T 540 40 Q 555 72 570 40 T 600 40 Q 615 8 630 40 T 660 40 Q 675 72 690 40 T 720 40 Q 735 8 750 40 T 780 40 Q 795 72 810 40 T 840 40 Q 855 8 870 40 T 900 40 Q 915 72 930 40 T 960 40 Q 975 8 990 40 T 1020 40 Q 1035 72 1050 40 T 1080 40 Q 1095 8 1110 40 T 1140 40 Q 1155 72 1170 40 T 1200 40 Q 1215 8 1230 40 T 1260 40 Q 1275 72 1290 40 T 1320 40 Q 1335 8 1350 40 T 1380 40 Q 1395 72 1410 40 T 1440 40"></path>
+</svg>
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9cqi, 140px) 32px; display: flex; flex-wrap: wrap; gap: 56px 72px; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 13px; color: #8fe0ff; font-weight: 700; letter-spacing: 0.14em; display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="position: relative; width: 26px; height: 13px; border: 2px solid #8fe0ff; border-bottom: 0; border-radius: 26px 26px 0 0; box-sizing: border-box; display: inline-block"><span class="mk-needle" style="position: absolute; left: 50%; bottom: -1px; width: 2px; height: 10px; margin-left: -1px; background: #8fe0ff; transform-origin: bottom center"></span></span>北海道胆振東部地震</p>
+<p class="num" style="margin: 0; font-size: clamp(60px, 9cqi, 128px); line-height: 1; letter-spacing: 0.02em">2018.9.6</p>
+<p style="margin: 0; font-size: clamp(22px, 2.6cqi, 32px); font-weight: 700; line-height: 1.5">北海道のほぼ全域で<br><span style="font-family: Jost, sans-serif; font-size: 1.8em; color: #8fe0ff">約<span class="count"></span></span>万軒が停電</p>
+<p style="margin: 0; color: #c9d4e3; max-width: 30em">病院や庁舎、マンションでは、非常用発電機がうまく動かない例が出ています。ふだん動かさない設備だからこそ、動くかどうかを前もって確かめておく必要があります。</p>
+<p style="margin: 0; font-size: 11px; color: #7f93b0">出典：資源エネルギー庁 資料（北海道電力管内 約295万軒）</p>
+</div>
+<div style="flex: 1.2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: clamp(3px, 0.5cqi, 7px)">
+<span class="dot" style="animation-delay: 0.00s"></span><span class="dot" style="animation-delay: 0.07s"></span><span class="dot" style="animation-delay: 0.14s"></span><span class="dot" style="animation-delay: 0.21s"></span><span class="dot" style="animation-delay: 0.28s"></span><span class="dot" style="animation-delay: 0.35s"></span><span class="dot" style="animation-delay: 0.42s"></span><span class="dot" style="animation-delay: 0.49s"></span><span class="dot" style="animation-delay: 0.56s"></span><span class="dot" style="animation-delay: 0.63s"></span><span class="dot" style="animation-delay: 0.70s"></span><span class="dot" style="animation-delay: 0.77s"></span><span class="dot" style="animation-delay: 0.84s"></span><span class="dot" style="animation-delay: 0.91s"></span><span class="dot" style="animation-delay: 0.98s"></span><span class="dot" style="animation-delay: 1.05s"></span><span class="dot" style="animation-delay: 1.12s"></span><span class="dot" style="animation-delay: 1.19s"></span><span class="dot" style="animation-delay: 1.26s"></span><span class="dot" style="animation-delay: 1.33s"></span><span class="dot" style="animation-delay: 1.40s"></span><span class="dot" style="animation-delay: 1.47s"></span><span class="dot" style="animation-delay: 1.54s"></span><span class="dot" style="animation-delay: 1.61s"></span><span class="dot" style="animation-delay: 1.68s"></span><span class="dot" style="animation-delay: 0.03s"></span><span class="dot" style="animation-delay: 0.10s"></span><span class="dot" style="animation-delay: 0.17s"></span><span class="dot" style="animation-delay: 0.24s"></span><span class="dot" style="animation-delay: 0.31s"></span><span class="dot" style="animation-delay: 0.38s"></span><span class="dot" style="animation-delay: 0.45s"></span><span class="dot" style="animation-delay: 0.52s"></span><span class="dot" style="animation-delay: 0.59s"></span><span class="dot" style="animation-delay: 0.66s"></span><span class="dot" style="animation-delay: 0.73s"></span><span class="dot" style="animation-delay: 0.80s"></span><span class="dot" style="animation-delay: 0.87s"></span><span class="dot" style="animation-delay: 0.94s"></span><span class="dot" style="animation-delay: 1.01s"></span><span class="dot" style="animation-delay: 1.08s"></span><span class="dot" style="animation-delay: 1.15s"></span><span class="dot" style="animation-delay: 1.22s"></span><span class="dot" style="animation-delay: 1.29s"></span><span class="dot" style="animation-delay: 1.36s"></span><span class="dot" style="animation-delay: 1.43s"></span><span class="dot" style="animation-delay: 1.50s"></span><span class="dot" style="animation-delay: 1.57s"></span><span class="dot" style="animation-delay: 1.64s"></span><span class="dot" style="animation-delay: 1.71s"></span><span class="dot" style="animation-delay: 0.06s"></span><span class="dot" style="animation-delay: 0.13s"></span><span class="dot" style="animation-delay: 0.20s"></span><span class="dot" style="animation-delay: 0.27s"></span><span class="dot" style="animation-delay: 0.34s"></span><span class="dot" style="animation-delay: 0.41s"></span><span class="dot" style="animation-delay: 0.48s"></span><span class="dot" style="animation-delay: 0.55s"></span><span class="dot" style="animation-delay: 0.62s"></span><span class="dot" style="animation-delay: 0.69s"></span><span class="dot" style="animation-delay: 0.76s"></span><span class="dot" style="animation-delay: 0.83s"></span><span class="dot" style="animation-delay: 0.90s"></span><span class="dot" style="animation-delay: 0.97s"></span><span class="dot" style="animation-delay: 1.04s"></span><span class="dot" style="animation-delay: 1.11s"></span><span class="dot" style="animation-delay: 1.18s"></span><span class="dot" style="animation-delay: 1.25s"></span><span class="dot" style="animation-delay: 1.32s"></span><span class="dot" style="animation-delay: 1.39s"></span><span class="dot" style="animation-delay: 1.46s"></span><span class="dot" style="animation-delay: 1.53s"></span><span class="dot" style="animation-delay: 1.60s"></span><span class="dot" style="animation-delay: 1.67s"></span><span class="dot" style="animation-delay: 1.74s"></span><span class="dot" style="animation-delay: 0.09s"></span><span class="dot" style="animation-delay: 0.16s"></span><span class="dot" style="animation-delay: 0.23s"></span><span class="dot" style="animation-delay: 0.30s"></span><span class="dot" style="animation-delay: 0.37s"></span><span class="dot" style="animation-delay: 0.44s"></span><span class="dot" style="animation-delay: 0.51s"></span><span class="dot" style="animation-delay: 0.58s"></span><span class="dot" style="animation-delay: 0.65s"></span><span class="dot" style="animation-delay: 0.72s"></span><span class="dot" style="animation-delay: 0.79s"></span><span class="dot" style="animation-delay: 0.86s"></span><span class="dot" style="animation-delay: 0.93s"></span><span class="dot" style="animation-delay: 1.00s"></span><span class="dot" style="animation-delay: 1.07s"></span><span class="dot" style="animation-delay: 1.14s"></span><span class="dot" style="animation-delay: 1.21s"></span><span class="dot" style="animation-delay: 1.28s"></span><span class="dot" style="animation-delay: 1.35s"></span><span class="dot" style="animation-delay: 1.42s"></span><span class="dot" style="animation-delay: 1.49s"></span><span class="dot" style="animation-delay: 1.56s"></span><span class="dot" style="animation-delay: 1.63s"></span><span class="dot" style="animation-delay: 1.70s"></span><span class="dot" style="animation-delay: 1.77s"></span><span class="dot" style="animation-delay: 0.12s"></span><span class="dot" style="animation-delay: 0.19s"></span><span class="dot" style="animation-delay: 0.26s"></span><span class="dot" style="animation-delay: 0.33s"></span><span class="dot" style="animation-delay: 0.40s"></span><span class="dot" style="animation-delay: 0.47s"></span><span class="dot" style="animation-delay: 0.54s"></span><span class="dot" style="animation-delay: 0.61s"></span><span class="dot" style="animation-delay: 0.68s"></span><span class="dot" style="animation-delay: 0.75s"></span><span class="dot" style="animation-delay: 0.82s"></span><span class="dot" style="animation-delay: 0.89s"></span><span class="dot" style="animation-delay: 0.96s"></span><span class="dot" style="animation-delay: 1.03s"></span><span class="dot" style="animation-delay: 1.10s"></span><span class="dot" style="animation-delay: 1.17s"></span><span class="dot" style="animation-delay: 1.24s"></span><span class="dot" style="animation-delay: 1.31s"></span><span class="dot" style="animation-delay: 1.38s"></span><span class="dot" style="animation-delay: 1.45s"></span><span class="dot" style="animation-delay: 1.52s"></span><span class="dot" style="animation-delay: 1.59s"></span><span class="dot" style="animation-delay: 1.66s"></span><span class="dot" style="animation-delay: 1.73s"></span><span class="dot" style="animation-delay: 1.80s"></span><span class="dot" style="animation-delay: 0.15s"></span><span class="dot" style="animation-delay: 0.22s"></span><span class="dot" style="animation-delay: 0.29s"></span><span class="dot" style="animation-delay: 0.36s"></span><span class="dot" style="animation-delay: 0.43s"></span><span class="dot" style="animation-delay: 0.50s"></span><span class="dot" style="animation-delay: 0.57s"></span><span class="dot" style="animation-delay: 0.64s"></span><span class="dot" style="animation-delay: 0.71s"></span><span class="dot" style="animation-delay: 0.78s"></span><span class="dot" style="animation-delay: 0.85s"></span><span class="dot" style="animation-delay: 0.92s"></span><span class="dot" style="animation-delay: 0.99s"></span><span class="dot" style="animation-delay: 1.06s"></span><span class="dot" style="animation-delay: 1.13s"></span><span class="dot" style="animation-delay: 1.20s"></span><span class="dot" style="animation-delay: 1.27s"></span><span class="dot" style="animation-delay: 1.34s"></span><span class="dot" style="animation-delay: 1.41s"></span><span class="dot" style="animation-delay: 1.48s"></span><span class="dot" style="animation-delay: 1.55s"></span><span class="dot" style="animation-delay: 1.62s"></span><span class="dot" style="animation-delay: 1.69s"></span><span class="dot" style="animation-delay: 1.76s"></span><span class="dot" style="animation-delay: 1.83s"></span><span class="dot" style="animation-delay: 0.18s"></span><span class="dot" style="animation-delay: 0.25s"></span><span class="dot" style="animation-delay: 0.32s"></span><span class="dot" style="animation-delay: 0.39s"></span><span class="dot" style="animation-delay: 0.46s"></span><span class="dot" style="animation-delay: 0.53s"></span><span class="dot" style="animation-delay: 0.60s"></span><span class="dot" style="animation-delay: 0.67s"></span><span class="dot" style="animation-delay: 0.74s"></span><span class="dot" style="animation-delay: 0.81s"></span><span class="dot" style="animation-delay: 0.88s"></span><span class="dot" style="animation-delay: 0.95s"></span><span class="dot" style="animation-delay: 1.02s"></span><span class="dot" style="animation-delay: 1.09s"></span><span class="dot" style="animation-delay: 1.16s"></span><span class="dot" style="animation-delay: 1.23s"></span><span class="dot" style="animation-delay: 1.30s"></span><span class="dot" style="animation-delay: 1.37s"></span><span class="dot" style="animation-delay: 1.44s"></span><span class="dot" style="animation-delay: 1.51s"></span><span class="dot" style="animation-delay: 1.58s"></span><span class="dot" style="animation-delay: 1.65s"></span><span class="dot" style="animation-delay: 1.72s"></span><span class="dot" style="animation-delay: 1.79s"></span><span class="dot" style="animation-delay: 1.86s"></span><span class="dot" style="animation-delay: 0.21s"></span><span class="dot" style="animation-delay: 0.28s"></span><span class="dot" style="animation-delay: 0.35s"></span><span class="dot" style="animation-delay: 0.42s"></span><span class="dot" style="animation-delay: 0.49s"></span><span class="dot" style="animation-delay: 0.56s"></span><span class="dot" style="animation-delay: 0.63s"></span><span class="dot" style="animation-delay: 0.70s"></span><span class="dot" style="animation-delay: 0.77s"></span><span class="dot" style="animation-delay: 0.84s"></span><span class="dot" style="animation-delay: 0.91s"></span><span class="dot" style="animation-delay: 0.98s"></span><span class="dot" style="animation-delay: 1.05s"></span><span class="dot" style="animation-delay: 1.12s"></span><span class="dot" style="animation-delay: 1.19s"></span><span class="dot" style="animation-delay: 1.26s"></span><span class="dot" style="animation-delay: 1.33s"></span><span class="dot" style="animation-delay: 1.40s"></span><span class="dot" style="animation-delay: 1.47s"></span><span class="dot" style="animation-delay: 1.54s"></span><span class="dot" style="animation-delay: 1.61s"></span><span class="dot" style="animation-delay: 1.68s"></span><span class="dot" style="animation-delay: 1.75s"></span><span class="dot" style="animation-delay: 1.82s"></span><span class="dot" style="animation-delay: 1.89s"></span><span class="dot" style="animation-delay: 0.24s"></span><span class="dot" style="animation-delay: 0.31s"></span><span class="dot" style="animation-delay: 0.38s"></span><span class="dot" style="animation-delay: 0.45s"></span><span class="dot" style="animation-delay: 0.52s"></span><span class="dot" style="animation-delay: 0.59s"></span><span class="dot" style="animation-delay: 0.66s"></span><span class="dot" style="animation-delay: 0.73s"></span><span class="dot" style="animation-delay: 0.80s"></span><span class="dot" style="animation-delay: 0.87s"></span><span class="dot" style="animation-delay: 0.94s"></span><span class="dot" style="animation-delay: 1.01s"></span><span class="dot" style="animation-delay: 1.08s"></span><span class="dot" style="animation-delay: 1.15s"></span><span class="dot" style="animation-delay: 1.22s"></span><span class="dot" style="animation-delay: 1.29s"></span><span class="dot" style="animation-delay: 1.36s"></span><span class="dot" style="animation-delay: 1.43s"></span><span class="dot" style="animation-delay: 1.50s"></span><span class="dot" style="animation-delay: 1.57s"></span><span class="dot" style="animation-delay: 1.64s"></span><span class="dot" style="animation-delay: 1.71s"></span><span class="dot" style="animation-delay: 1.78s"></span><span class="dot" style="animation-delay: 1.85s"></span><span class="dot" style="animation-delay: 1.92s"></span><span class="dot" style="animation-delay: 0.27s"></span><span class="dot" style="animation-delay: 0.34s"></span><span class="dot" style="animation-delay: 0.41s"></span><span class="dot" style="animation-delay: 0.48s"></span><span class="dot" style="animation-delay: 0.55s"></span><span class="dot" style="animation-delay: 0.62s"></span><span class="dot" style="animation-delay: 0.69s"></span><span class="dot" style="animation-delay: 0.76s"></span><span class="dot" style="animation-delay: 0.83s"></span><span class="dot" style="animation-delay: 0.90s"></span><span class="dot" style="animation-delay: 0.97s"></span><span class="dot" style="animation-delay: 1.04s"></span><span class="dot" style="animation-delay: 1.11s"></span><span class="dot" style="animation-delay: 1.18s"></span><span class="dot" style="animation-delay: 1.25s"></span><span class="dot" style="animation-delay: 1.32s"></span><span class="dot" style="animation-delay: 1.39s"></span><span class="dot" style="animation-delay: 1.46s"></span><span class="dot" style="animation-delay: 1.53s"></span><span class="dot" style="animation-delay: 1.60s"></span><span class="dot" style="animation-delay: 1.67s"></span><span class="dot" style="animation-delay: 1.74s"></span><span class="dot" style="animation-delay: 1.81s"></span><span class="dot" style="animation-delay: 1.88s"></span><span class="dot" style="animation-delay: 1.95s"></span><span class="dot" style="animation-delay: 0.30s"></span><span class="dot" style="animation-delay: 0.37s"></span><span class="dot" style="animation-delay: 0.44s"></span><span class="dot" style="animation-delay: 0.51s"></span><span class="dot" style="animation-delay: 0.58s"></span><span class="dot" style="animation-delay: 0.65s"></span><span class="dot" style="animation-delay: 0.72s"></span><span class="dot" style="animation-delay: 0.79s"></span><span class="dot" style="animation-delay: 0.86s"></span><span class="dot" style="animation-delay: 0.93s"></span><span class="dot" style="animation-delay: 1.00s"></span><span class="dot" style="animation-delay: 1.07s"></span><span class="dot" style="animation-delay: 1.14s"></span><span class="dot" style="animation-delay: 1.21s"></span><span class="dot" style="animation-delay: 1.28s"></span><span class="dot" style="animation-delay: 1.35s"></span><span class="dot" style="animation-delay: 1.42s"></span><span class="dot" style="animation-delay: 1.49s"></span><span class="dot" style="animation-delay: 1.56s"></span><span class="dot" style="animation-delay: 1.63s"></span><span class="dot" style="animation-delay: 1.70s"></span><span class="dot" style="animation-delay: 1.77s"></span><span class="dot" style="animation-delay: 1.84s"></span><span class="dot" style="animation-delay: 1.91s"></span><span class="dot" style="animation-delay: 1.98s"></span><span class="dot" style="animation-delay: 0.33s"></span><span class="dot" style="animation-delay: 0.40s"></span><span class="dot" style="animation-delay: 0.47s"></span><span class="dot" style="animation-delay: 0.54s"></span><span class="dot" style="animation-delay: 0.61s"></span><span class="dot" style="animation-delay: 0.68s"></span><span class="dot" style="animation-delay: 0.75s"></span><span class="dot" style="animation-delay: 0.82s"></span><span class="dot" style="animation-delay: 0.89s"></span><span class="dot" style="animation-delay: 0.96s"></span><span class="dot" style="animation-delay: 1.03s"></span><span class="dot" style="animation-delay: 1.10s"></span><span class="dot" style="animation-delay: 1.17s"></span><span class="dot" style="animation-delay: 1.24s"></span><span class="dot" style="animation-delay: 1.31s"></span><span class="dot" style="animation-delay: 1.38s"></span><span class="dot" style="animation-delay: 1.45s"></span><span class="dot" style="animation-delay: 1.52s"></span><span class="dot" style="animation-delay: 1.59s"></span><span class="dot" style="animation-delay: 1.66s"></span>
+</div>
+<div class="blk-label" style="display: flex; justify-content: space-between; font-size: 12px; color: #9fb0c8">
+<span>1つの点 ＝ 1万軒</span>
+<span>2018年9月6日 3時7分 発生</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DUTY -->
+<section class="grid-bg">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10cqi, 150px) 32px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: center">
+<div style="flex: 1 1 320px; min-width: 0">
+<p style="margin: 0 0 8px; font-size: 13px; color: #2a8aac; font-weight: 700; letter-spacing: 0.14em; display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="position: relative; width: 26px; height: 13px; border: 2px solid #2a8aac; border-bottom: 0; border-radius: 26px 26px 0 0; box-sizing: border-box; display: inline-block"><span class="mk-needle" style="position: absolute; left: 50%; bottom: -1px; width: 2px; height: 10px; margin-left: -1px; background: #2a8aac; transform-origin: bottom center"></span></span>点検の義務</p>
+<p class="big-en" aria-hidden="true" style="margin: 0 0 24px; font-size: clamp(60px, 8cqi, 112px); color: #1a3458">Duty</p>
+<h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.4cqi, 30px); color: #041a3b; font-weight: 600; line-height: 1.7">点検と報告は<br>法律で決められています</h2>
+</div>
+<div style="flex: 1.5 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div style="flex: 0 1 220px; background: #1a3458; color: #ffffff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
+<span style="font-size: 13px; color: #8fe0ff">総合点検</span>
+<span style="font-family: Jost, sans-serif; font-weight: 600; font-size: 88px; line-height: 0.9">1<span style="font-size: 22px; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; margin-left: 6px">回／年</span></span>
+<span style="font-size: 12px; color: #c9d4e3">負荷運転などで発電能力を確かめる</span>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; background: #ffffff; border-radius: 24px; padding: clamp(28px, 3.5cqi, 44px); display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0">スプリンクラーや屋内消火栓などの非常電源になっている自家発電設備は、消防用設備の一部として扱われます。</p>
+<p style="margin: 0">消防法（第17条の3の3）により、建物の関係者は定期に点検をおこない、消防署へ報告しなければなりません。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- METHOD: compare diagram -->
+<section id="method" style="background: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10cqi, 150px) 32px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 80px; align-items: flex-end">
+<div style="flex: 1 1 320px; min-width: 0">
+<p style="margin: 0 0 8px; font-size: 13px; color: #2a8aac; font-weight: 700; letter-spacing: 0.14em; display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="position: relative; width: 26px; height: 13px; border: 2px solid #2a8aac; border-bottom: 0; border-radius: 26px 26px 0 0; box-sizing: border-box; display: inline-block"><span class="mk-needle" style="position: absolute; left: 50%; bottom: -1px; width: 2px; height: 10px; margin-left: -1px; background: #2a8aac; transform-origin: bottom center"></span></span>擬似負荷試験とは</p>
+<p class="big-en" aria-hidden="true" style="margin: 0 0 24px; font-size: clamp(60px, 8cqi, 112px); color: #1a3458">Method</p>
+<h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.4cqi, 30px); color: #041a3b; font-weight: 600; line-height: 1.7">建物の明かりを消さずに<br>発電機だけを試します</h2>
+</div>
+<p style="flex: 1.4 1 420px; min-width: 0; margin: 0">発電機に、建物の代わりになる専用の装置（擬似負荷装置）をつないで運転します。建物の配線は切り替えないので、エレベーターも照明もふだんどおりです。</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px">
+
+<figure style="margin: 0; background: #eef2f7; border-radius: 28px; padding: clamp(20px, 2.5cqi, 32px); display: flex; flex-direction: column; gap: 16px">
+<figcaption style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<strong style="font-size: 18px; color: #5b6f8c">実負荷試験</strong>
+<span style="font-size: 12px; color: #5b6f8c">建物の設備を動かして試す</span>
+</figcaption>
+<div role="img" aria-label="実負荷試験では、電力会社からの電気を止めるため建物が停電し、発電機につながる設備だけが動く" style="position: relative; aspect-ratio: 4 / 3; background: #041a3b; border-radius: 18px; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 16%; background: #0d2a52"></div>
+<div class="gridA" style="position: absolute; left: 5%; bottom: 16%; width: 1.4%; height: 62%; background: #5b7aa3"></div>
+<div class="gridA" style="position: absolute; left: 2.5%; top: 24%; width: 6.4%; height: 1.2%; background: #5b7aa3"></div>
+<div class="gridA" style="position: absolute; left: 6%; top: 24.5%; width: 12%; height: 0.9%; background: #8fe0ff; box-shadow: 0 0 8px #8fe0ff"></div>
+<span class="gridA" style="position: absolute; left: 2%; top: 13%; font-size: 10px; color: #9fb0c8; line-height: 1.2">電力会社</span>
+<div style="position: absolute; left: 18%; bottom: 16%; width: 34%; height: 66%; background: #1a3458; border-radius: 4px 4px 0 0; padding: 7% 4% 0; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 9%; gap: 4% 10%">
+<span class="win winA1"></span><span class="win winA2"></span><span class="win winA1"></span>
+<span class="win winA2"></span><span class="win winA1"></span><span class="win winA1"></span>
+<span class="win winA1"></span><span class="win winA1"></span><span class="win winA2"></span>
+<span class="win winA2"></span><span class="win winA1"></span><span class="win winA1"></span>
+<span class="win winA1"></span><span class="win winA2"></span><span class="win winA1"></span>
+</div>
+<div style="position: absolute; left: 66%; bottom: 16%; width: 26%; height: 26%; background: #dfe7ef; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: clamp(10px, 1cqi, 12px); color: #041a3b; font-weight: 700">発電機</div>
+<div class="cable cableA" style="position: absolute; left: 52%; bottom: 26%; width: 14%; height: 1.6%"></div>
+<span class="tagA1" style="position: absolute; left: 22%; top: 6%; background: #ffffff; color: #041a3b; font-weight: 900; font-size: clamp(12px, 1.3cqi, 16px); padding: 4px 14px; border-radius: 20px">停電させる</span>
+<span class="tagA2" style="position: absolute; left: 22%; top: 6%; background: #5fa9c8; color: #041a3b; font-weight: 700; font-size: clamp(11px, 1.1cqi, 14px); padding: 4px 14px; border-radius: 20px">つながる設備だけで試す</span>
+</div>
+<ul style="margin: 0; padding: 0 4px; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #46566b">
+<li>建物の一部または全部を停電させる</li>
+<li>動かせる設備しだいで、30%の負荷に届かないことがある</li>
+</ul>
+</figure>
+
+<figure style="margin: 0; background: #1a3458; color: #ffffff; border-radius: 28px; padding: clamp(20px, 2.5cqi, 32px); display: flex; flex-direction: column; gap: 16px">
+<figcaption style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<strong style="font-size: 18px; color: #8fe0ff">擬似負荷試験</strong>
+<span style="font-size: 12px; color: #c9d4e3">専用の装置で試す</span>
+</figcaption>
+<div role="img" aria-label="擬似負荷試験では、発電機から擬似負荷装置へ電気を流し、建物は停電しない" style="position: relative; aspect-ratio: 4 / 3; background: #041a3b; border-radius: 18px; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 16%; background: #0d2a52"></div>
+<div style="position: absolute; left: 4%; bottom: 16%; width: 30%; height: 66%; background: #1a3458; border-radius: 4px 4px 0 0; padding: 7% 4% 0; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 9%; gap: 4% 10%">
+<span class="win"></span><span class="win"></span><span class="win"></span>
+<span class="win"></span><span class="win"></span><span class="win"></span>
+<span class="win"></span><span class="win"></span><span class="win"></span>
+<span class="win"></span><span class="win"></span><span class="win"></span>
+<span class="win"></span><span class="win"></span><span class="win"></span>
+</div>
+<div style="position: absolute; left: 40%; bottom: 16%; width: 22%; height: 26%; background: #dfe7ef; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: clamp(10px, 1cqi, 12px); color: #041a3b; font-weight: 700">発電機</div>
+<div class="cable" style="position: absolute; left: 62%; bottom: 26%; width: 12%; height: 1.6%"></div>
+<div style="position: absolute; left: 74%; bottom: 16%; width: 22%; height: 34%; background: #8fe0ff; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 8% 10% 10%; box-sizing: border-box; gap: 6%">
+<div aria-hidden="true" style="flex: 1 1 auto; width: 100%; display: flex; align-items: flex-end; gap: 10%">
+<span class="bar" style="flex: 1; background: #041a3b; border-radius: 2px; animation-delay: 0s"></span>
+<span class="bar" style="flex: 1; background: #041a3b; border-radius: 2px; animation-delay: .35s"></span>
+<span class="bar" style="flex: 1; background: #041a3b; border-radius: 2px; animation-delay: .7s"></span>
+</div>
+<span style="font-size: clamp(9px, 0.9cqi, 11px); color: #041a3b; font-weight: 700; line-height: 1.2; text-align: center">擬似負荷<br>装置</span>
+</div>
+<span style="position: absolute; left: 6%; top: 6%; background: #8fe0ff; color: #041a3b; font-weight: 900; font-size: clamp(12px, 1.3cqi, 16px); padding: 4px 14px; border-radius: 20px">建物は停電しない</span>
+</div>
+<ul style="margin: 0; padding: 0 4px; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #d5deea">
+<li>営業中・入居中のままおこなえる</li>
+<li>必要な負荷を装置で調整できる</li>
+</ul>
+</figure>
+
+</div>
+</div>
+</section>
+
+<!-- GAUGE -->
+<section class="grid-dark" style="color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10cqi, 150px) 32px; display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: center">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 13px; color: #8fe0ff; font-weight: 700; letter-spacing: 0.14em; display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="position: relative; width: 26px; height: 13px; border: 2px solid #8fe0ff; border-bottom: 0; border-radius: 26px 26px 0 0; box-sizing: border-box; display: inline-block"><span class="mk-needle" style="position: absolute; left: 50%; bottom: -1px; width: 2px; height: 10px; margin-left: -1px; background: #8fe0ff; transform-origin: bottom center"></span></span>どこまで負荷をかけるか</p>
+<p class="big-en" aria-hidden="true" style="margin: 0; font-size: clamp(60px, 8cqi, 112px)">Load</p>
+<h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.4cqi, 30px); font-weight: 600; line-height: 1.7">定格出力の<span style="font-family: Jost, sans-serif; font-size: 1.6em; color: #8fe0ff; margin: 0 4px">30%</span>以上で<br>運転して確かめます</h2>
+<p style="margin: 0; color: #c9d4e3">発電機が本番と同じように電気を出せるかを、負荷をかけた状態で見ます。電圧・電流・周波数・温度などを記録し、異音や漏れがないかも確かめます。</p>
+</div>
+<div style="flex: 1.1 1 400px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div role="img" aria-label="メーターの針が30%の線を越えて止まる" style="position: relative; width: 100%; max-width: 520px; aspect-ratio: 2 / 1.4">
+<div style="position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 2 / 1; overflow: hidden">
+<div style="position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; background: conic-gradient(from -90deg, #1d3a63 0deg 54deg, #2a8aac 54deg 180deg, transparent 180deg 360deg)"></div>
+<div style="position: absolute; left: 13%; top: 13%; width: 74%; aspect-ratio: 1 / 1; border-radius: 50%; background: #041a3b"></div>
+</div>
+<div style="position: absolute; left: 50%; top: 0; width: 3px; height: 71.4%; margin-left: -1.5px; background: linear-gradient(to top, transparent 70%, #ffffff 70%); transform-origin: 50% 100%; transform: rotate(-36deg)"></div>
+<span style="position: absolute; left: 8%; top: 0; font-family: Jost, sans-serif; font-size: clamp(16px, 2cqi, 24px); color: #ffffff; font-weight: 600">30%</span>
+<span style="position: absolute; left: 0; top: 74%; font-family: Jost, sans-serif; font-size: 13px; color: #7f93b0">0</span>
+<span style="position: absolute; right: 0; top: 74%; font-family: Jost, sans-serif; font-size: 13px; color: #7f93b0">100</span>
+<div class="needle" style="position: absolute; left: 50%; top: 11.4%; width: 6px; height: 60%; margin-left: -3px; background: #8fe0ff; border-radius: 3px; transform-origin: 50% 100%; box-shadow: 0 0 12px rgba(143,224,255,.7)"></div>
+<div style="position: absolute; left: 50%; top: 71.4%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #ffffff"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.1">
+<span style="font-size: 11px; color: #9fb0c8; letter-spacing: 0.2em">LOAD</span>
+<span class="pct" style="font-family: Jost, sans-serif; font-weight: 500; font-size: clamp(34px, 4cqi, 52px)"></span>
+</div>
+</div>
+<p style="margin: 8px 0 0; font-size: 11px; color: #7f93b0">メーターの数値は説明のための例です</p>
+</div>
+</div>
+</section>
+
+<!-- RULES: calendar -->
+<section id="rules" class="grid-bg">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10cqi, 150px) 32px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 80px; align-items: flex-end">
+<div style="flex: 1 1 320px; min-width: 0">
+<p style="margin: 0 0 8px; font-size: 13px; color: #2a8aac; font-weight: 700; letter-spacing: 0.14em; display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="position: relative; width: 26px; height: 13px; border: 2px solid #2a8aac; border-bottom: 0; border-radius: 26px 26px 0 0; box-sizing: border-box; display: inline-block"><span class="mk-needle" style="position: absolute; left: 50%; bottom: -1px; width: 2px; height: 10px; margin-left: -1px; background: #2a8aac; transform-origin: bottom center"></span></span>点検の決まり</p>
+<p class="big-en" aria-hidden="true" style="margin: 0 0 24px; font-size: clamp(60px, 8cqi, 112px); color: #1a3458">Rules</p>
+<h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.4cqi, 30px); color: #041a3b; font-weight: 600; line-height: 1.7">整備を続けていれば<br>6年に1回にできます</h2>
+</div>
+<p style="flex: 1.4 1 420px; min-width: 0; margin: 0">平成30年6月の改正で、負荷運転の代わりに「内部観察等」も選べるようになりました。部品の点検と交換を決まった周期で続ける「予防的な保全策」をしていれば、負荷運転または内部観察等は6年に1回で足ります。</p>
+</div>
+<div role="img" aria-label="ふだんは毎年1回、予防的な保全策をしていれば6年に1回" style="background: #ffffff; border-radius: 28px; padding: clamp(24px, 3.5cqi, 52px); display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #e7edf4">
+<div style="flex: 0 0 230px">
+<strong style="color: #041a3b">ふだんの場合</strong>
+<p style="margin: 0; font-size: 13px; color: #5b6f8c">毎年 負荷運転 または 内部観察等</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
+<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: 0s">1年</div>
+<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: .55s">2年</div>
+<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: 1.1s">3年</div>
+<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: 1.65s">4年</div>
+<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: 2.2s">5年</div>
+<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: 2.75s">6年</div>
+<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: 3.3s">7年</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0">
+<div style="flex: 0 0 230px">
+<strong style="color: #041a3b">予防的な保全策をしている場合</strong>
+<p style="margin: 0; font-size: 13px; color: #5b6f8c">6年に1回 負荷運転 または 内部観察等</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
+<div class="yr2" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #2a8aac; color: #ffffff">1年</div>
+<div style="height: 56px; border-radius: 12px; border: 1.5px dashed #c3ccd8; box-sizing: border-box"></div>
+<div style="height: 56px; border-radius: 12px; border: 1.5px dashed #c3ccd8; box-sizing: border-box"></div>
+<div style="height: 56px; border-radius: 12px; border: 1.5px dashed #c3ccd8; box-sizing: border-box"></div>
+<div style="height: 56px; border-radius: 12px; border: 1.5px dashed #c3ccd8; box-sizing: border-box"></div>
+<div style="height: 56px; border-radius: 12px; border: 1.5px dashed #c3ccd8; box-sizing: border-box"></div>
+<div class="next" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #2a8aac; color: #ffffff">7年</div>
+<span class="hop" aria-hidden="true" style="position: absolute; top: 50%; left: 94%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #8fe0ff; box-shadow: 0 0 12px #2a8aac"></span>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5b6f8c">どちらが合うかは、発電機の種類と整備の記録で決まります。原動機がガスタービンの発電設備は、負荷運転・内部観察等はいりません。</p>
+</div>
+</section>
+
+<!-- FLOW -->
+<section id="flow" style="background: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10cqi, 150px) 32px; display: flex; flex-wrap: wrap; gap: 56px 80px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+<div>
+<p style="margin: 0 0 8px; font-size: 13px; color: #2a8aac; font-weight: 700; letter-spacing: 0.14em; display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="position: relative; width: 26px; height: 13px; border: 2px solid #2a8aac; border-bottom: 0; border-radius: 26px 26px 0 0; box-sizing: border-box; display: inline-block"><span class="mk-needle" style="position: absolute; left: 50%; bottom: -1px; width: 2px; height: 10px; margin-left: -1px; background: #2a8aac; transform-origin: bottom center"></span></span>点検の流れ</p>
+<p class="big-en" aria-hidden="true" style="margin: 0 0 24px; font-size: clamp(60px, 8cqi, 112px); color: #1a3458">Flow</p>
+<h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.4cqi, 30px); color: #041a3b; font-weight: 600; line-height: 1.7">ご依頼から<br>報告書のお渡しまで</h2>
+</div>
+<div style="position: relative; width: 100%; max-width: 420px; aspect-ratio: 1 / 1.05">
+<div class="hex" style="position: absolute; left: 0; top: 0; width: 88%; aspect-ratio: 0.866 / 1; overflow: hidden">
+<img src="/taiki-test/img/report.jpg" alt="点検結果を記録する技術者（仮の画像）" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</div>
+<div class="hex" aria-hidden="true" style="position: absolute; right: 0; top: 8%; width: 16%; aspect-ratio: 0.866 / 1; background: #2a8aac"></div>
+</div>
+</div>
+<ol style="flex: 1.4 1 440px; min-width: 0; list-style: none; margin: 0; padding: 0 0 0 40px; display: flex; flex-direction: column; position: relative; align-self: center">
+<span aria-hidden="true" style="position: absolute; left: 11px; top: 36px; bottom: 36px; width: 2px; background: #e7edf4"></span>
+<span class="flowline" aria-hidden="true" style="position: absolute; left: 11px; top: 36px; bottom: 36px; width: 2px; background: #2a8aac; box-shadow: 0 0 8px rgba(42,138,172,.5)"></span>
+<li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
+<span aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
+<span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">01</span>
+<div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">お問い合わせ</strong><p style="margin: 8px 0 0; color: #46566b">お電話かフォームでご連絡ください。発電機の銘板（メーカー・出力）の写真があると、話が早く進みます。</p></div>
+</li>
+<li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
+<span aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
+<span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">02</span>
+<div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">現地の確認とお見積り</strong><p style="margin: 8px 0 0; color: #46566b">発電機の場所、装置を置く場所、ケーブルの通り道を確かめて、お見積りを出します。</p></div>
+</li>
+<li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
+<span aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
+<span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">03</span>
+<div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">日程の調整</strong><p style="margin: 8px 0 0; color: #46566b">電気主任技術者・防火管理者の方が立ち会える日に合わせます。</p></div>
+</li>
+<li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
+<span aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #2a8aac; border: 3px solid #2a8aac; box-shadow: 0 0 0 6px rgba(42,138,172,.18)"></span>
+<span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">04</span>
+<div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">擬似負荷試験</strong><p style="margin: 8px 0 0; color: #46566b">装置をつないで運転し、電圧・電流・温度などを記録します。建物は停電しません。作業時間の目安は（仮）約○時間です。</p></div>
+</li>
+<li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
+<span aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
+<span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">05</span>
+<div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">報告書のお渡し</strong><p style="margin: 8px 0 0; color: #46566b">測定の結果をまとめた報告書をお渡しします。不具合が見つかった場合は、その内容もお伝えします。</p></div>
+</li>
+</ol>
+</div>
+</section>
+
+<!-- MEMBER -->
+<section style="background: #1a3458; color: #ffffff; position: relative; overflow: hidden">
+<div aria-hidden="true" style="transform: rotate(-2.5deg); margin: 56px -40px 0; background: #ffffff; color: #041a3b; overflow: hidden; white-space: nowrap; padding: 14px 0">
+<div class="marquee" style="display: inline-flex; gap: 48px; font-family: Jost, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4cqi, 44px); letter-spacing: 0.02em">
+<span>MEMBER OF FIRE MANAGEMENT ASSOCIATION</span><span style="color: #2a8aac">消防管理協会 加盟店</span><span>MEMBER OF FIRE MANAGEMENT ASSOCIATION</span><span style="color: #2a8aac">消防管理協会 加盟店</span>
+<span>MEMBER OF FIRE MANAGEMENT ASSOCIATION</span><span style="color: #2a8aac">消防管理協会 加盟店</span><span>MEMBER OF FIRE MANAGEMENT ASSOCIATION</span><span style="color: #2a8aac">消防管理協会 加盟店</span>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8cqi, 120px) 32px clamp(80px, 10cqi, 150px); display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0; position: relative; aspect-ratio: 1.1 / 1; max-width: 540px">
+<div class="hex" style="position: absolute; left: 0; top: 0; width: 78%; aspect-ratio: 0.866 / 1; overflow: hidden">
+<img src="/taiki-test/img/team.jpg" alt="点検表を確かめる技術者（仮の画像）" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</div>
+<div class="hex" style="position: absolute; right: 0; bottom: 0; width: 36%; aspect-ratio: 0.866 / 1; background: #ffffff; display: flex; align-items: center; justify-content: center">
+<img src="/taiki-test/img/kyokai-mark.jpg" alt="消防管理協会のマーク" style="width: 58%; height: auto; display: block">
+</div>
+</div>
+<div style="flex: 1.2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.4cqi, 30px); font-weight: 600; line-height: 1.7">大輝は、一般社団法人<br>消防管理協会の加盟店です</h2>
+<p style="margin: 0; color: #c9d4e3">消防管理協会は、自家発電設備の負荷運転点検を全国の加盟店とともにおこなう団体です。大輝は協会の加盟店として、協会の基準に沿って点検をおこないます。</p>
+<a href="https://fire-management.net" style="align-self: flex-start; color: #ffffff; text-decoration: none; border: 1px solid #8fa6c6; border-radius: 26px; padding: 0 28px; min-height: 52px; display: inline-flex; align-items: center; gap: 12px">消防管理協会のサイトへ<span aria-hidden="true" style="font-family: Jost, sans-serif">↗</span></a>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="grid-bg">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10cqi, 150px) 32px; display: flex; flex-wrap: wrap; gap: 40px 80px">
+<div style="flex: 1 1 300px; min-width: 0">
+<p style="margin: 0 0 8px; font-size: 13px; color: #2a8aac; font-weight: 700; letter-spacing: 0.14em">よくあるご質問</p>
+<p class="big-en" aria-hidden="true" style="margin: 0; font-size: clamp(60px, 8cqi, 112px); color: #1a3458">Q&amp;A</p>
+</div>
+<div style="flex: 1.6 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #ffffff; border-radius: 20px; padding: 28px 32px"><p style="margin: 0; font-weight: 700; color: #041a3b">点検中に、エレベーターや照明は止まりますか？</p><p style="margin: 8px 0 0; color: #46566b">止まりません。建物の配線は切り替えず、発電機と装置だけで試験をします。</p></div>
+<div style="background: #ffffff; border-radius: 20px; padding: 28px 32px"><p style="margin: 0; font-weight: 700; color: #041a3b">費用はどのくらいかかりますか？</p><p style="margin: 8px 0 0; color: #46566b">発電機の出力と設置場所で変わります。（仮）○○kVAまでの発電機で ○○円〜</p></div>
+<div style="background: #ffffff; border-radius: 20px; padding: 28px 32px"><p style="margin: 0; font-weight: 700; color: #041a3b">屋上や地下にある発電機でも頼めますか？</p><p style="margin: 8px 0 0; color: #46566b">現地でケーブルの通り道と、装置を置く場所を確かめてから方法をご提案します。</p></div>
+<div style="background: #ffffff; border-radius: 20px; padding: 28px 32px"><p style="margin: 0; font-weight: 700; color: #041a3b">どの地域まで来てもらえますか？</p><p style="margin: 8px 0 0; color: #46566b">（仮）札幌市とその近郊。そのほかの地域もご相談ください。</p></div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: #2a8aac; color: #ffffff; position: relative; overflow: hidden">
+<div class="hex" aria-hidden="true" style="position: absolute; right: -8%; top: -24%; width: 40%; aspect-ratio: 0.866 / 1; background: #3597b8"></div>
+<div class="hex" aria-hidden="true" style="position: absolute; left: -6%; bottom: -30%; width: 22%; aspect-ratio: 0.866 / 1; background: #23799a"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10cqi, 150px) 32px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-end">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p class="big-en" aria-hidden="true" style="margin: 0; font-size: clamp(60px, 9cqi, 128px); color: #ffffff">Contact</p>
+<h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.6cqi, 32px); font-weight: 600; line-height: 1.6">お見積りは無料です</h2>
+<p style="margin: 0; color: #e6f4fa">点検の時期が近い方も、前回いつ点検したか分からない方も、まずはご相談ください。</p>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<a href="tel:0115121550" style="text-decoration: none; color: #ffffff; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,.4); border-bottom: 1px solid rgba(255,255,255,.4)">
+<span style="font-size: 13px">お電話</span>
+<span class="num" style="font-size: clamp(32px, 4cqi, 52px); letter-spacing: 0.06em; line-height: 1.2; font-weight: 400">011-512-1550</span>
+</a>
+<a href="#form" style="text-decoration: none; background: #041a3b; color: #ffffff; min-height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; font-weight: 700; border-radius: 32px">フォームで見積りを依頼する<span aria-hidden="true" style="font-family: Jost, sans-serif">→</span></a>
+</div>
+</div>
+</section>
+
+<footer style="background: #021130; color: #9fb0c8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 12px; line-height: 2">
+<p style="margin: 0">株式会社大輝　北海道札幌市中央区南七条西13-3-21 エフォート南7条1F<br>北海道知事許可（般-7）石第25376号</p>
+<div style="display: flex; gap: 24px; flex-wrap: wrap">
+<a href="https://www.taiki-pro.com" style="color: #ffffff">大輝 公式サイト</a>
+<a href="https://fire-management.net" style="color: #ffffff">消防管理協会</a>
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
