@@ -1,0 +1,23 @@
+/* graff.dx の試作にだけ入れる動き（確認ページには入れない） */
+html.js{background:#041a3b}
+html.js body{background:transparent;margin:0}
+html.js .page{background:transparent !important;overflow:visible !important;overflow-x:clip !important}
+.bgstage{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:#041a3b;pointer-events:none}
+.bgstage .ph{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;background-size:cover;background-repeat:no-repeat}
+.bgstage .ph.on{opacity:1}
+html.js section[data-photo]{background:transparent !important}
+
+/* 点検の流れ */
+html.js .flow-steps .flowline{animation:none !important;transform-origin:top;transform:scaleY(var(--p,0))}
+html.js .flow-steps li{animation:none !important}
+html.js .flow-steps li .num{color:#c3cfdc !important;transition:color .5s}
+html.js .flow-steps li > div{opacity:.32;transform:translateY(12px);transition:opacity .6s .12s,transform .6s .12s}
+html.js .flow-steps .fdot{transition:background-color .4s}
+html.js .flow-steps .fdot::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #2a8aac;opacity:0;pointer-events:none}
+html.js .flow-steps li.on .num{color:#2a8aac !important}
+html.js .flow-steps li.on > div{opacity:1;transform:none}
+html.js .flow-steps li.on .fdot{background:#2a8aac !important}
+html.js .flow-steps li.on .fdot::after{animation:ping .9s ease-out 1}
+@keyframes ping{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(2.8)}}
+@media (min-width:900px){html.js .flow-left{position:sticky;top:110px;align-self:flex-start}}
+@media (prefers-reduced-motion: reduce){.bgstage .ph,html.js .flow-steps li > div,html.js .flow-steps li .num{transition:none}html.js .flow-steps li.on .fdot::after{animation:none}}

@@ -101,9 +101,10 @@ a{color:#1a3458}a:hover{color:#041a3b}
 @media (prefers-reduced-motion: reduce){*{animation:none !important}}
 </style>
 <style>html{scroll-behavior:smooth}</style>
+<link rel="stylesheet" href="/taiki-test/enhance.css">
 </head>
 <body>
-<div style="container-type: inline-size; width: 100%; font-family: 'Noto Sans JP', sans-serif; color: #1e2a3a; background: #ffffff; line-height: 2; font-size: 16px; letter-spacing: 0.04em; overflow: hidden">
+<div class="page" style="container-type: inline-size; width: 100%; font-family: 'Noto Sans JP', sans-serif; color: #1e2a3a; background: #ffffff; line-height: 2; font-size: 16px; letter-spacing: 0.04em; overflow: hidden">
 
 <!-- HERO -->
 <section style="position: relative; height: clamp(660px, 64cqi, 880px); overflow: hidden; background: #041a3b; color: #ffffff">
@@ -163,7 +164,7 @@ a{color:#1a3458}a:hover{color:#041a3b}
 </section>
 
 <!-- BLACKOUT -->
-<section style="background: linear-gradient(180deg, rgba(4,26,59,.96) 0%, rgba(4,26,59,.78) 45%, rgba(4,26,59,.9) 100%), url(/taiki-test/img/night.jpg) center / cover no-repeat #041a3b; color: #ffffff">
+<section data-photo="night" style="background: linear-gradient(180deg, rgba(4,26,59,.96) 0%, rgba(4,26,59,.78) 45%, rgba(4,26,59,.9) 100%), url(/taiki-test/img/night.jpg) center / cover no-repeat #041a3b; color: #ffffff">
 <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" style="display: block; width: 100%; height: 64px">
 <path class="wave-base" d="M0 40 Q 15 8 30 40 T 60 40 Q 75 72 90 40 T 120 40 Q 135 8 150 40 T 180 40 Q 195 72 210 40 T 240 40 Q 255 8 270 40 T 300 40 Q 315 72 330 40 T 360 40 Q 375 8 390 40 T 420 40 Q 435 72 450 40 T 480 40 Q 495 8 510 40 T 540 40 Q 555 72 570 40 T 600 40 Q 615 8 630 40 T 660 40 Q 675 72 690 40 T 720 40 Q 735 8 750 40 T 780 40 Q 795 72 810 40 T 840 40 Q 855 8 870 40 T 900 40 Q 915 72 930 40 T 960 40 Q 975 8 990 40 T 1020 40 Q 1035 72 1050 40 T 1080 40 Q 1095 8 1110 40 T 1140 40 Q 1155 72 1170 40 T 1200 40 Q 1215 8 1230 40 T 1260 40 Q 1275 72 1290 40 T 1320 40 Q 1335 8 1350 40 T 1380 40 Q 1395 72 1410 40 T 1440 40"></path>
 <path class="wave-pulse" d="M0 40 Q 15 8 30 40 T 60 40 Q 75 72 90 40 T 120 40 Q 135 8 150 40 T 180 40 Q 195 72 210 40 T 240 40 Q 255 8 270 40 T 300 40 Q 315 72 330 40 T 360 40 Q 375 8 390 40 T 420 40 Q 435 72 450 40 T 480 40 Q 495 8 510 40 T 540 40 Q 555 72 570 40 T 600 40 Q 615 8 630 40 T 660 40 Q 675 72 690 40 T 720 40 Q 735 8 750 40 T 780 40 Q 795 72 810 40 T 840 40 Q 855 8 870 40 T 900 40 Q 915 72 930 40 T 960 40 Q 975 8 990 40 T 1020 40 Q 1035 72 1050 40 T 1080 40 Q 1095 8 1110 40 T 1140 40 Q 1155 72 1170 40 T 1200 40 Q 1215 8 1230 40 T 1260 40 Q 1275 72 1290 40 T 1320 40 Q 1335 8 1350 40 T 1380 40 Q 1395 72 1410 40 T 1440 40"></path>
@@ -290,7 +291,7 @@ a{color:#1a3458}a:hover{color:#041a3b}
 </section>
 
 <!-- GAUGE -->
-<section style="background: linear-gradient(90deg, rgba(4,26,59,.94) 0%, rgba(4,26,59,.8) 55%, rgba(4,26,59,.66) 100%), url(/taiki-test/img/panel.jpg) center / cover no-repeat #041a3b; color: #ffffff">
+<section data-photo="panel" style="background: linear-gradient(90deg, rgba(4,26,59,.94) 0%, rgba(4,26,59,.8) 55%, rgba(4,26,59,.66) 100%), url(/taiki-test/img/panel.jpg) center / cover no-repeat #041a3b; color: #ffffff">
 <div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10cqi, 150px) 32px; display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: center">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <p style="margin: 0; font-size: 13px; color: #8fe0ff; font-weight: 700; letter-spacing: 0.14em; display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="position: relative; width: 26px; height: 13px; border: 2px solid #8fe0ff; border-bottom: 0; border-radius: 26px 26px 0 0; box-sizing: border-box; display: inline-block"><span class="mk-needle" style="position: absolute; left: 50%; bottom: -1px; width: 2px; height: 10px; margin-left: -1px; background: #8fe0ff; transform-origin: bottom center"></span></span>どこまで負荷をかけるか</p>
@@ -371,7 +372,7 @@ a{color:#1a3458}a:hover{color:#041a3b}
 <!-- FLOW -->
 <section id="flow" style="background: #ffffff">
 <div style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10cqi, 150px) 32px; display: flex; flex-wrap: wrap; gap: 56px 80px">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+<div class="flow-left" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
 <div>
 <p style="margin: 0 0 8px; font-size: 13px; color: #2a8aac; font-weight: 700; letter-spacing: 0.14em; display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="position: relative; width: 26px; height: 13px; border: 2px solid #2a8aac; border-bottom: 0; border-radius: 26px 26px 0 0; box-sizing: border-box; display: inline-block"><span class="mk-needle" style="position: absolute; left: 50%; bottom: -1px; width: 2px; height: 10px; margin-left: -1px; background: #2a8aac; transform-origin: bottom center"></span></span>点検の流れ</p>
 <p class="big-en" aria-hidden="true" style="margin: 0 0 24px; font-size: clamp(60px, 8cqi, 112px); color: #1a3458">Flow</p>
@@ -384,31 +385,31 @@ a{color:#1a3458}a:hover{color:#041a3b}
 <div class="hex" aria-hidden="true" style="position: absolute; right: 0; top: 8%; width: 16%; aspect-ratio: 0.866 / 1; background: #2a8aac"></div>
 </div>
 </div>
-<ol style="flex: 1.4 1 440px; min-width: 0; list-style: none; margin: 0; padding: 0 0 0 40px; display: flex; flex-direction: column; position: relative; align-self: center">
+<ol class="flow-steps" style="flex: 1.4 1 440px; min-width: 0; list-style: none; margin: 0; padding: 0 0 0 40px; display: flex; flex-direction: column; position: relative; align-self: center">
 <span aria-hidden="true" style="position: absolute; left: 11px; top: 36px; bottom: 36px; width: 2px; background: #e7edf4"></span>
 <span class="flowline" aria-hidden="true" style="position: absolute; left: 11px; top: 36px; bottom: 36px; width: 2px; background: #2a8aac; box-shadow: 0 0 8px rgba(42,138,172,.5)"></span>
 <li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
-<span aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
+<span class="fdot" aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
 <span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">01</span>
 <div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">お問い合わせ</strong><p style="margin: 8px 0 0; color: #46566b">お電話かフォームでご連絡ください。発電機の銘板（メーカー・出力）の写真があると、話が早く進みます。</p></div>
 </li>
 <li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
-<span aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
+<span class="fdot" aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
 <span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">02</span>
 <div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">現地の確認とお見積り</strong><p style="margin: 8px 0 0; color: #46566b">発電機の場所、装置を置く場所、ケーブルの通り道を確かめて、お見積りを出します。</p></div>
 </li>
 <li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
-<span aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
+<span class="fdot" aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
 <span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">03</span>
 <div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">日程の調整</strong><p style="margin: 8px 0 0; color: #46566b">電気主任技術者・防火管理者の方が立ち会える日に合わせます。</p></div>
 </li>
 <li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
-<span aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #2a8aac; border: 3px solid #2a8aac; box-shadow: 0 0 0 6px rgba(42,138,172,.18)"></span>
+<span class="fdot" aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
 <span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">04</span>
 <div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">擬似負荷試験</strong><p style="margin: 8px 0 0; color: #46566b">装置をつないで運転し、電圧・電流・温度などを記録します。建物は停電しません。作業時間の目安は（仮）約○時間です。</p></div>
 </li>
 <li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
-<span aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
+<span class="fdot" aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
 <span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">05</span>
 <div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">報告書のお渡し</strong><p style="margin: 8px 0 0; color: #46566b">測定の結果をまとめた報告書をお渡しします。不具合が見つかった場合は、その内容もお伝えします。</p></div>
 </li>
@@ -458,7 +459,7 @@ a{color:#1a3458}a:hover{color:#041a3b}
 </section>
 
 <!-- CONTACT -->
-<section id="contact" style="background: linear-gradient(90deg, rgba(42,138,172,.95) 0%, rgba(42,138,172,.86) 50%, rgba(42,138,172,.62) 100%), url(/taiki-test/img/portrait.jpg) 70% 30% / cover no-repeat #2a8aac; color: #ffffff; position: relative; overflow: hidden">
+<section id="contact" data-photo="portrait" style="background: linear-gradient(90deg, rgba(42,138,172,.95) 0%, rgba(42,138,172,.86) 50%, rgba(42,138,172,.62) 100%), url(/taiki-test/img/portrait.jpg) 70% 30% / cover no-repeat #2a8aac; color: #ffffff; position: relative; overflow: hidden">
 <div class="hex" aria-hidden="true" style="position: absolute; right: -8%; top: -24%; width: 40%; aspect-ratio: 0.866 / 1; background: rgba(143,224,255,.16)"></div>
 <div class="hex" aria-hidden="true" style="position: absolute; left: -6%; bottom: -30%; width: 22%; aspect-ratio: 0.866 / 1; background: rgba(4,26,59,.18)"></div>
 <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10cqi, 150px) 32px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-end">
@@ -488,5 +489,6 @@ a{color:#1a3458}a:hover{color:#041a3b}
 </footer>
 
 </div>
+<script src="/taiki-test/enhance.js"></script>
 </body>
 </html>
