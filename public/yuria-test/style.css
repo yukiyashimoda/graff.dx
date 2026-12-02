@@ -5,6 +5,7 @@
   --sky-l:#dff1fb;    /* 後ろの blob */
   --pale:#eaf6fc;     /* スタッフの章で背景が変わる色 */
   --ink:#1c2a36;
+  --accent:#f08c6c;   /* 差し色：スカイブルーの補色をやわらげたコーラル */
   --sub:#5d6d7a;
   --line:#dfe7ec;
   --stage:#ffffff;
@@ -99,7 +100,7 @@ body.on-sky .logo span{color:#fff}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;font-size:13px;margin:0 0 26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);align-items:baseline}
 .facts dt{color:var(--sub)}
 .facts dd{margin:0}
-.facts .r{font-family:var(--num);font-size:22px;line-height:1.2;margin-right:6px}
+.facts .r{font-family:var(--num);font-size:22px;line-height:1.2;margin-right:6px;color:var(--accent)}
 .facts a{color:var(--sky-d)}
 @media (max-width:860px){.spread{grid-template-columns:minmax(0,1fr)}.spread:nth-of-type(even) .pic{order:0}.spread .pic{width:88%;justify-self:end}.shead{grid-template-columns:minmax(0,1fr)}.shead .en{justify-self:start}}
 
@@ -192,7 +193,7 @@ body.on-sky .logo span{color:#fff}
 .badges span{font-size:12px;background:var(--sky-l);color:var(--sky-d);border-radius:999px;padding:3px 12px;font-weight:700}
 .shero .side{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
 .shero .rate{font-size:13px;color:var(--sub)}
-.shero .rate b{font-family:var(--num);font-size:30px;color:var(--ink);font-weight:500;margin-right:6px}
+.shero .rate b{font-family:var(--num);font-size:30px;color:var(--accent);font-weight:500;margin-right:6px}
 .shero .tel{font-family:var(--num);font-size:26px;text-decoration:none}
 .shero .tel small{font-family:var(--jp);font-size:12px;color:var(--sub);margin-left:10px}
 @media (max-width:860px){
@@ -211,7 +212,7 @@ body.on-sky .logo span{color:#fff}
 .prow:nth-of-type(even) .pic{order:2}
 .prow .pic{position:relative;aspect-ratio:1}
 .prow .pic .blob{position:absolute;inset:0}
-.prow .n{font-family:var(--num);font-size:clamp(80px,10vw,140px);line-height:.8;color:var(--sky)}
+.prow .n{font-family:var(--num);font-size:clamp(80px,10vw,140px);line-height:.8;color:var(--accent)}
 .prow h4{font-family:var(--jp-h);font-size:clamp(22px,2.4vw,30px);margin:18px 0 10px;letter-spacing:.02em;line-height:1.6}
 .prow p{font-size:15px;margin:0;max-width:26em}
 @media (max-width:860px){.prow{grid-template-columns:minmax(0,1fr)}.prow:nth-of-type(even) .pic{order:0}.prow .pic{width:72%}.prow:nth-of-type(even) .pic{justify-self:end}}
@@ -278,7 +279,7 @@ body.on-sky .logo span{color:#fff}
 .pop .clip img{position:absolute;left:0;top:2%;width:100%;height:auto;max-width:none}
 .mph{position:absolute;inset:0;overflow:hidden}
 .mph img{width:100%;height:100%;object-fit:cover}
-.ptag{position:absolute;z-index:5;background:var(--ink);color:#fff;font-size:12px;font-weight:500;padding:3px 12px;letter-spacing:.06em;transform:rotate(-6deg);white-space:nowrap;line-height:1.9}
+.ptag{position:absolute;z-index:5;background:var(--accent);color:#fff;font-size:12px;font-weight:500;padding:3px 12px;letter-spacing:.06em;transform:rotate(-6deg);white-space:nowrap;line-height:1.9}
 .ptag.sky{background:var(--sky-d)}
 .person .vcap{position:absolute;z-index:5;writing-mode:vertical-rl;font-family:var(--jp-h);font-weight:700;font-size:15px;letter-spacing:.08em;line-height:1.6;background:#fff;padding:12px 6px}
 .pnum{position:absolute;font-family:var(--num);font-weight:500;line-height:.8;color:var(--ink);font-size:clamp(130px,17vw,230px);z-index:1}
