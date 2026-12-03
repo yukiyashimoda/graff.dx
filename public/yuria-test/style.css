@@ -486,3 +486,24 @@ body.dopen .drawer>.dfoot{transition-delay:.32s}
 h2.enh{font-family:var(--en);font-weight:500;font-size:clamp(48px,7vw,96px);letter-spacing:-.01em;line-height:1.05;margin:0 0 clamp(40px,6vw,80px)}
 .shead h2.enh,.stfhead h2.enh,.snaphead h2.enh,.end .reserve h2.enh{margin:0}
 .end .reserve h2.enh{font-family:var(--en);font-weight:500;font-size:clamp(48px,7vw,96px);letter-spacing:-.01em;line-height:1.05;margin:0 0 24px}
+
+/* 採用情報（2026-12-03）：職種ごとの条件・福利厚生・研修・応募フォーム（送信は準備中） */
+.chk{font-size:.85em;opacity:.8;margin-left:.4em;white-space:nowrap}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,80px) clamp(30px,5vw,70px)}
+.jhd{display:flex;align-items:flex-start;gap:18px;margin-bottom:22px}
+.jno{font-family:var(--serif);font-weight:200;font-size:56px;line-height:.9;color:var(--accent)}
+.jhd h3{margin:0;font-family:var(--jp-h);font-size:22px;font-weight:700;line-height:1.4}
+.jhd h3 small{display:inline-block;margin-left:10px;font-size:13px;font-weight:500;color:var(--sky-d)}
+.jshop{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.jshop i{font-style:normal;font-size:12px;padding:3px 12px;border-radius:999px;background:var(--pale);color:var(--sky-d)}
+.job .tbl dt,.job .tbl dd{padding:14px 0;font-size:14px;line-height:1.8}
+.job .tbl dt{font-size:12.5px}
+.blist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.blist li{padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.shops4 .soon{display:inline-block;margin-left:8px;font-size:11px;padding:2px 10px;border-radius:999px;background:var(--line);color:var(--sub);vertical-align:2px}
+.end .entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;max-width:720px;margin:34px auto 0;text-align:left}
+.end .entry label{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.end .entry .wide{grid-column:1/-1}
+.end .entry input,.end .entry select,.end .entry textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:0;border-radius:14px;padding:13px 16px;width:100%;box-sizing:border-box}
+.end .entry button{grid-column:1/-1;justify-self:center;margin-top:10px;opacity:.75;cursor:not-allowed}
+@media (max-width:860px){.jobs{grid-template-columns:minmax(0,1fr)}.end .entry{grid-template-columns:minmax(0,1fr)}}
