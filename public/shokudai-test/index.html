@@ -215,6 +215,99 @@ img{display:block;width:100%}
 .btn.line i{color:#06C755}
 .foot{background:#eeeeec;color:#555;padding:34px 22px 120px}
 .foot-logo{display:block;width:170px;height:auto;margin:0 auto 14px}
+
+/* 2026-12-03 タブレット・パソコン：スマホと同じ部品を広い画面に並べ直す。スマホの指定は変えない（min-width の中だけ）
+   --g＝左右の余白。ヘッダー・本文・カードの左右の端をこの線にそろえる。--sp＝章と章の間。--hd＝見出しから中身まで */
+@media (min-width:768px){
+  :root{--g:clamp(40px,5.5vw,72px);--sp:clamp(120px,12vw,168px);--hd:44px;--col:1180px}
+  html,body{overflow-x:clip}
+  .wrap{max-width:var(--col);overflow-x:visible}
+  .vert{left:max(12px,calc(var(--g) - 40px));top:28px}
+  .hero{height:clamp(740px,62vw,840px)}
+  .hero .p1{width:60%;height:clamp(460px,43vw,580px);border-bottom-left-radius:40px}
+  .hero .bubble{left:var(--g);top:clamp(110px,11vw,150px);width:clamp(290px,29vw,380px);height:clamp(108px,10.6vw,140px)}
+  .hero .bubble p{left:26px;top:20px;font-size:clamp(16px,1.6vw,21px)!important}
+  .hero .lines{left:calc(var(--g) - 6px);top:clamp(290px,27vw,340px)}
+  .hero .ul{font-size:clamp(34px,4vw,54px);margin-bottom:22px;padding:0 8px 14px}
+  .hero .owner{width:clamp(180px,16vw,230px);right:auto;left:48%;top:clamp(290px,26vw,330px)}
+  .hero .p2{right:auto;width:38%;top:auto;bottom:0;height:clamp(150px,14vw,190px)}
+
+  .want{padding-top:var(--sp)}
+  .want .big{padding:0 var(--g);font-size:clamp(34px,3.8vw,50px)}
+  .wcards{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:var(--hd) var(--g) 0}
+  .wcard,.wcard:nth-child(n){position:relative;top:auto;margin:0;min-height:0;padding:30px 30px 32px}
+  .wcard h3{font-size:22px}
+  .merit{margin:24px var(--g) 0;padding:36px 40px 28px;display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+  .merit h3{grid-column:1/-1;font-size:22px;margin-bottom:10px}
+
+  .chap{padding-top:var(--sp)}
+  .chap-head{padding:0 var(--g)}
+  .chap-head .num{font-size:clamp(72px,7vw,96px)}
+  .chap-head .ul{font-size:clamp(30px,3.2vw,42px)}
+  .lead{padding:28px var(--g) 0;font-size:16.5px;max-width:880px}
+  .movie{margin:var(--hd) var(--g) 0;border-radius:28px}
+  .hscroll{max-height:none;margin-top:var(--hd)}
+  .htrack{padding:0 var(--g);gap:24px}
+  .hcard{width:clamp(320px,32vw,420px);max-width:none;height:72%}
+  .points{grid-template-columns:repeat(3,1fr);gap:32px;padding:var(--hd) var(--g) 0}
+  .sns{padding:72px var(--g) 0;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start}
+  .sns>h3:nth-of-type(1){grid-column:1;grid-row:1}.sns>.tiktok-embed{grid-column:1;grid-row:2}
+  .sns>h3:nth-of-type(2){grid-column:2;grid-row:1}.sns>.instagram-media{grid-column:2;grid-row:2}.sns>p{grid-column:2;grid-row:3}
+  .sns h3{margin-top:0}
+
+  .faq{padding:var(--hd) var(--g) 0;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
+  .faq summary{padding:18px 34px 18px 0}
+  .flow{padding:var(--hd) var(--g) 0}
+  /* 線は1つ目の丸の中心から4つ目の丸の中心まで（4つの枠の間は6pxずつ）。高さは丸（42px）の中心 */
+  .flow .track{top:calc(var(--hd) + 20px);left:calc(var(--g) + (100% - 2 * var(--g) - 18px) / 8);right:calc(var(--g) + (100% - 2 * var(--g) - 18px) / 8)}
+  .table{margin:var(--hd) var(--g) 0}
+  .table div{grid-template-columns:160px 1fr;font-size:15px;padding:18px 0}
+  .table dt{font-size:14px}
+  .keys{padding:24px var(--g) 0;gap:24px}
+  .key{padding:24px 10px;border-radius:24px}
+  .key b{font-size:30px}
+  .sub-h{padding:96px var(--g) 0;font-size:26px}
+  .perks{grid-template-columns:repeat(2,1fr);gap:24px;padding:28px var(--g) 0}
+  .perk{padding:26px 26px 28px}
+  .perk-note{padding:16px var(--g) 0}
+  .marquee{margin-top:var(--hd)}
+  .marquee .track{font-size:clamp(60px,7vw,90px)}
+  .tklogo{margin:var(--hd) var(--g) 0}.tklogo img{width:240px}
+  .acts{grid-template-columns:1fr 1fr;gap:24px;padding:var(--hd) var(--g) 0}
+  .act{min-height:180px;padding:28px}
+  .act h3{font-size:21px}
+
+  #owner{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:48px;padding-left:var(--g);padding-right:var(--g)}
+  #owner .chap-head{grid-column:1/-1;padding:0}
+  .ms{height:520px;margin:var(--hd) 0 0}
+  .ms .m1{width:clamp(210px,22vw,290px);left:0;bottom:0}
+  .ms .m2{width:clamp(160px,17vw,220px);right:0;bottom:130px}
+  .ms .bubble{top:0;right:10px}
+  .profile{margin:var(--hd) 0 0;padding:32px 32px 30px}
+
+  .voices{grid-template-columns:repeat(3,1fr);gap:24px;padding:var(--hd) var(--g) 0}
+  .voice{padding:26px 26px 28px}
+  .entry{margin-top:var(--sp);padding:120px var(--g) 110px;text-align:center;border-radius:0;box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
+  .point p,.wcard p,.voice p,.profile p,.perk li,.act p,.lead,.faq .a{text-wrap:pretty}
+  .entry .ul{font-size:clamp(34px,3.6vw,46px)}
+  .entry p{font-size:16px}
+  .btns{max-width:440px;margin-left:auto;margin-right:auto}
+  .foot{padding:56px var(--g) 130px;box-shadow:0 0 0 100vmax #eeeeec;clip-path:inset(0 -100vmax)}
+}
+@media (min-width:1100px){
+  .perks{grid-template-columns:repeat(3,1fr)}
+  .acts{grid-template-columns:repeat(4,1fr)}
+  .act{min-height:220px}
+}
+/* パソコン：下のメニューをヘッダーにする（左に橙環グループのロゴ） */
+@media (min-width:1024px){
+  body{padding-top:80px}
+  .nav{top:0;bottom:auto;left:0;transform:none;width:100%;max-width:none;height:80px;display:flex;align-items:center;gap:4px;padding:0 max(var(--g),calc((100vw - var(--col))/2 + var(--g)));border-radius:0;box-shadow:0 1px 0 var(--line)}
+  .nav::before{content:"";width:170px;height:42px;margin-right:auto;background:url(img/tokan-logo.png) left center/contain no-repeat}
+  .nav a{height:44px;padding:0 18px;font-size:14.5px;letter-spacing:.04em}
+  .nav a.go{padding:0 28px;margin-left:14px}
+  .foot{padding-bottom:64px}
+}
 </style>
 </head>
 <body>
@@ -400,7 +493,7 @@ function play(el){el.innerHTML='<iframe src="https://www.youtube-nocookie.com/em
 (function(){
   var $$=function(s){return [].slice.call(document.querySelectorAll(s))};
   // 下のメニュー：なめらかに移動する
-  $$('.nav a').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-10,behavior:'smooth'})})});
+  $$('.nav a').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(innerWidth>=1024?86:10),behavior:'smooth'})})});
   var still=/still/.test(location.search);
   var motion=!still&&window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 1文字ずつに分ける
@@ -450,7 +543,7 @@ function play(el){el.innerHTML='<iframe src="https://www.youtube-nocookie.com/em
   addEventListener('load',syncCards);
   $$('.wcard').forEach(function(c,i,all){
     gsap.from(c,{y:80,rotate:i%2?3:-3,opacity:0,duration:1,ease:E,scrollTrigger:{trigger:c,start:'top 92%'}});
-    if(i<all.length-1)gsap.to(c,{scale:.93,ease:'none',scrollTrigger:{trigger:all[i+1],start:'top 85%',end:'top 30%',scrub:true}});
+    if(i<all.length-1&&innerWidth<768)gsap.to(c,{scale:.93,ease:'none',scrollTrigger:{trigger:all[i+1],start:'top 85%',end:'top 30%',scrub:true}});
   });
   // いいところ：番号がはじけて、文が横から入る
   $$('[data-row]').forEach(function(r){
@@ -461,7 +554,8 @@ function play(el){el.innerHTML='<iframe src="https://www.youtube-nocookie.com/em
 
   // お店：画面を止めて、写真を横に流す
   var track=document.querySelector('.htrack');
-  var dist=function(){return track.scrollWidth-innerWidth+22};
+  var col=document.querySelector('.wrap');
+  var dist=function(){return track.scrollWidth-Math.min(innerWidth,col.clientWidth)+22};
   var h=gsap.to(track,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'.hscroll',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:.7,invalidateOnRefresh:true}});
   $$('.hcard img').forEach(function(img){gsap.fromTo(img,{scale:1.25,xPercent:-6},{scale:1,xPercent:6,ease:'none',scrollTrigger:{trigger:img.parentNode,containerAnimation:h,start:'left right',end:'right left',scrub:true}})});
 
@@ -481,7 +575,7 @@ function play(el){el.innerHTML='<iframe src="https://www.youtube-nocookie.com/em
 
   // メニュー：今いる章を示す
   $$('.nav a:not(.go)').forEach(function(a){var s=document.querySelector(a.getAttribute('href'));ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:function(self){a.classList.toggle('on',self.isActive)}})});
-  gsap.from('.nav',{y:100,opacity:0,duration:.8,delay:1.8,ease:E});
+  gsap.from('.nav',{y:innerWidth>=1024?-80:100,opacity:0,duration:.8,delay:1.8,ease:E});
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
 </script>
