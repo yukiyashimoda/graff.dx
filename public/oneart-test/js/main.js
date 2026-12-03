@@ -679,8 +679,8 @@
 
   /* ---------------- 背景色の切り替え・章の表示・進み具合 ---------------- */
   function setupThemes() {
-    var map = { paper: COLORS.paper, ink: COLORS.ink, blue: COLORS.blue, yellow: COLORS.yellow };
-    var txt = { paper: COLORS.ink, ink: COLORS.paper, blue: COLORS.paper, yellow: COLORS.ink };
+    var map = { paper: COLORS.paper, ink: COLORS.ink, blue: COLORS.blue, yellow: COLORS.yellow, white: '#ffffff' };
+    var txt = { paper: COLORS.ink, ink: COLORS.paper, blue: COLORS.paper, yellow: COLORS.ink, white: COLORS.ink };
     var meta = $('meta[name="theme-color"]');
     var numEl = $('#chapterNum'), nameEl = $('#chapterName');
     html.classList.add('theme-js');
