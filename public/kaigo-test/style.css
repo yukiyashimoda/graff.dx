@@ -346,7 +346,7 @@ em{ font-style:normal; color:var(--g) }
 .ring, .dot{ display:none }
 .hero-stage{ margin-top:56px }
 .bird{ position:absolute; z-index:2; width:auto; height:auto; pointer-events:none; object-fit:contain; filter:drop-shadow(0 6px 10px rgba(0,0,0,.08)) }
-.b-fly{ width:28%; left:0; top:-11%; animation:fly 7s ease-in-out infinite alternate }
+.b-fly{ width:28%; left:0; top:-4%; animation:fly 7s ease-in-out infinite alternate }
 .b-perch{ width:13%; right:32%; top:-10% }
 .b-sit{ width:22%; right:24%; bottom:-5% }
 @keyframes fly{ 0%{ translate:0 0; rotate:-3deg } 100%{ translate:10px -12px; rotate:3deg } }
