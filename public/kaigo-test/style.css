@@ -5,7 +5,7 @@
    写真：ユリアのブロブ（masks.css） */
 :root{
   --bg:#f5f1e8; --paper:#fff; --ink:#1e2120; --sub:#6e726f; --line:#e6e1d6;
-  --g:#2f9a63; --g-d:#1f7a4b; --g-l:#dff0e5; --y:#ffd94a; --y-l:#fff4c6;
+  --g:#2a8c84; --g-d:#1d6f68; --g-l:#def0ee; --y:#f4cb52; --y-l:#fff3cf; --sky:#6cbccb; --pink:#ec9fc3; --orange:#f3a368;
   --jp:"Noto Sans JP", sans-serif;
   --en:"Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -82,7 +82,7 @@ em{ font-style:normal; color:var(--g) }
 .dot.d2{ width:9px; height:9px; background:var(--g); right:40%; bottom:8% }
 .marquee{ overflow:hidden; margin-top:22px; white-space:nowrap; pointer-events:none }
 .marquee div{ display:inline-flex; animation:flow 40s linear infinite }
-.marquee span{ font-family:var(--en); font-weight:800; font-size:64px; line-height:1; color:transparent; -webkit-text-stroke:1.2px rgba(47,154,99,.35); padding-right:40px; letter-spacing:.02em }
+.marquee span{ font-family:var(--en); font-weight:800; font-size:64px; line-height:1; color:transparent; -webkit-text-stroke:1.2px rgba(42,140,132,.35); padding-right:40px; letter-spacing:.02em }
 @keyframes flow{ to{ transform:translateX(-50%) } }
 .hero-card{ position:relative; margin:-26px 14px 0; background:var(--paper); border-radius:28px; padding:22px 18px 10px; box-shadow:0 14px 40px rgba(40,60,40,.08) }
 .card-label{ font-family:var(--jp); font-weight:800; font-size:14px; padding:0 4px 8px }
@@ -302,7 +302,7 @@ em{ font-style:normal; color:var(--g) }
 /* ---- 洗練（2026-12-04）：写真の色をそろえる・見出しの強弱・動きの差 ---- */
 /* 1 写真：同じ色の調整（彩度を少し落として温かく） */
 .blob .win img{ filter:saturate(.78) sepia(.12) contrast(.95) brightness(1.03) }
-.blob .win::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,236,200,.08), rgba(47,154,99,.06)); pointer-events:none }
+.blob .win::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,236,200,.08), rgba(42,140,132,.06)); pointer-events:none }
 
 /* 3 見出し：章の頭の英字を大きく、日本語は控えめに */
 .label{ font-size:52px; font-weight:800; letter-spacing:-.01em; line-height:.95; gap:0; color:var(--g) }
@@ -355,6 +355,32 @@ em{ font-style:normal; color:var(--g) }
   .b-fly{ width:14%; left:29%; top:-12% }
   .b-perch{ width:7%; right:16%; top:-11% }
   .b-sit{ width:9%; left:46%; right:auto; bottom:-19% }
+}
+
+
+/* 水彩の塗り（2026-12-04 案B を大胆に）：色を2〜3枚重ねて、ふちをにじませる。鳥は不透明のまま */
+.blob .back{ display:none }
+.wash{ position:absolute; inset:-16%; filter:url(#wc); pointer-events:none }
+.wash i{ position:absolute; inset:16%; display:block; mix-blend-mode:multiply }
+.wash i:nth-child(1){ opacity:.85; transform:translate(-9%,8%) scale(1.12) }
+.wash i:nth-child(2){ opacity:.7; transform:translate(10%,12%) rotate(16deg) scale(.98) }
+.wash i:nth-child(3){ opacity:.55; transform:translate(-14%,-8%) rotate(-12deg) scale(.9) }
+.hero-blob .wash{ inset:-22% }
+.hero-blob .wash i{ inset:22% }
+.hero-blob .wash i:nth-child(1){ transform:translate(-11%,7%) scale(1.16) }
+.drop{ position:absolute; z-index:1; border-radius:50%; filter:url(#wc); pointer-events:none; mix-blend-mode:multiply; opacity:.85 }
+.dp1{ width:9%; aspect-ratio:1; background:var(--pink); left:4%; top:46% }
+.dp2{ width:4.5%; aspect-ratio:1; background:var(--sky); left:13%; top:56% }
+.dp3{ width:6%; aspect-ratio:1; background:var(--orange); right:2%; top:6% }
+.dp4{ width:3.5%; aspect-ratio:1; background:var(--y); right:9%; top:2% }
+.sticker{ background:var(--y) }
+.tiles li::after{ background:#fde6d4 }
+.tiles li:nth-child(even)::after{ background:#dcf0f3 }
+.tiles li:nth-child(3n)::after{ background:#fbe2ee }
+.mark i:first-child{ background:var(--g) }
+@media (min-width:760px){
+  .dp1{ width:5%; left:14%; top:70% } .dp2{ width:2.4%; left:19%; top:80% }
+  .dp3{ width:3.4%; right:3%; top:10% } .dp4{ width:2%; right:7%; top:4% }
 }
 
 @media (prefers-reduced-motion:reduce){
