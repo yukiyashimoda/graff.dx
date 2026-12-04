@@ -342,17 +342,19 @@ em{ font-style:normal; color:var(--g) }
 @media (min-width:760px){ .hero{ padding-bottom:80px } }
 
 
-/* 表紙の飾り：水彩の小鳥（白い地に乗算で重ねる・2026-12-04 ユーザー指定のイラスト） */
+/* 表紙の飾り：水彩の小鳥（白い地に乗算で重ねる・写真のふちの外の白い所に置く） */
 .ring, .dot{ display:none }
-.bird{ position:absolute; z-index:4; width:auto; height:auto; mix-blend-mode:multiply; pointer-events:none; object-fit:contain }
-.b-fly{ width:34%; left:-4%; top:-3%; animation:fly 7s ease-in-out infinite alternate }
-.b-perch{ width:17%; right:2%; top:-6%; }
-.b-sit{ width:26%; left:38%; bottom:-6%; }
-@keyframes fly{ 0%{ translate:0 0; rotate:-3deg } 100%{ translate:10px -14px; rotate:3deg } }
+.hero-stage{ margin-top:56px }
+.bird{ position:absolute; z-index:2; width:auto; height:auto; mix-blend-mode:multiply; pointer-events:none; object-fit:contain }
+.b-fly{ width:28%; left:0; top:-11%; animation:fly 7s ease-in-out infinite alternate }
+.b-perch{ width:13%; right:32%; top:-10% }
+.b-sit{ width:22%; right:24%; bottom:-5% }
+@keyframes fly{ 0%{ translate:0 0; rotate:-3deg } 100%{ translate:10px -12px; rotate:3deg } }
 @media (min-width:760px){
-  .b-fly{ width:20%; left:1%; top:-4% }
-  .b-perch{ width:9%; right:8%; top:-7% }
-  .b-sit{ width:14%; left:40%; bottom:-5% }
+  .hero-stage{ margin-top:70px }
+  .b-fly{ width:14%; left:29%; top:-12% }
+  .b-perch{ width:7%; right:16%; top:-11% }
+  .b-sit{ width:10%; left:50%; right:auto; bottom:-9% }
 }
 
 @media (prefers-reduced-motion:reduce){
