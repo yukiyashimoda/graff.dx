@@ -34,7 +34,7 @@ h1,h2,h3{ font-family:var(--jp); font-weight:600; letter-spacing:.08em }
 .nav{ display:none; gap:4px; background:var(--paper); padding:6px; border-radius:999px; margin-left:auto; box-shadow:0 4px 18px rgba(0,0,0,.04) }
 .nav a{ font-family:var(--jp); font-size:13px; font-weight:500; padding:7px 14px; border-radius:999px; transition:background .25s }
 .nav a:hover{ background:var(--g-l) }
-.head-cta{ display:inline-flex; align-items:center; margin-left:auto; background:var(--g); color:#fff; font-family:var(--jp); font-weight:700; font-size:13px; padding:8px 8px 8px 18px; border-radius:999px; letter-spacing:.08em }
+.head-cta{ display:inline-flex; align-items:center; margin-left:auto; background:var(--g); color:#fff; font-family:var(--jp); font-weight:700; font-size:13px; padding:8px 8px 8px 18px; border-radius:999px; letter-spacing:.08em; box-shadow:0 0 0 3px #fff, 0 4px 18px rgba(0,0,0,.06) }
 
 /* 見出し */
 .en{ font-family:var(--en); font-weight:700; color:var(--g); font-size:15px; letter-spacing:.02em }
