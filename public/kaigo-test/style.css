@@ -367,7 +367,9 @@ em{ font-style:normal; color:var(--g) }
 .wash i:nth-child(3){ opacity:.55; transform:translate(-14%,-8%) rotate(-12deg) scale(.9) }
 .hero-blob .wash{ inset:-22% }
 .hero-blob .wash i{ inset:22% }
-.hero-blob .wash i:nth-child(1){ transform:translate(-11%,7%) scale(1.16) }
+.hero-blob .wash i:nth-child(1){ transform:translate(-13%,9%) scale(1.14) }
+.hero-blob .wash i:nth-child(2){ transform:translate(11%,13%) rotate(10deg) scale(1.04) }
+.hero-blob .wash i:nth-child(3){ transform:translate(-4%,-15%) rotate(-8deg) scale(1.02) }
 .drop{ position:absolute; z-index:1; border-radius:50%; filter:url(#wc); pointer-events:none; mix-blend-mode:multiply; opacity:.85 }
 .dp1{ width:9%; aspect-ratio:1; background:var(--pink); left:4%; top:46% }
 .dp2{ width:4.5%; aspect-ratio:1; background:var(--sky); left:13%; top:56% }
