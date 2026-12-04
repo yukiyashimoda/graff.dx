@@ -342,10 +342,10 @@ em{ font-style:normal; color:var(--g) }
 @media (min-width:760px){ .hero{ padding-bottom:80px } }
 
 
-/* 表紙の飾り：水彩の小鳥（白い地に乗算で重ねる・写真のふちの外の白い所に置く） */
+/* 表紙の飾り：水彩の小鳥（白い背景だけ抜いた PNG・鳥は透けさせない） */
 .ring, .dot{ display:none }
 .hero-stage{ margin-top:56px }
-.bird{ position:absolute; z-index:2; width:auto; height:auto; mix-blend-mode:multiply; pointer-events:none; object-fit:contain }
+.bird{ position:absolute; z-index:2; width:auto; height:auto; pointer-events:none; object-fit:contain; filter:drop-shadow(0 6px 10px rgba(0,0,0,.08)) }
 .b-fly{ width:28%; left:0; top:-11%; animation:fly 7s ease-in-out infinite alternate }
 .b-perch{ width:13%; right:32%; top:-10% }
 .b-sit{ width:22%; right:24%; bottom:-5% }
