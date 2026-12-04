@@ -452,6 +452,15 @@ em{ font-style:normal; color:var(--g) }
 .job[open]{ box-shadow:0 14px 40px rgba(20,50,70,.08) }
 .sp-bar{ box-shadow:0 10px 30px rgba(20,50,70,.18) }
 
+
+/* 段（応募から入職まで・資格とキャリア）：背景のピルをなくし、番号は線だけの丸と文字で並べる（2026-12-04 ユーザー） */
+.road li{ background:none !important; border-radius:0; padding:12px 0 12px 66px; min-height:48px; align-content:center }
+.road li::before{ left:0; width:46px; height:46px; background:none !important; color:var(--g); box-shadow:inset 0 0 0 2px var(--g) }
+@media (min-width:760px){
+  .road li{ padding:66px 10px 10px 0; align-content:start }
+  .road li::before{ left:0; top:0 }
+}
+
 @media (prefers-reduced-motion:reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important }
   .px{ transform:none !important }
