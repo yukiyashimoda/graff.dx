@@ -55,6 +55,8 @@ const nextConfig: NextConfig = {
       { source: "/yuria-test/staff", destination: "/yuria-test/staff.html" },
       { source: "/taiki-test", destination: "/taiki-test/index.html" },
       { source: "/taiki-test/", destination: "/taiki-test/index.html" },
+      { source: "/kaigo-test", destination: "/kaigo-test/index.html" },
+      { source: "/kaigo-test/", destination: "/kaigo-test/index.html" },
       { source: "/cocodear-test", destination: "/cocodear-test/index.html" },
       { source: "/cocodear-test/", destination: "/cocodear-test/index.html" },
       { source: "/cocodear-test/recruit", destination: "/cocodear-test/recruit/index.html" },

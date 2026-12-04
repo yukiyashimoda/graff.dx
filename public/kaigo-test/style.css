@@ -1,0 +1,180 @@
+/* 特別養護老人ホーム ことりの灯（見本）求人LP。参考：白地・明朝の大きな見出し・緑の細い線・写真大きく・余白多め */
+:root{
+  --ink:#3d4540; --sub:#7b847f; --line:#dfe4e0; --paper:#ffffff; --kinari:#f6f6f1;
+  --green:#3f8a72; --green-l:#e6f0ec;
+  --mincho:"Shippori Mincho", "BIZ UDMincho", serif;
+  --sans:"Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --latin:"Cormorant Garamond", var(--mincho);
+}
+*{ box-sizing:border-box; margin:0; padding:0 }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100% }
+body{ font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.9; font-size:15px; letter-spacing:.04em; overflow-x:hidden }
+img{ display:block; width:100%; height:100%; object-fit:cover }
+a{ color:inherit; text-decoration:none }
+
+.sample{ background:var(--green); color:#fff; text-align:center; font-size:11.5px; padding:6px 12px; letter-spacing:.08em }
+
+/* ヘッダー */
+.head{ position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:20px; padding:14px 22px; background:rgba(255,255,255,.92); backdrop-filter:blur(8px) }
+.logo{ font-family:var(--mincho); font-size:19px; font-weight:600; line-height:1.25; letter-spacing:.12em }
+.logo small{ display:block; font-size:10.5px; font-weight:500; color:var(--sub); letter-spacing:.14em }
+.nav{ display:none; margin-left:auto; gap:22px; font-size:13px; color:var(--sub) }
+.nav a:hover{ color:var(--green) }
+.head-cta{ margin-left:auto; background:var(--green); color:#fff; font-size:13px; font-weight:700; padding:9px 18px; border-radius:999px; letter-spacing:.1em }
+
+/* 表紙 */
+.hero{ position:relative; display:grid; grid-template-columns:1fr; padding:8px 0 0 }
+.hero-text{ position:relative; z-index:2; padding:36px 26px 30px }
+.hero-tag{ display:inline-block; writing-mode:vertical-rl; position:absolute; right:26px; top:40px; font-family:var(--mincho); color:var(--green); font-size:14px; letter-spacing:.3em; border-left:1px solid var(--green); padding-left:10px }
+.hero-copy{ font-family:var(--mincho); font-weight:400; font-size:44px; line-height:1.55; letter-spacing:.22em }
+.hero-copy span{ display:block; opacity:0; transform:translateY(14px); animation:up 1.4s cubic-bezier(.2,.7,.2,1) forwards }
+.hero-copy span:nth-child(2){ animation-delay:.25s } .hero-copy span:nth-child(3){ animation-delay:.5s }
+.hero-name{ margin-top:34px; font-family:var(--mincho); font-size:13px; letter-spacing:.16em; border-left:3px solid var(--green); padding-left:14px; line-height:1.8 }
+.hero-name b{ font-size:22px; font-weight:600 }
+.hero-addr{ margin-top:10px; padding-left:17px; font-size:11.5px; color:var(--green) }
+.hero-photo{ position:relative; z-index:1; height:62vh; min-height:380px; margin:0 0 0 26px; overflow:hidden; border-radius:2px 0 0 2px }
+.hero-photo img{ object-position:50% 40%; animation:zoom 2.6s cubic-bezier(.2,.7,.2,1) both }
+.line{ position:absolute; z-index:3; left:0; top:28%; width:100%; height:62%; pointer-events:none }
+.line path{ fill:none; stroke:var(--green); stroke-width:1.4; vector-effect:non-scaling-stroke; stroke-dasharray:4000; stroke-dashoffset:4000; animation:draw 4.2s ease-out .6s forwards }
+@keyframes up{ to{ opacity:1; transform:none } }
+@keyframes zoom{ from{ transform:scale(1.08); opacity:0 } to{ transform:none; opacity:1 } }
+@keyframes draw{ to{ stroke-dashoffset:0 } }
+
+/* 章 */
+.sec{ padding:96px 26px 40px; max-width:1120px; margin:0 auto }
+.kicker{ display:flex; align-items:baseline; gap:14px; margin-bottom:34px; color:var(--green) }
+.kicker i{ font-family:var(--latin); font-style:normal; font-size:34px; font-weight:300; line-height:1 }
+.kicker span{ font-family:var(--mincho); font-size:14px; letter-spacing:.2em; color:var(--ink) }
+.h2{ font-family:var(--mincho); font-weight:500; font-size:27px; line-height:1.7; letter-spacing:.14em; margin-bottom:24px }
+.lead{ margin-bottom:16px; color:var(--ink) }
+.note{ margin-top:18px; font-size:11.5px; color:var(--sub) }
+.split{ display:grid; gap:34px }
+.photo{ aspect-ratio:4/3; overflow:hidden; border-radius:2px }
+.photo.wide{ aspect-ratio:16/9; margin-top:44px }
+
+.points{ list-style:none; margin-top:26px; border-top:1px solid var(--line) }
+.points li{ padding:16px 0; border-bottom:1px solid var(--line); font-size:13.5px; color:var(--sub) }
+.points b{ display:block; font-family:var(--mincho); font-size:16.5px; font-weight:600; color:var(--ink); letter-spacing:.1em }
+
+/* 数字 */
+.numbers{ background:var(--kinari); max-width:none; padding-left:max(26px, calc((100% - 1068px) / 2)); padding-right:max(26px, calc((100% - 1068px) / 2)); padding-bottom:70px }
+.nums{ list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:14px }
+.nums li{ background:#fff; padding:22px 18px 20px; border-radius:2px }
+.nums span{ display:block; font-size:12px; color:var(--sub); letter-spacing:.08em; min-height:2.2em; line-height:1.5 }
+.nums b{ font-family:var(--latin); font-weight:300; font-size:58px; line-height:1; color:var(--green); font-variant-numeric:lining-nums }
+.nums small{ font-family:var(--mincho); font-size:15px; margin-left:4px }
+.nums em{ display:block; margin-top:8px; font-style:normal; font-size:11.5px; color:var(--sub); line-height:1.6 }
+
+/* 1日の流れ */
+.bands{ display:grid; grid-template-columns:repeat(4,1fr); margin-top:46px; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink) }
+.bands button{ background:none; border:none; border-right:1px solid var(--line); padding:14px 0 10px; cursor:pointer; font:inherit; color:var(--sub); transition:color .3s, background .3s }
+.bands button:last-child{ border-right:none }
+.bands button b{ display:block; font-family:var(--latin); font-weight:400; font-size:26px; line-height:1.1; font-variant-numeric:lining-nums }
+.bands button small{ font-size:12px; font-weight:700; letter-spacing:.12em }
+.bands button[aria-selected="true"]{ color:var(--ink); background:var(--green-l) }
+.bands button[aria-selected="true"] b{ color:var(--green) }
+.bandpanel{ padding:24px 4px 0 }
+.bandpanel.show{ animation:fade .6s ease both }
+@keyframes fade{ from{ opacity:0; transform:translateY(6px) } to{ opacity:1; transform:none } }
+.fit{ font-family:var(--mincho); font-size:15px; font-weight:600; color:var(--green); letter-spacing:.08em }
+.dayline{ position:relative; margin-top:18px; padding-left:22px; border-left:1px solid var(--green) }
+.dayline div{ position:relative; display:grid; grid-template-columns:62px 1fr; gap:8px; padding:9px 0; font-size:14px }
+.dayline div::before{ content:""; position:absolute; left:-27px; top:18px; width:9px; height:9px; border-radius:50%; background:var(--green) }
+.dayline time{ font-family:var(--latin); font-size:18px; font-weight:400; font-variant-numeric:lining-nums }
+
+/* 募集職種 */
+.cards{ display:grid; gap:18px }
+.card{ border:1px solid var(--line); border-top:3px solid var(--green); padding:26px 22px 22px; border-radius:2px }
+.card .tag{ display:inline-block; font-size:11.5px; font-weight:700; color:var(--green); background:var(--green-l); padding:2px 12px; border-radius:999px; letter-spacing:.1em }
+.card h3{ font-family:var(--mincho); font-size:23px; font-weight:600; letter-spacing:.14em; margin:10px 0 6px }
+.card .pay{ font-family:var(--mincho); font-size:14px; padding-bottom:16px; border-bottom:1px solid var(--line) }
+.card .pay b{ font-family:var(--latin); font-size:38px; font-weight:400; color:var(--green); font-variant-numeric:lining-nums; margin:0 2px }
+.card .pay small{ color:var(--sub); margin-left:4px }
+.card dl{ display:grid; grid-template-columns:52px 1fr; row-gap:8px; margin-top:16px; font-size:13.5px; line-height:1.7 }
+.card dt{ color:var(--sub) }
+
+/* 待遇 */
+.perks{ list-style:none; display:grid; grid-template-columns:1fr; border-top:1px solid var(--line) }
+.perks li{ padding:18px 2px; border-bottom:1px solid var(--line); font-size:13.5px; color:var(--sub) }
+.perks b{ display:block; font-family:var(--mincho); font-size:17px; font-weight:600; color:var(--ink); letter-spacing:.1em }
+
+/* キャリア */
+.band-photo{ height:44vh; min-height:260px; margin:0 -26px 70px; overflow:hidden }
+.steps{ list-style:none; margin-top:10px; display:grid; gap:0 }
+.steps li{ position:relative; display:grid; grid-template-columns:44px 1fr; column-gap:14px; padding:18px 0; border-bottom:1px solid var(--line); font-size:13.5px; color:var(--sub) }
+.steps i{ grid-row:span 2; font-family:var(--latin); font-style:normal; font-size:34px; font-weight:300; color:var(--green); line-height:1 }
+.steps b{ font-family:var(--mincho); font-size:17px; font-weight:600; color:var(--ink); letter-spacing:.1em }
+
+/* 声 */
+.voices{ display:grid; gap:18px }
+.voices blockquote{ background:var(--kinari); padding:30px 26px 24px; border-radius:2px; position:relative }
+.voices blockquote::before{ content:"“"; position:absolute; left:18px; top:-6px; font-family:var(--latin); font-size:72px; color:var(--green); line-height:1 }
+.voices p{ font-family:var(--mincho); font-size:15.5px; line-height:2.05; letter-spacing:.06em }
+.voices cite{ display:block; margin-top:14px; font-style:normal; font-size:12px; color:var(--green); letter-spacing:.1em }
+
+/* 施設 */
+.info{ width:100%; border-collapse:collapse; margin-top:34px; font-size:14px }
+.info th, .info td{ text-align:left; vertical-align:top; padding:15px 4px; border-bottom:1px solid var(--line) }
+.info th{ width:88px; font-weight:500; color:var(--sub) }
+
+/* 応募 */
+.entry{ margin-top:90px; background:var(--green); color:#fff; display:grid }
+.entry-photo{ height:240px; overflow:hidden }
+.entry-body{ padding:56px 26px 64px; max-width:640px; width:100%; margin:0 auto }
+.entry .h2{ color:#fff }
+.form{ display:grid; gap:10px; margin-top:10px }
+.lbl{ display:block; margin-top:12px; font-size:13px; font-weight:700; letter-spacing:.1em }
+.lbl em{ font-style:normal; font-size:10.5px; background:#fff; color:var(--green); padding:1px 8px; border-radius:999px; margin-left:8px }
+.chips{ display:flex; flex-wrap:wrap; gap:8px }
+.chips input{ position:absolute; opacity:0 }
+.chips span{ display:inline-block; padding:9px 16px; border:1px solid rgba(255,255,255,.6); border-radius:999px; font-size:13px; cursor:pointer; transition:background .25s, color .25s }
+.chips input:checked + span{ background:#fff; color:var(--green); border-color:#fff; font-weight:700 }
+.chips input:focus-visible + span{ outline:2px solid #fff; outline-offset:2px }
+.form input[type=text], .form input[type=tel]{ width:100%; padding:14px 16px; border:none; border-radius:4px; font:inherit; font-size:16px; color:var(--ink) }
+.btn{ margin-top:22px; padding:17px; border:none; border-radius:999px; background:#fff; color:var(--green); font:inherit; font-size:15px; font-weight:700; letter-spacing:.2em; cursor:pointer }
+.done{ text-align:center; font-size:13px }
+.tel{ margin-top:30px; text-align:center; font-size:12.5px; opacity:.9 }
+.tel span{ display:block; font-family:var(--latin); font-size:26px; letter-spacing:.08em }
+
+.foot{ padding:44px 26px 56px; text-align:center; font-size:11.5px; color:var(--sub); line-height:2 }
+.foot .logo{ margin-bottom:12px; color:var(--ink) }
+
+/* ふわっと出る */
+.rv{ opacity:0; transform:translateY(22px); transition:opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1) }
+.rv.in{ opacity:1; transform:none }
+
+/* タブレット・パソコン */
+@media (min-width:760px){
+  body{ font-size:15.5px }
+  .nav{ display:flex }
+  .head-cta{ margin-left:24px }
+  .hero{ grid-template-columns:42% 58%; min-height:calc(100vh - 100px); align-items:center }
+  .hero-text{ padding:40px 30px 40px 7vw }
+  .hero-copy{ font-size:clamp(48px, 5.4vw, 76px) }
+  .hero-tag{ right:30px }
+  .hero-photo{ height:calc(100vh - 110px); margin:0 }
+  .line{ top:22%; height:70% }
+  .sec{ padding:140px 40px 50px }
+  .split{ grid-template-columns:1fr 1fr; gap:64px; align-items:center }
+  .split.rev > :first-child{ order:0 }
+  .h2{ font-size:34px }
+  .nums{ grid-template-columns:repeat(3,1fr); gap:18px }
+  .nums li{ padding:30px 28px }
+  .nums b{ font-size:76px }
+  .cards{ grid-template-columns:1fr 1fr; gap:22px }
+  .perks{ grid-template-columns:1fr 1fr; column-gap:40px }
+  .band-photo{ margin:0 calc(50% - 50vw) 90px; height:56vh }
+  .steps{ grid-template-columns:repeat(4,1fr); gap:24px }
+  .steps li{ grid-template-columns:1fr; border-bottom:none; border-top:1px solid var(--green); padding-top:20px }
+  .steps i{ grid-row:auto; margin-bottom:10px }
+  .voices{ grid-template-columns:repeat(3,1fr) }
+  .entry{ grid-template-columns:40% 60% }
+  .entry-photo{ height:auto }
+  .entry-body{ padding:90px 60px }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *, *::before, *::after{ animation:none !important; transition:none !important }
+  .hero-copy span, .rv{ opacity:1; transform:none }
+  .line path{ stroke-dashoffset:0 }
+}
