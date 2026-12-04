@@ -464,6 +464,18 @@ em{ font-style:normal; color:var(--g) }
   .flow-road .ic{ top:0; translate:none }
 }
 
+
+/* 応募から入職まで：各段の間に破線（2026-12-04 ユーザー） */
+.flow-road{ gap:0 }
+.flow-road li{ padding-top:18px; padding-bottom:18px }
+.flow-road li + li{ border-top:1.5px dashed var(--line) }
+@media (min-width:760px){
+  .flow-road{ gap:0 }
+  .flow-road li{ padding:86px 24px 10px 24px }
+  .flow-road .ic{ left:24px }
+  .flow-road li + li{ border-top:none; border-left:1.5px dashed var(--line) }
+}
+
 @media (prefers-reduced-motion:reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important }
   .px{ transform:none !important }
