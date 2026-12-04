@@ -32,6 +32,12 @@
     move();
   }
 
+  // スマホの下の固定ナビ：応募フォームが見えている間は隠す
+  var bar=document.querySelector('.sp-bar'), entry=document.getElementById('entry');
+  if(bar && entry && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ bar.classList.toggle('off', es[0].isIntersecting); },{rootMargin:'0px 0px -30% 0px'}).observe(entry);
+  }
+
   // シフトの切りかえ
   var tabs=document.querySelectorAll('[role="tab"]');
   [].forEach.call(tabs,function(t){
