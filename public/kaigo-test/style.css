@@ -476,6 +476,10 @@ em{ font-style:normal; color:var(--g) }
   .flow-road li + li{ border-top:none; border-left:1.5px dashed var(--line) }
 }
 
+
+/* スマホのヘッダーは固定しない（2026-12-04 ユーザー OK）。パソコンは固定のまま */
+@media (max-width:759px){ .head{ position:relative } }
+
 @media (prefers-reduced-motion:reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important }
   .px{ transform:none !important }
