@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: false,
 
+  // 燭台の求人LPは 2026-12-04 から shokudai-recruit.com（Cloudflare）で公開。テスト用の住所は転送する
+  async redirects() {
+    return [
+      { source: "/shokudai-test", destination: "https://shokudai-recruit.com/", permanent: true },
+      { source: "/shokudai-test/:path*", destination: "https://shokudai-recruit.com/:path*", permanent: true },
+    ];
+  },
+
   async rewrites() {
     return [
       // airsig invite links. With the app installed, iOS opens these in the
@@ -12,8 +20,6 @@ const nextConfig: NextConfig = {
       { source: "/i/:token", destination: "/airsig/invite.html" },
       { source: "/oneart-test", destination: "/oneart-test/index.html" },
       { source: "/oneart-test/", destination: "/oneart-test/index.html" },
-      { source: "/shokudai-test", destination: "/shokudai-test/index.html" },
-      { source: "/shokudai-test/", destination: "/shokudai-test/index.html" },
       { source: "/lc-hotel-test", destination: "/lc-hotel-test/index.html" },
       { source: "/lc-hotel-test/", destination: "/lc-hotel-test/index.html" },
       { source: "/lc-hotel-test/front", destination: "/lc-hotel-test/front/index.html" },
