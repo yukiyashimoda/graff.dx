@@ -164,8 +164,7 @@ em{ font-style:normal; color:var(--g) }
 .road li::before{ content:counter(r); position:absolute; left:10px; top:50%; translate:0 -50%; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:var(--g); color:#fff; font-family:var(--en); font-weight:800; font-size:20px }
 .road .when{ font-family:var(--jp); font-weight:700; font-size:11.5px; color:var(--g-d) }
 .road b{ font-family:var(--jp); font-weight:800; font-size:16px }
-.flow-road li{ background:var(--y-l) }
-.flow-road li::before{ background:var(--ink) }
+/* 応募から入職までは、資格とキャリアの段と同じ見た目（2026-12-04 ユーザー「ここだけ浮いてる」） */
 
 /* 職員インタビュー（横に送る） */
 .head-row{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px }
