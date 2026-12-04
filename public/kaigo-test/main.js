@@ -16,8 +16,8 @@
 
   // 写真のブロブはスクロールに少し遅れてついてくる
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var px=document.querySelectorAll('.feat-pic, .fac-pic, .hero-sub, .iv-pic');
-    [].forEach.call(px,function(el,i){ el.classList.add('px'); el.dataset.k = (i % 2 ? 0.05 : -0.04); });
+    var px=document.querySelectorAll('.feat-pic, .fac-pic, .hero-sub');
+    [].forEach.call(px,function(el,i){ el.classList.add('px'); el.dataset.k = (i % 2 ? 0.025 : -0.02); });
     var tick=false;
     var move=function(){
       var vh=window.innerHeight;
