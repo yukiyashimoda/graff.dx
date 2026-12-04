@@ -5,7 +5,7 @@
    写真：ユリアのブロブ（masks.css） */
 :root{
   --bg:#f5f1e8; --paper:#fff; --ink:#1e2120; --sub:#6e726f; --line:#e6e1d6;
-  --g:#2f9a63; --g-d:#1f7a4b; --g-l:#dff0e5; --y:#ffd94a; --y-l:#fff4c6; --coral:#f08a6c;
+  --g:#2f9a63; --g-d:#1f7a4b; --g-l:#dff0e5; --y:#ffd94a; --y-l:#fff4c6;
   --jp:"Noto Sans JP", sans-serif;
   --en:"Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -76,9 +76,9 @@ em{ font-style:normal; color:var(--g) }
 .sticker b{ font-family:var(--jp); font-weight:800; font-size:15px; line-height:1.3; text-align:center; letter-spacing:.06em }
 @keyframes spin{ to{ transform:rotate(360deg) } }
 .ring{ position:absolute; border-radius:50%; border:2px solid var(--g); opacity:.5; pointer-events:none }
-.ring.r1{ width:120px; height:120px; left:-40px; top:18%; border-color:var(--coral) }
+.ring.r1{ width:120px; height:120px; left:-40px; top:18%; border-color:var(--y) }
 .dot{ position:absolute; border-radius:50%; pointer-events:none }
-.dot.d1{ width:14px; height:14px; background:var(--coral); left:30%; top:4% }
+.dot.d1{ width:14px; height:14px; background:var(--y); left:30%; top:4% }
 .dot.d2{ width:9px; height:9px; background:var(--g); right:40%; bottom:8% }
 .marquee{ overflow:hidden; margin-top:22px; white-space:nowrap; pointer-events:none }
 .marquee div{ display:inline-flex; animation:flow 40s linear infinite }
@@ -110,7 +110,7 @@ em{ font-style:normal; color:var(--g) }
 .feat{ display:grid; gap:22px }
 .feat-pic{ aspect-ratio:1.2; width:86% }
 .feat.rev .feat-pic{ margin-left:auto }
-.feat:nth-child(2) .back{ background:var(--y-l) } .feat:nth-child(3) .back{ background:#fde3da } .feat:nth-child(4) .back{ background:#e2eef6 }
+.feat:nth-child(even) .back{ background:var(--y-l) }
 .feat-txt h3{ font-size:22px; font-weight:800; line-height:1.55; padding-bottom:14px; border-bottom:2px dotted var(--g); display:inline-block }
 .feat-txt h3 em{ font-family:var(--en); font-weight:800; font-size:1.35em; letter-spacing:0 }
 .feat-txt p{ margin-top:14px; font-family:var(--jp); font-weight:500; font-size:14.5px; line-height:2 }
@@ -176,7 +176,7 @@ em{ font-style:normal; color:var(--g) }
 .track::-webkit-scrollbar{ display:none }
 .iv{ scroll-snap-align:start; background:var(--paper); border-radius:30px; padding:18px 18px 22px }
 .iv-pic{ aspect-ratio:1.25 }
-.iv:nth-child(2) .iv-pic .back{ background:var(--y-l) } .iv:nth-child(3) .iv-pic .back{ background:#fde3da }
+.iv:nth-child(even) .iv-pic .back{ background:var(--y-l) }
 .iv-tags{ display:flex; gap:6px; margin-top:18px }
 .iv h3{ font-size:20px; font-weight:800; line-height:1.55; margin:12px 0 14px }
 .qa{ display:grid; gap:8px }
@@ -198,7 +198,7 @@ em{ font-style:normal; color:var(--g) }
 /* 施設 */
 .fac-body{ display:grid; gap:36px; align-items:center }
 .fac-pic{ aspect-ratio:1.3 }
-.fac-pic .back{ background:#e2eef6 }
+.fac-pic .back{ background:var(--y-l) }
 .info{ background:var(--paper); border-radius:28px; padding:8px 22px; font-family:var(--jp) }
 .info div{ display:grid; grid-template-columns:78px 1fr; gap:10px; padding:15px 0; border-bottom:1px dashed var(--line); font-size:14px; line-height:1.8 }
 .info div:last-child{ border-bottom:none }
@@ -298,7 +298,44 @@ em{ font-style:normal; color:var(--g) }
   .entry-card::before{ width:340px; height:340px; right:-100px; top:-100px }
 }
 
+
+/* ---- 洗練（2026-12-04）：写真の色をそろえる・見出しの強弱・動きの差 ---- */
+/* 1 写真：同じ色の調整（彩度を少し落として温かく） */
+.blob .win img{ filter:saturate(.78) sepia(.12) contrast(.95) brightness(1.03) }
+.blob .win::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,236,200,.08), rgba(47,154,99,.06)); pointer-events:none }
+
+/* 3 見出し：章の頭の英字を大きく、日本語は控えめに */
+.label{ font-size:52px; font-weight:800; letter-spacing:-.01em; line-height:.95; gap:0; color:var(--g) }
+.label::before{ display:none }
+.label.light{ color:#fff }
+.big-h{ font-size:19px; font-weight:700; line-height:1.7; margin:14px 0 36px; letter-spacing:.1em; display:flex; align-items:center; gap:12px }
+.big-h::before{ content:""; width:24px; height:3px; border-radius:3px; background:var(--y); flex:none }
+.about-msg .big-h{ display:block; font-size:24px; font-weight:800; line-height:1.65 }
+.about-msg .big-h::before{ display:none }
+.mid-h{ font-size:18px; font-weight:700; letter-spacing:.1em }
+.day .label, .career .label, .steps .label{ font-size:34px }
+
+/* 4 動き：ブロブはゆっくり浮かぶ・スクロールに遅れて動く・カードは時間差で出る */
+.blob .back{ animation:float 9s ease-in-out infinite alternate }
+.blob:nth-of-type(even) .back{ animation-duration:11s; animation-direction:alternate-reverse }
+@keyframes float{ 0%{ translate:0 0; rotate:0deg } 100%{ translate:-2% 3%; rotate:3deg } }
+.px{ will-change:transform; transition:transform .1s linear }
+.rv{ transition-delay:calc(var(--i, 0) * 90ms) }
+.sticker{ transition:transform .4s cubic-bezier(.2,.7,.2,1) }
+.sticker:hover{ transform:scale(1.06) rotate(-6deg) }
+.job summary:hover .arw.big, .quick li a:hover .arw{ transform:translateX(4px) }
+.job[open] summary:hover .arw.big{ transform:rotate(90deg) }
+
+@media (min-width:760px){
+  .label{ font-size:120px }
+  .day .label, .career .label, .steps .label{ font-size:64px }
+  .big-h{ font-size:22px; margin-bottom:56px }
+  .about-msg .big-h{ font-size:36px }
+  .mid-h{ font-size:22px }
+}
+
 @media (prefers-reduced-motion:reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important }
+  .px{ transform:none !important }
   .rv, .tag{ opacity:1; transform:none; translate:none }
 }

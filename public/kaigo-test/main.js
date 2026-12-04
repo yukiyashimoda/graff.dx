@@ -8,6 +8,30 @@
     [].forEach.call(els,function(el){ io.observe(el); });
   } else { [].forEach.call(els,function(el){ el.classList.add('in'); }); }
 
+
+  // 並んだカードは時間差で出す
+  [].forEach.call(document.querySelectorAll('.tiles, .joblist, .feats, .nums'),function(g){
+    [].forEach.call(g.children,function(c,i){ c.style.setProperty('--i', i % 4); });
+  });
+
+  // 写真のブロブはスクロールに少し遅れてついてくる
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var px=document.querySelectorAll('.feat-pic, .fac-pic, .hero-sub, .iv-pic');
+    [].forEach.call(px,function(el,i){ el.classList.add('px'); el.dataset.k = (i % 2 ? 0.05 : -0.04); });
+    var tick=false;
+    var move=function(){
+      var vh=window.innerHeight;
+      [].forEach.call(px,function(el){
+        var r=el.getBoundingClientRect(); if(r.bottom<0||r.top>vh) return;
+        var d=(r.top + r.height/2 - vh/2) * parseFloat(el.dataset.k);
+        el.style.transform='translate3d(0,'+d.toFixed(1)+'px,0)';
+      });
+      tick=false;
+    };
+    window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(move); } },{passive:true});
+    move();
+  }
+
   // シフトの切りかえ
   var tabs=document.querySelectorAll('[role="tab"]');
   [].forEach.call(tabs,function(t){
