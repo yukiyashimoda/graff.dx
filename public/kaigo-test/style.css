@@ -400,6 +400,12 @@ em{ font-style:normal; color:var(--g) }
 .hero-blob .wash{ inset:-16%; width:132%; height:132% }
 .drop{ filter:none }
 
+
+/* 水彩をやめて、くっきりした1色のブロブに戻す（2026-12-04 ユーザー「くっそ汚い」）。色は小鳥に合わせる */
+.blob .back{ display:block; animation:none; opacity:1 }
+.hero-blob .back{ opacity:1; transform:translate(-4%,3%) }
+.hero-sub .back{ transform:translate(6%,-5%) }
+
 @media (prefers-reduced-motion:reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important }
   .px{ transform:none !important }
