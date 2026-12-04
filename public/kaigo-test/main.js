@@ -1,7 +1,7 @@
 // ことりの灯（見本）：章がふわっと出る・シフトの切りかえ・応募フォーム（見本・送信しない）
 (function(){
   // ふわっと出る
-  var els=document.querySelectorAll('.rv');
+  var els=document.querySelectorAll('.rv,.rvi');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
