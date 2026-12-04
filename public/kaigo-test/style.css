@@ -453,12 +453,15 @@ em{ font-style:normal; color:var(--g) }
 .sp-bar{ box-shadow:0 10px 30px rgba(20,50,70,.18) }
 
 
-/* 段（応募から入職まで・資格とキャリア）：背景のピルをなくし、番号は線だけの丸と文字で並べる（2026-12-04 ユーザー） */
-.road li{ background:none !important; border-radius:0; padding:12px 0 12px 66px; min-height:48px; align-content:center }
-.road li::before{ left:0; width:46px; height:46px; background:none !important; color:var(--g); box-shadow:inset 0 0 0 2px var(--g) }
+/* 応募から入職まで（2026-12-04 ユーザー）：ピルの背景なし。線の丸の中に線のアイコン、番号は線だけの小さな丸。資格とキャリアは変えない */
+.flow-road li{ background:none !important; border-radius:0; padding:10px 0 10px 86px; min-height:68px; align-content:center }
+.flow-road li::before{ display:none }
+.flow-road .ic{ position:absolute; left:0; top:50%; translate:0 -50%; width:64px; height:64px; border-radius:50%; box-shadow:inset 0 0 0 2px var(--g); display:grid; place-items:center; color:var(--g); background:#fff }
+.flow-road .ic svg{ width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.flow-road .ic i{ position:absolute; left:-4px; top:-4px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 1.5px var(--g); font-style:normal; font-family:var(--en); font-weight:800; font-size:12px; line-height:1; display:grid; place-items:center; color:var(--g) }
 @media (min-width:760px){
-  .road li{ padding:66px 10px 10px 0; align-content:start }
-  .road li::before{ left:0; top:0 }
+  .flow-road li{ padding:86px 10px 10px 0; align-content:start }
+  .flow-road .ic{ top:0; translate:none }
 }
 
 @media (prefers-reduced-motion:reduce){
