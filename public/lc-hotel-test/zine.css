@@ -694,3 +694,7 @@ main{ overflow:clip }
 .cv5 .c5-photo::before{ content:""; position:absolute; z-index:1; left:0; right:0; top:0; height:32%; background:linear-gradient(to bottom, rgba(20,28,48,.55), rgba(20,28,48,0)); pointer-events:none }
 .cv5 .c5-mast{ color:#fff; text-shadow:0 1px 12px rgba(20,28,48,.35) }
 .cv5 .c5-btn{ color:#fff; border-color:#fff; background:rgba(255,255,255,.12); bottom:calc(3% + 40px) }
+
+/* 早朝の土日祝の時給（2026-12-04 先方修正：時間・日数より大きく目立たせる） */
+.bandpanel .holiday{ margin-top:10px; font-family:var(--sans); font-weight:700; font-size:17px; line-height:1.4; color:var(--ink) }
+.bandpanel .holiday b{ font-weight:900; font-size:24px; color:var(--gold); margin:0 2px }
