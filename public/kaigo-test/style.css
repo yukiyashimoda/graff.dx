@@ -354,7 +354,7 @@ em{ font-style:normal; color:var(--g) }
   .hero-stage{ margin-top:70px }
   .b-fly{ width:14%; left:29%; top:-12% }
   .b-perch{ width:7%; right:16%; top:-11% }
-  .b-sit{ width:10%; left:50%; right:auto; bottom:-9% }
+  .b-sit{ width:9%; left:46%; right:auto; bottom:-19% }
 }
 
 @media (prefers-reduced-motion:reduce){
