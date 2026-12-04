@@ -334,6 +334,13 @@ em{ font-style:normal; color:var(--g) }
   .mid-h{ font-size:22px }
 }
 
+
+/* 表紙の地は白（2026-12-04 ユーザー OK）：写真の白を生かし、ABOUT から生成りに切りかえる */
+.head{ background:rgba(255,255,255,.94) }
+.hero{ background:#fff; padding-bottom:56px }
+.hero-card{ box-shadow:0 2px 0 rgba(0,0,0,.02), 0 18px 50px rgba(30,60,40,.13); outline:1px solid var(--line) }
+@media (min-width:760px){ .hero{ padding-bottom:80px } }
+
 @media (prefers-reduced-motion:reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important }
   .px{ transform:none !important }
