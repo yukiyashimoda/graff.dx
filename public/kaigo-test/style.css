@@ -442,6 +442,17 @@ em{ font-style:normal; color:var(--g) }
 }
 @media (min-width:760px){ .sp-bar{ display:none } }
 
+
+/* 全体の色を整える（2026-12-04 ユーザー OK）：地は青みの白・主は澄んだ青・差し色は黄だけ・点と線は青と黄・写真の茶色寄りをやめる */
+:root{ --bg:#f6f8f7; --line:#e2e8e8; --g:#2a93bf; --g-d:#1c6e90; --g-l:#e3f1f7; --y:#f5c94b; --y-l:#fff4cc; --sky:#62b3d6 }
+.head{ background:rgba(255,255,255,.95) }
+.blob .win img{ filter:saturate(.9) contrast(.98) brightness(1.02) }
+.blob .win::after{ display:none }
+.marquee span{ -webkit-text-stroke:1.2px rgba(42,147,191,.3) }
+.hero-card{ box-shadow:0 2px 0 rgba(0,0,0,.02), 0 18px 50px rgba(20,50,70,.12) }
+.job[open]{ box-shadow:0 14px 40px rgba(20,50,70,.08) }
+.sp-bar{ box-shadow:0 10px 30px rgba(20,50,70,.18) }
+
 @media (prefers-reduced-motion:reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important }
   .px{ transform:none !important }
