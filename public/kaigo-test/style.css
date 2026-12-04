@@ -394,6 +394,12 @@ em{ font-style:normal; color:var(--g) }
 .hero-blob .wash i:nth-child(2){ opacity:.8; transform:translate(-6%,4%) rotate(6deg) scale(1.05) }
 .drop{ mix-blend-mode:normal }
 
+
+/* iPhone で真っ白になった対策（2026-12-04）：にじみの効果は HTML の要素にかけず、SVG の中だけでかける */
+.wash{ position:absolute; inset:-16%; width:132%; height:132%; filter:none; overflow:visible; pointer-events:none }
+.hero-blob .wash{ inset:-16%; width:132%; height:132% }
+.drop{ filter:none }
+
 @media (prefers-reduced-motion:reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important }
   .px{ transform:none !important }
