@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
       { source: "/i/:token", destination: "/airsig/invite.html" },
       { source: "/oneart-test", destination: "/oneart-test/index.html" },
       { source: "/oneart-test/", destination: "/oneart-test/index.html" },
+      { source: "/lc-hotel-test-b", destination: "/lc-hotel-test-b/index.html" },
+      { source: "/lc-hotel-test-b/", destination: "/lc-hotel-test-b/index.html" },
       { source: "/lc-hotel-test", destination: "/lc-hotel-test/index.html" },
       { source: "/lc-hotel-test/", destination: "/lc-hotel-test/index.html" },
       { source: "/lc-hotel-test/front", destination: "/lc-hotel-test/front/index.html" },

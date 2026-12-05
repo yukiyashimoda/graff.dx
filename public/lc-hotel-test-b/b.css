@@ -1,0 +1,156 @@
+/* LC五稜郭ホテル 採用トップ 別パターン（2026-12-05 ユーザー OK）
+   白・黒のモノトーンに、ミルキーな色（ピンク・イエロー・ミント）を要所だけ。参考：奥伊吹グループ採用サイト
+   縁取りの英字は外側の縁だけ（paint-order で重なりの線を出さない） */
+:root{
+  --w:#ffffff; --k:#111111; --line:#111111;
+  --pink:#f4a7c3; --yellow:#fbe58a; --mint:#a8e3c9;
+  --en:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --ja:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --pad:16px;
+}
+*{ box-sizing:border-box; margin:0; padding:0 }
+html{ scroll-behavior:smooth; scroll-padding-top:20px; background:#e9e9e9 }
+body{ max-width:560px; margin:0 auto; background:var(--w); color:var(--k); font-family:var(--ja); font-weight:500; font-size:15px; line-height:1.9; font-feature-settings:"palt"; -webkit-font-smoothing:antialiased; word-break:auto-phrase; line-break:strict; overflow-x:hidden }
+img{ display:block; width:100%; height:100%; object-fit:cover }
+a{ color:inherit; text-decoration:none }
+
+/* ヘッダー */
+.head{ position:relative; z-index:5; display:flex; justify-content:space-between; align-items:flex-start; padding:16px var(--pad) 0 }
+.logo{ font-family:var(--en); font-weight:800; font-size:15px; line-height:1.05 }
+.logo i{ font-style:normal; color:var(--pink) }
+.hbtns{ display:flex; gap:6px }
+.pill{ background:var(--k); color:var(--w); font-weight:700; font-size:12px; padding:9px 14px; border-radius:30px; line-height:1.3 }
+.dots{ width:36px; height:36px; border:2px solid var(--k); border-radius:50%; background:var(--w); font-weight:900; font-size:12px; letter-spacing:1px; cursor:pointer; color:var(--k) }
+.dots[aria-expanded="true"]{ background:var(--k); color:var(--w) }
+.menu{ position:fixed; z-index:20; top:0; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:560px; background:var(--w); padding:70px var(--pad) 40px; overflow:auto }
+.menu p{ font-family:var(--ja); font-size:12px; font-weight:700; margin-top:24px; color:#555 }
+.menu a{ display:block; font-weight:900; font-size:18px; padding:12px 0; border-bottom:2px solid var(--k) }
+.menu a small{ font-weight:500; font-size:12px; margin-left:10px }
+.menu .menu-go{ margin-top:30px; border:0; text-align:center; background:var(--k); color:var(--w); border-radius:40px }
+.menu-open .head{ position:fixed; left:50%; transform:translateX(-50%); top:0; width:100%; max-width:560px; z-index:21; background:var(--w); padding-bottom:10px }
+
+/* 最初の画面 */
+.hero{ position:relative; padding:18px var(--pad) 30px }
+.hero .flow{ position:absolute; left:10px; top:22px; font-family:var(--en); font-weight:900; font-style:italic; font-size:66px; line-height:.95; white-space:nowrap; letter-spacing:-.02em; z-index:1 }
+.hero .pic{ position:relative; z-index:2; margin-top:76px; height:min(112vw,560px); border-radius:24px; overflow:hidden; border:3px solid var(--k) }
+.hero .copy{ position:relative; z-index:3; margin-top:-92px; padding-left:4px }
+.lab{ display:inline-block; background:var(--k); color:var(--w); font-family:var(--en); font-weight:800; font-style:italic; font-size:12px; line-height:1.5; padding:4px 10px; letter-spacing:.04em }
+.h1{ font-weight:inherit }
+.h1 span{ display:inline-block; background:var(--k); color:var(--w); font-weight:900; font-size:25px; line-height:1.3; padding:4px 10px; margin-top:4px }
+.sub{ display:inline-block; background:var(--pink); font-weight:700; font-size:13px; padding:7px 12px; margin-top:6px }
+
+/* 章と見出し（枠つき英字） */
+.sec{ position:relative; padding:56px var(--pad) }
+.sec.tight{ padding-top:20px }
+.ttls{ font-weight:inherit }
+.ttl{ display:block; width:max-content; border:2.5px solid var(--k); padding:4px 12px 2px; font-family:var(--en); font-weight:900; font-style:italic; font-size:38px; line-height:1; background:var(--w) }
+.ttl + .ttl{ margin-top:-2.5px; margin-left:28px }
+.ja{ display:flex; align-items:center; gap:8px; font-weight:900; font-size:16px; margin-top:14px }
+.ja::before{ content:"✳︎"; font-size:18px }
+
+/* 募集している仕事 */
+.jobs{ display:grid; gap:22px; margin-top:26px }
+.job{ position:relative; display:block; border:8px solid var(--c); background:var(--w) }
+.job .ph{ height:190px }
+.job .no{ position:absolute; left:-8px; top:-8px; background:var(--c); width:78px; height:96px; padding:0 0 4px 10px; display:flex; flex-direction:column; justify-content:flex-end }
+.job .no small{ position:absolute; top:8px; left:10px; font-family:var(--en); font-weight:800; font-style:italic; font-size:10px; line-height:1.1 }
+.job .no b{ font-family:var(--en); font-weight:900; font-style:italic; font-size:58px; line-height:.9 }
+.job .name{ position:absolute; left:-8px; bottom:34px }
+.job .name .lab{ font-size:11px }
+.job .name strong{ display:block; width:max-content; background:var(--k); color:var(--w); font-weight:900; font-size:22px; line-height:1.5; padding:4px 12px 6px }
+.job .band{ position:absolute; left:-8px; right:56px; bottom:-8px; background:var(--c); font-weight:700; font-size:12.5px; line-height:1.6; padding:7px 12px; white-space:nowrap }
+.job .band b{ font-family:var(--en); font-weight:800; font-size:16px }
+.check{ position:absolute; right:-14px; top:54%; transform:translateY(-50%); width:76px; height:76px; border-radius:50%; background:var(--k); color:var(--w); border:3px solid var(--w); display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:var(--en); font-weight:800; font-size:12px; line-height:1.3; letter-spacing:.06em; transition:transform .25s }
+.check i{ font-style:normal; font-size:18px; line-height:1 }
+.job:hover .check{ transform:translateY(-50%) scale(1.06) }
+
+/* ホテル：斜めの写真帯 */
+.strip{ display:flex; margin:26px -40px 0; transform:rotate(-5deg) }
+.strip div{ flex:1; height:170px; border-top:3px solid var(--k); border-bottom:3px solid var(--k) }
+.strip div + div{ border-left:3px solid var(--k) }
+.tagrow{ display:flex; flex-wrap:wrap; gap:4px; margin-top:22px }
+.tag{ display:inline-block; background:var(--k); color:var(--w); font-weight:700; font-size:12.5px; line-height:1.6; padding:4px 9px }
+.big{ font-weight:900; font-size:30px; line-height:1.35; margin-top:28px }
+.big em{ font-style:normal; background:linear-gradient(transparent 58%, var(--mint) 58%) }
+.note{ font-size:14px; line-height:1.9; margin-top:12px; color:#333 }
+
+/* 流れる英字の帯（縁取りは外側の縁だけ） */
+.ticker{ background:var(--k); color:var(--w); overflow:hidden; padding:8px 0 }
+.tk{ display:inline-block; white-space:nowrap; font-family:var(--en); font-weight:900; font-style:italic; font-size:26px; line-height:1.2; animation:tick 18s linear infinite }
+.tk span{ color:var(--k); -webkit-text-stroke:2.4px var(--w); paint-order:stroke fill }
+@keyframes tick{ to{ transform:translateX(-50%) } }
+
+/* メッセージ */
+.msg p.big{ font-size:40px; line-height:1.3; margin-top:0 }
+.msg p:not(.big){ font-size:14.5px; line-height:2.05; margin-top:16px; color:#222 }
+.sign{ display:inline-block; margin-top:20px; background:var(--yellow); font-weight:700; font-size:13px; padding:5px 12px }
+
+/* ここで働くと */
+.points{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:24px }
+.pt{ border:2.5px solid var(--k); padding:0 12px 14px }
+.pt .n{ display:inline-block; background:var(--c); font-family:var(--en); font-weight:900; font-style:italic; font-size:22px; line-height:1.4; padding:2px 10px; margin:0 0 8px -12px; border-right:2.5px solid var(--k); border-bottom:2.5px solid var(--k) }
+.pt b{ display:block; font-weight:900; font-size:16px }
+.pt span{ display:block; font-size:12px; line-height:1.7; margin-top:4px; color:#333 }
+
+/* 働く4人 */
+.people{ display:grid; grid-template-columns:1fr 1fr; gap:26px 12px; margin-top:34px }
+.person{ position:relative; display:block }
+.person:nth-child(even){ margin-top:40px }
+.person .shape{ position:absolute; left:-14px; right:-14px; top:-18px; height:236px; background:var(--c); clip-path:polygon(50% 0,61% 22%,86% 8%,80% 36%,100% 50%,80% 64%,86% 92%,61% 78%,50% 100%,39% 78%,14% 92%,20% 64%,0 50%,20% 36%,14% 8%,39% 22%) }
+.person .ph{ position:relative; height:200px; margin:0 6px; border:2.5px solid var(--k); border-radius:14px; overflow:hidden }
+.person .tags{ position:relative; margin-top:-30px; display:flex; flex-direction:column; align-items:flex-start; gap:3px }
+.person .tags .tag{ font-size:11px; padding:3px 7px }
+.person q{ display:block; quotes:none; font-weight:900; font-size:14px; line-height:1.55; margin-top:10px }
+.person .rd{ display:inline-flex; margin-top:8px; font-family:var(--en); font-weight:800; font-size:11px; line-height:1.5; border:2px solid var(--k); border-radius:30px; padding:4px 12px }
+
+/* 応募の流れ・条件・質問 */
+.steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:22px }
+.steps div{ border:2.5px solid var(--k); text-align:center; padding:10px 2px 8px; font-weight:700; font-size:11.5px; line-height:1.4 }
+.steps i{ display:block; font-family:var(--en); font-weight:900; font-style:italic; font-size:22px; line-height:1.1 }
+table{ width:100%; border-collapse:collapse; margin-top:22px; font-size:13px; line-height:1.75 }
+th,td{ text-align:left; vertical-align:top; padding:11px 0; border-top:1.5px solid var(--k) }
+tr:last-child th, tr:last-child td{ border-bottom:1.5px solid var(--k) }
+th{ width:6em; font-weight:900 }
+td small{ display:block; font-size:12px; color:#555 }
+td a{ text-decoration:underline }
+.qa-t{ margin-top:48px }
+.qa{ display:grid; gap:10px; margin-top:20px }
+.qa div{ border:2.5px solid var(--k); padding:12px 14px }
+.qa b{ display:flex; gap:8px; font-weight:900; font-size:15px; line-height:1.6 }
+.qa b i{ font-family:var(--en); font-weight:900; font-style:italic; background:var(--yellow); padding:0 7px; height:max-content }
+.qa p{ font-size:13.5px; margin-top:6px; color:#333 }
+
+/* 応募 */
+.apply{ background:var(--k); color:var(--w); padding:56px var(--pad) 40px }
+.apply .ttl{ background:var(--k); border-color:var(--w) }
+.lbl{ display:block; font-weight:700; font-size:13px; margin:20px 0 8px }
+.lbl em{ font-style:normal; font-size:11px; color:var(--pink); margin-left:8px }
+.chips{ display:flex; flex-wrap:wrap; gap:6px }
+.chips input{ position:absolute; opacity:0; pointer-events:none }
+.chips span{ display:block; border:1.5px solid var(--w); border-radius:30px; font-weight:700; font-size:12.5px; line-height:1.5; padding:6px 12px; cursor:pointer }
+.chips input:checked + span{ background:var(--pink); color:var(--k); border-color:var(--pink) }
+.chips input:focus-visible + span{ outline:2px solid var(--yellow); outline-offset:2px }
+.form input[type=text], .form input[type=tel]{ width:100%; height:48px; font:inherit; font-size:16px; padding:0 14px; border-radius:10px; background:#2a2a2a; border:1.5px solid #555; color:var(--w) }
+.form input::placeholder{ color:#999 }
+.hint{ font-size:12px; margin-top:14px; color:#ccc }
+.send{ display:block; width:100%; margin-top:18px; background:var(--w); color:var(--k); border:0; border-radius:40px; font-family:var(--ja); font-weight:900; font-size:16px; padding:15px; letter-spacing:.1em; cursor:pointer }
+.done{ text-align:center; margin-top:12px; font-weight:700; color:var(--mint) }
+.telx{ text-align:center; margin-top:24px; font-size:12px }
+.telx a{ display:block; font-family:var(--en); font-weight:800; font-size:28px; letter-spacing:.04em }
+
+.foot{ padding:30px var(--pad) 110px; font-size:11px; line-height:1.9; text-align:center }
+.foot b{ display:block; font-family:var(--en); font-weight:800; font-size:15px }
+
+/* 画面下の電話・応募（最初の画面と応募欄では隠す） */
+.dock{ position:fixed; z-index:15; bottom:14px; left:50%; width:100%; max-width:560px; transform:translateX(-50%); display:flex; justify-content:flex-end; gap:8px; padding:0 12px; pointer-events:none; transition:opacity .35s, transform .35s }
+.dock a{ pointer-events:auto; width:66px; height:66px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:12px; border:2.5px solid var(--k); background:var(--w) }
+.dock .a{ background:var(--k); color:var(--w); border-color:var(--w); box-shadow:0 0 0 2.5px var(--k) }
+.dock.off{ opacity:0; transform:translate(-50%,30px) }
+.dock.off a{ pointer-events:none }
+
+/* ふわっと出す */
+.js .rv{ opacity:0; transform:translateY(16px); transition:opacity .8s ease, transform .8s ease }
+.js .rv.in{ opacity:1; transform:none }
+.js .strip.rv{ transform:rotate(-5deg) translateY(16px) }
+.js .strip.rv.in{ transform:rotate(-5deg) }
+@media (prefers-reduced-motion: reduce){ .js .rv{ opacity:1; transform:none; transition:none } .js .strip.rv{ transform:rotate(-5deg) } .tk{ animation:none } html{ scroll-behavior:auto } }
