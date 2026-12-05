@@ -658,6 +658,9 @@ main{ overflow:clip }
 .mnu-open .mnu{ pointer-events:auto }
 .mnu-open .mnu-dim{ opacity:1 }
 .mnu-open .mnu-panel{ transform:none }
+/* 閉じているメニューは見えなくする（2026-12-05：パソコンの幅だと、右にずらしたメニューが列の外に見えたままだった） */
+.mnu-panel{ visibility:hidden; transition:transform .35s ease, visibility 0s linear .35s }
+.mnu-open .mnu-panel{ visibility:visible; transition:transform .35s ease }
 .mnu-open .mnu-btn{ opacity:0; pointer-events:none }
 .mnu-open, .mnu-open body{ overflow:hidden }
 .mnu-x{ position:absolute; top:16px; right:18px; width:44px; height:44px; border:0; background:none; font-size:30px; line-height:1; color:var(--ink); cursor:pointer }
