@@ -116,9 +116,7 @@ a{ color:inherit; text-decoration:none }
 .flowsteps small{ display:inline-block; margin-top:4px; background:var(--k); color:var(--w); font-weight:700; font-size:10.5px; line-height:1.5; padding:1px 6px }
 
 /* 条件：面と枠は使わず余白で区切る。左に縦の英字と点線 */
-.cond{ display:grid; grid-template-columns:56px 1fr; gap:12px; margin:48px 0 0 calc(var(--pad) * -1) }
-.cond-word{ display:flex; justify-content:flex-start }
-.cond-word span{ writing-mode:vertical-rl; font-family:var(--en); font-weight:900; font-style:italic; font-size:54px; letter-spacing:-.01em; line-height:1; color:#4fb88c }
+.cond{ margin-top:24px }
 .grp + .grp{ margin-top:40px }
 .row + .row{ margin-top:14px; padding-top:14px; border-top:1.5px dashed #e1e1e1 }
 .row h3{ display:flex; align-items:center; gap:6px; font-weight:900; font-size:15px }
