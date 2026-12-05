@@ -27,3 +27,5 @@
   var form=document.querySelector('form.form');
   if(form) form.addEventListener('submit',function(ev){ ev.preventDefault(); var d=form.querySelector('.done'); if(d) d.hidden=false; });
 })();
+
+(function(){var tabs=document.querySelectorAll('.tabs [role="tab"]');[].forEach.call(tabs,function(t){t.addEventListener('click',function(){[].forEach.call(tabs,function(o){o.setAttribute('aria-selected',o===t?'true':'false')});[].forEach.call(document.querySelectorAll('.panel'),function(p){p.hidden=p.id!==t.getAttribute('aria-controls')})})})})();

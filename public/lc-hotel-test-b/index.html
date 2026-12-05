@@ -10,25 +10,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;1,800;1,900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="b.css?v=202612052300">
+<link rel="stylesheet" href="b.css?v=202612061500">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <!-- 別パターン（2026-12-05 ユーザー OK）：白・黒のモノトーンに、ミルキーな色を要所だけ。文言は lc-hotel-test のトップと同じ -->
 <header class="head">
   <a class="logo" href="./">LC GORYOKAKU<br>HOTEL<br>RECRUIT<i>✳︎</i></a>
+  <nav class="gnav"><a href="#index">募集している仕事</a><a href="#hotel">ホテル</a><a href="#people">働く人</a><a href="#flow">募集要項</a></nav>
   <div class="hbtns"><a class="pill" href="#apply">応募する</a><button class="dots" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu">•••</button></div>
 </header>
 <nav class="menu" id="menu" hidden>
   <a href="./">採用情報トップ</a>
   <p>募集している仕事</p>
-  <a href="/lc-hotel-test/breakfast">朝食担当スタッフ</a>
-  <a href="/lc-hotel-test/front">フロントスタッフ</a>
+  <a href="breakfast">朝食担当スタッフ</a>
+  <a href="front">フロントスタッフ</a>
   <p>働く人のストーリー</p>
-  <a href="/lc-hotel-test/story/satomi">さとみさん<small>朝食担当</small></a>
-  <a href="/lc-hotel-test/story/yui">ゆいさん<small>早朝フロント</small></a>
-  <a href="/lc-hotel-test/story/kenta">けんたさん<small>日勤フロント</small></a>
-  <a href="/lc-hotel-test/story/takumi">たくみさん<small>夜勤フロント</small></a>
+  <a href="story/satomi">さとみさん<small>朝食担当</small></a>
+  <a href="story/yui">ゆいさん<small>早朝フロント</small></a>
+  <a href="story/kenta">けんたさん<small>日勤フロント</small></a>
+  <a href="story/takumi">たくみさん<small>夜勤フロント</small></a>
   <p>応募について</p>
   <a href="#flow">応募から働き始めるまで・よくある質問</a>
   <a class="menu-go" href="#apply">応募する</a>
@@ -37,7 +38,7 @@
 <main>
 <section class="hero">
   <div class="flow" aria-hidden="true"><div class="fl">LC GORYOKAKU HOTEL&nbsp;&nbsp;LC GORYOKAKU HOTEL&nbsp;&nbsp;</div></div>
-  <div class="pic"><img src="/lc-hotel-test/img/exterior-hero.jpg" alt="ホテルの外観"></div>
+  <div class="pic"><img src="img/exterior-hero.jpg" alt="ホテルの外観"></div>
   <div class="copy">
     <span class="lab">HOTEL RECRUIT 2026</span>
     <h1 class="h1"><span>函館・五稜郭のホテルで、</span><br><span>一緒に働きませんか？</span></h1>
@@ -49,22 +50,22 @@
   <h2 class="ttls"><span class="ttl">JOB</span><span class="ttl">INDEX</span></h2>
   <p class="ja">募集している仕事</p>
   <div class="jobs">
-    <a class="job rv" href="/lc-hotel-test/front" style="--c:var(--pink)">
-      <div class="ph"><img src="/lc-hotel-test/img/front.webp" alt=""></div>
+    <a class="job rv" href="front" style="--c:var(--pink)">
+      <div class="ph"><img src="img/front.webp" alt=""></div>
       <div class="no"><small>PART<br>TIME</small><b>01</b></div>
       <div class="name"><span class="lab">FRONT STAFF</span><strong>フロントスタッフ</strong></div>
       <div class="band">早朝・日勤・夜勤から選べる　時給 <b>1,180</b>円〜</div>
       <span class="check">CHECK<i>→</i></span>
     </a>
-    <a class="job rv" href="/lc-hotel-test/breakfast" style="--c:var(--yellow)">
-      <div class="ph"><img src="/lc-hotel-test/img/breakfast-hall.webp" alt=""></div>
+    <a class="job rv" href="breakfast" style="--c:var(--yellow)">
+      <div class="ph"><img src="img/breakfast-hall.webp" alt=""></div>
       <div class="no"><small>PART<br>TIME</small><b>02</b></div>
       <div class="name"><span class="lab">BREAKFAST STAFF</span><strong>朝食担当スタッフ</strong></div>
       <div class="band">5:00〜11:00　時給 <b>1,140</b>円〜</div>
       <span class="check">CHECK<i>→</i></span>
     </a>
-    <a class="job rv" href="/lc-hotel-test/fulltime" style="--c:var(--mint)">
-      <div class="ph"><img src="/lc-hotel-test/img/exterior.webp" alt=""></div>
+    <a class="job rv" href="fulltime" style="--c:var(--mint)">
+      <div class="ph"><img src="img/exterior.webp" alt=""></div>
       <div class="no"><small>FULL<br>TIME</small><b>03</b></div>
       <div class="name"><span class="lab">FRONT STAFF</span><strong>フロントスタッフ</strong></div>
       <div class="band">正社員　募集内容は準備中です</div>
@@ -73,14 +74,16 @@
   </div>
 </section>
 
-<section class="sec tight">
+<section class="sec tight" id="hotel">
   <h2 class="ttls"><span class="ttl">THE</span><span class="ttl">HOTEL</span></h2>
   <p class="ja">サウナのあるホテル</p>
-  <div class="strip rv"><div class="st"><div><img src="/lc-hotel-test/img/sauna.webp" alt="サウナ"></div><div><img src="/lc-hotel-test/img/lounge.webp" alt="ラウンジ"></div><div><img src="/lc-hotel-test/img/totonou.webp" alt="ととのうルーム"></div><div aria-hidden="true"><img src="/lc-hotel-test/img/sauna.webp" alt=""></div><div aria-hidden="true"><img src="/lc-hotel-test/img/lounge.webp" alt=""></div><div aria-hidden="true"><img src="/lc-hotel-test/img/totonou.webp" alt=""></div></div></div>
+  <div class="strip rv"><div class="st"><div><img src="img/sauna.webp" alt="サウナ"></div><div><img src="img/lounge.webp" alt="ラウンジ"></div><div><img src="img/totonou.webp" alt="ととのうルーム"></div><div aria-hidden="true"><img src="img/sauna.webp" alt=""></div><div aria-hidden="true"><img src="img/lounge.webp" alt=""></div><div aria-hidden="true"><img src="img/totonou.webp" alt=""></div></div></div>
+  <div class="hotel-body">
   <div class="tagrow"><span class="tag">#Point 01</span><span class="tag">#サウナが無料</span><span class="tag">#客室は119室</span></div>
   <p class="big rv">仕事のあとは、<br>スタッフも<em>このサウナを無料</em>で。</p>
   <p class="note rv">本館と別館。市電「五稜郭公園前」から歩いて3分。</p>
   <p class="note rv">シフトのあと、ととのうルームでひと休みしてから帰る人も。</p>
+  </div>
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="tk">MESSAGE <span>MESSAGE</span> MESSAGE <span>MESSAGE</span> MESSAGE <span>MESSAGE</span> MESSAGE <span>MESSAGE</span> </div></div>
@@ -105,14 +108,14 @@
   </div>
 </section>
 
-<section class="sec tight">
+<section class="sec tight" id="people">
   <h2 class="ttls"><span class="ttl">PEOPLE</span></h2>
   <p class="ja">ここで働く4人の、ある1日</p>
   <div class="people">
-    <a class="person rv" href="/lc-hotel-test/story/satomi" style="--c:var(--yellow)"><div class="shape"></div><div class="ph"><img src="/lc-hotel-test/img/p-mama.webp" alt=""></div><div class="tags"><span class="tag">#4:50 AM</span><span class="tag">#朝食担当 さとみさん</span></div><q>子どもが起きる前に、<br>ひと仕事。</q><span class="rd">READ →</span></a>
-    <a class="person rv" href="/lc-hotel-test/story/yui" style="--c:var(--pink)"><div class="shape"></div><div class="ph"><img src="/lc-hotel-test/img/p-young.webp" alt=""></div><div class="tags"><span class="tag">#8:00 AM</span><span class="tag">#早朝フロント ゆいさん</span></div><q>夜からのノートを<br>読むところから。</q><span class="rd">READ →</span></a>
-    <a class="person rv" href="/lc-hotel-test/story/kenta" style="--c:var(--mint)"><div class="shape"></div><div class="ph"><img src="/lc-hotel-test/img/p-kenta.webp" alt=""></div><div class="tags"><span class="tag">#3:00 PM</span><span class="tag">#日勤フロント けんたさん</span></div><q>「夕飯、どこが<br>いいですか？」</q><span class="rd">READ →</span></a>
-    <a class="person rv" href="/lc-hotel-test/story/takumi" style="--c:var(--pink)"><div class="shape"></div><div class="ph"><img src="/lc-hotel-test/img/p-takumi.webp" alt=""></div><div class="tags"><span class="tag">#8:00 PM</span><span class="tag">#夜勤フロント たくみさん</span></div><q>静かな夜のホテルを、<br>ひとりで。</q><span class="rd">READ →</span></a>
+    <a class="person rv" href="story/satomi" style="--c:var(--yellow)"><div class="shape"></div><div class="ph"><img src="img/p-mama.webp" alt=""></div><div class="tags"><span class="tag">#4:50 AM</span><span class="tag">#朝食担当 さとみさん</span></div><q>子どもが起きる前に、<br>ひと仕事。</q><span class="rd">READ →</span></a>
+    <a class="person rv" href="story/yui" style="--c:var(--pink)"><div class="shape"></div><div class="ph"><img src="img/p-young.webp" alt=""></div><div class="tags"><span class="tag">#8:00 AM</span><span class="tag">#早朝フロント ゆいさん</span></div><q>夜からのノートを<br>読むところから。</q><span class="rd">READ →</span></a>
+    <a class="person rv" href="story/kenta" style="--c:var(--mint)"><div class="shape"></div><div class="ph"><img src="img/p-kenta.webp" alt=""></div><div class="tags"><span class="tag">#3:00 PM</span><span class="tag">#日勤フロント けんたさん</span></div><q>「夕飯、どこが<br>いいですか？」</q><span class="rd">READ →</span></a>
+    <a class="person rv" href="story/takumi" style="--c:var(--pink)"><div class="shape"></div><div class="ph"><img src="img/p-takumi.webp" alt=""></div><div class="tags"><span class="tag">#8:00 PM</span><span class="tag">#夜勤フロント たくみさん</span></div><q>静かな夜のホテルを、<br>ひとりで。</q><span class="rd">READ →</span></a>
   </div>
 </section>
 
@@ -192,6 +195,6 @@
 <footer class="foot"><b>LC GORYOKAKU HOTEL</b>〒040-0011 北海道函館市本町29-26<br>運営：株式会社リンクル（LCグループ）</footer>
 
 <div class="dock off"><a class="t" href="tel:0138303030">電話</a><a class="a" href="#apply">応募</a></div>
-<script src="b.js?v=202612052300"></script>
+<script src="b.js?v=202612061500"></script>
 </body>
 </html>

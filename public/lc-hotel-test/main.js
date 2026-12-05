@@ -13,45 +13,60 @@
 
 
   // セクションの区切りを、函館の海をイメージしたゆるやかな波にする
+  // 波は幅480の1周期を、画面の幅に合わせて同じ形のまま繰り返す（引き伸ばさない）。英字も実寸で置く。
   (function(){
     var main=document.querySelector('main'); if(!main) return;
-    var kids=[].slice.call(main.children).filter(function(e){ return e.offsetHeight>0 && !e.classList.contains('wave') && !e.classList.contains('bridge') && !e.classList.contains('spec2') && !e.classList.contains('st-next2') && !e.classList.contains('st-bar'); });
     function bg(e){ var c=getComputedStyle(e).backgroundColor; return (c==='rgba(0, 0, 0, 0)'||c==='transparent') ? 'rgb(255, 255, 255)' : c; }
     function light(c){ var m=c.match(/\d+/g); if(!m) return false; var r=+m[0],g=+m[1],bl=+m[2]; return !(r===255&&g===255&&bl===255) && (r+g+bl)/3>190; }
-    var paths=['M0,30 C80,58 160,2 240,26 C320,50 400,8 480,30','M0,26 C70,4 150,54 240,32 C330,10 410,52 480,24','M0,32 C90,8 170,50 250,28 C330,6 410,46 480,30'];
-    for(var i=1;i<kids.length;i++){
-      var a=kids[i-1], b=kids[i];
-      // この人の仕事・次のストーリーのblobの上下には波を入れない
-      var pv=b.previousElementSibling; if(pv && (pv.classList.contains('spec2') || pv.classList.contains('st-next2'))) continue; if(a.tagName==='HEADER' && a.classList.contains('cv4')) {}
-      var ca=bg(a), cb=bg(b), d=paths[i%paths.length];
-      var w=document.createElement('div'); w.className='wave'; w.setAttribute('aria-hidden','true');
-      // 次の章の背景の英字は、この波と同じ曲線に沿わせて、波のすぐ下に置く
-      var gw=b.querySelector('.ghostwave'), word=gw ? gw.textContent.trim() : '';
-      if(gw) gw.parentNode.removeChild(gw);
-      var txt = word ? '<path id="wv'+i+'" d="'+d+'" transform="translate(0,82)" fill="none"/><text class="wavetext"><textPath href="#wv'+i+'" startOffset="3%">'+word+'</textPath></text>' : '';
-      if(ca===cb){
-        w.style.background=ca;
-        w.innerHTML='<svg viewBox="0 0 480 60" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="#2c3e78" stroke-width="1.2" stroke-opacity=".45" vector-effect="non-scaling-stroke"/>'+txt+'</svg>';
-      } else {
-        w.style.background=ca;
-        w.innerHTML='<svg viewBox="0 0 480 60" preserveAspectRatio="none"><path d="'+d+' L480,60 L0,60 Z" fill="'+cb+'"/>'+txt+'</svg>';
-      }
-      if(b.classList.contains('wavecut')){ w.classList.add('onphoto-top'); w.innerHTML='<svg viewBox="0 0 480 60" preserveAspectRatio="none"><path d="'+d+' L480,0 L0,0 Z" fill="'+ca+'"/><path d="'+d+'" fill="none" stroke="#2c3e78" stroke-width="1.2" stroke-opacity=".45" vector-effect="non-scaling-stroke"/>'+txt+'</svg>'; }
-      if(a.classList.contains('wavecut')){ w.classList.add('onphoto-bottom'); }
-      // 水色の側だけに紙の質感を重ねる（波の形で切り抜く）
-      var la=light(ca), lb=light(cb) && !b.classList.contains('wavecut');
-      if(a.classList.contains('wavecut')) la=false;
-      if(la||lb){
-        var shape = (la&&lb) ? 'M0,0 L480,0 L480,60 L0,60 Z' : (la ? d+' L480,0 L0,0 Z' : d+' L480,60 L0,60 Z');
-        var m='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 60" preserveAspectRatio="none"><path d="'+shape+'"/></svg>')+'")';
-        var pp=document.createElement('i'); pp.className='paper';
-        pp.style.webkitMaskImage=m; pp.style.maskImage=m; pp.style.webkitMaskSize='100% 100%'; pp.style.maskSize='100% 100%';
-        w.appendChild(pp);
-      }
-      // 次の章が水色なら、背景の英字を少しだけ濃くして質感に埋もれないようにする
-      if(word && light(cb)){ var wt=w.querySelector('.wavetext'); if(wt) wt.style.fill='#cfd8e6'; }
-      b.parentNode.insertBefore(w,b);
+    // 1周期（左端と右端の高さが同じ）: [始点のy, [c1x,c1y,c2x,c2y,x,y]...]
+    var periods=[[30,[[80,58,160,2,240,26],[320,50,400,8,480,30]]],[26,[[70,4,150,54,240,32],[330,10,410,52,480,26]]],[32,[[90,8,170,50,250,28],[330,6,410,46,480,32]]]];
+    function r(n){ return Math.round(n*10)/10; }
+    function wavePath(pi,W,s,dy){
+      var p=periods[pi], d='M0,'+r(p[0]*s+dy), n=Math.ceil(W/(480*s))+1;
+      for(var k=0;k<n;k++) p[1].forEach(function(c){ d+=' C'+r((c[0]+480*k)*s)+','+r(c[1]*s+dy)+' '+r((c[2]+480*k)*s)+','+r(c[3]*s+dy)+' '+r((c[4]+480*k)*s)+','+r(c[5]*s+dy); });
+      return {d:d, end:r(480*n*s)};
     }
+    main.querySelectorAll('.ghostwave').forEach(function(gw){ gw.parentNode.dataset.gw=gw.textContent.trim(); gw.parentNode.removeChild(gw); });
+    function build(){
+      [].slice.call(main.querySelectorAll(':scope > .wave')).forEach(function(w){ w.parentNode.removeChild(w); });
+      var W=main.clientWidth, s = W>=1024 ? 1.5 : (W>=768 ? 1.2 : W/480), H=Math.round(60*s);
+      var kids=[].slice.call(main.children).filter(function(e){ return e.offsetHeight>0 && !e.classList.contains('wave') && !e.classList.contains('bridge') && !e.classList.contains('spec2') && !e.classList.contains('st-next2') && !e.classList.contains('st-bar'); });
+      for(var i=1;i<kids.length;i++){
+        var a=kids[i-1], b=kids[i];
+        // この人の仕事・次のストーリーのblobの上下には波を入れない
+        var pv=b.previousElementSibling; if(pv && (pv.classList.contains('spec2') || pv.classList.contains('st-next2'))) continue;
+        var ca=bg(a), cb=bg(b), wp=wavePath(i%periods.length,W,s,0), d=wp.d, E=wp.end;
+        var w=document.createElement('div'); w.className='wave'; w.setAttribute('aria-hidden','true'); w.style.height=H+'px';
+        // 次の章の背景の英字は、この波と同じ曲線に沿わせて、波のすぐ下に置く
+        var word=b.dataset.gw||'';
+        var kk=b.querySelector('.kicker'), off=Math.max(0,Math.round(kk ? kk.getBoundingClientRect().left-main.getBoundingClientRect().left : W*.03));
+        var fs = W>=1024 ? Math.min(104,Math.max(86,W*.08333)) : (W>=768 ? 80 : 56);
+        var txt = word ? '<path id="wv'+i+'" d="'+wavePath(i%periods.length,W,s,fs*.8).d+'" fill="none"/><text class="wavetext"><textPath href="#wv'+i+'" startOffset="'+off+'">'+word+'</textPath></text>' : '';
+        var open='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
+        var line='<path d="'+d+'" fill="none" stroke="#2c3e78" stroke-width="1.2" stroke-opacity=".45"/>';
+        w.style.background=ca;
+        if(ca===cb) w.innerHTML=open+line+txt+'</svg>';
+        else w.innerHTML=open+'<path d="'+d+' L'+E+','+H+' L0,'+H+' Z" fill="'+cb+'"/>'+txt+'</svg>';
+        if(b.classList.contains('wavecut')){ w.classList.add('onphoto-top'); w.style.marginBottom=(-H)+'px'; w.innerHTML=open+'<path d="'+d+' L'+E+',0 L0,0 Z" fill="'+ca+'"/>'+line+txt+'</svg>'; }
+        if(a.classList.contains('wavecut')){ w.classList.add('onphoto-bottom'); w.style.marginTop=(-H)+'px'; }
+        // 水色の側だけに紙の質感を重ねる（波の形で切り抜く）
+        var la=light(ca), lb=light(cb) && !b.classList.contains('wavecut');
+        if(a.classList.contains('wavecut')) la=false;
+        if(la||lb){
+          var shape = (la&&lb) ? 'M0,0 L'+W+',0 L'+W+','+H+' L0,'+H+' Z' : (la ? d+' L'+E+',0 L0,0 Z' : d+' L'+E+','+H+' L0,'+H+' Z');
+          var m='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'"><path d="'+shape+'"/></svg>')+'")';
+          var pp=document.createElement('i'); pp.className='paper';
+          pp.style.webkitMaskImage=m; pp.style.maskImage=m; pp.style.webkitMaskSize='100% 100%'; pp.style.maskSize='100% 100%';
+          w.appendChild(pp);
+        }
+        // 次の章が水色なら、背景の英字を少しだけ濃くして質感に埋もれないようにする
+        if(word && light(cb)){ var wt=w.querySelector('.wavetext'); if(wt) wt.style.fill='#cfd8e6'; }
+        b.parentNode.insertBefore(w,b);
+      }
+    }
+    build();
+    var lastW=main.clientWidth, t;
+    window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(function(){ if(main.clientWidth!==lastW){ lastW=main.clientWidth; build(); } },150); });
   })();
 
   // 表紙の写真と、ととのいスペースの写真だけ、少しゆっくり動かす
