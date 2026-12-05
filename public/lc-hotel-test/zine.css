@@ -977,7 +977,7 @@ h1, h2, h3, .st-next2 b, .spec2 b, .bridge b, .bridge small, .p2 b, .p2 .n, .tag
   .door .stage > .ph:first-of-type{ width:72% !important }
   .door .title{ left:calc(100% + 4vw) !important }
   .door .lead{ margin-top:300px !important }
-  .spread .memo{ font-size:calc(var(--f2) / var(--z,1)) !important}
+  .spread .memo, .spread .vt{ font-size:calc(var(--f2) / var(--z,1)) !important}
   .ch > .spread{ zoom:1.25 ;--z:1.25}
   .ch > .ch-head{ zoom:1.2 ;--z:1.2}
 }
@@ -985,6 +985,53 @@ h1, h2, h3, .st-next2 b, .spec2 b, .bridge b, .bridge small, .p2 b, .p2 .n, .tag
   .door .stage{ zoom:1.45 ;--z:1.45}
   .door .title{ left:calc(100% + 3.448vw) !important }
   .door .lead{ margin-top:368px !important }
-  .spread .memo{ font-size:calc(var(--f2) / var(--z,1)) !important}
+  .spread .memo, .spread .vt{ font-size:calc(var(--f2) / var(--z,1)) !important}
   .ch > .spread{ zoom:1.4 ;--z:1.4}
+}
+
+/* ===== 390pxより狭い画面：写真と文字のかたまりを、幅に合わせて同じ比率で縮める（文字が写真に届かないように） ===== */
+@media (max-width:388px){
+  .door .stage, .spread, .grav .stage{ zoom:0.97 ;--z:0.97}
+}
+@media (max-width:378px){
+  .door .stage, .spread, .grav .stage{ zoom:0.94 ;--z:0.94}
+}
+@media (max-width:366px){
+  .door .stage, .spread, .grav .stage{ zoom:0.91 ;--z:0.91}
+}
+@media (max-width:354px){
+  .door .stage, .spread, .grav .stage{ zoom:0.88 ;--z:0.88}
+}
+@media (max-width:342px){
+  .door .stage, .spread, .grav .stage{ zoom:0.85 ;--z:0.85}
+}
+@media (max-width:330px){
+  .door .stage, .spread, .grav .stage{ zoom:0.82 ;--z:0.82}
+}
+@media (max-width:318px){
+  .door .stage, .spread, .grav .stage{ zoom:0.79 ;--z:0.79}
+}
+
+/* ===== 狭い画面の帯と名前の行：中途半端に折り返さず、行ごとに分ける ===== */
+@media (max-width:388px){
+  .st-bar{ flex-direction:column; align-items:flex-start !important; justify-content:center; gap:2px; letter-spacing:.1em }
+  .st-bar a, .st-bar span{ white-space:nowrap }
+  .ch-head .who{ margin-left:100px !important; letter-spacing:.02em; white-space:nowrap }
+}
+@media (max-width:354px){
+  .ch-head h2{ margin-left:96px !important }
+}
+@media (max-width:342px){
+  .ch-head h2{ margin-left:84px !important }
+  .ch-head .who{ margin-left:56px !important }
+  .cv5 .c5-big span{ font-size:calc(var(--f3) / var(--z,1)) !important}
+}
+
+/* ===== 狭い画面のメモと縦書き：文字の段を1つ下げ、写真に届かない位置へ ===== */
+@media (max-width:384px){
+  .spread .memo{ font-size:calc(var(--f1) / var(--z,1)) !important}
+}
+@media (max-width:336px){
+  .door .vt, .spread .vt{ margin-left:-8px }
+  .spread .memo{ margin-left:-6px }
 }
