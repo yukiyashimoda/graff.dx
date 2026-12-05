@@ -9,8 +9,8 @@
   --pad:16px;
 }
 *{ box-sizing:border-box; margin:0; padding:0 }
-html{ scroll-behavior:smooth; scroll-padding-top:20px; background:#e9e9e9 }
-body{ max-width:560px; margin:0 auto; background:var(--w); color:var(--k); font-family:var(--ja); font-weight:500; font-size:15px; line-height:1.9; font-feature-settings:"palt"; -webkit-font-smoothing:antialiased; word-break:auto-phrase; line-break:strict; overflow-x:hidden }
+html{ overflow-x:clip; scroll-behavior:smooth; scroll-padding-top:20px; background:#e9e9e9 }
+body{ max-width:560px; margin:0 auto; background:var(--w); color:var(--k); font-family:var(--ja); font-weight:500; font-size:15px; line-height:1.9; font-feature-settings:"palt"; -webkit-font-smoothing:antialiased; word-break:auto-phrase; line-break:strict; overflow-x:clip }
 img{ display:block; width:100%; height:100%; object-fit:cover }
 a{ color:inherit; text-decoration:none }
 
@@ -30,7 +30,7 @@ a{ color:inherit; text-decoration:none }
 .menu-open .head{ position:fixed; left:50%; transform:translateX(-50%); top:0; width:100%; max-width:560px; z-index:21; background:var(--w); padding-bottom:10px }
 
 /* 最初の画面 */
-.hero{ position:relative; padding:18px var(--pad) 30px }
+.hero{ position:relative; padding:18px var(--pad) 30px; overflow-x:clip }
 .hero .flow{ position:absolute; left:10px; top:22px; font-family:var(--en); font-weight:900; font-style:italic; font-size:66px; line-height:.95; white-space:nowrap; letter-spacing:-.02em; z-index:1 }
 .hero .pic{ position:relative; z-index:2; margin-top:76px; height:min(112vw,560px); border-radius:24px; overflow:hidden; border:3px solid var(--k) }
 .hero .copy{ position:relative; z-index:3; margin-top:-92px; padding-left:4px }
@@ -40,7 +40,7 @@ a{ color:inherit; text-decoration:none }
 .sub{ display:inline-block; background:var(--pink); font-weight:700; font-size:13px; padding:7px 12px; margin-top:6px }
 
 /* 章と見出し（枠つき英字） */
-.sec{ position:relative; padding:56px var(--pad) }
+.sec{ position:relative; padding:56px var(--pad); overflow-x:clip }
 .sec.tight{ padding-top:20px }
 .ttls{ font-weight:inherit }
 .ttl{ display:block; width:max-content; border:2.5px solid var(--k); padding:4px 12px 2px; font-family:var(--en); font-weight:900; font-style:italic; font-size:38px; line-height:1; background:var(--w) }
