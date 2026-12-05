@@ -107,15 +107,30 @@ a{ color:inherit; text-decoration:none }
 .person .rd{ display:inline-flex; margin-top:8px; font-family:var(--en); font-weight:800; font-size:11px; line-height:1.5; border:2px solid var(--k); border-radius:30px; padding:4px 12px }
 
 /* 応募の流れ・条件・質問 */
-.steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:22px }
-.steps div{ border:2.5px solid var(--k); text-align:center; padding:10px 2px 8px; font-weight:700; font-size:11.5px; line-height:1.4 }
-.steps i{ display:block; font-family:var(--en); font-weight:900; font-style:italic; font-size:22px; line-height:1.1 }
-table{ width:100%; border-collapse:collapse; margin-top:22px; font-size:13px; line-height:1.75 }
-th,td{ text-align:left; vertical-align:top; padding:11px 0; border-top:1.5px solid var(--k) }
-tr:last-child th, tr:last-child td{ border-bottom:1.5px solid var(--k) }
-th{ width:6em; font-weight:900 }
-td small{ display:block; font-size:12px; color:#555 }
-td a{ text-decoration:underline }
+/* 応募の流れ：ミルキー色の丸を点線でつなぐ */
+.flowsteps{ position:relative; display:grid; grid-template-columns:repeat(4,1fr); margin-top:28px; text-align:center; list-style:none }
+.flowsteps::before{ content:""; position:absolute; left:12%; right:12%; top:31px; border-top:2.5px dashed var(--k) }
+.flowsteps li{ position:relative }
+.flowsteps .n{ display:grid; place-items:center; width:64px; height:64px; margin:0 auto; border:2.5px solid var(--k); border-radius:50%; background:var(--c); font-family:var(--en); font-weight:900; font-style:italic; font-size:28px; line-height:1 }
+.flowsteps b{ display:block; margin-top:10px; font-weight:900; font-size:13.5px; line-height:1.45 }
+.flowsteps small{ display:inline-block; margin-top:4px; background:var(--k); color:var(--w); font-weight:700; font-size:10.5px; line-height:1.5; padding:1px 6px }
+
+/* 条件：面と枠は使わず余白で区切る。左に縦の英字と点線 */
+.cond{ margin-top:48px }
+.grp{ display:grid; grid-template-columns:26px 1fr }
+.grp + .grp{ margin-top:40px }
+.side{ display:flex; align-items:center; justify-content:center; border-right:1.5px dashed #c9c9c9 }
+.side span{ writing-mode:vertical-rl; font-family:var(--en); font-weight:800; font-size:10px; letter-spacing:.14em; color:var(--c) }
+.grp .body{ padding:2px 0 4px 16px }
+.row + .row{ margin-top:14px; padding-top:14px; border-top:1.5px dashed #e1e1e1 }
+.row h3{ display:flex; align-items:center; gap:6px; font-weight:900; font-size:15px }
+.row h3::before{ content:"✳︎"; font-size:15px }
+.row p{ font-size:13.5px; line-height:1.8; margin-top:4px }
+.row p small{ display:block; font-size:12px; color:#555 }
+.row a{ color:var(--k); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px }
+.checks{ display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; margin-top:8px; list-style:none }
+.checks li{ display:flex; align-items:flex-start; gap:6px; font-size:13px; line-height:1.5 }
+.checks li::before{ content:""; flex:none; width:15px; height:15px; margin-top:2px; border:2px solid var(--k); border-radius:3px; background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat }
 .qa-t{ margin-top:48px }
 .qa{ display:grid; gap:10px; margin-top:20px }
 .qa div{ border:2.5px solid var(--k); padding:12px 14px }
