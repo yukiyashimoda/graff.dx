@@ -53,8 +53,8 @@ a{ color:inherit }
 .ch-head .time{ position:absolute; left:calc(var(--pad) + 112px); top:10px; font-size:calc(var(--f1) / var(--z,1)); letter-spacing:.18em; color:var(--gold); font-weight:700 }
 .ch-head svg{ position:absolute; left:calc(var(--pad) + 52px); top:84px; width:70px; height:52px; overflow:visible }
 .ch-head svg line{ stroke:var(--ink); stroke-width:1 }
-.ch-head h2{ position:absolute; left:calc(var(--pad) + 120px); right:var(--pad); top:36px; font-size:calc(var(--f3) / var(--z,1)); font-weight:700; line-height:1.6; letter-spacing:.04em }
-.ch-head h2 u{ text-decoration:none; background:linear-gradient(transparent 82%, var(--gold-l) 82%) }
+.ch-head :is(h1,h2){ position:absolute; left:calc(var(--pad) + 120px); right:var(--pad); top:36px; font-size:calc(var(--f3) / var(--z,1)); font-weight:700; line-height:1.6; letter-spacing:.04em }
+.ch-head :is(h1,h2) u{ text-decoration:none; background:linear-gradient(transparent 82%, var(--gold-l) 82%) }
 .ch-head .who{ position:absolute; left:calc(var(--pad) + 128px); top:124px; font-size:calc(var(--f1) / var(--z,1)); color:var(--sub); letter-spacing:.06em }
 
 .spread{ position:relative; margin-top:12px }
@@ -325,7 +325,7 @@ body{ font-size:calc(var(--f2) / var(--z,1)); color:var(--ink) }
 .works b{ font-size:calc(var(--f2) / var(--z,1))}
 .works p{ font-size:calc(var(--f2) / var(--z,1))}
 .ch-head .no{ font-family:var(--sans); font-weight:900; font-size:calc(var(--f5) / var(--z,1)); letter-spacing:-.04em }
-.ch-head h2{ font-size:calc(var(--f3) / var(--z,1)); font-weight:900 }
+.ch-head :is(h1,h2){ font-size:calc(var(--f3) / var(--z,1)); font-weight:900 }
 .ch-head .who{ font-size:calc(var(--f1) / var(--z,1)); color:var(--sub) }
 .lead-box{ font-size:calc(var(--f2) / var(--z,1))}
 .door .title h1{ font-weight:900; font-size:calc(var(--f4) / var(--z,1))}
@@ -527,7 +527,7 @@ footer{ border-top:none !important }
 .j2{ padding:22px 0 24px; border-bottom:1px dashed var(--line) }
 .j2:first-child{ padding-top:4px }
 .j2 .tag{ display:inline-block; font-size:calc(var(--f1) / var(--z,1)); font-weight:700; color:#fff; background:var(--gold); padding:3px 12px; border-radius:20px; letter-spacing:.04em }
-.j2 h3{ font-size:calc(var(--f3) / var(--z,1)); font-weight:900; margin-top:10px; letter-spacing:.02em }
+.j2 :is(h1,h3){ font-size:calc(var(--f3) / var(--z,1)); font-weight:900; margin-top:10px; letter-spacing:.02em }
 .j2 .what{ font-size:calc(var(--f2) / var(--z,1)); color:var(--text); margin-top:6px; line-height:1.8 }
 .j2 .meta{ font-size:calc(var(--f2) / var(--z,1)); color:var(--sub); margin-top:6px }
 .j2 .meta span{ margin:0 4px }
@@ -690,7 +690,7 @@ main{ overflow:clip }
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 60' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L480,0 L480,30 C400,8 320,50 240,26 C160,2 80,58 0,30 Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat }
 /* 章の見出し：見出しが折り返しても、名前の行と重ならないように（名前の上に余白） */
 .ch-head{ height:auto !important; min-height:150px; padding-top:36px; padding-bottom:8px }
-.ch-head h2{ position:relative !important; left:auto !important; right:auto !important; top:auto !important; margin-left:120px }
+.ch-head :is(h1,h2){ position:relative !important; left:auto !important; right:auto !important; top:auto !important; margin-left:120px }
 .ch-head .who{ position:relative !important; left:auto !important; top:auto !important; display:block; margin:22px 0 0 128px }
 .ch-head .who{ white-space:nowrap; margin-right:-12px }
 /* 2026-11-27 hero：外観を全画面に、文字は白。写真は下の波まで伸ばす */
@@ -727,7 +727,7 @@ main{ overflow:clip }
   .jobs2{ grid-template-columns:1fr 1fr; gap:24px; margin-top:36px }
   .j2{ margin:0 !important }
   .j2:nth-child(3){ grid-column:1 / -1; justify-self:center; width:calc(50% - 12px) }
-  .j2 h3{ font-size:calc(var(--f4) / var(--z,1))}
+  .j2 :is(h1,h3){ font-size:calc(var(--f4) / var(--z,1))}
   .grav .stage{ zoom:1.3;--z:1.3; --pad:37px }
   .column{ padding:72px var(--pad) !important }
   .giant-hand{ font-size:calc(var(--f5) / var(--z,1)) !important}
@@ -797,7 +797,7 @@ main{ overflow:clip }
   .j2:nth-child(3){ grid-column:auto; justify-self:stretch; width:auto }
   .j2{ padding:clamp(39.8px, 3.889vw, 56px) clamp(31.3px, 3.056vw, 44px) clamp(34.1px, 3.333vw, 48px) !important }
   .j2 .tag{ font-size:calc(var(--f1) / var(--z,1))}
-  .j2 h3{ font-size:calc(var(--f3) / var(--z,1)); margin-top:clamp(10.0px, 0.972vw, 14px) }
+  .j2 :is(h1,h3){ font-size:calc(var(--f3) / var(--z,1)); margin-top:clamp(10.0px, 0.972vw, 14px) }
   .j2 .what{ font-size:calc(var(--f2) / var(--z,1))}
   .j2 .meta{ font-size:calc(var(--f2) / var(--z,1))}
   .j2 .meta b{ font-size:calc(var(--f3) / var(--z,1))}
@@ -911,21 +911,21 @@ main{ overflow:clip }
 }
 
 /* ===== 5段の役割の指定（拡大している面の中は、見た目の大きさで決める） ===== */
-.ch-head h2{ font-size:calc(var(--f3) / var(--z,1)) !important}
+.ch-head :is(h1,h2){ font-size:calc(var(--f3) / var(--z,1)) !important}
 .ch-head .no{ font-size:calc(var(--f5) / var(--z,1)) !important}
 .kicker i{ font-size:calc(var(--f4) / var(--z,1)) !important}
 .bandpanel .pay b{ font-size:calc(var(--f5) / var(--z,1)) !important}
 .data h2{ font-size:calc(var(--f4) / var(--z,1)) !important}
 .cv5 .c5-big span{ font-size:calc(var(--f4) / var(--z,1)) !important}
-.j2 h3, .qa i, .holiday b, .bandpanel .holiday b, .mnu-x{ font-size:calc(var(--f3) / var(--z,1)) !important}
+.j2 :is(h1,h3), .qa i, .holiday b, .bandpanel .holiday b, .mnu-x{ font-size:calc(var(--f3) / var(--z,1)) !important}
 @media (min-width:768px){
   .spread .memo, .spread .vt, .bubble, .door .vt, .grav .vt.big{ font-size:calc(var(--f3) / var(--z,1)) !important}
   .points2 i, .steps2 i, .works i{ font-size:calc(var(--f4) / var(--z,1)) !important}
-  .ch-head h2{ font-size:calc(var(--f4) / var(--z,1)) !important}
+  .ch-head :is(h1,h2){ font-size:calc(var(--f4) / var(--z,1)) !important}
   .ch-head .time, .ch-head .who, .door .title span, .grav .stage .pt{ font-size:calc(var(--f2) / var(--z,1)) !important}
 }
 @media (min-width:1024px){
-  .ch-head h2{ white-space:nowrap }
+  .ch-head :is(h1,h2){ white-space:nowrap }
 }
 
 /* ===== 波は引き伸ばさない：幅に合わせて同じ形を繰り返す。英字は実寸（特大の段） ===== */
@@ -1019,10 +1019,10 @@ h1, h2, h3, .st-next2 b, .spec2 b, .bridge b, .bridge small, .p2 b, .p2 .n, .tag
   .ch-head .who{ margin-left:100px !important; letter-spacing:.02em; white-space:nowrap }
 }
 @media (max-width:354px){
-  .ch-head h2{ margin-left:96px !important }
+  .ch-head :is(h1,h2){ margin-left:96px !important }
 }
 @media (max-width:342px){
-  .ch-head h2{ margin-left:84px !important }
+  .ch-head :is(h1,h2){ margin-left:84px !important }
   .ch-head .who{ margin-left:56px !important }
   .cv5 .c5-big span{ font-size:calc(var(--f3) / var(--z,1)) !important}
 }
