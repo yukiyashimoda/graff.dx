@@ -17,13 +17,13 @@
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !menu.hidden) close(); });
 
   // 画面下のボタン：最初の画面と応募欄が見えている間は隠す
-  var dock=document.querySelector('.dock'), hero=document.querySelector('.hero'), apply=document.getElementById('apply');
-  // .hero か応募欄がないページでは見張らない（observe が止まって、下の応募フォームの処理まで届かなくなるため。2026-12-09）
-  if(dock && hero && apply && 'IntersectionObserver' in window){
-    var seen={hero:true, apply:false};
+  var dock=document.querySelector('.dock'), hero=document.querySelector('.hero,.jhero'), apply=document.getElementById('apply');
+  // 最初の画面は、トップが .hero、フロント・朝食が .jhero。ないもの（正社員のページなど）は見張らず、帯は出したままにする（2026-12-09）
+  if(dock && (hero||apply) && 'IntersectionObserver' in window){
+    var seen={hero:!!hero, apply:false};
     var ob=new IntersectionObserver(function(es){ es.forEach(function(e){ seen[e.target===hero?'hero':'apply']=e.isIntersecting; }); dock.classList.toggle('off', seen.hero||seen.apply); },{rootMargin:'0px 0px -20% 0px'});
-    ob.observe(hero); ob.observe(apply);
-  } else if(dock && !('IntersectionObserver' in window)) dock.classList.remove('off');
+    if(hero) ob.observe(hero); if(apply) ob.observe(apply);
+  } else if(dock) dock.classList.remove('off');
 
   // 応募フォーム。本番のドメインでは /api/apply へ送る。テスト用のページでは見本のまま（送信しない）
   var form=document.querySelector('form.form');
