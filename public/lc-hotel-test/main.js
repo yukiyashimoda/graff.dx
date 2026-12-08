@@ -146,9 +146,28 @@
   // トップの「時間帯から探す」から来たら、その時間帯を開く
   if(location.hash){ var t=document.getElementById(location.hash.slice(1)); if(t && t.getAttribute('role')==='tab'){ t.click(); } }
 
-  // 応募フォーム（見本。送信はしない）
+  // 応募フォーム。本番のドメインでは /api/apply へ送る。テスト用のページでは見本のまま（送信しない）
   var form=document.querySelector('form.form');
   if(form){
-    form.addEventListener('submit',function(ev){ ev.preventDefault(); var d=form.querySelector('.done'); if(d) d.hidden=false; });
+    var live=location.hostname==='lc-goryokaku-hotel-recruit.com'||location.hostname==='localhost';
+    var t0=Date.now(), busy=false;
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var d=form.querySelector('.done'), b=form.querySelector('button[type=submit]');
+      // 知らせが画面の下の帯に隠れないよう、見える所まで動かす
+      function say(m){ if(d){ d.textContent=m; d.hidden=false; if(d.scrollIntoView) d.scrollIntoView({block:'center',behavior:'smooth'}); } }
+      if(!live){ say('送信しました。ホテルからご連絡します。'); return; }
+      if(busy) return;
+      var nm=form.querySelector('#nm').value.replace(/^\s+|\s+$/g,''), tel=form.querySelector('#tel').value;
+      var band=form.querySelector('input[name=band]:checked'), want=form.querySelector('input[name=want]:checked');
+      if(!nm){ say('お名前を入力してください。'); return; }
+      if(tel.replace(/[^0-9０-９]/g,'').length<10){ say('電話番号を入力してください。'); return; }
+      var label=b.textContent; busy=true; b.disabled=true; b.textContent='送信中…';
+      fetch('/api/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        job:/breakfast/.test(location.pathname)?'breakfast':'front', page:location.pathname.indexOf('/b/')===0?'b':'a',
+        band:band?band.value:'', want:want?want.value:'', name:nm, tel:tel, t:Date.now()-t0 })})
+      .then(function(r){ if(!r.ok) throw new Error('send'); b.textContent=label; say('送信しました。ホテルからご連絡します。'); })
+      .catch(function(){ busy=false; b.disabled=false; b.textContent=label; say('送信できませんでした。お電話でご連絡ください。'); });
+    });
   }
 })();
