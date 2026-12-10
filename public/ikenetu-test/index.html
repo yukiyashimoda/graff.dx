@@ -15,10 +15,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{ --g:#009351; --g-d:#007a43; --ink:#111614; --sub:#5a635e; --rule:#d5dbd7; --tint:#eef5f0; --heat:#e8501e; --pad:20px; --sl:36px }
+:root{ --para:polygon(9% 0,100% 0,91% 100%,0 100%); --g:#009351; --g-d:#007a43; --ink:#111614; --sub:#5a635e; --rule:#d5dbd7; --tint:#eef5f0; --heat:#e8501e; --pad:20px; --sl:36px }
 *{ box-sizing:border-box; margin:0; padding:0 }
 html{ scroll-behavior:smooth; scroll-padding-top:64px; -webkit-text-size-adjust:100% }
-body{ font-family:"Noto Sans JP",sans-serif; color:var(--ink); background:#fff; font-size:15px; line-height:1.8; line-break:strict; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased; padding-bottom:56px; overflow-x:hidden }
+body{ font-family:"Noto Sans JP",sans-serif; color:var(--ink); background:#fff; transition:background-color .6s linear; font-size:15px; line-height:1.8; line-break:strict; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased; padding-bottom:56px; overflow-x:hidden }
 img{ display:block; max-width:100% } a{ color:inherit; text-decoration:none } ul,ol{ list-style:none }
 button,input,textarea{ font:inherit; color:inherit }
 .num{ font-feature-settings:"tnum","palt" }
@@ -42,11 +42,16 @@ button,input,textarea{ font:inherit; color:inherit }
 /* 帯の言葉（写真に重ねる白い帯） */
 .strip span{ display:inline-block; background:#fff; padding:0 12px 4px; margin-top:4px; font-weight:900; line-height:1.25; font-feature-settings:"palt" }
 
+/* 写真の形：同じ角度の平行四辺形。後ろに同じ形の塗りを置き、スクロールでずらす */
+.sk{ position:relative; margin-left:var(--pad); margin-right:var(--pad) }
+.sk::before{ content:""; position:absolute; inset:0; background:var(--sc,var(--g)); clip-path:var(--para); transform:translate(calc(14px + var(--dx,0px)), calc(14px + var(--dy,0px))); will-change:transform }
+.sk .im{ position:relative; height:100%; overflow:hidden; clip-path:var(--para) }
+.sk .im img{ width:100%; height:100%; object-fit:cover }
 /* 最初の画面 */
-.hero{ position:relative }
-.mosaic{ display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:210px 150px 110px; gap:3px }
-.mosaic div{ overflow:hidden; background:var(--tint) }
-.mosaic img{ width:100%; height:100%; object-fit:cover }
+.hero{ overflow:hidden }
+.mosaic{ display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:210px 150px 110px; gap:4px; margin:0 -28px }
+.mosaic div{ overflow:hidden; background:var(--tint); transform:skewX(-7deg) }
+.mosaic img{ width:100%; height:100%; object-fit:cover; transform:skewX(7deg) scale(1.18) }
 .m1{ grid-column:1/5 } .m2{ grid-column:5/7 } .m3{ grid-column:1/3 } .m4{ grid-column:3/7 } .m5{ grid-column:1/4 } .m6{ grid-column:4/7 }
 .hero h1{ position:relative; margin-top:-236px; z-index:2 }
 .hero h1 span{ font-size:clamp(54px,16.4vw,72px); letter-spacing:-.01em }
@@ -56,9 +61,9 @@ button,input,textarea{ font:inherit; color:inherit }
 
 /* 緑の面（斜めの切り口＝温度が上がる線） */
 .green{ background:var(--g); color:#fff; position:relative }
-.cut-t{ clip-path:polygon(0 var(--sl),100% 0,100% 100%,0 100%); padding-top:calc(var(--sl) + 40px) }
-.cut-b{ clip-path:polygon(0 0,100% 0,100% calc(100% - var(--sl)),0 100%); padding-bottom:calc(var(--sl) + 40px) }
-.cut-tb{ clip-path:polygon(0 var(--sl),100% 0,100% calc(100% - var(--sl)),0 100%); padding-top:calc(var(--sl) + 48px); padding-bottom:calc(var(--sl) + 48px) }
+.cut-t{ padding-top:72px }
+
+.cut-tb{ padding-top:56px; padding-bottom:56px }
 
 .quick{ margin-top:40px }
 .quick dl{ display:grid; grid-template-columns:1fr 1fr; gap:28px 16px }
@@ -71,23 +76,23 @@ button,input,textarea{ font:inherit; color:inherit }
 /* 章の入口 */
 .sec{ position:relative; padding-top:88px }
 .ttl{ position:relative }
-.ttl .no{ font-size:120px; font-weight:900; line-height:.8; color:var(--tint); letter-spacing:-.04em; font-feature-settings:"palt"; margin-left:-6px }
+.ttl .no{ font-size:120px; font-weight:900; line-height:.8; color:rgba(0,147,81,.12); letter-spacing:-.04em; font-feature-settings:"palt"; margin-left:-6px }
 .ttl h2{ font-size:38px; font-weight:900; line-height:1.25; margin-top:-34px; position:relative; font-feature-settings:"palt" }
 .lead{ font-size:18px; font-weight:700; line-height:1.8; margin-top:20px }
 h3{ font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--g); margin-bottom:16px }
 
 /* 01 赤熱の写真 */
 .glow{ position:relative; margin-top:36px }
-.glow .ph{ height:300px; overflow:hidden; clip-path:polygon(0 var(--sl),100% 0,100% 100%,0 100%) }
-.glow img{ width:100%; height:100%; object-fit:cover; object-position:38% 50% }
-.glow .strip{ position:absolute; left:0; bottom:-22px }
+.glow .ph{ height:280px; --sc:var(--heat) }
+.glow img{ object-position:38% 50% }
+.glow .strip{ position:absolute; left:0; bottom:-34px; z-index:2 }
 .glow .strip span{ font-size:30px }
 .glow .strip em{ font-style:normal; color:var(--heat) }
 
 /* 熱処理の場面（スクロールで進む） */
 .scene{ height:300vh; position:relative; margin-top:72px }
-.stage{ position:sticky; top:56px; height:calc(100svh - 56px); overflow:hidden; display:flex; flex-direction:column; justify-content:center; background:#fff }
-.stage .bg{ position:absolute; inset:0; background:#ffe9df; opacity:0 }
+.stage{ position:sticky; top:56px; height:calc(100svh - 56px); overflow:hidden; display:flex; flex-direction:column; justify-content:center }
+.stage .bg{ position:absolute; inset:0; background:#ffd9c7; opacity:0 }
 .stage > *:not(.bg){ position:relative }
 .stage .cap{ font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--g) }
 .words{ position:relative; height:150px; margin-top:8px }
@@ -108,30 +113,29 @@ h3{ font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--g); margin
 .scene .res.on{ opacity:1 }
 
 /* 数字 */
-.facts{ background:var(--tint); margin-top:0; padding-top:56px; padding-bottom:56px }
+.facts{ margin-top:0; padding-top:72px; padding-bottom:72px }
 .facts dl{ display:grid; grid-template-columns:1fr 1fr; gap:32px 12px }
 .facts dt{ font-size:13px; font-weight:700 }
-.facts dd{ font-size:64px; font-weight:900; line-height:1; color:var(--g); letter-spacing:-.02em; font-feature-settings:"palt"; margin-top:6px }
+.facts dd{ white-space:nowrap; font-size:60px; font-weight:900; line-height:1; color:var(--g); letter-spacing:-.02em; font-feature-settings:"palt"; margin-top:6px }
 .facts dd small{ font-size:16px; font-weight:700; margin-left:3px; color:var(--ink); letter-spacing:0 }
 .facts .certs{ margin-top:40px; font-size:13px; font-weight:500; line-height:2; border-top:1px solid #c9d6cd; padding-top:16px }
 
 /* つくっているもの */
-.makes-w{ padding-top:64px }
+.makes-w{ padding-top:24px; padding-bottom:88px }
 .makes{ display:grid; grid-auto-flow:column; grid-auto-columns:74%; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 var(--pad) }
 .makes::-webkit-scrollbar{ display:none }
 .makes li{ scroll-snap-align:center; position:relative }
-.makes .ph{ aspect-ratio:1/1; overflow:hidden; background:#e3e6ea }
+.makes .ph{ aspect-ratio:1/1; overflow:hidden; background:#e3e6ea; clip-path:var(--para) }
 .makes img{ width:100%; height:100%; object-fit:cover; transform:scale(1.2) }
 .makes p{ position:absolute; left:0; bottom:16px; background:#fff; font-size:15px; font-weight:900; line-height:1.5; padding:4px 12px; max-width:90% }
 
 /* 02 仕事（1つずつ場面にする） */
 .job{ position:relative; margin-top:72px }
-.job .ph{ height:300px; overflow:hidden; clip-path:polygon(0 0,100% 0,100% calc(100% - var(--sl)),0 100%) }
-.job:nth-of-type(even) .ph{ clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - var(--sl))) }
-.job .ph img{ width:100%; height:100%; object-fit:cover }
-.job .n{ position:absolute; right:16px; top:104px; font-size:150px; font-weight:900; line-height:1; color:#fff; -webkit-text-stroke:0; text-shadow:0 0 0 transparent; font-feature-settings:"palt"; mix-blend-mode:normal; z-index:1 }
-.job:nth-of-type(even) .n{ right:auto; left:12px }
-.job .bd{ position:relative; margin-top:-28px; z-index:2 }
+.job .ph{ height:280px }
+.job.hot .ph{ --sc:var(--heat) }
+.job .n{ position:absolute; right:56px; top:96px; font-size:150px; font-weight:900; line-height:1; color:#fff; -webkit-text-stroke:0; text-shadow:0 0 0 transparent; font-feature-settings:"palt"; mix-blend-mode:normal; z-index:1 }
+.job:nth-of-type(even) .n{ right:auto; left:56px }
+.job .bd{ position:relative; margin-top:28px; z-index:2 }
 .job .step{ display:inline-block; background:var(--g); color:#fff; font-size:13px; font-weight:700; padding:2px 12px; letter-spacing:.06em }
 .job.hot .step{ background:var(--heat) }
 .job h4{ font-size:26px; font-weight:900; line-height:1.35; margin-top:10px; font-feature-settings:"palt" }
@@ -147,13 +151,10 @@ details[open] summary::after{ transform:rotate(-135deg) translate(-3px,-3px) }
 .job .txt{ margin-top:18px }
 
 /* 03 人 */
-.people{ background:var(--tint); margin-top:88px; padding-bottom:calc(var(--sl) + 64px); clip-path:polygon(0 var(--sl),100% 0,100% calc(100% - var(--sl)),0 100%) }
-.people .ttl .no{ color:#fff }
+.people{ margin-top:0; padding-top:120px; padding-bottom:120px }
 .person{ margin-top:64px; position:relative }
-.person .a{ height:260px; overflow:hidden; margin-right:var(--pad); clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),0 100%) }
-.person:nth-of-type(even) .a{ margin-right:0; margin-left:var(--pad); clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 28px)) }
-.person .a img{ width:100%; height:100%; object-fit:cover }
-.person .q{ position:relative; margin-top:-40px; z-index:2 }
+.person .a{ height:250px }
+.person .q{ position:relative; margin-top:-34px; z-index:2 }
 .person .q .strip span{ font-size:21px; line-height:1.5; padding:2px 10px 4px; margin-top:3px }
 .person .who{ margin-top:18px; display:flex; align-items:center; gap:14px }
 .person .who .b{ width:92px; height:68px; flex:none; overflow:hidden }
@@ -168,7 +169,6 @@ details[open] summary::after{ transform:rotate(-135deg) translate(-3px,-3px) }
 .movie iframe{ width:100%; height:100%; border:0; display:block }
 
 /* 04 待遇 */
-.big3{ margin-top:36px }
 .big3 dl > div{ display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.35); padding:14px 0 16px }
 .big3 dt{ font-size:15px; font-weight:700 }
 .big3 dd{ font-size:84px; font-weight:900; line-height:.95; letter-spacing:-.03em; font-feature-settings:"palt" }
@@ -179,11 +179,12 @@ details[open] summary::after{ transform:rotate(-135deg) translate(-3px,-3px) }
 .terms dd{ font-size:15px; font-weight:500 }
 .terms .tbc{ color:var(--sub) }
 .env{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px }
-.env li{ background:var(--tint); padding:16px 14px; font-size:14px; font-weight:700; line-height:1.6 }
+.env li{ background:#e8f3ec; padding:16px 14px; font-size:14px; font-weight:700; line-height:1.6 }
 
 /* 05 応募 */
-.apply{ margin-top:88px; padding-bottom:72px }
+.apply{ margin-top:96px; padding-bottom:72px }
 .apply .ttl .no{ color:rgba(255,255,255,.16) }
+.big3{ margin-top:40px }
 .steps{ margin-top:32px; counter-reset:s }
 .steps li{ counter-increment:s; display:grid; grid-template-columns:52px 1fr; padding:16px 0; border-top:1px solid rgba(255,255,255,.35); align-items:center }
 .steps li::before{ content:counter(s); font-weight:900; font-size:44px; line-height:1; font-feature-settings:"palt" }
@@ -227,7 +228,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
 @media (min-width:700px){
   :root{ --pad:48px; --sl:64px }
   body{ font-size:16px }
-  .mosaic{ grid-template-rows:300px 220px 160px }
+  .mosaic{ grid-template-rows:300px 220px 160px; margin:0 -44px }
   .hero h1{ margin-top:-300px }
   .hero h1 span{ font-size:96px }
   .hero .sub{ font-size:18px }
@@ -235,14 +236,14 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
   .quick dd{ font-size:36px }
   .ttl .no{ font-size:180px } .ttl h2{ font-size:54px; margin-top:-52px }
   .lead{ font-size:21px; max-width:30em }
-  .glow .ph{ height:440px } .glow .strip span{ font-size:44px }
+  .glow .ph{ height:420px } .glow .strip span{ font-size:44px }
   .words b{ font-size:112px } .words{ height:210px } .words p{ font-size:20px }
   .part{ width:200px; height:200px }
-  .facts dl{ grid-template-columns:repeat(4,1fr) } .facts dd{ font-size:80px }
+  .facts dl{ grid-template-columns:repeat(4,1fr) } .facts dd{ font-size:64px }
   .makes{ grid-auto-columns:38% }
-  .job .ph{ height:460px } .job .n{ font-size:240px; top:150px }
+  .job .ph{ height:440px } .job .n{ font-size:240px; top:150px }
   .job .bd{ max-width:620px } .job h4{ font-size:34px }
-  .person .a{ height:420px } .person .q .strip span{ font-size:28px }
+  .person .a{ height:400px } .person .q .strip span{ font-size:28px }
   .big3 dd{ font-size:120px }
   .terms div{ grid-template-columns:180px 1fr }
   .env{ grid-template-columns:repeat(4,1fr) }
@@ -251,6 +252,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
   .tel a.n{ font-size:60px }
 }
 @media (min-width:1100px){
+  .facts dd{ font-size:80px }
   :root{ --pad:max(48px, calc((100vw - 1120px) / 2)) }
   body{ padding-bottom:0 }
   .top{ height:72px; padding:0 32px }
@@ -268,18 +270,19 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
   .hero .acts{ grid-template-columns:230px 230px }
   .m1{ grid-column:1/5 } .m2{ grid-column:5/7 } .m4{ grid-column:7/10 } .m6{ grid-column:10/13 } .m3{ grid-column:1/4 } .m5{ grid-column:4/8; grid-row:2 } .m3{ grid-row:2 }
   .mosaic .m4{ grid-row:1 } .mosaic .m6{ grid-row:1 }
-  .mosaic::after{ content:""; grid-column:8/13; grid-row:2; background:#fff }
+  .mosaic::after{ content:""; grid-column:8/13; grid-row:2 }
   .hero h1{ margin-top:-290px; margin-left:calc(100vw * 7 / 12 - var(--pad) + 24px) }
   .hero h1 span{ font-size:92px; padding-left:0 }
   .hero .sub,.hero .acts{ margin-left:calc(100vw * 7 / 12 - var(--pad) + 24px) }
   .hero .sub{ margin-top:-0px }
   .job{ display:grid; grid-template-columns:1.15fr 1fr; column-gap:56px; align-items:center; margin-top:104px; padding:0 var(--pad) }
-  .job .ph{ height:480px } .job .bd{ margin-top:0; padding:0 }
+  .job .ph{ height:460px; margin:0 } .job .bd{ margin-top:0; padding:0 }
+  .glow .ph{ height:520px }
   .job:nth-of-type(even) .ph{ order:2 }
-  .job .n{ top:auto; bottom:-40px; right:auto; left:calc(var(--pad) + 46%); color:var(--tint); z-index:0 }
+  .job .n{ top:auto; bottom:-40px; right:auto; left:calc(var(--pad) + 46%); color:rgba(0,147,81,.14); z-index:0 }
   .job:nth-of-type(even) .n{ left:auto; right:calc(var(--pad) + 46%) }
   .person{ display:grid; grid-template-columns:1fr 1fr; column-gap:56px; align-items:center; padding:0 var(--pad) }
-  .person .a{ margin:0 !important; height:400px }
+  .person .a{ margin:0; height:400px }
   .person:nth-of-type(even) .a{ order:2 }
   .person .tx{ padding:0 } .person .q{ margin-top:0; margin-left:-120px }
   .person:nth-of-type(even) .q{ margin-left:0 }
@@ -337,11 +340,11 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     <div class="ttl in"><p class="no num" aria-hidden="true">01</p><h2>どんな会社？</h2></div>
     <p class="lead in rv">車や建設機械、農業機械の部品を、熱で強くしている会社です。</p>
     <div class="glow rv">
-      <div class="ph"><img src="/ikenetu-test/img/redhot.jpg" alt="赤く熱した金属の部品" loading="lazy"></div>
+      <div class="ph sk"><div class="im"><img src="/ikenetu-test/img/redhot.jpg" alt="赤く熱した金属の部品" loading="lazy"></div></div>
       <p class="strip"><span>鉄は、<em>熱</em>で</span><br><span>性質が変わる</span></p>
     </div>
 
-    <div class="scene" id="scene">
+    <div class="scene" id="scene" data-bg="#fff0e8">
       <div class="stage in">
         <div class="bg" id="sbg"></div>
         <p class="cap">熱処理とは</p>
@@ -363,7 +366,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
       </div>
     </div>
 
-    <div class="facts in">
+    <div class="facts in" data-bg="#e8f3ec">
       <h3>数字で見る</h3>
       <dl class="rv">
         <div><dt>創業</dt><dd class="num">1961<small>年</small></dd></div>
@@ -374,7 +377,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
       <p class="certs">ISO 9001・14001・45001／健康経営優良法人 2024・2025／札幌市ワーク・ライフ・バランスplus 企業認証</p>
     </div>
 
-    <div class="makes-w">
+    <div class="makes-w" data-bg="#e8f3ec">
       <h3 class="in">つくっているもの</h3>
       <ul class="makes rv">
         <li><div class="ph"><img src="/ikenetu-test/img/pr-part.jpg" alt="熱処理をした自動車の部品" loading="lazy"></div><p>自動車の部品</p></li>
@@ -385,12 +388,12 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </div>
   </section>
 
-  <section class="sec" id="work">
+  <section class="sec" id="work" data-bg="#edf0f2">
     <div class="ttl in"><p class="no num" aria-hidden="true">02</p><h2>どんな仕事？</h2></div>
     <p class="lead in rv">仕事は4つ。部品が工場の中を進む順に並べました。未経験から始められます。</p>
     
     <article class="job rv">
-      <div class="ph"><img src="/ikenetu-test/img/job3.jpg" alt="顕微鏡で製品を検査する社員" loading="lazy" ></div>
+      <div class="ph sk"><div class="im"><img src="/ikenetu-test/img/job3.jpg" alt="顕微鏡で製品を検査する社員" loading="lazy" ></div></div>
       <span class="n num" aria-hidden="true">1</span>
       <div class="bd in">
         <p class="step">図面と段取り</p>
@@ -402,7 +405,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="job rv">
-      <div class="ph"><img src="/ikenetu-test/img/job2.jpg" alt="工場に置かれたマシニングセンター" loading="lazy" ></div>
+      <div class="ph sk"><div class="im"><img src="/ikenetu-test/img/job2.jpg" alt="工場に置かれたマシニングセンター" loading="lazy" ></div></div>
       <span class="n num" aria-hidden="true">2</span>
       <div class="bd in">
         <p class="step">削る</p>
@@ -414,7 +417,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="job hot rv">
-      <div class="ph"><img src="/ikenetu-test/img/job1.jpg" alt="熱処理の前に部品を並べた治具" loading="lazy" ></div>
+      <div class="ph sk"><div class="im"><img src="/ikenetu-test/img/job1.jpg" alt="熱処理の前に部品を並べた治具" loading="lazy" ></div></div>
       <span class="n num" aria-hidden="true">3</span>
       <div class="bd in">
         <p class="step">熱で強くする</p>
@@ -426,7 +429,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="job rv">
-      <div class="ph"><img src="/ikenetu-test/img/job4.jpg" alt="部品を溶接している手元" loading="lazy" ></div>
+      <div class="ph sk"><div class="im"><img src="/ikenetu-test/img/job4.jpg" alt="部品を溶接している手元" loading="lazy" ></div></div>
       <span class="n num" aria-hidden="true">4</span>
       <div class="bd in">
         <p class="step">組み上げる</p>
@@ -438,12 +441,12 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
   </section>
 
-  <section class="sec people" id="people">
+  <section class="sec people" id="people" data-bg="#e8f3ec">
     <div class="ttl in"><p class="no num" aria-hidden="true">03</p><h2>どんな人がいる？</h2></div>
     <p class="lead in rv">入ったきっかけも、歩いてきた道も、3人それぞれです。</p>
     
     <article class="person rv">
-      <div class="a"><img src="/ikenetu-test/img/it.jpg" alt="インタビューに答える I.T さん" loading="lazy" style="object-position:62% 40%"></div>
+      <div class="a sk"><div class="im"><img src="/ikenetu-test/img/it.jpg" alt="インタビューに答える I.T さん" loading="lazy" style="object-position:62% 40%"></div></div>
       <div class="tx in">
         <blockquote class="q strip"><span>「たとえ小さな一工程でも、</span><br><span>自分の仕事が車の一部分で</span><br><span>あるということは日々の</span><br><span>やりがいにつながります。」</span><br></blockquote>
         <div class="who"><div class="b"><img src="/ikenetu-test/img/h4.jpg" alt="働いている I.T さん" loading="lazy" style="object-position:30% 50%"></div><p><b>I.T さん</b>熱処理課 検査室　平成28年入社</p></div>
@@ -452,7 +455,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="person rv">
-      <div class="a"><img src="/ikenetu-test/img/hm.jpg" alt="インタビューに答える H.M さん" loading="lazy" style="object-position:42% 40%"></div>
+      <div class="a sk"><div class="im"><img src="/ikenetu-test/img/hm.jpg" alt="インタビューに答える H.M さん" loading="lazy" style="object-position:42% 40%"></div></div>
       <div class="tx in">
         <blockquote class="q strip"><span>「何もないところから設計し、</span><br><span>製品の形が出来ていくことに</span><br><span>やりがいを感じています。」</span><br></blockquote>
         <div class="who"><div class="b"><img src="/ikenetu-test/img/h5.jpg" alt="働いている H.M さん" loading="lazy" style="object-position:30% 50%"></div><p><b>H.M さん</b>工務課 次長　平成28年入社</p></div>
@@ -461,7 +464,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="person rv">
-      <div class="a"><img src="/ikenetu-test/img/yo.jpg" alt="インタビューに答える Y.O さん" loading="lazy" style="object-position:55% 40%"></div>
+      <div class="a sk"><div class="im"><img src="/ikenetu-test/img/yo.jpg" alt="インタビューに答える Y.O さん" loading="lazy" style="object-position:55% 40%"></div></div>
       <div class="tx in">
         <blockquote class="q strip"><span>「図面通りの製品が</span><br><span>完成したときの達成感は</span><br><span>ひとしおです。」</span><br></blockquote>
         <div class="who"><div class="b"><img src="/ikenetu-test/img/team.jpg" alt="働いている Y.O さん" loading="lazy" style="object-position:40% 40%"></div><p><b>Y.O さん</b>執行役員 製造部長　平成5年入社</p></div>
@@ -471,7 +474,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     <div class="movie-w in rv"><h3>動画で見る</h3><div class="movie"><iframe src="https://www.youtube.com/embed/zpSLtcqWSjU" title="池田熱処理工業の採用動画" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>
   </section>
 
-  <section class="sec" id="terms" style="padding-top:56px">
+  <section class="sec" id="terms">
     <div class="ttl in"><p class="no num" aria-hidden="true">04</p><h2>休みや待遇は？</h2></div>
     <p class="lead in rv">土日が休みで、夕方5時に終わります。長く勤めている人が多い職場です。</p>
     <div class="big3 green cut-tb in">
@@ -551,6 +554,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
   var bar=document.getElementById('bar'), hero=document.querySelector('.hero'), form=document.getElementById('form');
   var scene=document.getElementById('scene'), cv=document.getElementById('cv'), dot=document.getElementById('dot'), part=document.getElementById('part'), sbg=document.getElementById('sbg'), res=document.getElementById('res');
   var words=[].slice.call(document.querySelectorAll('#words > div')), L=cv.getTotalLength();
+  var zones=[].slice.call(document.querySelectorAll('[data-bg]')), sks=[].slice.call(document.querySelectorAll('.sk')), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   cv.style.strokeDasharray=L;
   function mix(t){ var a=[0,147,81], b=[232,80,30]; return 'rgb('+a.map(function(v,i){ return Math.round(v+(b[i]-v)*t); }).join(',')+')'; }
   function upd(){
@@ -562,8 +566,12 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     words.forEach(function(w,k){ w.classList.toggle('on', k===i); });
     cv.style.strokeDashoffset=L*(1-p); cv.style.stroke=mix(t);
     var pt=cv.getPointAtLength(L*p); dot.setAttribute('transform','translate('+pt.x+','+pt.y+')'); dot.setAttribute('fill',mix(t));
-    part.style.setProperty('--t', t.toFixed(3)); sbg.style.opacity=(t*0.9).toFixed(3);
+    part.style.setProperty('--t', t.toFixed(3)); sbg.style.opacity=(t*0.75).toFixed(3);
     res.classList.toggle('on', p>0.9);
+    var line=innerHeight*0.55, bg='#fff';
+    zones.forEach(function(z){ var q=z.getBoundingClientRect(); if(q.top<line && q.bottom>line) bg=z.dataset.bg; });
+    document.body.style.backgroundColor=bg;
+    if(!still) sks.forEach(function(k){ var q=k.getBoundingClientRect(); if(q.bottom<-80 || q.top>innerHeight+80) return; var d=((q.top+q.height/2)-innerHeight/2)/innerHeight; k.style.setProperty('--dx',(d*-22).toFixed(1)+'px'); k.style.setProperty('--dy',(d*30).toFixed(1)+'px'); });
   }
   addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
   if('IntersectionObserver' in window){
