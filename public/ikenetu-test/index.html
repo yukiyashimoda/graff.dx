@@ -4,424 +4,640 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>採用情報｜株式会社池田熱処理工業</title>
+<title>池田熱処理工業 採用情報｜札幌市東区の工場で正社員募集・未経験歓迎</title>
+<meta name="description" content="札幌市東区の池田熱処理工業の採用ページです。金属熱処理・機械加工・設計・溶接組立の正社員を募集。土日休み、年間休日120日、8時から17時。未経験から始められます。応募と工場見学はフォームから。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="池田熱処理工業 採用情報｜札幌市東区の工場で正社員募集">
+<meta property="og:description" content="金属を強くする仕事。土日休み、年間休日120日、8時から17時。応募と工場見学はフォームから。">
+<meta property="og:image" content="https://graff-dx.dev/ikenetu-test/img/factory.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{ --g:#009351; --gd:#007a43; --tint:#edf7f0; --tint2:#dff1e5; --ink:#16261d; --sub:#5b6a62; --line:#d7e6dc; --en:'Jost',sans-serif }
+:root{
+  --g:#009351; --g-d:#00703d; --ink:#111614; --sub:#5a635e; --rule:#d5dbd7; --tint:#f2f6f3; --heat:#e8501e; --w:#fff;
+  --rail:20px; --pad-l:44px; --pad-r:20px;
+}
 *{ box-sizing:border-box; margin:0; padding:0 }
-html{ scroll-behavior:smooth; scroll-padding-top:76px }
-body{ background:#f4f6f4; color:var(--ink); font-family:'Noto Sans JP',sans-serif; font-weight:500; font-size:15.5px; line-height:1.9; -webkit-font-smoothing:antialiased }
-img{ display:block; width:100% }
+html{ scroll-behavior:smooth; scroll-padding-top:64px; -webkit-text-size-adjust:100% }
+body{ font-family:"Noto Sans JP",sans-serif; color:var(--ink); background:var(--w); font-size:15px; line-height:1.8; font-weight:400; line-break:strict; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased; padding-bottom:64px }
+img{ display:block; max-width:100%; }
 a{ color:inherit; text-decoration:none }
-button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer }
-.page{ max-width:520px; margin:0 auto; background:#fff; overflow:hidden; position:relative }
+ul,ol{ list-style:none }
+button,input,textarea{ font:inherit; color:inherit }
+.num{ font-feature-settings:"tnum","palt"; }
 
-/* 矢印の丸 */
-.ar{ flex:0 0 auto; width:38px; height:24px; border-radius:99px; background:var(--g); position:relative }
-.ar::before{ content:""; position:absolute; left:11px; right:12px; top:11px; height:2px; background:#fff; border-radius:2px }
-.ar::after{ content:""; position:absolute; right:11px; top:7px; width:8px; height:8px; border-top:2px solid #fff; border-right:2px solid #fff; transform:rotate(45deg); border-radius:1px }
-.ar.w{ background:#fff } .ar.w::before{ background:var(--g) } .ar.w::after{ border-color:var(--g) }
-.ar.dn{ transform:rotate(90deg) }
+/* 上の帯 */
+.top{ position:sticky; top:0; z-index:30; height:56px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--rule); display:flex; align-items:center; justify-content:space-between; padding:0 12px 0 16px }
+.logo{ display:block; overflow:hidden; width:84px; height:40px }
+.logo img{ width:195px; max-width:none; height:auto; margin-left:-55px }
+.top nav{ display:none }
+.top .go{ height:36px; padding:0 16px; background:var(--g); color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center }
 
-/* ヘッダー */
-.hd{ position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:rgba(255,255,255,.96); backdrop-filter:blur(8px) }
-.hd .logo{ display:flex; align-items:center; gap:0 }
-.hd .logo img{ width:150px; margin:-8px 0 -8px -34px }
-.hd .logo span{ font-size:11px; font-weight:700; color:var(--sub); letter-spacing:.08em }
-.hd .go{ background:var(--g); color:#fff; font-weight:700; font-size:13.5px; padding:7px 18px; border-radius:99px }
+/* ボタン（1種類） */
+.btn{ display:flex; align-items:center; justify-content:space-between; height:56px; padding:0 20px; font-weight:700; font-size:16px; background:var(--g); color:#fff; border:1px solid var(--g); width:100%; cursor:pointer; transition:background .2s }
+.btn::after{ content:""; width:18px; height:8px; border-bottom:2px solid currentColor; border-right:2px solid currentColor; transform:skewX(45deg); margin-left:16px; flex:none }
+.btn:hover{ background:var(--g-d) }
+.btn.line{ background:#fff; color:var(--ink); border-color:var(--ink) }
+.btn.line:hover{ background:var(--tint) }
+.txt{ display:inline-flex; align-items:center; gap:10px; font-weight:700; color:var(--g); font-size:14px; padding:8px 0; border-bottom:1px solid var(--g) }
+.txt::after{ content:""; width:14px; height:6px; border-bottom:2px solid currentColor; border-right:2px solid currentColor; transform:skewX(45deg) }
 
-/* 最初の画面 */
-.hero{ position:relative; height:calc(100svh - 58px); min-height:560px; max-height:780px; overflow:hidden; background:#0b3a22 }
-.wall{ position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:0 6px }
-.col{ display:flex; flex-direction:column; gap:6px; animation:up 46s linear infinite }
-.col:nth-child(2){ animation-name:dn; animation-duration:54s }
-.col:nth-child(3){ animation-duration:62s }
-.col img{ aspect-ratio:3/4; object-fit:cover; border-radius:6px }
-@keyframes up{ from{ transform:translateY(0) } to{ transform:translateY(calc(-50% - 3px)) } }
-@keyframes dn{ from{ transform:translateY(calc(-50% - 3px)) } to{ transform:translateY(0) } }
-.hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,70,38,0) 40%,rgba(0,70,38,.7) 62%,rgba(0,62,34,.95) 84%) }
-.hero .tx{ position:absolute; z-index:2; left:18px; right:12px; bottom:26px; color:#fff }
-.hero .lb{ display:inline-block; background:#fff; color:var(--g); font-size:13px; font-weight:900; padding:2px 14px; border-radius:99px }
-.hero h1{ font-size:clamp(50px,16.4vw,84px); font-weight:900; line-height:1.12; letter-spacing:-.01em; margin-top:12px }
-.hero p{ font-size:14.5px; font-weight:700; line-height:1.65; margin-top:12px }
-@media (prefers-reduced-motion:reduce){ .col{ animation:none } }
+/* 最初の画面：写真の組み合わせ＋特大の文字 */
+.hero{ position:relative }
+.mosaic{ display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:176px 132px; gap:3px }
+.mosaic div{ overflow:hidden; background:var(--tint) }
+.mosaic img{ width:100%; height:100%; object-fit:cover }
+.m1{ grid-column:1/5 } .m2{ grid-column:5/7 } .m3{ grid-column:1/3 } .m4{ grid-column:3/7 }
+.m5,.m6{ display:none }
+.hero-tx{ padding:20px var(--pad-r) 0 var(--pad-l); position:relative }
+.hero-tx::before{ content:""; position:absolute; left:calc(var(--rail) - 1px); top:0; bottom:0; width:2px; background:var(--g) }
+.hero h1{ font-weight:900; font-size:clamp(56px,17.4vw,76px); line-height:1.08; letter-spacing:-.01em; font-feature-settings:"palt" }
+.hero h1 small{ display:block; font-size:14px; line-height:1.6; font-weight:700; letter-spacing:.04em; margin-top:16px; color:var(--ink) }
+.hero h1 small span{ display:block }
+.hero h1 em{ font-style:normal; color:var(--g) }
+.hero .acts{ display:grid; gap:8px; margin-top:24px }
 
-.facts{ display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:26px 16px 0 }
-.facts div{ background:var(--tint); border-radius:22px; padding:14px 16px 13px }
-.facts dt{ font-size:12px; color:var(--sub); font-weight:700; line-height:1.5 }
-.facts dd{ font-size:17.5px; font-weight:900; line-height:1.5; margin-top:2px }
-.cta{ padding:16px 16px 0 }
-.btn{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; background:var(--g); color:#fff; font-weight:900; font-size:16.5px; padding:17px 20px 17px 28px; border-radius:99px }
-.btn.o{ background:#fff; color:var(--g); border:2px solid var(--g); padding:15px 18px 15px 26px }
+/* 条件の早見（罫線の表） */
+.quick{ padding:32px var(--pad-r) 0 var(--pad-l); position:relative }
+.quick::before{ content:""; position:absolute; left:calc(var(--rail) - 1px); top:0; bottom:0; width:2px; background:var(--g) }
+.quick dl{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--ink) }
+.quick div{ padding:14px 0 16px; border-bottom:1px solid var(--rule) }
+.quick div:nth-child(odd){ padding-right:12px; border-right:1px solid var(--rule) }
+.quick div:nth-child(even){ padding-left:16px }
+.quick dt{ font-size:12px; font-weight:700; color:var(--sub); letter-spacing:.08em }
+.quick dd{ font-size:22px; font-weight:900; line-height:1.3; margin-top:2px; font-feature-settings:"palt" }
+.quick dd small{ font-size:12px; font-weight:500; display:block; color:var(--sub); line-height:1.5; margin-top:2px }
+.tbc{ display:inline-block; font-size:10px; font-weight:700; color:var(--sub); border:1px solid var(--rule); padding:0 6px; line-height:1.7; margin-left:6px; vertical-align:middle; letter-spacing:.04em; white-space:nowrap }
 
-/* 目次 */
-.toc{ margin:44px 16px 0; border-top:2px solid var(--ink) }
-.toc p{ font-size:13px; font-weight:700; color:var(--sub); padding:14px 4px 4px }
-.toc a{ display:flex; align-items:center; justify-content:space-between; font-size:18px; font-weight:900; padding:13px 4px; border-bottom:1px solid var(--line) }
-.toc a i{ font-family:var(--en); font-style:normal; font-size:13px; color:var(--g); margin-right:12px; letter-spacing:.06em }
-.toc a span:first-child{ display:flex; align-items:baseline }
+/* 温度の線（ページを通す1本の線） */
+main{ position:relative }
+main::before{ content:""; position:absolute; left:calc(var(--rail) - 1px); top:0; bottom:0; width:2px; background:var(--rule) }
+.fill{ position:absolute; left:calc(var(--rail) - 1px); top:0; width:2px; height:0; background:var(--g); z-index:1 }
+.node{ position:absolute; left:calc(var(--rail) - 5px); width:10px; height:10px; background:#fff; border:2px solid var(--rule); z-index:2; transition:background .3s, border-color .3s }
+.on > .node, .node.on{ background:var(--g); border-color:var(--g) }
 
-/* 章 */
-.sec{ position:relative; padding:84px 16px 0 }
-.sec > *{ position:relative }
-.blob{ position:absolute !important; border-radius:50%; background:var(--tint); z-index:0 }
-.ttl .en{ font-family:var(--en); font-weight:600; font-size:13px; letter-spacing:.16em; color:var(--g); display:flex; align-items:center; gap:10px }
-.ttl .en::before{ content:""; width:22px; height:22px; border-radius:50%; border:6px solid var(--g) }
-.ttl h2{ font-size:34px; font-weight:900; line-height:1.35; color:var(--g); margin-top:6px }
-.ttl p{ margin-top:12px; font-weight:700 }
-.r28{ border-radius:28px; overflow:hidden }
+.sec{ position:relative; padding:72px var(--pad-r) 0 var(--pad-l) }
+.sec > .node{ top:86px }
+.no{ font-size:13px; font-weight:900; color:var(--g); letter-spacing:.12em; line-height:1 }
+.sec h2{ font-size:34px; font-weight:900; line-height:1.3; margin-top:10px; letter-spacing:.01em; font-feature-settings:"palt" }
+.lead{ font-size:17px; font-weight:500; line-height:1.8; margin-top:20px }
+.bleed{ margin-right:calc(var(--pad-r) * -1) }
+h3{ font-size:13px; font-weight:700; letter-spacing:.08em; color:var(--sub); margin-top:48px; padding-bottom:10px; border-bottom:1px solid var(--ink) }
 
-/* 会社 */
-.def{ background:var(--tint); border-radius:28px; padding:22px 20px 22px; margin-top:-34px; position:relative; margin-left:22px }
-.def b{ display:inline-block; background:var(--g); color:#fff; font-size:13px; font-weight:700; padding:1px 14px; border-radius:99px }
-.def strong{ display:block; font-size:19px; font-weight:900; line-height:1.65; margin-top:10px }
-.def p{ font-size:14px; color:#33453b; margin-top:8px }
-.three{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:26px; text-align:center }
-.three div{ border:2px solid var(--tint2); border-radius:22px; padding:14px 4px 12px }
-.three b{ display:block; font-family:var(--en); font-weight:600; font-size:32px; line-height:1.1; color:var(--g) }
-.three b small{ font-family:'Noto Sans JP'; font-size:12.5px; font-weight:900; margin-left:1px }
-.three span{ display:block; font-size:11.5px; font-weight:700; color:var(--sub); line-height:1.5; margin-top:5px }
-.sub{ font-size:17px; font-weight:900; margin-top:40px; display:flex; justify-content:space-between; align-items:baseline }
-.sub small{ font-size:12px; color:var(--g) }
-.make{ display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; margin:14px -16px 0; padding:0 16px 6px; scrollbar-width:none }
-.make::-webkit-scrollbar{ display:none }
-.make figure{ flex:0 0 40%; scroll-snap-align:start; text-align:center }
-.make .c{ border-radius:50%; overflow:hidden; background:#eceeed; aspect-ratio:1 }
-.make img{ height:100%; object-fit:cover }
-.make figcaption{ font-size:13px; font-weight:700; line-height:1.5; margin-top:9px }
+/* 01 熱処理の図 */
+.heat{ margin-top:32px }
+.heat svg{ width:100%; height:auto; display:block; max-width:560px }
+.heat ol{ margin-top:8px; border-top:1px solid var(--rule) }
+.heat li{ display:grid; grid-template-columns:28px 72px 1fr; align-items:baseline; padding:12px 0; border-bottom:1px solid var(--rule); font-size:14px; line-height:1.6 }
+.heat li b:first-child{ font-weight:900; color:var(--g) }
+.heat li:nth-child(2) b:first-child{ color:var(--heat) }
+.heat li b + b{ font-size:16px; font-weight:700 }
+.heat .res{ margin-top:16px; font-weight:700; font-size:16px; line-height:1.7 }
+.facts{ display:grid; grid-template-columns:1fr 1fr }
+.facts div{ padding:16px 0; border-bottom:1px solid var(--rule) }
+.facts dt{ font-size:12px; font-weight:700; color:var(--sub) }
+.facts dd{ font-size:40px; font-weight:900; line-height:1.15; font-feature-settings:"palt" }
+.facts dd small{ font-size:14px; font-weight:700; margin-left:2px }
+.makes{ display:grid; grid-auto-flow:column; grid-auto-columns:58%; gap:12px; overflow-x:auto; padding-top:16px; scroll-snap-type:x mandatory; scrollbar-width:none; padding-right:var(--pad-r) }
+.makes::-webkit-scrollbar{ display:none }
+.makes li{ scroll-snap-align:start }
+.makes .ph{ aspect-ratio:4/3; overflow:hidden; background:#e9ecef }
+.makes img{ width:100%; height:100%; object-fit:cover; transform:scale(1.16) }
+.makes p{ font-size:13px; font-weight:700; margin-top:8px; line-height:1.5 }
+.certs{ margin-top:16px; font-size:13px; line-height:1.9; color:var(--ink) }
+.certs li{ padding:8px 0; border-bottom:1px solid var(--rule) }
 
-/* 仕事 */
-.bg{ background:var(--tint); margin-top:84px; padding-top:70px; padding-bottom:70px; border-radius:72px 0 72px 0 }
-.job{ background:#fff; border-radius:28px; overflow:hidden; margin-top:18px }
-.job:first-of-type{ margin-top:28px }
-.job .ph{ position:relative }
-.job .ph img{ aspect-ratio:16/10; object-fit:cover }
-.job .ph span{ position:absolute; left:16px; bottom:-22px; width:52px; height:52px; border-radius:50%; background:var(--g); color:#fff; font-family:var(--en); font-weight:600; font-size:20px; display:grid; place-items:center; border:4px solid #fff }
-.job .in{ padding:32px 18px 20px }
-.job h3{ font-size:20px; font-weight:900; line-height:1.5 }
-.job .in > p{ font-size:14.5px; margin-top:8px }
-.job details{ margin-top:14px; background:var(--tint); border-radius:20px }
-.job summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 12px 11px 18px; font-size:14px; font-weight:700 }
-.job summary::-webkit-details-marker{ display:none }
-.job details[open] .ar{ transform:rotate(-90deg) }
-.day{ list-style:none; padding:2px 18px 16px }
-.day li{ display:grid; grid-template-columns:54px 1fr; gap:4px; font-size:13.5px; line-height:1.7; padding:5px 0; border-top:1px dashed #c4dccb }
-.day time{ font-family:var(--en); font-weight:600; font-size:15px; color:var(--g) }
-.job .btn{ margin-top:14px; font-size:15px; padding:12px 14px 12px 22px }
+/* 02 仕事（線でつなぐ） */
+.flow{ margin-top:40px }
+.job{ position:relative; padding-bottom:56px }
+.job .node{ top:6px; left:calc((var(--pad-l) - var(--rail) + 5px) * -1) }
+.job.hot .node{ background:var(--heat); border-color:var(--heat) }
+.job.hot::before{ content:""; position:absolute; left:calc((var(--pad-l) - var(--rail) + 1px) * -1); top:-40px; bottom:0; width:2px; z-index:2; background:linear-gradient(to bottom, rgba(232,80,30,0), var(--heat) 40px, var(--heat) calc(100% - 56px), rgba(232,80,30,0)) }
+.job .step{ font-size:12px; font-weight:700; color:var(--sub); letter-spacing:.08em; line-height:1.9 }
+.job.hot .step{ color:var(--heat) }
+.job h4{ font-size:22px; font-weight:900; line-height:1.4; margin-top:2px; font-feature-settings:"palt" }
+.job .ph{ margin-top:16px; aspect-ratio:16/10; overflow:hidden; background:var(--tint) }
+.job .ph img{ width:100%; height:100%; object-fit:cover }
+.job p{ margin-top:16px }
+details{ margin-top:16px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule) }
+summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:14px 0; font-weight:700; font-size:14px }
+summary::-webkit-details-marker{ display:none }
+summary::after{ content:""; width:9px; height:9px; border-right:2px solid var(--ink); border-bottom:2px solid var(--ink); transform:rotate(45deg) translate(-3px,-3px); transition:transform .2s }
+details[open] summary::after{ transform:rotate(-135deg) translate(-3px,-3px) }
+.day{ padding:0 0 16px }
+.day li{ display:grid; grid-template-columns:56px 1fr; gap:8px; font-size:14px; line-height:1.6; padding:6px 0 }
+.day li b{ font-weight:700; color:var(--g) }
+.job .txt{ margin-top:16px }
 
-/* 人 */
-.people{ display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; margin:28px -16px 0; padding:0 16px 8px; scrollbar-width:none }
-.people::-webkit-scrollbar{ display:none }
-.per{ flex:0 0 82%; scroll-snap-align:center }
-.per .ph{ position:relative }
-.per .ph img{ aspect-ratio:1/1.08; object-fit:cover; border-radius:999px 999px 36px 36px }
-.per .ph span{ position:absolute; left:50%; bottom:-14px; translate:-50% 0; white-space:nowrap; background:#fff; color:var(--g); border:2px solid var(--g); font-size:13px; font-weight:900; padding:1px 16px; border-radius:99px }
-.per q{ display:block; quotes:none; font-size:19px; font-weight:900; line-height:1.6; margin-top:30px }
-.per .nm{ font-size:13px; font-weight:700; color:var(--sub); margin-top:8px }
-.per .nm b{ font-family:var(--en); font-weight:600; font-size:17px; color:var(--ink); margin-right:8px }
-.per dl{ margin-top:12px }
-.per dl div{ padding:10px 0; border-top:1px solid var(--line); font-size:14px; line-height:1.75 }
-.per dt{ font-size:12px; font-weight:900; color:var(--g) }
-.hint{ text-align:right; font-size:12px; font-weight:700; color:var(--g); margin-top:6px }
-.mv{ margin-top:34px }
-.mv .fr{ position:relative; aspect-ratio:16/9; border-radius:28px; overflow:hidden; background:#000; margin-top:12px }
-.mv iframe{ position:absolute; inset:0; width:100%; height:100%; border:0 }
+/* 03 人 */
+.person{ margin-top:56px }
+.person:first-of-type{ margin-top:40px }
+.person .phs{ position:relative; padding-bottom:36px }
+.person .phs .a{ aspect-ratio:16/10; overflow:hidden; background:var(--tint) }
+.person .phs .a img{ width:100%; height:100%; object-fit:cover }
+.person .phs .b{ position:absolute; right:var(--pad-r); bottom:0; width:38%; aspect-ratio:4/3; overflow:hidden; border:4px solid #fff; background:var(--tint) }
+.person .phs .b img{ width:100%; height:100%; object-fit:cover }
+.person .who{ font-size:13px; font-weight:700; color:var(--sub); margin-top:4px; line-height:1.6 }
+.person .who b{ font-size:20px; font-weight:900; color:var(--ink); margin-right:8px }
+.person blockquote{ font-size:22px; font-weight:900; line-height:1.55; margin-top:16px; font-feature-settings:"palt" }
+.path{ margin-top:20px; border-top:1px solid var(--rule) }
+.path div{ display:grid; grid-template-columns:72px 1fr; gap:8px; padding:12px 0; border-bottom:1px solid var(--rule); font-size:14px; line-height:1.7 }
+.path dt{ font-weight:700; color:var(--g); font-size:13px }
+.movie{ margin-top:16px; aspect-ratio:16/9; background:#000 }
+.movie iframe{ width:100%; height:100%; border:0; display:block }
 
-/* 休みや待遇 */
-.nums{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:28px }
-.nums div{ background:var(--tint); border-radius:24px; padding:16px 16px 14px }
-.nums .wide{ grid-column:1/-1 }
-.nums dt{ font-size:13px; font-weight:700 }
-.nums dd{ font-family:var(--en); font-weight:600; font-size:50px; line-height:1.15; color:var(--g) }
-.nums dd small{ font-family:'Noto Sans JP'; font-size:15px; font-weight:900; margin-left:3px }
-.nums p{ font-size:11.5px; font-weight:700; color:var(--sub); line-height:1.5 }
-.perk{ list-style:none; margin-top:26px; border-top:2px solid var(--ink) }
-.perk li{ display:grid; grid-template-columns:96px 1fr; gap:8px; padding:13px 2px; border-bottom:1px solid var(--line); font-size:14.5px; line-height:1.7 }
-.perk b{ font-weight:900; color:var(--g); font-size:13.5px }
-.cert{ display:grid; grid-template-columns:92px 1fr; gap:16px; align-items:center; border:2px solid var(--tint2); border-radius:28px; padding:16px 18px; margin-top:24px }
-.cert ul{ list-style:none; font-size:13px; font-weight:700; line-height:1.65 }
-.cert li{ padding:3px 0 }
+/* 04 待遇 */
+.big3{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:32px; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink) }
+.big3 div{ padding:16px 0 18px }
+.big3 div + div{ border-left:1px solid var(--rule); padding-left:12px }
+.big3 dt{ font-size:11px; font-weight:700; color:var(--sub) }
+.big3 dd{ font-size:34px; font-weight:900; line-height:1.15; color:var(--g); font-feature-settings:"palt" }
+.big3 dd small{ font-size:12px; font-weight:700; margin-left:1px }
+.terms{ margin-top:32px; border-top:1px solid var(--ink) }
+.terms div{ display:grid; grid-template-columns:88px 1fr; gap:12px; padding:14px 0; border-bottom:1px solid var(--rule); line-height:1.7 }
+.terms dt{ font-weight:700; font-size:13px; padding-top:1px }
+.terms dd{ font-size:15px }
+.env{ margin-top:8px }
+.env li{ padding:12px 0; border-bottom:1px solid var(--rule) }
 
-/* 応募 */
-.apply{ background:var(--g); color:#fff; margin-top:90px; border-radius:72px 72px 0 0; padding:64px 16px 56px }
-.apply .ttl .en{ color:#fff } .apply .ttl .en::before{ border-color:#fff }
-.apply .ttl h2{ color:#fff }
-.steps{ list-style:none; margin-top:24px; counter-reset:s }
-.steps li{ counter-increment:s; display:grid; grid-template-columns:44px 1fr; gap:14px; align-items:center; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.35); font-weight:900; font-size:16.5px; line-height:1.5 }
-.steps li::before{ content:counter(s); width:44px; height:44px; border-radius:50%; background:#fff; color:var(--g); font-family:var(--en); font-weight:600; font-size:20px; display:grid; place-items:center }
-.steps small{ display:block; font-size:12.5px; font-weight:500 }
-.msg{ font-size:20px; font-weight:900; line-height:1.75; margin-top:44px; text-align:center }
-.cards{ display:grid; gap:12px; margin-top:22px }
-.card{ display:flex; align-items:center; justify-content:space-between; text-align:left; width:100%; background:#fff; color:var(--ink); border-radius:36px; padding:20px 20px 20px 28px }
-.card b{ display:block; font-size:21px; font-weight:900; line-height:1.4 }
-.card small{ font-size:12.5px; font-weight:700; color:var(--g) }
-.card.sel{ box-shadow:0 0 0 4px #ffe45c }
-.req{ margin-top:16px; border:2px solid rgba(255,255,255,.7); border-radius:28px; padding:0 20px }
-.req summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:14px 0; font-weight:900; font-size:16px }
-.req summary::-webkit-details-marker{ display:none }
-.req[open] .ar{ transform:rotate(-90deg) }
-.req table{ width:100%; border-collapse:collapse; font-size:14px; margin-bottom:12px }
-.req th,.req td{ text-align:left; vertical-align:top; padding:11px 0; border-top:1px solid rgba(255,255,255,.35); line-height:1.75 }
-.req th{ width:84px; font-weight:900; font-size:13px }
-.form{ background:#fff; color:var(--ink); border-radius:36px; padding:28px 20px 26px; margin-top:26px; scroll-margin-top:76px }
-.form h3{ font-size:24px; font-weight:900; color:var(--g); line-height:1.4 }
-.form .lead{ font-size:13.5px; font-weight:700; color:var(--sub) }
-.f{ margin-top:22px }
-.f .lb{ display:block; font-size:14.5px; font-weight:900; margin-bottom:8px }
-.f .lb em{ font-style:normal; font-size:11px; color:#fff; background:#e2553d; padding:0 8px; border-radius:99px; margin-left:8px; vertical-align:2px }
-.f input[type=text],.f input[type=tel],.f input[type=email],.f textarea{ width:100%; font:inherit; font-size:16px; color:var(--ink); background:var(--tint); border:2px solid transparent; border-radius:16px; padding:12px 14px }
-.f input:focus,.f textarea:focus{ outline:none; border-color:var(--g); background:#fff }
-.chips{ display:flex; flex-wrap:wrap; gap:8px }
-.chips label{ position:relative; font-size:14px; font-weight:700; line-height:1.5; padding:8px 16px; border:2px solid var(--tint2); border-radius:99px; cursor:pointer }
-.chips input{ position:absolute; opacity:0; inset:0 }
-.chips label:has(input:checked){ background:var(--g); border-color:var(--g); color:#fff }
-.form .note{ font-size:12.5px; font-weight:700; color:var(--sub); margin-top:20px }
-.form .btn{ margin-top:8px }
-.done{ display:none; text-align:center; padding:30px 0 }
-.done b{ display:block; font-size:22px; font-weight:900; color:var(--g) }
-.done small{ color:var(--sub); font-size:12px }
-form.sent > *{ display:none } form.sent > .done{ display:block }
-.tel{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:26px; padding:0 6px }
-.tel span:first-child{ text-align:left } .tel small{ display:block; font-size:13px; font-weight:700 }
-.tel b{ font-family:var(--en); font-weight:600; font-size:32px; line-height:1.25; letter-spacing:.02em }
-.tel span{ font-size:12.5px; font-weight:700; text-align:right; line-height:1.6 }
+/* 05 応募 */
+.steps{ margin-top:32px; counter-reset:s }
+.steps li{ counter-increment:s; display:grid; grid-template-columns:36px 1fr; padding:14px 0; border-bottom:1px solid var(--rule); align-items:baseline }
+.steps li:first-child{ border-top:1px solid var(--ink) }
+.steps li::before{ content:counter(s); font-weight:900; color:var(--g); font-size:20px; line-height:1 }
+.steps b{ font-weight:700; font-size:16px; display:block; line-height:1.6 }
+.steps span{ font-size:13px; color:var(--sub) }
+form{ margin-top:40px }
+fieldset{ border:0; margin-top:28px }
+fieldset:first-child{ margin-top:0 }
+legend,.lb{ font-size:13px; font-weight:700; display:block; margin-bottom:8px }
+.req{ color:var(--heat); font-size:11px; margin-left:6px }
+.pick{ display:grid; gap:8px }
+.pick.two{ grid-template-columns:1fr 1fr }
+.pick label{ position:relative; display:block }
+.pick input{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.pick span{ display:flex; align-items:center; min-height:52px; padding:10px 14px; border:1px solid var(--rule); font-weight:700; font-size:14px; line-height:1.4; cursor:pointer; transition:border-color .2s, background .2s }
+.pick input:checked + span{ border-color:var(--g); background:var(--g); color:#fff }
+.pick input:focus-visible + span{ outline:2px solid var(--ink); outline-offset:2px }
+.fd{ margin-top:20px }
+.fd input,.fd textarea{ width:100%; height:52px; border:1px solid var(--rule); padding:0 14px; font-size:16px; background:#fff; border-radius:0; -webkit-appearance:none; appearance:none }
+.fd textarea{ height:112px; padding:12px 14px; line-height:1.6; resize:vertical }
+.fd input:focus,.fd textarea:focus{ outline:none; border-color:var(--g); box-shadow:inset 0 0 0 1px var(--g) }
+form .btn{ margin-top:28px }
+.msg{ display:none; margin-top:12px; font-size:13px; font-weight:700; color:var(--g) }
+.msg.show{ display:block }
+.tel{ margin-top:48px; padding-top:20px; border-top:1px solid var(--ink) }
+.tel p{ font-size:13px; font-weight:700; color:var(--sub) }
+.tel a.n{ display:inline-block; font-size:36px; font-weight:900; line-height:1.3; font-feature-settings:"palt"; letter-spacing:.01em }
+.tel small{ display:block; font-size:13px; color:var(--sub); line-height:1.7 }
+.end{ position:relative; height:72px }
+.end .node{ bottom:0; top:auto; width:14px; height:14px; left:calc(var(--rail) - 7px) }
 
-.ft{ padding:36px 16px 120px; font-size:12.5px; color:var(--sub); line-height:1.9 }
-.ft img{ width:220px; margin:0 0 6px -50px }
-.ft a{ display:inline-block; margin-top:10px; font-weight:700; color:var(--g); border-bottom:1px solid var(--g) }
+footer{ border-top:1px solid var(--rule); padding:40px 20px 32px }
+footer .logo{ width:117px; height:56px } footer .logo img{ width:273px; margin-left:-77px }
+footer p{ font-size:13px; line-height:1.8; margin-top:16px }
+footer a{ border-bottom:1px solid var(--ink) }
+footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; line-height:1.7 }
 
-/* 下の固定ボタン */
-.bar{ position:fixed; left:50%; translate:-50% 0; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:40; width:calc(100% - 24px); max-width:496px; display:grid; grid-template-columns:auto 1fr; gap:6px; background:#fff; border-radius:99px; padding:6px; box-shadow:0 6px 24px rgba(0,60,30,.22); transition:transform .35s, opacity .35s }
-.bar.hide{ transform:translateY(140%); opacity:0 }
-.bar a{ font-weight:900; font-size:14.5px; border-radius:99px; padding:11px 20px; display:flex; align-items:center; justify-content:center; gap:12px }
-.bar .t{ color:var(--g); background:var(--tint) }
-.bar .a{ background:var(--g); color:#fff; justify-content:space-between; padding-left:26px; padding-right:12px }
+/* 画面の下に固定 */
+.bar{ position:fixed; left:0; right:0; bottom:0; z-index:40; display:grid; grid-template-columns:1fr 1.4fr; background:#fff; border-top:1px solid var(--rule); transition:transform .25s }
+.bar.hide{ transform:translateY(100%) }
+.bar a{ height:56px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px }
+.bar a + a{ background:var(--g); color:#fff }
 
-.rv{ opacity:0; translate:0 20px; transition:opacity .8s ease, translate .9s cubic-bezier(.2,.7,.2,1) }
-.rv.in{ opacity:1; translate:0 0 }
-@media (prefers-reduced-motion:reduce){ .rv{ opacity:1; translate:none; transition:none } html{ scroll-behavior:auto } }
+/* 出るときの動き（小さく） */
+.rv{ opacity:0; transform:translateY(8px); transition:opacity .5s, transform .5s }
+.rv.in{ opacity:1; transform:none }
+@media (prefers-reduced-motion:reduce){ .rv{ opacity:1; transform:none; transition:none } html{ scroll-behavior:auto } }
+
+/* タブレット */
+@media (min-width:700px){
+  :root{ --rail:40px; --pad-l:88px; --pad-r:40px }
+  body{ font-size:16px }
+  .mosaic{ grid-template-columns:repeat(12,1fr); grid-template-rows:240px 190px }
+  .m1{ grid-column:1/6 } .m2{ grid-column:6/9 } .m5{ display:block; grid-column:9/13 }
+  .m3{ grid-column:1/4 } .m4{ grid-column:4/9 } .m6{ display:block; grid-column:9/13 }
+  .hero h1{ font-size:clamp(76px,11vw,104px) }
+  .hero h1 br.sp{ display:none }
+  .hero h1 small span{ display:inline }
+  .hero h1 small{ font-size:16px }
+  .hero .acts{ grid-template-columns:260px 260px }
+  .quick dl{ grid-template-columns:repeat(4,1fr) }
+  .quick div{ padding-left:16px !important; border-right:1px solid var(--rule) }
+  .quick div:first-child{ padding-left:0 !important }
+  .quick div:last-child{ border-right:0 }
+  .sec{ padding-top:104px }
+  .sec > .node{ top:120px }
+  .sec h2{ font-size:44px }
+  .lead{ font-size:19px; max-width:34em }
+  .facts{ grid-template-columns:repeat(4,1fr) }
+  .makes{ grid-auto-columns:30% }
+  .job{ display:grid; grid-template-columns:1fr 1fr; column-gap:32px; align-items:start }
+  .job .ph{ grid-column:2; grid-row:1 / span 6; margin-top:0 }
+  .job > *:not(.ph):not(.node){ grid-column:1 }
+  .person{ display:grid; grid-template-columns:1fr 1fr; column-gap:40px; align-items:start; margin-top:80px }
+  .person .phs{ grid-row:1 / span 4 }
+  .person .phs .b{ right:-16px }
+  .person:nth-of-type(even) .phs{ grid-column:2 }
+  .person blockquote{ font-size:24px; margin-top:8px }
+  .big3 dd{ font-size:52px } .big3 dt{ font-size:13px } .big3 div + div{ padding-left:24px }
+  .terms div{ grid-template-columns:160px 1fr }
+  form{ max-width:640px }
+  .pick.k3{ grid-template-columns:repeat(3,1fr) }
+  .tel a.n{ font-size:48px }
+  footer{ padding:56px 40px 40px }
+}
+/* パソコン */
+@media (min-width:1100px){
+  body{ padding-bottom:0 }
+  .top{ height:72px; padding:0 32px }
+  .top .logo{ width:100px; height:48px } .top .logo img{ width:234px; margin-left:-66px }
+  .top nav{ display:flex; gap:28px; font-size:14px; font-weight:700; margin-left:auto; margin-right:28px }
+  .top nav a:hover{ color:var(--g) }
+  .top .go{ height:44px; padding:0 24px; font-size:14px }
+  html{ scroll-padding-top:88px }
+  .hero,main,footer .in{ max-width:1200px; margin-left:auto; margin-right:auto }
+  .mosaic{ grid-template-rows:300px 220px }
+  .hero h1{ font-size:128px }
+  .sec{ display:grid; grid-template-columns:300px 1fr; column-gap:56px; padding-top:136px }
+  .sec > .node{ top:152px }
+  .sec > .hd{ position:sticky; top:104px; align-self:start }
+  .sec > .bd > :first-child{ margin-top:0 }
+  .sec h2{ font-size:40px }
+  .bleed{ margin-right:0 }
+  .job .node{ left:-409px }
+  .job.hot::before{ left:-405px }
+  .makes{ grid-auto-columns:1fr; overflow:visible; padding-right:0 }
+  .bar{ display:none }
+  .lead{ font-size:20px }
+}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"JobPosting","title":"金属熱処理加工オペレーター","description":"<p>自動車・建設機械・農業機械などの金属部品を炉に入れて熱処理し、取り出して梱包・出荷する仕事です。未経験から始められます。</p>","datePosted":"2026-12-10","employmentType":"FULL_TIME","hiringOrganization":{"@type":"Organization","name":"株式会社池田熱処理工業","sameAs":"http://www.ikenetu.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"東雁来3条1丁目1-27","addressLocality":"札幌市東区","addressRegion":"北海道","postalCode":"007-0823","addressCountry":"JP"}},"baseSalary":{"@type":"MonetaryAmount","currency":"JPY","value":{"@type":"QuantitativeValue","minValue":210000,"maxValue":250000,"unitText":"MONTH"}},"directApply":true},
+{"@type":"JobPosting","title":"機械加工オペレーター","description":"<p>NC旋盤やマシニングセンターで機械部品を削る仕事です。</p>","datePosted":"2026-12-10","employmentType":"FULL_TIME","hiringOrganization":{"@type":"Organization","name":"株式会社池田熱処理工業","sameAs":"http://www.ikenetu.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"東雁来3条1丁目1-27","addressLocality":"札幌市東区","addressRegion":"北海道","postalCode":"007-0823","addressCountry":"JP"}},"directApply":true},
+{"@type":"JobPosting","title":"機械設計・生産管理・品質管理","description":"<p>CADを使った設計、材料の手配、工程と納期の管理、製品の検査をする仕事です。</p>","datePosted":"2026-12-10","employmentType":"FULL_TIME","hiringOrganization":{"@type":"Organization","name":"株式会社池田熱処理工業","sameAs":"http://www.ikenetu.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"東雁来3条1丁目1-27","addressLocality":"札幌市東区","addressRegion":"北海道","postalCode":"007-0823","addressCountry":"JP"}},"directApply":true},
+{"@type":"JobPosting","title":"溶接・機械組立・塗装","description":"<p>油圧シリンダーなどを溶接し、組み立て、塗装する仕事です。</p>","datePosted":"2026-12-10","employmentType":"FULL_TIME","hiringOrganization":{"@type":"Organization","name":"株式会社池田熱処理工業","sameAs":"http://www.ikenetu.com/"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"東雁来3条1丁目1-27","addressLocality":"札幌市東区","addressRegion":"北海道","postalCode":"007-0823","addressCountry":"JP"}},"directApply":true}
+]}
+</script>
 </head>
 <body>
-<div class="page">
 
-<header class="hd">
-  <a class="logo" href="#top"><img src="/ikenetu-test/img/logo.png" alt="株式会社池田熱処理工業"><span>採用サイト</span></a>
-  <a class="go" href="#form">応募する</a>
+<header class="top">
+  <a class="logo" href="#top"><img src="/ikenetu-test/img/logo.png" alt="株式会社池田熱処理工業" width="429" height="148"></a>
+  <nav aria-label="ページ内">
+    <a href="#company">どんな会社？</a><a href="#work">どんな仕事？</a><a href="#people">どんな人がいる？</a><a href="#terms">休みや待遇は？</a>
+  </nav>
+  <a class="go" href="#apply">応募する</a>
 </header>
 
 <section class="hero" id="top">
-  <div class="wall" aria-hidden="true"><div class="col"><img src="/ikenetu-test/img/hero.jpg" alt="" style="object-position:30% 30%"><img src="/ikenetu-test/img/job2.jpg" alt=""><img src="/ikenetu-test/img/h2.jpg" alt="" style="object-position:50% 30%"><img src="/ikenetu-test/img/redhot.jpg" alt=""><img src="/ikenetu-test/img/h4.jpg" alt="" style="object-position:25% 40%"><img src="/ikenetu-test/img/hero.jpg" alt="" style="object-position:30% 30%"><img src="/ikenetu-test/img/job2.jpg" alt=""><img src="/ikenetu-test/img/h2.jpg" alt="" style="object-position:50% 30%"><img src="/ikenetu-test/img/redhot.jpg" alt=""><img src="/ikenetu-test/img/h4.jpg" alt="" style="object-position:25% 40%"></div><div class="col"><img src="/ikenetu-test/img/factory.jpg" alt=""><img src="/ikenetu-test/img/it.jpg" alt="" style="object-position:62% 30%"><img src="/ikenetu-test/img/job4.jpg" alt=""><img src="/ikenetu-test/img/yo.jpg" alt="" style="object-position:55% 30%"><img src="/ikenetu-test/img/job1.jpg" alt=""><img src="/ikenetu-test/img/factory.jpg" alt=""><img src="/ikenetu-test/img/it.jpg" alt="" style="object-position:62% 30%"><img src="/ikenetu-test/img/job4.jpg" alt=""><img src="/ikenetu-test/img/yo.jpg" alt="" style="object-position:55% 30%"><img src="/ikenetu-test/img/job1.jpg" alt=""></div><div class="col"><img src="/ikenetu-test/img/h1.jpg" alt="" style="object-position:45% 30%"><img src="/ikenetu-test/img/job3.jpg" alt="" style="object-position:70% 40%"><img src="/ikenetu-test/img/hm.jpg" alt="" style="object-position:38% 30%"><img src="/ikenetu-test/img/h3.jpg" alt="" style="object-position:45% 30%"><img src="/ikenetu-test/img/h5.jpg" alt="" style="object-position:35% 40%"><img src="/ikenetu-test/img/h1.jpg" alt="" style="object-position:45% 30%"><img src="/ikenetu-test/img/job3.jpg" alt="" style="object-position:70% 40%"><img src="/ikenetu-test/img/hm.jpg" alt="" style="object-position:38% 30%"><img src="/ikenetu-test/img/h3.jpg" alt="" style="object-position:45% 30%"><img src="/ikenetu-test/img/h5.jpg" alt="" style="object-position:35% 40%"></div></div>
-  <div class="tx">
-    <span class="lb">社員募集　新卒・キャリア</span>
-    <h1>金属を<br>強くする<br>仕事</h1>
-    <p>札幌市東区の工場で<br>一緒に働く人を募集しています</p>
+  <div class="mosaic">
+    <div class="m1"><img src="/ikenetu-test/img/factory.jpg" alt="炉と搬送の設備が並ぶ熱処理工場の中" width="870" height="650"></div>
+    <div class="m2"><img src="/ikenetu-test/img/h3.jpg" alt="工場に立つヘルメット姿の社員" width="900" height="629" style="object-position:50% 20%"></div>
+    <div class="m5"><img src="/ikenetu-test/img/job2.jpg" alt="機械加工に使うマシニングセンター" width="750" height="562"></div>
+    <div class="m3"><img src="/ikenetu-test/img/redhot.jpg" alt="赤く熱した金属の部品" width="1280" height="460" style="object-position:35% 50%"></div>
+    <div class="m4"><img src="/ikenetu-test/img/hero.jpg" alt="測定機の前で笑顔を見せる検査室の社員" width="960" height="850" style="object-position:50% 22%"></div>
+    <div class="m6"><img src="/ikenetu-test/img/team.jpg" alt="工作機械を操作する社員" width="1601" height="850" style="object-position:40% 40%"></div>
+  </div>
+  <div class="hero-tx">
+    <h1>金属を<br><em>強くする</em><br class="sp">仕事<small>札幌市東区の熱処理と機械加工の工場<span> 正社員募集</span></small></h1>
+    <div class="acts">
+      <a class="btn" href="#apply">応募する</a>
+      <a class="btn line" href="#apply" data-kind="まず見学する">まず見学する</a>
+    </div>
+  </div>
+  <div class="quick">
+    <dl>
+      <div><dt>給与</dt><dd class="num">月21〜25万円<small>熱処理の仕事の場合<span class="tbc">確認中</span></small></dd></div>
+      <div><dt>休日</dt><dd class="num">年間120日<small>土日休み</small></dd></div>
+      <div><dt>時間</dt><dd class="num">8:00〜17:00<small>休憩60分</small></dd></div>
+      <div><dt>賞与</dt><dd class="num">年2回<small>6月・12月　昇給は年1回</small></dd></div>
+    </dl>
   </div>
 </section>
 
-<dl class="facts">
-  <div><dt>休日</dt><dd>土日休み<br>年間120日</dd></div>
-  <div><dt>勤務時間</dt><dd>8:00〜17:00<br>休憩60分</dd></div>
-  <div><dt>賞与・昇給</dt><dd>賞与 年2回<br>昇給 年1回</dd></div>
-  <div><dt>平均勤続年数</dt><dd>9.6年<br>社員62名</dd></div>
-</dl>
-<div class="cta"><a class="btn" href="#form">応募フォームへ<i class="ar w"></i></a></div>
+<main id="main">
+  <div class="fill" id="fill"></div>
 
-<nav class="toc">
-  <p>知りたいことから見る</p>
-  <a href="#about"><span><i>01</i>どんな会社？</span><i class="ar dn"></i></a>
-  <a href="#work"><span><i>02</i>どんな仕事？</span><i class="ar dn"></i></a>
-  <a href="#people"><span><i>03</i>どんな人がいる？</span><i class="ar dn"></i></a>
-  <a href="#welfare"><span><i>04</i>休みや待遇は？</span><i class="ar dn"></i></a>
-  <a href="#apply"><span><i>05</i>応募するには？</span><i class="ar dn"></i></a>
-</nav>
+  <!-- 01 -->
+  <section class="sec" id="company">
+    <span class="node"></span>
+    <div class="hd">
+      <p class="no">01</p>
+      <h2>どんな会社？</h2>
+    </div>
+    <div class="bd">
+      <p class="lead rv">車や建設機械、農業機械の部品を、熱で強くしている会社です。札幌市東区に5つの工場があります。</p>
 
-<!-- 01 -->
-<section class="sec" id="about">
-  <span class="blob" style="width:300px;height:300px;right:-120px;top:30px"></span>
-  <div class="ttl rv"><p class="en">ABOUT</p><h2>どんな会社？</h2><p>1961年創業の、金属の熱処理と機械加工の会社です。自動車・建設機械・農機具などの部品を加工しています。</p></div>
-  <div class="r28 rv" style="margin-top:24px"><img src="/ikenetu-test/img/redhot.jpg" alt="熱した金属の部品" style="aspect-ratio:4/3;object-fit:cover"></div>
-  <div class="def rv"><b>熱処理とは</b><strong>金属を熱して冷やし、硬く、粘り強くする加工です</strong><p>車や重機の部品が長く使えるのは、この工程があるからです。北海道でも指折りの設備を持っています。</p></div>
-  <div class="three rv">
-    <div><b>1961<small>年</small></b><span>創業</span></div>
-    <div><b>5<small>工場</small></b><span>札幌市東区</span></div>
-    <div><b>3<small>規格</small></b><span>ISO認証</span></div>
+      <div class="heat rv">
+        <h3>熱処理とは</h3>
+        <svg viewBox="0 0 320 176" role="img" aria-label="熱処理の温度の変化。温めて、保って、冷やす">
+          <defs>
+            <linearGradient id="up" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#009351"/><stop offset="1" stop-color="#e8501e"/></linearGradient>
+            <linearGradient id="dn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8501e"/><stop offset="1" stop-color="#009351"/></linearGradient>
+          </defs>
+          <line x1="8" y1="20" x2="8" y2="144" stroke="#d5dbd7"/><line x1="8" y1="144" x2="312" y2="144" stroke="#d5dbd7"/>
+          <line x1="100" y1="40" x2="100" y2="144" stroke="#d5dbd7" stroke-dasharray="2 4"/><line x1="212" y1="40" x2="212" y2="144" stroke="#d5dbd7" stroke-dasharray="2 4"/>
+          <text x="14" y="26" font-size="10" font-weight="700" fill="#5a635e">温度</text><text x="312" y="138" font-size="10" font-weight="700" fill="#5a635e" text-anchor="end">時間</text>
+          <path d="M8 144 L100 40" stroke="url(#up)" stroke-width="4" fill="none" stroke-linecap="square"/>
+          <path d="M100 40 L212 40" stroke="#e8501e" stroke-width="4" fill="none"/>
+          <path d="M212 40 L288 126" stroke="url(#dn)" stroke-width="4" fill="none" stroke-linecap="square"/>
+          <rect x="95" y="35" width="10" height="10" fill="#e8501e"/><rect x="207" y="35" width="10" height="10" fill="#e8501e"/>
+          <text x="54" y="166" font-size="12" font-weight="700" fill="#111614" text-anchor="middle">1 温める</text>
+          <text x="156" y="166" font-size="12" font-weight="700" fill="#e8501e" text-anchor="middle">2 保つ</text>
+          <text x="252" y="166" font-size="12" font-weight="700" fill="#111614" text-anchor="middle">3 冷やす</text>
+        </svg>
+        <ol>
+          <li><b class="num">1</b><b>温める</b><span>部品を炉に入れて、決まった温度まで上げます。</span></li>
+          <li><b class="num">2</b><b>保つ</b><span>決まった時間、その温度のままにします。</span></li>
+          <li><b class="num">3</b><b>冷やす</b><span>決まった速さで冷まします。</span></li>
+        </ol>
+        <p class="res">形は同じまま、硬く、すり減りにくく、折れにくい部品になります。</p>
+      </div>
+
+      <h3>数字で見る</h3>
+      <dl class="facts rv">
+        <div><dt>創業</dt><dd class="num">1961<small>年</small></dd></div>
+        <div><dt>工場</dt><dd class="num">5<small>か所</small></dd></div>
+        <div><dt>社員<span class="tbc">確認中</span></dt><dd class="num">62<small>名</small></dd></div>
+        <div><dt>平均勤続</dt><dd class="num">9.6<small>年</small></dd></div>
+      </dl>
+
+      <h3>つくっているもの</h3>
+      <ul class="makes bleed rv">
+        <li><div class="ph"><img src="/ikenetu-test/img/pr-part.jpg" alt="熱処理をした自動車の部品" loading="lazy" width="600" height="464"></div><p>自動車の部品</p></li>
+        <li><div class="ph"><img src="/ikenetu-test/img/pr-cyl.jpg" alt="赤い油圧シリンダー" loading="lazy" width="600" height="464"></div><p>建設機械・農業機械の油圧シリンダー</p></li>
+        <li><div class="ph"><img src="/ikenetu-test/img/pr-unit.jpg" alt="組み立てた機械部品" loading="lazy" width="600" height="464"></div><p>機械部品の加工と組立</p></li>
+        <li><div class="ph"><img src="/ikenetu-test/img/pr-blade.jpg" alt="工業機械用の刃物" loading="lazy" width="600" height="464"></div><p>工業機械用の刃物</p></li>
+      </ul>
+
+      <h3>認定・認証</h3>
+      <ul class="certs rv">
+        <li>ISO 9001・14001・45001</li>
+        <li>健康経営優良法人 2024・2025</li>
+        <li>札幌市ワーク・ライフ・バランスplus 企業認証</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="work">
+    <span class="node"></span>
+    <div class="hd">
+      <p class="no">02</p>
+      <h2>どんな仕事？</h2>
+    </div>
+    <div class="bd">
+      <p class="lead rv">仕事は4つ。部品が工場の中を進む順に並べました。熱処理も機械加工も、未経験から始められます。</p>
+
+      <div class="flow">
+        <article class="job rv">
+          <span class="node"></span>
+          <p class="step">1　図面と段取り</p>
+          <h4>機械設計・生産管理・品質管理</h4>
+          <div class="ph bleed"><img src="/ikenetu-test/img/job3.jpg" alt="顕微鏡で製品を検査する社員" loading="lazy" width="750" height="562"></div>
+          <p>CADで設計し、材料の手配、工程と納期の管理をします。できあがった製品は、硬さや寸法を測って検査します。</p>
+          <details><summary>1日の流れ（工務課 Tさん）</summary><ul class="day">
+            <li><b class="num">8:00</b><span>朝礼、ラジオ体操、朝のミーティング</span></li>
+            <li><b class="num">8:10</b><span>現場と工程・納期を確認。材料や出荷の手配をしながら設計</span></li>
+            <li><b class="num">10:10</b><span>製作に必要な書類を作成</span></li>
+            <li><b class="num">12:00</b><span>食堂で昼食（仕出しのお弁当）</span></li>
+            <li><b class="num">12:40</b><span>設計。取引先と打合せをすることも</span></li>
+            <li><b class="num">15:10</b><span>完成品の出荷の段取り、作業日報</span></li>
+            <li><b class="num">17:00</b><span>退社</span></li>
+          </ul></details>
+          <a class="txt" href="#apply" data-job="機械設計・生産管理・品質管理">この仕事で応募する</a>
+        </article>
+
+        <article class="job rv">
+          <span class="node"></span>
+          <p class="step">2　削る</p>
+          <h4>機械加工オペレーター</h4>
+          <div class="ph bleed"><img src="/ikenetu-test/img/job2.jpg" alt="工場に置かれたマシニングセンター" loading="lazy" width="750" height="562"></div>
+          <p>NC旋盤やマシニングセンターで、機械の部品を図面どおりに削ります。</p>
+          <details><summary>1日の流れ（機械課 Kさん・管理職）</summary><ul class="day">
+            <li><b class="num">8:00</b><span>朝礼、ラジオ体操、朝のミーティング</span></li>
+            <li><b class="num">8:10</b><span>検品と出荷。マシニングセンターで農機具の部品を加工</span></li>
+            <li><b class="num">10:10</b><span>さらに3種類の部品を加工。届いた材料の荷卸し</span></li>
+            <li><b class="num">12:00</b><span>食堂で昼食</span></li>
+            <li><b class="num">12:40</b><span>見回り、取引先との打合せ</span></li>
+            <li><b class="num">15:10</b><span>円筒研削盤で研磨</span></li>
+            <li><b class="num">17:00</b><span>ミーティング、見積書や伝票の作成</span></li>
+            <li><b class="num">19:00</b><span>退社</span></li>
+          </ul></details>
+          <a class="txt" href="#apply" data-job="機械加工オペレーター">この仕事で応募する</a>
+        </article>
+
+        <article class="job hot rv">
+          <span class="node"></span>
+          <p class="step">3　熱で強くする</p>
+          <h4>金属熱処理加工オペレーター</h4>
+          <div class="ph bleed"><img src="/ikenetu-test/img/job1.jpg" alt="熱処理の前に部品を並べた治具" loading="lazy" width="750" height="562"></div>
+          <p>部品を並べて炉に入れ、熱処理をします。終わったら取り出して、梱包と出荷をします。</p>
+          <details><summary>1日の流れ（熱処理課 Sさん）</summary><ul class="day">
+            <li><b class="num">8:00</b><span>朝礼、ラジオ体操</span></li>
+            <li><b class="num">8:10</b><span>熱処理が終わった品物の取り外し、梱包と出荷</span></li>
+            <li><b class="num">10:10</b><span>届いた品物の荷卸し。並べて炉に入れる</span></li>
+            <li><b class="num">12:00</b><span>昼食（たいていは仕出し弁当）</span></li>
+            <li><b class="num">12:40</b><span>ミーティング。水・金曜日は5S活動</span></li>
+            <li><b class="num">15:10</b><span>取り外しと、次の品物の準備</span></li>
+            <li><b class="num">17:00</b><span>退社</span></li>
+          </ul></details>
+          <a class="txt" href="#apply" data-job="金属熱処理加工オペレーター">この仕事で応募する</a>
+        </article>
+
+        <article class="job rv">
+          <span class="node"></span>
+          <p class="step">4　組み上げる</p>
+          <h4>溶接・機械組立・塗装</h4>
+          <div class="ph bleed"><img src="/ikenetu-test/img/job4.jpg" alt="部品を溶接している手元" loading="lazy" width="1000" height="419"></div>
+          <p>油圧シリンダーなどの部品を溶接し、組み立て、塗装して製品に仕上げます。</p>
+          <a class="txt" href="#apply" data-job="溶接・機械組立・塗装">この仕事で応募する</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="people">
+    <span class="node"></span>
+    <div class="hd">
+      <p class="no">03</p>
+      <h2>どんな人がいる？</h2>
+    </div>
+    <div class="bd">
+      <p class="lead rv">入ったきっかけも、歩いてきた道も、3人それぞれです。</p>
+
+      <article class="person rv">
+        <div class="phs bleed">
+          <div class="a"><img src="/ikenetu-test/img/it.jpg" alt="インタビューに答える I.Tさん" loading="lazy" width="1600" height="740" style="object-position:62% 50%"></div>
+          <div class="b"><img src="/ikenetu-test/img/h4.jpg" alt="測定機で製品を測る I.Tさん" loading="lazy" width="900" height="478"></div>
+        </div>
+        <p class="who"><b>I.T さん</b>熱処理課 検査室　平成28年入社</p>
+        <blockquote>「たとえ小さな一工程でも、自分の仕事が車の一部分であるということは日々のやりがいにつながります。」</blockquote>
+        <dl class="path">
+          <div><dt>入るまで</dt><dd>車が好きで、車の部品を加工している会社と知って興味を持った。アルバイトから正社員に。</dd></div>
+          <div><dt>今の仕事</dt><dd>硬さの検査、寸法や平面度の測定。三次元測定機も扱う。</dd></div>
+          <div><dt>休みの日</dt><dd>遠くへドライブ、車の整備。</dd></div>
+        </dl>
+      </article>
+
+      <article class="person rv">
+        <div class="phs bleed">
+          <div class="a"><img src="/ikenetu-test/img/hm.jpg" alt="インタビューに答える H.Mさん" loading="lazy" width="1600" height="740" style="object-position:42% 50%"></div>
+          <div class="b"><img src="/ikenetu-test/img/h5.jpg" alt="パソコンで設計をする H.Mさん" loading="lazy" width="900" height="478"></div>
+        </div>
+        <p class="who"><b>H.M さん</b>工務課 次長　平成28年入社</p>
+        <blockquote>「何もないところから設計し、製品の形が出来ていくことにやりがいを感じています。」</blockquote>
+        <dl class="path">
+          <div><dt>入るまで</dt><dd>大学を出て千葉県の圧力容器メーカーへ。生まれ育った北海道で働きたくてUターン。</dd></div>
+          <div><dt>今の仕事</dt><dd>油圧シリンダーの設計。組立をすることもある。</dd></div>
+          <div><dt>休みの日</dt><dd>ドラムの練習、夏と秋は登山。</dd></div>
+        </dl>
+      </article>
+
+      <article class="person rv">
+        <div class="phs bleed">
+          <div class="a"><img src="/ikenetu-test/img/yo.jpg" alt="インタビューに答える Y.Oさん" loading="lazy" width="1600" height="740" style="object-position:55% 50%"></div>
+          <div class="b"><img src="/ikenetu-test/img/team.jpg" alt="工作機械を操作する Y.Oさん" loading="lazy" width="1601" height="850" style="object-position:40% 40%"></div>
+        </div>
+        <p class="who"><b>Y.O さん</b>執行役員 製造部長　平成5年入社</p>
+        <blockquote>「図面通りの製品が完成したときの達成感はひとしおです。」</blockquote>
+        <dl class="path">
+          <div><dt>入るまで</dt><dd>子どものころから機械いじりが好き。工業系の専門学校の紹介で入社。</dd></div>
+          <div><dt>今の仕事</dt><dd>機械課で約30年。製造のほか、現場の統括と若手の育成。</dd></div>
+          <div><dt>休みの日</dt><dd>釣り。</dd></div>
+        </dl>
+      </article>
+
+      <h3>動画で見る</h3>
+      <div class="movie bleed rv"><iframe src="https://www.youtube.com/embed/zpSLtcqWSjU" title="池田熱処理工業の採用動画" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec" id="terms">
+    <span class="node"></span>
+    <div class="hd">
+      <p class="no">04</p>
+      <h2>休みや待遇は？</h2>
+    </div>
+    <div class="bd">
+      <p class="lead rv">土日が休みで、夕方5時に終わります。長く勤めている人が多い職場です。</p>
+      <dl class="big3 rv">
+        <div><dt>年間休日</dt><dd class="num">120<small>日</small></dd></div>
+        <div><dt>平均勤続</dt><dd class="num">9.6<small>年</small></dd></div>
+        <div><dt>退社</dt><dd class="num">17:00</dd></div>
+      </dl>
+      <dl class="terms rv">
+        <div><dt>給与</dt><dd>月給 21万円〜25万円（熱処理の仕事の場合）<span class="tbc">確認中</span><br>ほかの仕事は、経験と能力を考えて決めます。</dd></div>
+        <div><dt>昇給・賞与</dt><dd>昇給 年1回（9月）／賞与 年2回（6月・12月）</dd></div>
+        <div><dt>勤務時間</dt><dd>8:00〜17:00（休憩60分）</dd></div>
+        <div><dt>休日</dt><dd>土日、ゴールデンウィーク、お盆、年末年始<br>年間120日（有休取得推進日を含む）</dd></div>
+        <div><dt>有給休暇</dt><dd>入社して半年後から</dd></div>
+        <div><dt>手当・保険</dt><dd>通勤手当、社会保険など<span class="tbc">確認中</span></dd></div>
+        <div><dt>勤務地</dt><dd>札幌市東区東雁来3条1丁目1-27</dd></div>
+      </dl>
+      <h3>働く環境</h3>
+      <ul class="env rv">
+        <li>昼は仕出しのお弁当を頼めます。</li>
+        <li>休憩室にマッサージ器があります。</li>
+        <li>朝はラジオ体操から始まります。</li>
+        <li>クレーン、玉掛け、フォークリフトなどの資格は、入社してから取れます。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec" id="apply">
+    <span class="node"></span>
+    <div class="hd">
+      <p class="no">05</p>
+      <h2>応募するには？</h2>
+    </div>
+    <div class="bd">
+      <p class="lead rv">フォームは1分で送れます。履歴書はまだ要りません。工場を見てから決めることもできます。</p>
+      <ol class="steps rv">
+        <li><div><b>フォームを送る</b><span>名前と連絡先、希望だけ</span></div></li>
+        <li><div><b>担当から連絡が来る</b><span>電話かメールで日にちを決めます</span></div></li>
+        <li><div><b>工場を見学して、面接へ</b><span>見学だけで終わっても大丈夫です</span></div></li>
+      </ol>
+
+      <form id="form" novalidate>
+        <fieldset id="kind">
+          <legend>希望<span class="req">必須</span></legend>
+          <div class="pick k3">
+            <label><input type="radio" name="kind" value="新卒で応募" checked><span>新卒で応募</span></label>
+            <label><input type="radio" name="kind" value="キャリアで応募"><span>キャリアで応募</span></label>
+            <label><input type="radio" name="kind" value="まず見学する"><span>まず見学する</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="job">
+          <legend>希望の仕事</legend>
+          <div class="pick">
+            <label><input type="radio" name="job" value="金属熱処理加工オペレーター"><span>金属熱処理加工オペレーター</span></label>
+            <label><input type="radio" name="job" value="機械加工オペレーター"><span>機械加工オペレーター</span></label>
+            <label><input type="radio" name="job" value="機械設計・生産管理・品質管理"><span>機械設計・生産管理・品質管理</span></label>
+            <label><input type="radio" name="job" value="溶接・機械組立・塗装"><span>溶接・機械組立・塗装</span></label>
+            <label><input type="radio" name="job" value="まだ決めていない" checked><span>まだ決めていない</span></label>
+          </div>
+        </fieldset>
+        <div class="fd"><label class="lb" for="f-name">お名前<span class="req">必須</span></label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="fd"><label class="lb" for="f-kana">ふりがな</label><input id="f-kana" name="kana"></div>
+        <div class="fd"><label class="lb" for="f-tel">電話番号<span class="req">必須</span></label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        <div class="fd"><label class="lb" for="f-mail">メールアドレス</label><input id="f-mail" name="mail" type="email" autocomplete="email"></div>
+        <div class="fd"><label class="lb" for="f-msg">聞きたいこと</label><textarea id="f-msg" name="msg"></textarea></div>
+        <button class="btn" type="submit">この内容で送る</button>
+        <p class="msg" id="msg" role="status">デザイン確認用のページのため、実際には送信されません。</p>
+      </form>
+
+      <div class="tel rv">
+        <p>電話で聞く</p>
+        <a class="n num" href="tel:0117815555">011-781-5555</a>
+        <small>株式会社池田熱処理工業　採用担当 門沢<br>メール <a href="mailto:ike-saiyou@ikenetu.com" style="border-bottom:1px solid currentColor">ike-saiyou@ikenetu.com</a></small>
+      </div>
+    </div>
+  </section>
+  <div class="end"><span class="node"></span></div>
+</main>
+
+<footer>
+  <div class="in">
+    <span class="logo"><img src="/ikenetu-test/img/logo.png" alt="株式会社池田熱処理工業" width="429" height="148" loading="lazy"></span>
+    <p>株式会社池田熱処理工業<br>〒007-0823 北海道札幌市東区東雁来3条1丁目1-27<br><a href="http://www.ikenetu.com/" target="_blank" rel="noopener">会社のホームページ</a></p>
+    <small>このページはデザイン確認用です。給与などの「確認中」の内容は、確定したものではありません。</small>
   </div>
-  <p class="sub rv">つくっているもの<small>横に送れます →</small></p>
-  <div class="make">
-    <figure><div class="c"><img src="/ikenetu-test/img/pr-cyl.jpg" alt=""></div><figcaption>油圧シリンダー</figcaption></figure>
-    <figure><div class="c"><img src="/ikenetu-test/img/pr-unit.jpg" alt=""></div><figcaption>建設機械・<br>農機具の部品</figcaption></figure>
-    <figure><div class="c"><img src="/ikenetu-test/img/pr-part.jpg" alt=""></div><figcaption>熱処理した部品</figcaption></figure>
-    <figure><div class="c"><img src="/ikenetu-test/img/pr-blade.jpg" alt=""></div><figcaption>工業機械用の刃物</figcaption></figure>
-  </div>
-</section>
-
-<!-- 02 -->
-<section class="sec bg" id="work">
-  <div class="ttl rv"><p class="en">WORK</p><h2>どんな仕事？</h2><p>募集している仕事は4つです。開くと、その仕事をしている人の1日が見られます。</p></div>
-
-  <article class="job rv">
-    <div class="ph"><img src="/ikenetu-test/img/job1.jpg" alt=""><span>01</span></div>
-    <div class="in"><h3>金属熱処理加工<br>オペレーター</h3>
-      <p>設備を使って部品に熱処理をします。炉に入れる準備、加工後の取り出し、梱包・出荷までを担当します。</p>
-      <details><summary>熱処理課 Sさんの1日<i class="ar dn"></i></summary>
-        <ol class="day"><li><time>8:00</time>朝礼、ラジオ体操</li><li><time>8:10</time>加工が終わった部品の取り出し、梱包・出荷</li><li><time>10:10</time>届いた部品を下ろし、炉に入れる準備</li><li><time>12:00</time>昼食（たいていは仕出し弁当）</li><li><time>12:40</time>ミーティング。水・金は5S活動</li><li><time>17:00</time>退社</li></ol></details>
-      <a class="btn o" href="#form" data-job="熱処理加工">この仕事に応募する<i class="ar"></i></a></div>
-  </article>
-
-  <article class="job rv">
-    <div class="ph"><img src="/ikenetu-test/img/job2.jpg" alt=""><span>02</span></div>
-    <div class="in"><h3>機械加工<br>オペレーター</h3>
-      <p>NC旋盤やマシニングセンターなどの工作機械で、機械部品を削って形にします。</p>
-      <details><summary>機械課 Kさん（管理職）の1日<i class="ar dn"></i></summary>
-        <ol class="day"><li><time>8:00</time>朝礼、ラジオ体操、朝ミーティング</li><li><time>8:10</time>検品・出荷。農機具の部品を加工</li><li><time>10:10</time>3種類の部品を加工。材料の荷下ろし</li><li><time>12:00</time>食堂で昼食</li><li><time>15:10</time>円筒研削盤で研磨</li><li><time>17:00</time>見積書・伝票の作成</li><li><time>19:00</time>退社</li></ol></details>
-      <a class="btn o" href="#form" data-job="機械加工">この仕事に応募する<i class="ar"></i></a></div>
-  </article>
-
-  <article class="job rv">
-    <div class="ph"><img src="/ikenetu-test/img/job3.jpg" alt=""><span>03</span></div>
-    <div class="in"><h3>機械設計・生産管理<br>・品質管理</h3>
-      <p>CADでの設計、工程や納期の管理、材料の手配、測定機を使った検査をします。</p>
-      <details><summary>工務課 Tさんの1日<i class="ar dn"></i></summary>
-        <ol class="day"><li><time>8:00</time>朝礼、ラジオ体操、朝ミーティング</li><li><time>8:10</time>現場と進み具合を確認。手配をしながら設計</li><li><time>10:10</time>製作に必要な書類をつくる</li><li><time>12:00</time>食堂で昼食</li><li><time>12:40</time>設計。取引先と打ち合わせ</li><li><time>15:10</time>出荷の段取り、作業日報</li><li><time>17:00</time>退社</li></ol></details>
-      <a class="btn o" href="#form" data-job="設計・生産管理・品質管理">この仕事に応募する<i class="ar"></i></a></div>
-  </article>
-
-  <article class="job rv">
-    <div class="ph"><img src="/ikenetu-test/img/job4.jpg" alt=""><span>04</span></div>
-    <div class="in"><h3>溶接・機械組立<br>・塗装</h3>
-      <p>油圧シリンダーなどの溶接、組み立て、塗装をします。</p>
-      <a class="btn o" href="#form" data-job="溶接・組立・塗装">この仕事に応募する<i class="ar"></i></a></div>
-  </article>
-</section>
-
-<!-- 03 -->
-<section class="sec" id="people">
-  <span class="blob" style="width:260px;height:260px;left:-110px;top:60px"></span>
-  <div class="ttl rv"><p class="en">PEOPLE</p><h2>どんな人がいる？</h2><p>アルバイトから正社員になった人、Uターンで入った人、新卒で入った人がいます。</p></div>
-  <div class="people">
-    <article class="per">
-      <div class="ph"><img src="/ikenetu-test/img/it.jpg" alt="I.Tさん" style="object-position:62% 30%"><span>熱処理課 検査室</span></div>
-      <q>ほどよい距離感の職場です</q>
-      <p class="nm"><b>I.T</b>平成28年入社</p>
-      <dl><div><dt>入ったきっかけ</dt><dd>車が好きで、車の部品を加工している会社に興味を持ちました。</dd></div><div><dt>これまで</dt><dd>アルバイトで検査室に入り、正社員になりました。</dd></div><div><dt>休みの日</dt><dd>遠くへドライブしたり、車を整備したり。</dd></div></dl>
-    </article>
-    <article class="per">
-      <div class="ph"><img src="/ikenetu-test/img/hm.jpg" alt="H.Mさん" style="object-position:38% 30%"><span>工務課 次長</span></div>
-      <q>ゼロから丁寧に根気強く教えます</q>
-      <p class="nm"><b>H.M</b>平成28年入社</p>
-      <dl><div><dt>入ったきっかけ</dt><dd>ものづくりの設計ができると求人票で知り、応募しました。</dd></div><div><dt>これまで</dt><dd>千葉県のメーカーから、生まれ育った北海道へUターン。</dd></div><div><dt>休みの日</dt><dd>ドラムの練習。夏と秋は登山。</dd></div></dl>
-    </article>
-    <article class="per">
-      <div class="ph"><img src="/ikenetu-test/img/yo.jpg" alt="Y.Oさん" style="object-position:55% 30%"><span>執行役員 製造部長</span></div>
-      <q>図面通りにできたときの達成感はひとしおです</q>
-      <p class="nm"><b>Y.O</b>平成5年入社</p>
-      <dl><div><dt>入ったきっかけ</dt><dd>子どものころから機械いじりが好きで、専門学校の紹介で入社しました。</dd></div><div><dt>これまで</dt><dd>機械課で30年ほど。先輩に丁寧に教わり、今は若手を育てています。</dd></div><div><dt>休みの日</dt><dd>ときどき釣りに行きます。</dd></div></dl>
-    </article>
-  </div>
-  <p class="hint">横に送ると次の人が見られます →</p>
-  <div class="mv rv">
-    <p class="sub" style="margin-top:0">動画で見る</p>
-    <div class="fr"><iframe src="https://www.youtube.com/embed/zpSLtcqWSjU" title="社員インタビュー" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-  </div>
-</section>
-
-<!-- 04 -->
-<section class="sec" id="welfare">
-  <div class="ttl rv"><p class="en">WORK STYLE</p><h2>休みや待遇は？</h2><p>土日が休みで、勤務は8時から17時です。数字は2026年度のものです。</p></div>
-  <dl class="nums rv">
-    <div><dt>年間休日</dt><dd>120<small>日</small></dd><p>有休取得推進日を含む</p></div>
-    <div><dt>平均勤続年数</dt><dd>9.6<small>年</small></dd></div>
-    <div class="wide"><dt>勤務時間</dt><dd>8:00–17:00</dd><p>休憩60分。GW・お盆・年末年始の休みあり</p></div>
-    <div><dt>平均年齢</dt><dd>47<small>歳</small></dd></div>
-    <div><dt>男女の比率</dt><dd>3:1</dd></div>
-  </dl>
-  <ul class="perk rv">
-    <li><b>給与</b>経験・能力などを考慮し、当社規定により決定</li>
-    <li><b>昇給・賞与</b>昇給 年1回（9月）、賞与 年2回（6月・12月）</li>
-    <li><b>有給休暇</b>入社半年後から</li>
-    <li><b>お昼</b>仕出し弁当、食堂あり</li>
-  </ul>
-  <div class="cert rv">
-    <img src="/ikenetu-test/img/kenko.jpg" alt="健康経営優良法人2025">
-    <ul><li>健康経営優良法人 2024・2025</li><li>札幌市ワーク・ライフ・バランスplus企業</li><li>札幌市LGBTフレンドリー企業</li></ul>
-  </div>
-</section>
-
-<!-- 05 -->
-<section class="apply" id="apply">
-  <div class="ttl rv"><p class="en">ENTRY</p><h2>応募するには？</h2></div>
-  <ol class="steps rv">
-    <li><span>下のフォームを送る<small>履歴書はあとで大丈夫です</small></span></li>
-    <li><span>採用担当から連絡<small>電話かメールでご連絡します</small></span></li>
-    <li><span>面接・工場見学<small>職場を見てから決められます</small></span></li>
-  </ol>
-  <p class="msg rv">「チャレンジ精神」と<br>「コミュニケーション能力」を<br>大切にしています</p>
-  <div class="cards rv">
-    <button class="card" data-type="新卒"><span><small>学生の方</small><b>新卒採用に応募</b></span><i class="ar"></i></button>
-    <button class="card" data-type="キャリア"><span><small>経験者・転職の方</small><b>キャリア採用に応募</b></span><i class="ar"></i></button>
-    <button class="card" data-kind="見学"><span><small>まだ迷っている方</small><b>まず工場を見学</b></span><i class="ar"></i></button>
-  </div>
-  <details class="req rv">
-    <summary>募集要項を見る<i class="ar w dn"></i></summary>
-    <table>
-      <tr><th>職種</th><td>①金属熱処理加工オペレーター<br>②機械加工オペレーター<br>③機械設計・生産管理・品質管理<br>④溶接・機械組立・塗装</td></tr>
-      <tr><th>応募条件</th><td>ものづくりが好きな方を歓迎します</td></tr>
-      <tr><th>勤務地</th><td>札幌市東区東雁来3条1丁目1-27</td></tr>
-      <tr><th>給与</th><td>経験・能力などを考慮し、当社規定により決定</td></tr>
-      <tr><th>昇給・賞与</th><td>昇給 年1回（9月）、賞与 年2回（6月・12月）</td></tr>
-      <tr><th>勤務時間</th><td>8:00〜17:00（休憩60分）</td></tr>
-      <tr><th>休日・休暇</th><td>土日、その他当社カレンダーによる。GW・お盆・年末年始。有給休暇（入社半年後から）</td></tr>
-    </table>
-  </details>
-
-  <form class="form" id="form" onsubmit="event.preventDefault(); this.classList.add('sent'); this.scrollIntoView({block:'start'})">
-    <h3>応募フォーム</h3>
-    <p class="lead">見学や質問だけでも送れます</p>
-    <div class="f"><span class="lb">ご用件<em>必須</em></span>
-      <div class="chips" id="kind"><label><input type="radio" name="kind" value="応募" checked>応募したい</label><label><input type="radio" name="kind" value="見学">工場を見学したい</label><label><input type="radio" name="kind" value="質問">質問したい</label></div></div>
-    <div class="f"><span class="lb">区分</span>
-      <div class="chips" id="type"><label><input type="radio" name="type" value="新卒">新卒</label><label><input type="radio" name="type" value="キャリア">キャリア（経験者・転職）</label></div></div>
-    <div class="f"><span class="lb">気になる仕事</span>
-      <div class="chips" id="job"><label><input type="checkbox" value="熱処理加工">熱処理加工</label><label><input type="checkbox" value="機械加工">機械加工</label><label><input type="checkbox" value="設計・生産管理・品質管理">設計・生産管理・品質管理</label><label><input type="checkbox" value="溶接・組立・塗装">溶接・組立・塗装</label><label><input type="checkbox" value="未定">まだ決めていない</label></div></div>
-    <div class="f"><label class="lb" for="n">お名前<em>必須</em></label><input id="n" type="text" autocomplete="name" required></div>
-    <div class="f"><label class="lb" for="t">電話番号<em>必須</em></label><input id="t" type="tel" inputmode="tel" autocomplete="tel" required></div>
-    <div class="f"><label class="lb" for="m">メールアドレス</label><input id="m" type="email" autocomplete="email"></div>
-    <div class="f"><label class="lb" for="q">聞きたいこと</label><textarea id="q" rows="3"></textarea></div>
-    <p class="note">送信後、採用担当からご連絡します</p>
-    <button class="btn" type="submit">送信する<i class="ar w"></i></button>
-    <div class="done"><b>送信しました</b><p>採用担当からご連絡します</p><small>※見本のページのため、実際には送信されません</small></div>
-  </form>
-
-  <a class="tel" href="tel:0117815555"><span><small>電話でも受け付けています</small><b>011-781-5555</b></span><span>採用担当<br>門沢</span></a>
-</section>
-
-<footer class="ft">
-  <img src="/ikenetu-test/img/logo.png" alt="株式会社池田熱処理工業">
-  株式会社池田熱処理工業<br>〒007-0823 札幌市東区東雁来3条1丁目1-27<br>TEL 011-781-5555<br>
-  <a href="http://www.ikenetu.com/" target="_blank" rel="noopener">会社のホームページ</a>
 </footer>
 
-<nav class="bar hide" id="bar"><a class="t" href="tel:0117815555">電話する</a><a class="a" href="#form">応募フォームへ<i class="ar w"></i></a></nav>
+<div class="bar hide" id="bar">
+  <a href="tel:0117815555">電話する</a>
+  <a href="#apply">応募する</a>
 </div>
 
 <script>
 (function(){
-  var bar=document.getElementById('bar'), hero=document.querySelector('.hero'), ap=document.getElementById('apply');
-  function upd(){ var r=ap.getBoundingClientRect(); bar.classList.toggle('hide', scrollY<hero.offsetHeight || r.top<innerHeight*0.5); }
+  var bar=document.getElementById('bar'), hero=document.querySelector('.hero'), form=document.getElementById('form'), main=document.getElementById('main'), fill=document.getElementById('fill');
+  var nodes=[].slice.call(main.querySelectorAll('.node'));
+  function upd(){
+    var fr=form.getBoundingClientRect();
+    bar.classList.toggle('hide', scrollY < hero.offsetHeight*0.6 || (fr.top < innerHeight*0.7 && fr.bottom > 0));
+    var mr=main.getBoundingClientRect(), h=Math.max(0, Math.min(mr.height, innerHeight*0.55 - mr.top));
+    fill.style.height=h+'px';
+    var line=innerHeight*0.55;
+    nodes.forEach(function(n){ n.classList.toggle('on', n.getBoundingClientRect().top < line); });
+  }
   addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); }); }
   function pick(g,v){ var i=document.querySelector('#'+g+' input[value="'+v+'"]'); if(i) i.checked=true; }
-  document.querySelectorAll('[data-job]').forEach(function(a){ a.addEventListener('click',function(){ pick('job',a.dataset.job); pick('kind','応募'); }); });
-  document.querySelectorAll('.card').forEach(function(c){ c.addEventListener('click',function(){
-    document.querySelectorAll('.card').forEach(function(x){ x.classList.toggle('sel',x===c); });
-    if(c.dataset.type){ pick('type',c.dataset.type); pick('kind','応募'); }
-    if(c.dataset.kind){ pick('kind',c.dataset.kind); }
-    document.getElementById('form').scrollIntoView({behavior:'smooth',block:'start'});
-  }); });
+  document.querySelectorAll('[data-job]').forEach(function(a){ a.addEventListener('click',function(){ pick('job',a.dataset.job); }); });
+  document.querySelectorAll('[data-kind]').forEach(function(a){ a.addEventListener('click',function(){ pick('kind',a.dataset.kind); }); });
+  form.addEventListener('submit',function(e){ e.preventDefault(); document.getElementById('msg').classList.add('show'); });
 })();
 </script>
 </body>
