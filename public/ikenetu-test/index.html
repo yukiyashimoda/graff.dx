@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{ --para:polygon(5% 0,100% 7%,92% 100%,0 90%); --g:#009351; --g-d:#007a43; --ink:#111614; --sub:#5a635e; --rule:#d5dbd7; --tint:#eef5f0; --heat:#e8501e; --pad:20px; --sl:36px }
+:root{ --para:polygon(5% 0,100% 7%,92% 100%,0 90%); --g:#e40011; --g-d:#b8000d; --ink:#111614; --sub:#5a635e; --rule:#d5dbd7; --tint:#fbf0ef; --heat:#ef7d00; --pad:20px; --sl:36px }
 *{ box-sizing:border-box; margin:0; padding:0 }
 html{ scroll-behavior:smooth; scroll-padding-top:64px; -webkit-text-size-adjust:100% }
 body{ font-family:"Noto Sans JP",sans-serif; color:var(--ink); background:#fff; transition:background-color .6s linear; font-size:15px; line-height:1.8; line-break:strict; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased; padding-bottom:56px; overflow-x:hidden }
@@ -53,7 +53,7 @@ button,input,textarea{ font:inherit; color:inherit }
 .hero .arc1{ width:520px; height:520px; border:14px solid #e7ece9; right:-400px; top:-90px }
 .hero .arc2{ width:920px; height:920px; border:14px solid var(--g); left:-560px; top:300px }
 .hero .dot{ position:absolute; border-radius:50%; background:var(--g) }
-.hero .d1{ width:8px; height:8px; left:20px; top:18px } .hero .d2{ width:6px; height:6px; right:26px; top:200px; background:var(--heat) } .hero .d3{ width:10px; height:10px; right:40px; bottom:150px; background:#cfe3d8 }
+.hero .d1{ width:8px; height:8px; left:20px; top:18px } .hero .d2{ width:6px; height:6px; right:26px; top:200px; background:var(--heat) } .hero .d3{ width:10px; height:10px; right:40px; bottom:150px; background:#f3c9c9 }
 .hero > .in{ position:relative; z-index:2 }
 .hero .sub{ font-size:13px; font-weight:700; line-height:1.6; color:var(--sub) }
 .hero h1{ font-size:40px; font-weight:900; line-height:1.32; letter-spacing:.01em; font-feature-settings:"palt"; margin-top:10px }
@@ -83,7 +83,7 @@ button,input,textarea{ font:inherit; color:inherit }
 /* 章の入口 */
 .sec{ position:relative; padding-top:88px }
 .ttl{ position:relative }
-.ttl .no{ font-size:120px; font-weight:900; line-height:.8; color:rgba(0,147,81,.12); letter-spacing:-.04em; font-feature-settings:"palt"; margin-left:-6px }
+.ttl .no{ font-size:120px; font-weight:900; line-height:.8; color:rgba(228,0,17,.12); letter-spacing:-.04em; font-feature-settings:"palt"; margin-left:-6px }
 .ttl h2{ font-size:38px; font-weight:900; line-height:1.25; margin-top:-34px; position:relative; font-feature-settings:"palt" }
 .lead{ font-size:18px; font-weight:700; line-height:1.8; margin-top:20px }
 h3{ font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--g); margin-bottom:16px }
@@ -99,7 +99,7 @@ h3{ font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--g); margin
 /* 熱処理の場面（スクロールで進む） */
 .scene{ height:300vh; position:relative; margin-top:72px }
 .stage{ position:sticky; top:56px; height:calc(100svh - 56px); overflow:hidden; display:flex; flex-direction:column; justify-content:center }
-.stage .bg{ position:absolute; inset:0; background:#ffd9c7; opacity:0 }
+.stage .bg{ position:absolute; inset:0; background:#ffdfae; opacity:0 }
 .stage > *:not(.bg){ position:relative }
 .stage .cap{ font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--g) }
 .words{ position:relative; height:150px; margin-top:8px }
@@ -111,7 +111,7 @@ h3{ font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--g); margin
 .partrow{ display:flex; align-items:flex-end; gap:16px; margin-top:8px }
 .part{ width:132px; height:132px; flex:none; overflow:hidden; position:relative; background:#dfe3e6 }
 .part img{ width:100%; height:100%; object-fit:cover; transform:scale(1.25) }
-.part::after{ content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 50%, #ffb347 0, #e8501e 55%, #b8320a 100%); mix-blend-mode:multiply; opacity:var(--t,0) }
+.part::after{ content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 50%, #ffb347 0, #ef7d00 55%, #c26200 100%); mix-blend-mode:multiply; opacity:var(--t,0) }
 .part::before{ content:""; position:absolute; inset:0; z-index:1; background:radial-gradient(circle at 50% 50%, rgba(255,200,120,.55), rgba(255,120,40,0) 60%); mix-blend-mode:screen; opacity:var(--t,0) }
 .partrow p{ font-size:12px; font-weight:700; color:var(--sub); line-height:1.6; padding-bottom:4px }
 .curve{ margin-top:12px }
@@ -125,7 +125,7 @@ h3{ font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--g); margin
 .facts dt{ font-size:13px; font-weight:700 }
 .facts dd{ white-space:nowrap; font-size:60px; font-weight:900; line-height:1; color:var(--g); letter-spacing:-.02em; font-feature-settings:"palt"; margin-top:6px }
 .facts dd small{ font-size:16px; font-weight:700; margin-left:3px; color:var(--ink); letter-spacing:0 }
-.facts .certs{ margin-top:40px; font-size:13px; font-weight:500; line-height:2; border-top:1px solid #c9d6cd; padding-top:16px }
+.facts .certs{ margin-top:40px; font-size:13px; font-weight:500; line-height:2; border-top:1px solid #e6cfcf; padding-top:16px }
 
 /* つくっているもの */
 .makes-w{ padding-top:24px; padding-bottom:88px }
@@ -170,7 +170,7 @@ details[open] summary::after{ transform:rotate(-135deg) translate(-3px,-3px) }
 .person .who p{ font-size:13px; font-weight:700; color:var(--sub); line-height:1.6 }
 .person .who b{ display:block; font-size:22px; font-weight:900; color:var(--ink); line-height:1.3 }
 .path{ margin-top:16px }
-.path div{ display:grid; grid-template-columns:76px 1fr; gap:8px; padding:11px 0; border-top:1px solid #c9d6cd; font-size:14px; line-height:1.7 }
+.path div{ display:grid; grid-template-columns:76px 1fr; gap:8px; padding:11px 0; border-top:1px solid #e6cfcf; font-size:14px; line-height:1.7 }
 .path dt{ font-weight:700; color:var(--g); font-size:13px }
 .movie-w{ margin-top:64px }
 .movie{ aspect-ratio:16/9; background:#000; max-width:800px }
@@ -187,7 +187,7 @@ details[open] summary::after{ transform:rotate(-135deg) translate(-3px,-3px) }
 .terms dd{ font-size:15px; font-weight:500 }
 .terms .tbc{ color:var(--sub) }
 .env{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px }
-.env li{ background:#e8f3ec; padding:16px 14px; font-size:14px; font-weight:700; line-height:1.6 }
+.env li{ background:#fbeceb; padding:16px 14px; font-size:14px; font-weight:700; line-height:1.6 }
 
 /* 05 応募 */
 .apply{ margin-top:96px; padding-bottom:72px }
@@ -287,7 +287,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
   .job .ph{ height:460px; margin:0 } .job .bd{ margin-top:0; padding:0 }
   .glow .ph{ height:520px }
   .job:nth-of-type(even) .ph{ order:2 }
-  .job .n{ top:auto; bottom:-40px; right:auto; left:calc(var(--pad) + 46%); color:rgba(0,147,81,.14); z-index:0 }
+  .job .n{ top:auto; bottom:-40px; right:auto; left:calc(var(--pad) + 46%); color:rgba(228,0,17,.14); z-index:0 }
   .job:nth-of-type(even) .n{ left:auto; right:calc(var(--pad) + 46%) }
   .person{ display:grid; grid-template-columns:1fr 1fr; column-gap:56px; align-items:center; padding:0 var(--pad) }
   .person .a{ margin:0; height:400px }
@@ -352,7 +352,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
       <p class="strip"><span>鉄は、<em>熱</em>で</span><br><span>性質が変わる</span></p>
     </div>
 
-    <div class="scene" id="scene" data-bg="#fff0e8">
+    <div class="scene" id="scene" data-bg="#fff3df">
       <div class="stage in">
         <div class="bg" id="sbg"></div>
         <p class="cap">熱処理とは</p>
@@ -365,8 +365,8 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
         <div class="curve">
           <svg viewBox="0 0 320 130" role="img" aria-label="温度の変化の図。上がって、保たれて、下がる">
             <path d="M4 122 L96 14 L212 14 L304 122" stroke="#d5dbd7" stroke-width="3" fill="none"/>
-            <path id="cv" d="M4 122 L96 14 L212 14 L304 122" stroke="#009351" stroke-width="6" fill="none" stroke-linejoin="miter"/>
-            <rect id="dot" x="-7" y="-7" width="14" height="14" fill="#009351"/>
+            <path id="cv" d="M4 122 L96 14 L212 14 L304 122" stroke="#111614" stroke-width="6" fill="none" stroke-linejoin="miter"/>
+            <rect id="dot" x="-7" y="-7" width="14" height="14" fill="#e40011"/>
             <text x="4" y="10" font-size="10" font-weight="700" fill="#5a635e">温度</text><text x="316" y="128" font-size="10" font-weight="700" fill="#5a635e" text-anchor="end">時間</text>
           </svg>
         </div>
@@ -374,7 +374,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
       </div>
     </div>
 
-    <div class="facts in" data-bg="#e8f3ec">
+    <div class="facts in" data-bg="#fbeceb">
       <h3>数字で見る</h3>
       <dl class="rv">
         <div><dt>創業</dt><dd class="num">1961<small>年</small></dd></div>
@@ -385,7 +385,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
       <p class="certs">ISO 9001・14001・45001／健康経営優良法人 2024・2025／札幌市ワーク・ライフ・バランスplus 企業認証</p>
     </div>
 
-    <div class="makes-w" data-bg="#e8f3ec">
+    <div class="makes-w" data-bg="#fbeceb">
       <h3 class="in">つくっているもの</h3>
       <ul class="makes rv">
         <li><div class="ph"><img src="/ikenetu-test/img/pr-part.jpg" alt="熱処理をした自動車の部品" loading="lazy"></div><p>自動車の部品</p></li>
@@ -449,7 +449,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
   </section>
 
-  <section class="sec people" id="people" data-bg="#e8f3ec">
+  <section class="sec people" id="people" data-bg="#fbeceb">
     <div class="ttl in"><p class="no num" aria-hidden="true">03</p><h2>どんな人がいる？</h2></div>
     <p class="lead in rv">入ったきっかけも、歩いてきた道も、3人それぞれです。</p>
     
@@ -564,7 +564,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
   var words=[].slice.call(document.querySelectorAll('#words > div')), L=cv.getTotalLength();
   var zones=[].slice.call(document.querySelectorAll('[data-bg]')), sks=[].slice.call(document.querySelectorAll('.sk')), cps=[].slice.call(document.querySelectorAll('.hv [data-sp]')), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   cv.style.strokeDasharray=L;
-  function mix(t){ var a=[0,147,81], b=[232,80,30]; return 'rgb('+a.map(function(v,i){ return Math.round(v+(b[i]-v)*t); }).join(',')+')'; }
+  function mix(t){ var a=[17,22,20], b=[239,125,0]; return 'rgb('+a.map(function(v,i){ return Math.round(v+(b[i]-v)*t); }).join(',')+')'; }
   function upd(){
     var fr=form.getBoundingClientRect();
     bar.classList.toggle('hide', scrollY < hero.offsetHeight*0.7 || (fr.top < innerHeight*0.7 && fr.bottom > 0));
