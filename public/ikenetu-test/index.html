@@ -313,6 +313,47 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
   .tgw{ right:6% } .tag{ font-size:20px; padding:16px 10px } .tag b{ font-size:22px }
   .person{ display:block; max-width:760px } .person .tx{ padding:0 }
 }
+/* 全体を最初の画面の決まりにそろえる */
+:root{ --ink:#14382a; --sub:#4f6359 }
+.btn,.top .go,.pick span,.fd input,.fd textarea{ border-radius:8px }
+.ttl h2,.lead,.job h4,.words b,.facts dd,.quick dd,.big3 dd,.steps li::before,.steps b,.tel a.n,.person .who b,.scene .res{ font-weight:700 }
+.ttl .no{ display:flex; align-items:center; justify-content:center; width:52px; height:45px; margin-left:0; clip-path:url(#hxr); background:var(--g); color:#fff; font-size:15px; font-weight:700; line-height:1; letter-spacing:.04em }
+.apply .ttl .no{ background:#fff; color:var(--g-t) }
+.ttl h2{ font-size:30px; line-height:1.4; letter-spacing:.04em; margin-top:12px }
+.lead{ font-size:16px; letter-spacing:.02em; margin-top:12px }
+.sec{ padding-top:72px }
+.quick.green{ background:#e8f3ec; color:var(--ink); margin:0 var(--pad); padding:28px 20px; border-radius:20px }
+.quick dt{ opacity:1; color:var(--sub) } .quick dd{ color:var(--g-t); font-size:26px; letter-spacing:.02em } .quick dd small{ color:var(--ink); opacity:1 }
+.gh{ font-size:24px; font-weight:700; line-height:1.5; letter-spacing:.04em; margin-top:40px }
+.gh em{ font-style:normal; color:var(--heat-t) }
+.jb{ position:relative; aspect-ratio:390/340 }
+.jb .hx{ animation:none } .jb .hx img{ opacity:1 }
+.jbig{ left:14.9%; top:8.8%; width:80% }
+.jn{ position:absolute; left:5.1%; top:72%; width:24.1%; aspect-ratio:1000/866; clip-path:url(#hxr); background:var(--g); color:#fff; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:700; line-height:1; z-index:2 }
+.jb .tag{ position:absolute; right:14px; top:50%; z-index:3; opacity:1; transform:none }
+.job.hot .jn{ background:var(--heat) } .job.hot .tag{ background:#fdf0dc }
+.job:nth-of-type(even) .jbig{ left:5.1% } .job:nth-of-type(even) .jn{ left:auto; right:5.1% } .job:nth-of-type(even) .tag{ right:auto; left:14px } .job:nth-of-type(even) .ln0{ transform:scaleX(-1) }
+.gw{ margin-top:32px } .gw .jbig{ left:10% }
+.job{ margin-top:56px } .job .bd{ margin-top:16px } .job h4{ font-size:22px; letter-spacing:.04em; margin-top:0 }
+.words b{ font-size:64px; letter-spacing:.04em } .part{ border-radius:12px }
+.facts dd{ font-size:52px; letter-spacing:0 }
+.makes .ph{ border-radius:16px } .makes p{ left:12px; bottom:12px; border-radius:8px; font-size:14px; font-weight:700; padding:6px 12px }
+.person .who .b{ width:96px; height:83px; clip-path:url(#hxr) } .person .who b{ font-size:20px; letter-spacing:.04em }
+.movie{ border-radius:16px; overflow:hidden }
+.big3.green{ background:#e8f3ec; color:var(--ink); margin:40px var(--pad) 0; padding:8px 20px; border-radius:20px }
+.big3 dl > div{ border-bottom:1px solid #c9d6cd } .big3 dl > div:last-child{ border-bottom:0 }
+.big3 dd{ font-size:64px; color:var(--g-t); letter-spacing:0 } .big3 dd small{ color:var(--ink) }
+.env li{ border-radius:10px } .sheet{ border-radius:20px } .steps li::before{ font-size:36px } .tel a.n{ font-size:40px; letter-spacing:.02em }
+footer small{ text-wrap:pretty }
+@media (min-width:700px){
+  .ttl h2{ font-size:40px } .lead{ font-size:18px } .gh{ font-size:32px } .jb{ max-width:560px; margin-left:auto; margin-right:auto } .jn{ font-size:56px }
+  .quick.green{ padding:40px } .quick dd{ font-size:32px } .big3.green{ padding:16px 40px } .words b{ font-size:96px }
+}
+@media (min-width:1100px){
+  .job .jb{ max-width:none; width:100%; margin:0 } .job:nth-of-type(even) .jb{ order:2 } .job .bd{ margin-top:0 }
+  .gw{ max-width:640px; margin-left:auto; margin-right:auto }
+  .big3 dl > div{ border-bottom:0; border-top:0 } .big3.green{ padding:32px 40px }
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -332,7 +373,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
 </header>
 
 <section class="hero" id="top">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="hxr" clipPathUnits="objectBoundingBox"><path d="M0.2150 0.0700 Q0.2500 0.0000 0.3200 0.0000 L0.6800 0.0000 Q0.7500 0.0000 0.7850 0.0700 L0.9650 0.4300 Q1.0000 0.5000 0.9650 0.5700 L0.7850 0.9300 Q0.7500 1.0000 0.6800 1.0000 L0.3200 1.0000 Q0.2500 1.0000 0.2150 0.9300 L0.0350 0.5700 Q0.0000 0.5000 0.0350 0.4300 Z"/></clipPath></defs></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="hxr" clipPathUnits="objectBoundingBox"><path d="M0.2150 0.0700 Q0.2500 0.0000 0.3200 0.0000 L0.6800 0.0000 Q0.7500 0.0000 0.7850 0.0700 L0.9650 0.4300 Q1.0000 0.5000 0.9650 0.5700 L0.7850 0.9300 Q0.7500 1.0000 0.6800 1.0000 L0.3200 1.0000 Q0.2500 1.0000 0.2150 0.9300 L0.0350 0.5700 Q0.0000 0.5000 0.0350 0.4300 Z"/></clipPath><linearGradient id="lg1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4e6"/><stop offset="1" stop-color="#f3c88e"/></linearGradient></defs></svg>
   <div class="in ht">
     <div class="hl" id="hl"><blockquote class="on"><span class="sr">「たとえ小さな一工程でも、自分の仕事が車の一部分であるということは日々のやりがいにつながります。」</span><span aria-hidden="true"><span class="ln"><span class="c" style="--i:0">「</span><span class="c" style="--i:1">た</span><span class="c" style="--i:2">と</span><span class="c" style="--i:3">え</span><span class="c" style="--i:4">小</span><span class="c" style="--i:5">さ</span><span class="c" style="--i:6">な</span><span class="c" style="--i:7">一</span><span class="c" style="--i:8">工</span><span class="c" style="--i:9">程</span><span class="c" style="--i:10">で</span><span class="c" style="--i:11">も</span><span class="c" style="--i:12">、</span></span><span class="ln"><span class="c" style="--i:13">自</span><span class="c" style="--i:14">分</span><span class="c" style="--i:15">の</span><span class="c" style="--i:16">仕</span><span class="c" style="--i:17">事</span><span class="c" style="--i:18">が</span><span class="c e" style="--i:19">車</span><span class="c e" style="--i:20">の</span><span class="c e" style="--i:21">一</span><span class="c e" style="--i:22">部</span><span class="c e" style="--i:23">分</span><span class="c" style="--i:24">で</span></span><span class="ln"><span class="c" style="--i:25">あ</span><span class="c" style="--i:26">る</span><span class="c" style="--i:27">と</span><span class="c" style="--i:28">い</span><span class="c" style="--i:29">う</span><span class="c" style="--i:30">こ</span><span class="c" style="--i:31">と</span><span class="c" style="--i:32">は</span><span class="c" style="--i:33">日</span><span class="c" style="--i:34">々</span><span class="c" style="--i:35">の</span></span><span class="ln"><span class="c" style="--i:36">や</span><span class="c" style="--i:37">り</span><span class="c" style="--i:38">が</span><span class="c" style="--i:39">い</span><span class="c" style="--i:40">に</span><span class="c" style="--i:41">つ</span><span class="c" style="--i:42">な</span><span class="c" style="--i:43">が</span><span class="c" style="--i:44">り</span><span class="c" style="--i:45">ま</span><span class="c" style="--i:46">す</span><span class="c" style="--i:47">。</span><span class="c" style="--i:48">」</span></span></span></blockquote><blockquote class=""><span class="sr">「何もないところから設計し、製品の形が出来ていくことにやりがいを感じています。」</span><span aria-hidden="true"><span class="ln"><span class="c" style="--i:0">「</span><span class="c" style="--i:1">何</span><span class="c" style="--i:2">も</span><span class="c" style="--i:3">な</span><span class="c" style="--i:4">い</span><span class="c" style="--i:5">と</span><span class="c" style="--i:6">こ</span><span class="c" style="--i:7">ろ</span><span class="c" style="--i:8">か</span><span class="c" style="--i:9">ら</span><span class="c" style="--i:10">設</span><span class="c" style="--i:11">計</span><span class="c" style="--i:12">し</span><span class="c" style="--i:13">、</span></span><span class="ln"><span class="c e" style="--i:14">製</span><span class="c e" style="--i:15">品</span><span class="c e" style="--i:16">の</span><span class="c e" style="--i:17">形</span><span class="c" style="--i:18">が</span><span class="c" style="--i:19">出</span><span class="c" style="--i:20">来</span><span class="c" style="--i:21">て</span><span class="c" style="--i:22">い</span><span class="c" style="--i:23">く</span><span class="c" style="--i:24">こ</span><span class="c" style="--i:25">と</span><span class="c" style="--i:26">に</span></span><span class="ln"><span class="c" style="--i:27">や</span><span class="c" style="--i:28">り</span><span class="c" style="--i:29">が</span><span class="c" style="--i:30">い</span><span class="c" style="--i:31">を</span><span class="c" style="--i:32">感</span><span class="c" style="--i:33">じ</span><span class="c" style="--i:34">て</span><span class="c" style="--i:35">い</span><span class="c" style="--i:36">ま</span><span class="c" style="--i:37">す</span><span class="c" style="--i:38">。</span><span class="c" style="--i:39">」</span></span></span></blockquote><blockquote class=""><span class="sr">「図面通りの製品が完成したときの達成感はひとしおです。」</span><span aria-hidden="true"><span class="ln"><span class="c" style="--i:0">「</span><span class="c" style="--i:1">図</span><span class="c" style="--i:2">面</span><span class="c" style="--i:3">通</span><span class="c" style="--i:4">り</span><span class="c" style="--i:5">の</span><span class="c" style="--i:6">製</span><span class="c" style="--i:7">品</span><span class="c" style="--i:8">が</span></span><span class="ln"><span class="c" style="--i:9">完</span><span class="c" style="--i:10">成</span><span class="c" style="--i:11">し</span><span class="c" style="--i:12">た</span><span class="c" style="--i:13">と</span><span class="c" style="--i:14">き</span><span class="c" style="--i:15">の</span><span class="c e" style="--i:16">達</span><span class="c e" style="--i:17">成</span><span class="c e" style="--i:18">感</span><span class="c" style="--i:19">は</span></span><span class="ln"><span class="c" style="--i:20">ひ</span><span class="c" style="--i:21">と</span><span class="c" style="--i:22">し</span><span class="c" style="--i:23">お</span><span class="c" style="--i:24">で</span><span class="c" style="--i:25">す</span><span class="c" style="--i:26">。</span><span class="c" style="--i:27">」</span></span></span></blockquote></div>
   </div>
@@ -361,10 +402,8 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
   <section class="sec" id="company">
     <div class="ttl in"><p class="no num" aria-hidden="true">01</p><h2>どんな会社？</h2></div>
     <p class="lead in rv">車や建設機械、農業機械の部品を、熱で強くしている会社です。</p>
-    <div class="glow rv">
-      <div class="ph sk" style="--r:1.5deg;--r2:-2deg"><div class="im"><img src="/ikenetu-test/img/redhot.jpg" alt="赤く熱した金属の部品" loading="lazy"></div></div>
-      <p class="strip"><span>鉄は<em>熱</em>で</span><br><span>性質が変わる</span></p>
-    </div>
+    <p class="gh in rv">鉄は<em>熱</em>で<br>性質が変わる</p>
+    <div class="jb gw rv"><svg class="ln0" viewBox="0 0 390 340" preserveAspectRatio="none" aria-hidden="true"><polygon points="92.5,-12.5 297.5,-12.5 400.0,165.0 297.5,342.5 92.5,342.5 -10.0,165.0" fill="none" stroke="url(#lg1)" stroke-width="22" stroke-linejoin="round"/></svg><figure class="hx jbig"><img src="/ikenetu-test/img/redhot.jpg" alt="赤く熱した金属の部品" loading="lazy"></figure></div>
 
     <div class="scene" id="scene" data-bg="#fff3df">
       <div class="stage in">
@@ -410,15 +449,14 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </div>
   </section>
 
-  <section class="sec" id="work" data-bg="#edf0f2">
+  <section class="sec" id="work" data-bg="#ffffff">
     <div class="ttl in"><p class="no num" aria-hidden="true">02</p><h2>どんな仕事？</h2></div>
     <p class="lead in rv">仕事は4つ。部品が工場の中を進む順に並べました。未経験から始められます。</p>
     
     <article class="job rv">
-      <div class="ph sk" style="--r:-2deg;--r2:1.5deg"><div class="im"><img src="/ikenetu-test/img/job3.jpg" alt="顕微鏡で製品を検査する社員" loading="lazy" ></div></div>
-      <span class="n num" aria-hidden="true">1</span>
+      <div class="jb"><svg class="ln0" viewBox="0 0 390 340" preserveAspectRatio="none" aria-hidden="true"><polygon points="111.5,-12.5 316.5,-12.5 419.0,165.0 316.5,342.5 111.5,342.5 9.0,165.0" fill="none" stroke="url(#lg0)" stroke-width="22" stroke-linejoin="round"/></svg><figure class="hx jbig"><img src="/ikenetu-test/img/job3.jpg" alt="顕微鏡で製品を検査する社員" loading="lazy" ></figure><span class="jn num" aria-hidden="true">1</span><p class="tag">図面と段取り</p></div>
+      
       <div class="bd in">
-        <p class="step">図面と段取り</p>
         <h4>機械設計・生産管理・品質管理</h4>
         <p class="d">CADで設計し、材料の手配、工程と納期の管理をします。できあがった製品は、硬さや寸法を測って検査します。</p>
         <details><summary>1日の流れ（工務課 Tさん）</summary><ul class="day"><li><b class="num">8:00</b><span>朝礼、ラジオ体操、朝のミーティング</span></li><li><b class="num">8:10</b><span>現場と工程・納期を確認。材料や出荷の手配をしながら設計</span></li><li><b class="num">10:10</b><span>製作に必要な書類を作成</span></li><li><b class="num">12:00</b><span>食堂で昼食（仕出しのお弁当）</span></li><li><b class="num">12:40</b><span>設計。取引先と打合せをすることも</span></li><li><b class="num">15:10</b><span>完成品の出荷の段取り、作業日報</span></li><li><b class="num">17:00</b><span>退社</span></li></ul></details>
@@ -427,10 +465,9 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="job rv">
-      <div class="ph sk" style="--r:2.5deg;--r2:-1.5deg"><div class="im"><img src="/ikenetu-test/img/job2.jpg" alt="工場に置かれたマシニングセンター" loading="lazy" ></div></div>
-      <span class="n num" aria-hidden="true">2</span>
+      <div class="jb"><svg class="ln0" viewBox="0 0 390 340" preserveAspectRatio="none" aria-hidden="true"><polygon points="111.5,-12.5 316.5,-12.5 419.0,165.0 316.5,342.5 111.5,342.5 9.0,165.0" fill="none" stroke="url(#lg0)" stroke-width="22" stroke-linejoin="round"/></svg><figure class="hx jbig"><img src="/ikenetu-test/img/job2.jpg" alt="工場に置かれたマシニングセンター" loading="lazy" ></figure><span class="jn num" aria-hidden="true">2</span><p class="tag">削る</p></div>
+      
       <div class="bd in">
-        <p class="step">削る</p>
         <h4>機械加工オペレーター</h4>
         <p class="d">NC旋盤やマシニングセンターで、機械の部品を図面どおりに削ります。</p>
         <details><summary>1日の流れ（機械課 Kさん・管理職）</summary><ul class="day"><li><b class="num">8:00</b><span>朝礼、ラジオ体操、朝のミーティング</span></li><li><b class="num">8:10</b><span>検品と出荷。マシニングセンターで農機具の部品を加工</span></li><li><b class="num">10:10</b><span>さらに3種類の部品を加工。届いた材料の荷卸し</span></li><li><b class="num">12:00</b><span>食堂で昼食</span></li><li><b class="num">12:40</b><span>見回り、取引先との打合せ</span></li><li><b class="num">15:10</b><span>円筒研削盤で研磨</span></li><li><b class="num">17:00</b><span>ミーティング、見積書や伝票の作成</span></li><li><b class="num">19:00</b><span>退社</span></li></ul></details>
@@ -439,10 +476,9 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="job hot rv">
-      <div class="ph sk" style="--r:-1.5deg;--r2:2.5deg"><div class="im"><img src="/ikenetu-test/img/job1.jpg" alt="熱処理の前に部品を並べた治具" loading="lazy" ></div></div>
-      <span class="n num" aria-hidden="true">3</span>
+      <div class="jb"><svg class="ln0" viewBox="0 0 390 340" preserveAspectRatio="none" aria-hidden="true"><polygon points="111.5,-12.5 316.5,-12.5 419.0,165.0 316.5,342.5 111.5,342.5 9.0,165.0" fill="none" stroke="url(#lg1)" stroke-width="22" stroke-linejoin="round"/></svg><figure class="hx jbig"><img src="/ikenetu-test/img/job1.jpg" alt="熱処理の前に部品を並べた治具" loading="lazy" ></figure><span class="jn num" aria-hidden="true">3</span><p class="tag">熱で強くする</p></div>
+      
       <div class="bd in">
-        <p class="step">熱で強くする</p>
         <h4>金属熱処理加工オペレーター</h4>
         <p class="d">部品を並べて炉に入れ、熱処理をします。終わったら取り出して、梱包と出荷をします。</p>
         <details><summary>1日の流れ（熱処理課 Sさん）</summary><ul class="day"><li><b class="num">8:00</b><span>朝礼、ラジオ体操</span></li><li><b class="num">8:10</b><span>熱処理が終わった品物の取り外し、梱包と出荷</span></li><li><b class="num">10:10</b><span>届いた品物の荷卸し。並べて炉に入れる</span></li><li><b class="num">12:00</b><span>昼食（たいていは仕出し弁当）</span></li><li><b class="num">12:40</b><span>ミーティング。水・金曜日は5S活動</span></li><li><b class="num">15:10</b><span>取り外しと、次の品物の準備</span></li><li><b class="num">17:00</b><span>退社</span></li></ul></details>
@@ -451,10 +487,9 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="job rv">
-      <div class="ph sk" style="--r:-2.5deg;--r2:1deg"><div class="im"><img src="/ikenetu-test/img/job4.jpg" alt="部品を溶接している手元" loading="lazy" ></div></div>
-      <span class="n num" aria-hidden="true">4</span>
+      <div class="jb"><svg class="ln0" viewBox="0 0 390 340" preserveAspectRatio="none" aria-hidden="true"><polygon points="111.5,-12.5 316.5,-12.5 419.0,165.0 316.5,342.5 111.5,342.5 9.0,165.0" fill="none" stroke="url(#lg0)" stroke-width="22" stroke-linejoin="round"/></svg><figure class="hx jbig"><img src="/ikenetu-test/img/job4.jpg" alt="部品を溶接している手元" loading="lazy" ></figure><span class="jn num" aria-hidden="true">4</span><p class="tag">組み上げる</p></div>
+      
       <div class="bd in">
-        <p class="step">組み上げる</p>
         <h4>溶接・機械組立・塗装</h4>
         <p class="d">油圧シリンダーなどの部品を溶接し、組み立て、塗装して製品に仕上げます。</p>
         
