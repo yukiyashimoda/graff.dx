@@ -45,7 +45,7 @@ button,input,textarea{ font:inherit; color:inherit }
 /* 写真の形：同じ角度の平行四辺形。後ろに同じ形の塗りを置き、スクロールでずらす */
 .sk{ position:relative; margin-left:var(--pad); margin-right:var(--pad) }
 .sk::before{ content:""; position:absolute; inset:0; background:var(--sc,var(--g)); clip-path:var(--para); transform:translate(calc(14px + var(--dx,0px)), calc(14px + var(--dy,0px))); will-change:transform }
-.sk .im{ position:relative; height:100%; overflow:hidden; clip-path:var(--para) }
+.sk .im{ position:relative; height:100%; overflow:hidden; clip-path:var(--para); background:#d9dfdc }
 .sk .im img{ width:100%; height:100%; object-fit:cover }
 /* 最初の画面 */
 .hero{ overflow:hidden }
