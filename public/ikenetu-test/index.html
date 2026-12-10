@@ -272,9 +272,10 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
 
 .hero{ --hk:#14382a; background:#fff; color:var(--hk); padding:24px 0 28px; overflow:hidden; position:relative }
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-.quick h1{ font-size:12px; font-weight:700; line-height:1.6; letter-spacing:.06em; margin-bottom:28px; opacity:.9 }
+.top h1{ font-size:13px; font-weight:700; line-height:1.3; letter-spacing:.04em; color:var(--ink); margin:0 auto 0 8px; white-space:nowrap }
+.top h1 small{ display:block; font-size:11px; font-weight:700; color:var(--g-t); letter-spacing:.08em }
 .hl{ display:grid }
-.hl blockquote{ grid-area:1 / 1; align-self:end; margin:0; font-size:26px; font-weight:700; line-height:1.5; letter-spacing:.04em; font-feature-settings:"palt"; visibility:hidden; transition:visibility 0s .4s }
+.hl blockquote{ grid-area:1 / 1; align-self:end; margin:0; font-size:22px; font-weight:700; line-height:1.5; letter-spacing:.04em; font-feature-settings:"palt"; visibility:hidden; transition:visibility 0s .4s }
 .hl blockquote.on{ visibility:visible; transition-delay:0s }
 .hl .ln{ display:block; white-space:nowrap } .hl .ln:first-child{ margin-left:-.42em }
 .hl .c{ display:inline-block; opacity:0; filter:blur(12px); transition:opacity .4s ease-out, filter .4s ease-out }
@@ -302,12 +303,12 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
 .quick.green{ margin-top:0 }
 @media (prefers-reduced-motion:reduce){ .hx{ animation:none } .hx img,.hl .c,.tag{ transition:none } .hl .c{ filter:none } .tag{ transform:none } }
 @media (min-width:700px){
-  .hero{ padding:48px 0 56px } .quick h1{ font-size:14px } .hl blockquote{ font-size:40px } .kb{ max-width:620px; margin:16px auto 0 }
+  .hero{ padding:48px 0 56px } .top h1{ font-size:15px } .top h1 small{ font-size:12px } .hl blockquote{ font-size:32px } .kb{ max-width:620px; margin:16px auto 0 }
   .tag{ font-size:18px; padding:14px 9px } .tag b{ font-size:20px }
 }
 @media (min-width:1100px){
   .hero{ display:grid; grid-template-columns:46% 54%; align-items:center; padding:24px 0 40px; min-height:calc(100vh - 72px) }
-  .hero .ht{ grid-column:1; grid-row:1; align-self:end; padding-right:0; position:relative; z-index:4 } .hl blockquote{ font-size:40px }
+  .hero .ht{ grid-column:1; grid-row:1; align-self:end; padding-right:0; position:relative; z-index:4 } .hl blockquote{ font-size:34px }
   .kb{ grid-column:2; grid-row:1 / span 2; max-width:none; width:min(100%, calc((100vh - 160px) * .886)); margin:0; justify-self:center } .hero .hb{ grid-column:1; grid-row:2; align-self:start; margin-top:32px }
   .tgw{ right:6% } .tag{ font-size:20px; padding:16px 10px } .tag b{ font-size:22px }
   .person{ display:block; max-width:760px } .person .tx{ padding:0 }
@@ -325,6 +326,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
 <body>
 <header class="top">
   <a class="logo" href="#top"><img src="/ikenetu-test/img/logo.png" alt="株式会社池田熱処理工業" width="429" height="148"></a>
+  <h1>池田熱処理工業<small>採用サイト</small></h1>
   <nav aria-label="ページ内"><a href="#company">どんな会社？</a><a href="#work">どんな仕事？</a><a href="#people">どんな人がいる？</a><a href="#terms">休みや待遇は？</a></nav>
   <a class="go" href="#apply">応募する</a>
 </header>
@@ -347,7 +349,6 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
 </section>
 
 <section class="quick green cut-tb in" aria-label="条件">
-  <h1>札幌市東区の熱処理と機械加工の工場　正社員募集</h1>
   <dl>
     <div><dt>給与</dt><dd class="num">月21<i>〜</i>25<i>万円</i><small>熱処理の仕事の場合<span class="tbc">確認中</span></small></dd></div>
     <div><dt>休日</dt><dd class="num">年間120<i>日</i><small>土日休み</small></dd></div>
