@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{ --para:polygon(9% 0,100% 0,91% 100%,0 100%); --g:#009351; --g-d:#007a43; --ink:#111614; --sub:#5a635e; --rule:#d5dbd7; --tint:#eef5f0; --heat:#e8501e; --pad:20px; --sl:36px }
+:root{ --para:polygon(5% 0,100% 7%,92% 100%,0 90%); --g:#009351; --g-d:#007a43; --ink:#111614; --sub:#5a635e; --rule:#d5dbd7; --tint:#eef5f0; --heat:#e8501e; --pad:20px; --sl:36px }
 *{ box-sizing:border-box; margin:0; padding:0 }
 html{ scroll-behavior:smooth; scroll-padding-top:64px; -webkit-text-size-adjust:100% }
 body{ font-family:"Noto Sans JP",sans-serif; color:var(--ink); background:#fff; transition:background-color .6s linear; font-size:15px; line-height:1.8; line-break:strict; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased; padding-bottom:56px; overflow-x:hidden }
@@ -49,9 +49,15 @@ button,input,textarea{ font:inherit; color:inherit }
 .sk .im img{ width:100%; height:100%; object-fit:cover }
 /* 最初の画面 */
 .hero{ overflow:hidden }
-.mosaic{ display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:210px 150px 110px; gap:4px; margin:0 -28px }
-.mosaic div{ overflow:hidden; background:var(--tint); transform:skewX(-7deg) }
-.mosaic img{ width:100%; height:100%; object-fit:cover; transform:skewX(7deg) scale(1.18) }
+.mosaic{ display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:210px 150px 110px; gap:3px }
+.mosaic div{ overflow:hidden; background:var(--tint) }
+.mosaic .m1{ clip-path:polygon(0 0,100% 0,96% 100%,0 94%) }
+.mosaic .m2{ clip-path:polygon(6% 3%,100% 0,100% 97%,0 100%) }
+.mosaic .m3{ clip-path:polygon(0 5%,97% 0,100% 100%,0 96%) }
+.mosaic .m4{ clip-path:polygon(4% 0,100% 6%,100% 100%,0 95%) }
+.mosaic .m5{ clip-path:polygon(0 4%,95% 0,100% 93%,3% 100%) }
+.mosaic .m6{ clip-path:polygon(5% 6%,100% 0,100% 100%,0 92%) }
+.mosaic img{ width:100%; height:100%; object-fit:cover }
 .m1{ grid-column:1/5 } .m2{ grid-column:5/7 } .m3{ grid-column:1/3 } .m4{ grid-column:3/7 } .m5{ grid-column:1/4 } .m6{ grid-column:4/7 }
 .hero h1{ position:relative; margin-top:-236px; z-index:2 }
 .hero h1 span{ font-size:clamp(54px,16.4vw,72px); letter-spacing:-.01em }
@@ -126,6 +132,11 @@ h3{ font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--g); margin
 .makes::-webkit-scrollbar{ display:none }
 .makes li{ scroll-snap-align:center; position:relative }
 .makes .ph{ aspect-ratio:1/1; overflow:hidden; background:#e3e6ea; clip-path:var(--para) }
+.makes li:nth-child(1) .ph{ --para:polygon(6% 0,100% 5%,95% 100%,0 93%) }
+.makes li:nth-child(2) .ph{ --para:polygon(0 6%,94% 0,100% 92%,5% 100%) }
+.makes li:nth-child(3) .ph{ --para:polygon(4% 4%,100% 0,92% 96%,0 100%) }
+.makes li:nth-child(4) .ph{ --para:polygon(0 0,96% 8%,100% 100%,8% 91%) }
+.makes li:nth-child(5) .ph{ --para:polygon(7% 7%,100% 0,97% 90%,0 100%) }
 .makes img{ width:100%; height:100%; object-fit:cover; transform:scale(1.2) }
 .makes p{ position:absolute; left:0; bottom:16px; background:#fff; font-size:15px; font-weight:900; line-height:1.5; padding:4px 12px; max-width:90% }
 
@@ -228,7 +239,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
 @media (min-width:700px){
   :root{ --pad:48px; --sl:64px }
   body{ font-size:16px }
-  .mosaic{ grid-template-rows:300px 220px 160px; margin:0 -44px }
+  .mosaic{ grid-template-rows:300px 220px 160px }
   .hero h1{ margin-top:-300px }
   .hero h1 span{ font-size:96px }
   .hero .sub{ font-size:18px }
@@ -340,7 +351,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     <div class="ttl in"><p class="no num" aria-hidden="true">01</p><h2>どんな会社？</h2></div>
     <p class="lead in rv">車や建設機械、農業機械の部品を、熱で強くしている会社です。</p>
     <div class="glow rv">
-      <div class="ph sk"><div class="im"><img src="/ikenetu-test/img/redhot.jpg" alt="赤く熱した金属の部品" loading="lazy"></div></div>
+      <div class="ph sk" style="--para:polygon(5% 0,100% 7%,92% 100%,0 90%)"><div class="im"><img src="/ikenetu-test/img/redhot.jpg" alt="赤く熱した金属の部品" loading="lazy"></div></div>
       <p class="strip"><span>鉄は、<em>熱</em>で</span><br><span>性質が変わる</span></p>
     </div>
 
@@ -393,7 +404,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     <p class="lead in rv">仕事は4つ。部品が工場の中を進む順に並べました。未経験から始められます。</p>
     
     <article class="job rv">
-      <div class="ph sk"><div class="im"><img src="/ikenetu-test/img/job3.jpg" alt="顕微鏡で製品を検査する社員" loading="lazy" ></div></div>
+      <div class="ph sk" style="--para:polygon(0 8%,95% 0,100% 87%,9% 100%)"><div class="im"><img src="/ikenetu-test/img/job3.jpg" alt="顕微鏡で製品を検査する社員" loading="lazy" ></div></div>
       <span class="n num" aria-hidden="true">1</span>
       <div class="bd in">
         <p class="step">図面と段取り</p>
@@ -405,7 +416,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="job rv">
-      <div class="ph sk"><div class="im"><img src="/ikenetu-test/img/job2.jpg" alt="工場に置かれたマシニングセンター" loading="lazy" ></div></div>
+      <div class="ph sk" style="--para:polygon(8% 4%,100% 0,94% 93%,0 100%)"><div class="im"><img src="/ikenetu-test/img/job2.jpg" alt="工場に置かれたマシニングセンター" loading="lazy" ></div></div>
       <span class="n num" aria-hidden="true">2</span>
       <div class="bd in">
         <p class="step">削る</p>
@@ -417,7 +428,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="job hot rv">
-      <div class="ph sk"><div class="im"><img src="/ikenetu-test/img/job1.jpg" alt="熱処理の前に部品を並べた治具" loading="lazy" ></div></div>
+      <div class="ph sk" style="--para:polygon(0 0,91% 6%,100% 100%,6% 89%)"><div class="im"><img src="/ikenetu-test/img/job1.jpg" alt="熱処理の前に部品を並べた治具" loading="lazy" ></div></div>
       <span class="n num" aria-hidden="true">3</span>
       <div class="bd in">
         <p class="step">熱で強くする</p>
@@ -429,7 +440,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="job rv">
-      <div class="ph sk"><div class="im"><img src="/ikenetu-test/img/job4.jpg" alt="部品を溶接している手元" loading="lazy" ></div></div>
+      <div class="ph sk" style="--para:polygon(3% 9%,98% 0,100% 96%,0 85%)"><div class="im"><img src="/ikenetu-test/img/job4.jpg" alt="部品を溶接している手元" loading="lazy" ></div></div>
       <span class="n num" aria-hidden="true">4</span>
       <div class="bd in">
         <p class="step">組み上げる</p>
@@ -446,7 +457,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     <p class="lead in rv">入ったきっかけも、歩いてきた道も、3人それぞれです。</p>
     
     <article class="person rv">
-      <div class="a sk"><div class="im"><img src="/ikenetu-test/img/it.jpg" alt="インタビューに答える I.T さん" loading="lazy" style="object-position:62% 40%"></div></div>
+      <div class="a sk" style="--para:polygon(0 5%,100% 0,89% 100%,7% 92%)"><div class="im"><img src="/ikenetu-test/img/it.jpg" alt="インタビューに答える I.T さん" loading="lazy" style="object-position:62% 40%"></div></div>
       <div class="tx in">
         <blockquote class="q strip"><span>「たとえ小さな一工程でも、</span><br><span>自分の仕事が車の一部分で</span><br><span>あるということは日々の</span><br><span>やりがいにつながります。」</span><br></blockquote>
         <div class="who"><div class="b"><img src="/ikenetu-test/img/h4.jpg" alt="働いている I.T さん" loading="lazy" style="object-position:30% 50%"></div><p><b>I.T さん</b>熱処理課 検査室　平成28年入社</p></div>
@@ -455,7 +466,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="person rv">
-      <div class="a sk"><div class="im"><img src="/ikenetu-test/img/hm.jpg" alt="インタビューに答える H.M さん" loading="lazy" style="object-position:42% 40%"></div></div>
+      <div class="a sk" style="--para:polygon(10% 0,97% 10%,100% 91%,0 100%)"><div class="im"><img src="/ikenetu-test/img/hm.jpg" alt="インタビューに答える H.M さん" loading="lazy" style="object-position:42% 40%"></div></div>
       <div class="tx in">
         <blockquote class="q strip"><span>「何もないところから設計し、</span><br><span>製品の形が出来ていくことに</span><br><span>やりがいを感じています。」</span><br></blockquote>
         <div class="who"><div class="b"><img src="/ikenetu-test/img/h5.jpg" alt="働いている H.M さん" loading="lazy" style="object-position:30% 50%"></div><p><b>H.M さん</b>工務課 次長　平成28年入社</p></div>
@@ -464,7 +475,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     </article>
     
     <article class="person rv">
-      <div class="a sk"><div class="im"><img src="/ikenetu-test/img/yo.jpg" alt="インタビューに答える Y.O さん" loading="lazy" style="object-position:55% 40%"></div></div>
+      <div class="a sk" style="--para:polygon(0 0,100% 11%,93% 88%,4% 100%)"><div class="im"><img src="/ikenetu-test/img/yo.jpg" alt="インタビューに答える Y.O さん" loading="lazy" style="object-position:55% 40%"></div></div>
       <div class="tx in">
         <blockquote class="q strip"><span>「図面通りの製品が</span><br><span>完成したときの達成感は</span><br><span>ひとしおです。」</span><br></blockquote>
         <div class="who"><div class="b"><img src="/ikenetu-test/img/team.jpg" alt="働いている Y.O さん" loading="lazy" style="object-position:40% 40%"></div><p><b>Y.O さん</b>執行役員 製造部長　平成5年入社</p></div>
