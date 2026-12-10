@@ -48,18 +48,16 @@ button,input,textarea{ font:inherit; color:inherit }
 .sk .im{ position:relative; height:100%; overflow:hidden; clip-path:var(--para); background:#d9dfdc }
 .sk .im img{ width:100%; height:100%; object-fit:cover }
 /* 最初の画面 */
-.hero{ overflow:hidden }
-.mosaic{ display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:210px 150px 110px; gap:3px }
-.mosaic div{ overflow:hidden; background:var(--tint) }
-.mosaic .m1{ clip-path:polygon(0 0,100% 0,96% 100%,0 94%) }
-.mosaic .m2{ clip-path:polygon(6% 3%,100% 0,100% 97%,0 100%) }
-.mosaic .m3{ clip-path:polygon(0 5%,97% 0,100% 100%,0 96%) }
-.mosaic .m4{ clip-path:polygon(4% 0,100% 6%,100% 100%,0 95%) }
-.mosaic .m5{ clip-path:polygon(0 4%,95% 0,100% 93%,3% 100%) }
-.mosaic .m6{ clip-path:polygon(5% 6%,100% 0,100% 100%,0 92%) }
-.mosaic img{ width:100%; height:100%; object-fit:cover }
-.m1{ grid-column:1/5 } .m2{ grid-column:5/7 } .m3{ grid-column:1/3 } .m4{ grid-column:3/7 } .m5{ grid-column:1/4 } .m6{ grid-column:4/7 }
-.hero h1{ position:relative; margin-top:-236px; z-index:2 }
+.hero{ overflow:hidden; position:relative }
+.collage{ position:relative; height:450px }
+.collage .c{ position:absolute }
+.collage .c > img, .collage .c .im img{ width:100%; height:100%; object-fit:cover }
+.collage .c:not(.sk){ overflow:hidden; background:#d9dfdc; will-change:transform; transform:translateY(var(--py,0px)) }
+.collage .c1{ right:-12px; top:12px; width:79%; height:72%; margin:0 }
+.collage .c2{ left:0; top:52%; width:47%; height:27%; z-index:2; clip-path:polygon(0 6%,96% 0,100% 100%,0 93%) }
+.collage .c3{ right:16px; top:80%; width:36%; height:19%; z-index:2; clip-path:polygon(5% 0,100% 8%,94% 100%,0 90%) }
+.collage .c4{ left:16px; top:9%; width:24%; height:25%; z-index:2; clip-path:polygon(0 0,100% 7%,92% 100%,6% 94%) }
+.hero h1{ position:relative; margin-top:-150px; z-index:3 }
 .hero h1 span{ font-size:clamp(54px,16.4vw,72px); letter-spacing:-.01em }
 .hero h1 em{ font-style:normal; color:var(--g) }
 .hero .sub{ font-size:15px; font-weight:700; line-height:1.6; margin-top:20px }
@@ -131,12 +129,7 @@ h3{ font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--g); margin
 .makes{ display:grid; grid-auto-flow:column; grid-auto-columns:74%; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 var(--pad) }
 .makes::-webkit-scrollbar{ display:none }
 .makes li{ scroll-snap-align:center; position:relative }
-.makes .ph{ aspect-ratio:1/1; overflow:hidden; background:#e3e6ea; clip-path:var(--para) }
-.makes li:nth-child(1) .ph{ --para:polygon(6% 0,100% 5%,95% 100%,0 93%) }
-.makes li:nth-child(2) .ph{ --para:polygon(0 6%,94% 0,100% 92%,5% 100%) }
-.makes li:nth-child(3) .ph{ --para:polygon(4% 4%,100% 0,92% 96%,0 100%) }
-.makes li:nth-child(4) .ph{ --para:polygon(0 0,96% 8%,100% 100%,8% 91%) }
-.makes li:nth-child(5) .ph{ --para:polygon(7% 7%,100% 0,97% 90%,0 100%) }
+.makes .ph{ aspect-ratio:1/1; overflow:hidden; background:#e3e6ea }
 .makes img{ width:100%; height:100%; object-fit:cover; transform:scale(1.2) }
 .makes p{ position:absolute; left:0; bottom:16px; background:#fff; font-size:15px; font-weight:900; line-height:1.5; padding:4px 12px; max-width:90% }
 
@@ -165,6 +158,7 @@ details[open] summary::after{ transform:rotate(-135deg) translate(-3px,-3px) }
 .people{ margin-top:0; padding-top:120px; padding-bottom:120px }
 .person{ margin-top:64px; position:relative }
 .person .a{ height:250px }
+.person .a::before{ display:none }
 .person .q{ position:relative; margin-top:-34px; z-index:2 }
 .person .q .strip span{ font-size:21px; line-height:1.5; padding:2px 10px 4px; margin-top:3px }
 .person .who{ margin-top:18px; display:flex; align-items:center; gap:14px }
@@ -239,9 +233,10 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
 @media (min-width:700px){
   :root{ --pad:48px; --sl:64px }
   body{ font-size:16px }
-  .mosaic{ grid-template-rows:300px 220px 160px }
-  .hero h1{ margin-top:-300px }
-  .hero h1 span{ font-size:96px }
+  .collage{ height:700px }
+  .collage .c1{ width:70%; height:76%; right:0 }
+  .collage .c2{ width:42%; top:50% } .collage .c3{ width:30%; right:6% } .collage .c4{ left:6%; width:20% }
+  .hero h1{ margin-top:-250px } .hero h1 span{ font-size:96px }
   .hero .sub{ font-size:18px }
   .hero .acts{ grid-template-columns:280px 280px }
   .quick dd{ font-size:36px }
@@ -276,16 +271,14 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
   .stage > *:not(.bg){ grid-column:1 }
   .stage > .curve{ grid-column:2; grid-row:1 / span 5; align-self:center; margin-top:0 }
   .words b{ font-size:128px } .words{ height:230px }
-  .mosaic{ grid-template-columns:repeat(12,1fr); grid-template-rows:320px 300px }
   .quick dl{ grid-template-columns:repeat(4,1fr) } .quick dd{ font-size:32px }
   .hero .acts{ grid-template-columns:230px 230px }
-  .m1{ grid-column:1/5 } .m2{ grid-column:5/7 } .m4{ grid-column:7/10 } .m6{ grid-column:10/13 } .m3{ grid-column:1/4 } .m5{ grid-column:4/8; grid-row:2 } .m3{ grid-row:2 }
-  .mosaic .m4{ grid-row:1 } .mosaic .m6{ grid-row:1 }
-  .mosaic::after{ content:""; grid-column:8/13; grid-row:2 }
-  .hero h1{ margin-top:-290px; margin-left:calc(100vw * 7 / 12 - var(--pad) + 24px) }
-  .hero h1 span{ font-size:92px; padding-left:0 }
-  .hero .sub,.hero .acts{ margin-left:calc(100vw * 7 / 12 - var(--pad) + 24px) }
-  .hero .sub{ margin-top:-0px }
+  .hero{ display:grid; grid-template-columns:42% 58%; align-items:center; min-height:calc(100vh - 72px) }
+  .hero .collage{ grid-column:2; grid-row:1; height:680px; margin-right:40px }
+  .hero > .in{ grid-column:1; grid-row:1; position:relative; z-index:3; padding-right:0 }
+  .collage .c1{ width:66%; height:84%; right:0; top:6% }
+  .collage .c2{ left:2%; top:48%; width:40%; height:34% } .collage .c3{ right:-2%; top:76%; width:30%; height:22% } .collage .c4{ left:12%; top:4%; width:21%; height:30% }
+  .hero h1{ margin-top:0; margin-right:-160px } .hero h1 span{ font-size:104px; padding-left:0 }
   .job{ display:grid; grid-template-columns:1.15fr 1fr; column-gap:56px; align-items:center; margin-top:104px; padding:0 var(--pad) }
   .job .ph{ height:460px; margin:0 } .job .bd{ margin-top:0; padding:0 }
   .glow .ph{ height:520px }
@@ -319,13 +312,11 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
 </header>
 
 <section class="hero" id="top">
-  <div class="mosaic">
-    <div class="m1"><img src="/ikenetu-test/img/factory.jpg" alt="炉と搬送の設備が並ぶ熱処理工場の中"></div>
-    <div class="m2"><img src="/ikenetu-test/img/h3.jpg" alt="工場に立つヘルメット姿の社員" style="object-position:50% 20%"></div>
-    <div class="m3"><img src="/ikenetu-test/img/redhot.jpg" alt="赤く熱した金属の部品" style="object-position:35% 50%"></div>
-    <div class="m4"><img src="/ikenetu-test/img/hero.jpg" alt="測定機の前で笑顔を見せる検査室の社員" style="object-position:50% 22%"></div>
-    <div class="m5"><img src="/ikenetu-test/img/job2.jpg" alt="機械加工に使うマシニングセンター"></div>
-    <div class="m6"><img src="/ikenetu-test/img/team.jpg" alt="工作機械を操作する社員" style="object-position:40% 40%"></div>
+  <div class="collage">
+    <div class="c c1 sk" style="--para:polygon(7% 0,100% 5%,93% 100%,0 92%)"><div class="im"><img src="/ikenetu-test/img/hero.jpg" alt="測定機の前で笑顔を見せる検査室の社員" style="object-position:42% 22%"></div></div>
+    <div class="c c2" data-sp="-0.10"><img src="/ikenetu-test/img/factory.jpg" alt="炉と搬送の設備が並ぶ熱処理工場の中"></div>
+    <div class="c c3" data-sp="-0.18"><img src="/ikenetu-test/img/redhot.jpg" alt="赤く熱した金属の部品" style="object-position:38% 50%"></div>
+    <div class="c c4" data-sp="0.08"><img src="/ikenetu-test/img/h3.jpg" alt="工場に立つヘルメット姿の社員" style="object-position:50% 18%"></div>
   </div>
   <div class="in">
     <h1 class="strip"><span>金属を</span><br><span><em>強くする</em></span><br><span>仕事</span></h1>
@@ -565,7 +556,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
   var bar=document.getElementById('bar'), hero=document.querySelector('.hero'), form=document.getElementById('form');
   var scene=document.getElementById('scene'), cv=document.getElementById('cv'), dot=document.getElementById('dot'), part=document.getElementById('part'), sbg=document.getElementById('sbg'), res=document.getElementById('res');
   var words=[].slice.call(document.querySelectorAll('#words > div')), L=cv.getTotalLength();
-  var zones=[].slice.call(document.querySelectorAll('[data-bg]')), sks=[].slice.call(document.querySelectorAll('.sk')), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var zones=[].slice.call(document.querySelectorAll('[data-bg]')), sks=[].slice.call(document.querySelectorAll('.sk')), cps=[].slice.call(document.querySelectorAll('.collage [data-sp]')), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   cv.style.strokeDasharray=L;
   function mix(t){ var a=[0,147,81], b=[232,80,30]; return 'rgb('+a.map(function(v,i){ return Math.round(v+(b[i]-v)*t); }).join(',')+')'; }
   function upd(){
@@ -582,6 +573,7 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
     var line=innerHeight*0.55, bg='#fff';
     zones.forEach(function(z){ var q=z.getBoundingClientRect(); if(q.top<line && q.bottom>line) bg=z.dataset.bg; });
     document.body.style.backgroundColor=bg;
+    if(!still) cps.forEach(function(k){ k.style.setProperty('--py',(scrollY*parseFloat(k.dataset.sp)).toFixed(1)+'px'); });
     if(!still) sks.forEach(function(k){ var q=k.getBoundingClientRect(); if(q.bottom<-80 || q.top>innerHeight+80) return; var d=((q.top+q.height/2)-innerHeight/2)/innerHeight; k.style.setProperty('--dx',(d*-22).toFixed(1)+'px'); k.style.setProperty('--dy',(d*30).toFixed(1)+'px'); });
   }
   addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
