@@ -272,25 +272,37 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
 
 .hero{ background:#e8f3ec; padding:24px 0 32px; overflow:hidden }
 .hero h1{ font-size:13px; font-weight:700; line-height:1.6; color:var(--sub) }
-.vs{ display:flex; align-items:flex-start; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:var(--pad); padding:16px var(--pad) 0; scrollbar-width:none }
-.vs::-webkit-scrollbar{ display:none }
-.v{ flex:none; width:80%; margin:0; scroll-snap-align:start }
-.hxp{ aspect-ratio:1000/866; clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); background:#d9dfdc }
-.hxp img{ width:100%; height:100%; object-fit:cover; display:block }
-.v .q{ position:relative; z-index:2; margin-top:-56px }
-.v .q span{ font-size:18px; line-height:1.5; padding:2px 12px 4px; margin-top:4px }
-.v figcaption{ margin-top:12px; font-size:13px; font-weight:700; color:var(--sub); line-height:1.6 }
-.v figcaption b{ font-size:18px; font-weight:900; color:var(--ink); margin-right:8px }
+.hxp{ position:relative; aspect-ratio:1000/866; clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); background:#d9dfdc; margin-top:16px }
+.hxp img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s ease-out }
+.hxp img.on{ opacity:1 }
+.hq{ position:relative; z-index:2; display:grid; margin-top:-64px }
+.hq figure{ grid-area:1 / 1; margin:0; visibility:hidden; transition:visibility 0s .3s }
+.hq figure.on{ visibility:visible; transition-delay:0s }
+.hq .q span{ font-size:20px; line-height:1.5; padding:2px 12px 4px; margin-top:4px; opacity:0; transform:translateY(12px); transition:opacity .3s ease-out, transform .3s ease-out }
+.hq figcaption{ margin-top:12px; font-size:13px; font-weight:700; color:var(--sub); line-height:1.6; opacity:0; transition:opacity .3s ease-out }
+.hq figcaption b{ font-size:18px; font-weight:900; color:var(--ink); margin-right:8px }
+.hq figure.on .q span{ opacity:1; transform:none; transition-duration:.4s; transition-delay:.3s }
+.hq figure.on .q span:nth-of-type(2){ transition-delay:.4s } .hq figure.on .q span:nth-of-type(3){ transition-delay:.5s } .hq figure.on .q span:nth-of-type(4){ transition-delay:.6s }
+.hq figure.on figcaption{ opacity:1; transition-duration:.4s; transition-delay:.7s }
+.hd{ display:flex; gap:12px; margin-top:16px }
+.hd button{ width:24px; height:21px; padding:0; border:0; cursor:pointer; background:#b3cdbd; clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); transition:background .2s }
+.hd button.on{ background:var(--g) }
 .hero .acts{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:24px }
 .hero .btn{ height:56px; padding:0 16px; font-size:15px }
 .quick.green{ margin-top:0 }
+@media (prefers-reduced-motion:reduce){ .hxp img,.hq .q span,.hq figcaption{ transition:none } .hq .q span{ transform:none } }
 @media (min-width:700px){
-  .hero{ padding:40px 0 48px } .hero h1{ font-size:15px } .v{ width:44% } .v .q span{ font-size:20px }
+  .hero{ padding:40px 0 48px } .hero h1{ font-size:15px } .hxp{ max-width:640px; margin:24px auto 0 } .hq{ margin-top:-88px } .hq .q span{ font-size:28px }
   .hero .acts{ grid-template-columns:240px 240px; margin-top:32px } .hero .btn{ height:60px; font-size:16px; padding:0 24px }
 }
 @media (min-width:1100px){
-  .hero h1{ font-size:16px } .vs{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px; overflow:visible; padding-top:24px } .v{ width:auto }
-  .v .q span{ font-size:20px } .hero .acts{ margin-top:40px }
+  .hero{ padding:32px 0 48px } .hero h1{ font-size:16px }
+  .hs{ display:grid; grid-template-columns:44% 56%; grid-template-rows:1fr auto 1fr }
+  .hxp{ grid-column:2; grid-row:1 / span 3; max-width:none; margin:0 var(--pad) 0 0; max-height:calc(100vh - 260px); justify-self:end; height:100%; width:auto }
+  .hq{ grid-column:1; grid-row:2; margin:0 -120px 0 0 } .hq .q span{ font-size:32px }
+  .hq figcaption{ font-size:15px } .hq figcaption b{ font-size:22px }
+  .hd{ grid-column:1; grid-row:3; align-self:start; margin-top:24px }
+  .hero .acts{ margin-top:0; position:relative; z-index:3 } .hero .hb{ margin-top:-72px }
   .person{ display:block; max-width:760px } .person .tx{ padding:0 }
 }
 </style>
@@ -312,22 +324,18 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
 
 <section class="hero" id="top">
   <div class="in ht"><h1>札幌市東区の熱処理と機械加工の工場　正社員募集</h1></div>
-  <div class="vs">
-    <figure class="v">
-      <div class="hxp"><img src="/ikenetu-test/img/it.jpg" alt="インタビューに答える I.T さん" style="object-position:40% 30%" fetchpriority="high"></div>
-      <blockquote class="q strip"><span>「たとえ小さな一工程でも、</span><br><span>自分の仕事が車の一部分で</span><br><span>あるということは日々の</span><br><span>やりがいにつながります。」</span></blockquote>
-      <figcaption><b>I.T さん</b>熱処理課 検査室</figcaption>
-    </figure>
-    <figure class="v">
-      <div class="hxp"><img src="/ikenetu-test/img/hm.jpg" alt="インタビューに答える H.M さん" style="object-position:58% 30%"></div>
-      <blockquote class="q strip"><span>「何もないところから設計し、</span><br><span>製品の形が出来ていくことに</span><br><span>やりがいを感じています。」</span></blockquote>
-      <figcaption><b>H.M さん</b>工務課 次長</figcaption>
-    </figure>
-    <figure class="v">
-      <div class="hxp"><img src="/ikenetu-test/img/yo.jpg" alt="インタビューに答える Y.O さん" style="object-position:60% 30%"></div>
-      <blockquote class="q strip"><span>「図面通りの製品が</span><br><span>完成したときの達成感は</span><br><span>ひとしおです。」</span></blockquote>
-      <figcaption><b>Y.O さん</b>執行役員 製造部長</figcaption>
-    </figure>
+  <div class="hs" id="hs">
+    <div class="hxp">
+      <img class="on" src="/ikenetu-test/img/it.jpg" alt="インタビューに答える I.T さん" style="object-position:40% 30%">
+      <img src="/ikenetu-test/img/hm.jpg" alt="インタビューに答える H.M さん" style="object-position:58% 30%">
+      <img src="/ikenetu-test/img/yo.jpg" alt="インタビューに答える Y.O さん" style="object-position:60% 30%">
+    </div>
+    <div class="hq in">
+      <figure class="on"><blockquote class="q strip"><span>「たとえ小さな一工程でも、</span><br><span>自分の仕事が車の一部分で</span><br><span>あるということは日々の</span><br><span>やりがいにつながります。」</span></blockquote><figcaption><b>I.T さん</b>熱処理課 検査室</figcaption></figure>
+      <figure><blockquote class="q strip"><span>「何もないところから設計し、</span><br><span>製品の形が出来ていくことに</span><br><span>やりがいを感じています。」</span></blockquote><figcaption><b>H.M さん</b>工務課 次長</figcaption></figure>
+      <figure><blockquote class="q strip"><span>「図面通りの製品が</span><br><span>完成したときの達成感は</span><br><span>ひとしおです。」</span></blockquote><figcaption><b>Y.O さん</b>執行役員 製造部長</figcaption></figure>
+    </div>
+    <div class="hd in"><button type="button" class="on" aria-label="I.T さんの言葉を見る"></button><button type="button" aria-label="H.M さんの言葉を見る"></button><button type="button" aria-label="Y.O さんの言葉を見る"></button></div>
   </div>
   <div class="in hb"><div class="acts"><a class="btn" href="#apply">応募する</a><a class="btn line" href="#apply" data-kind="まず見学する">まず見学する</a></div></div>
 </section>
@@ -589,6 +597,14 @@ footer small{ display:block; font-size:11px; color:var(--sub); margin-top:24px; 
   document.querySelectorAll('[data-kind]').forEach(function(a){ a.addEventListener('click',function(){ pick('kind',a.dataset.kind); }); });
   form.addEventListener('submit',function(e){ e.preventDefault(); document.getElementById('msg').classList.add('show'); });
 })();
+
+  (function(){ var hs=document.getElementById('hs'); if(!hs) return;
+    var im=hs.querySelectorAll('.hxp img'), fg=hs.querySelectorAll('.hq figure'), bt=hs.querySelectorAll('.hd button'), cur=0, tm;
+    function go(n){ cur=(n+im.length)%im.length; for(var i=0;i<im.length;i++){ var on=i===cur; im[i].classList.toggle('on',on); fg[i].classList.toggle('on',on); bt[i].classList.toggle('on',on); } }
+    function run(){ clearInterval(tm); if(!matchMedia('(prefers-reduced-motion:reduce)').matches) tm=setInterval(function(){ go(cur+1); },5000); }
+    for(var i=0;i<bt.length;i++) (function(k){ bt[k].addEventListener('click',function(){ go(k); run(); }); })(i);
+    run();
+  })();
 </script>
 </body>
 </html>
