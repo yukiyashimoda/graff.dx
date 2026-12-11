@@ -393,3 +393,4 @@ section.phd:has(> .bn){ padding-top:calc(96px + var(--bn) * .8 + 64px) }
   .tl li{ font-size:15px }
   .nl .cards{ grid-template-columns:repeat(3,1fr) }
 }
+@media (min-width:900px){ section:has(> .bn):not(.phd){ padding-top:calc(40px + var(--bn) * .8 + 120px) } }
