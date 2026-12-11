@@ -77,9 +77,6 @@ main,footer{ position:relative; z-index:1 }
 
 /* About */
 .about{ padding:60px 0 130px }
-.collage{ position:relative; display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start }
-.collage .ph{ overflow:hidden; background:#e3e6e8 }
-.c1{ aspect-ratio:4/3; grid-column:1/3 } .c2{ aspect-ratio:3/4 } .c3{ aspect-ratio:1; margin-top:40px } .c4{ aspect-ratio:4/3 } .c5{ aspect-ratio:4/3; margin-top:-30px }
 .about .body{ margin-top:46px }
 .about .body .tx{ margin-top:22px; max-width:34em }
 .about .btn{ margin-top:30px }
@@ -108,14 +105,10 @@ main,footer{ position:relative; z-index:1 }
 .svc .h2{ margin-top:26px }
 .svc .tx{ margin-top:20px; max-width:34em }
 .svc .btn{ margin-top:30px }
-.svc .pics{ margin-top:46px; display:grid; grid-template-columns:1.4fr 1fr; gap:12px; align-items:end }
-.svc .pics .ph{ overflow:hidden; background:#e3e6e8 } .svc .p1{ aspect-ratio:4/5 } .svc .p2{ aspect-ratio:3/4; margin-bottom:-36px }
 
 /* Recruit */
 .rec{ padding:120px 0 110px }
 .rec .h2{ margin-top:26px }
-.rec .g{ margin-top:40px; display:grid; gap:30px }
-.rec .ph{ aspect-ratio:16/10; overflow:hidden; background:#e3e6e8 }
 .rec .row{ cursor:default }
 
 /* Company / Contact */
@@ -170,6 +163,30 @@ section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 30px) }
 .full img{ position:absolute; inset:-12% 0; height:124%; }
 .full p{ position:absolute; left:var(--pad); bottom:32px; color:#fff; font-family:var(--en); font-size:13px; letter-spacing:.12em; text-shadow:0 1px 12px rgba(0,0,0,.35) }
 @media (min-width:900px){ .h2.xl{ font-size:clamp(26px,2.5vw,36px); white-space:nowrap } .about .in{ grid-template-columns:1.1fr .9fr } .full{ height:88svh } .full p{ bottom:44px; font-size:14px } }
+
+/* 池田熱処理工業のデモに寄せる（2026-12-11） */
+.h2,.row h3,.kv h1{ font-weight:700 }
+.mk{ font-style:normal; background:linear-gradient(transparent 68%, rgba(232,184,0,.55) 68%, rgba(232,184,0,.55) 92%, transparent 92%) }
+.news{ background:#eef0f2; --sbg:#eef0f2 } .about{ background:#fff; --sbg:#fff } .prod{ --sbg:#dcdfe2 }
+.svc{ background:#fff; --sbg:#fff } .rec{ background:#eef0f2; --sbg:#eef0f2 } .co{ background:#fff; --sbg:#fff } .co .contact{ background:#eef0f2 }
+.fig{ position:relative; margin:46px 0 14%; }
+.fig .ring{ position:absolute; z-index:0; right:-10%; top:-9%; width:64%; aspect-ratio:1; border-radius:50%; border:clamp(14px,3.6vw,28px) solid #e1e4e7 }
+.prod .fig .ring{ border-color:#eef0f2 }
+.fig .main{ position:relative; z-index:1; width:88%; margin-left:auto; aspect-ratio:5/4; border-radius:clamp(26px,6.4vw,48px); overflow:hidden; background:transparent }
+.fig .sub{ position:absolute; z-index:2; left:0; bottom:-12%; width:40%; aspect-ratio:1; border-radius:50%; overflow:hidden; border:6px solid var(--sbg,#fff); background:var(--sbg,#fff) }
+.fig .vt{ position:absolute; z-index:3; right:3%; bottom:-7%; writing-mode:vertical-rl; background:#fff; color:var(--ink); padding:14px 9px; border-radius:8px; font-size:13px; font-weight:700; letter-spacing:.24em; line-height:1; box-shadow:0 8px 20px rgba(0,0,0,.08) }
+.pimg.main img{ border-radius:inherit }
+.bar{ position:fixed; z-index:40; left:0; right:0; bottom:0; display:grid; grid-template-columns:1fr 1.25fr; padding-bottom:env(safe-area-inset-bottom); background:#fff; box-shadow:0 -1px 0 rgba(0,0,0,.08); transform:translateY(110%); transition:transform .4s cubic-bezier(.2,.7,.2,1) }
+.bar.on{ transform:none }
+.bar a{ display:flex; align-items:center; justify-content:center; gap:8px; height:56px; font-size:14px; font-weight:700; letter-spacing:.06em }
+.bar a.q{ background:var(--dark); color:#fff } .bar a.q::after{ content:"→"; color:var(--yel); font-family:var(--en) }
+@media (max-width:899px){ footer{ padding-bottom:calc(34px + 56px) } }
+@media (min-width:900px){
+  .bar{ display:none }
+  .fig{ margin:0 }
+  .pfig{ position:sticky; top:120px }
+  .fig .vt{ font-size:14px; padding:16px 10px }
+}
 @media (min-width:900px){
   :root{ --pad:56px }
   .hd{ height:76px; padding:0 40px }
@@ -182,16 +199,13 @@ section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 30px) }
   .cards{ grid-template-columns:repeat(3,1fr); gap:20px }
   .card{ grid-template-columns:1fr; padding:0 0 18px } .card .im{ aspect-ratio:16/10 } .card .meta,.card p{ padding:0 18px } .card .meta{ margin-top:14px }
   .about .in{ display:grid; grid-template-columns:1.15fr .85fr; gap:70px; align-items:center }
-  .collage{ display:block; height:640px }
-  .collage .ph{ position:absolute }
-  .c1{ left:0; top:60px; width:46%; aspect-ratio:4/3 } .c2{ left:52%; top:0; width:22%; aspect-ratio:3/4; margin:0 } .c3{ left:68%; top:250px; width:32%; aspect-ratio:4/3; margin:0 } .c4{ left:8%; top:400px; width:40%; aspect-ratio:16/9 } .c5{ left:52%; top:480px; width:16%; aspect-ratio:1; margin:0 }
   .about .body{ margin-top:0 }
   .prod .head{ display:grid; grid-template-columns:1fr 2fr; gap:40px } .prod .intro{ margin-top:0 }
   .pg{ grid-template-columns:1fr 1fr; gap:80px; align-items:start; margin-top:70px }
-  .pimg{ position:sticky; top:120px; aspect-ratio:4/5 }
+  .pimg{ aspect-ratio:4/5 }
   .row{ padding:30px 0 32px } .row h3{ font-size:22px }
-  .svc .in{ display:grid; grid-template-columns:.9fr 1.1fr; gap:80px; align-items:center } .svc .pics{ margin-top:0 }
-  .rec .in{ display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start } .rec .g{ margin-top:0 }
+  .svc .in{ display:grid; grid-template-columns:.9fr 1.1fr; gap:80px; align-items:center }
+  .rec .in{ display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start }
   .co .g{ grid-template-columns:1.1fr .9fr; gap:80px; align-items:start }
   .contact{ padding:40px 40px 44px }
   footer .cols{ grid-template-columns:repeat(6,1fr) }
@@ -220,7 +234,7 @@ section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 30px) }
 
 <main>
 <section class="kv" id="top">
-  <div class="ttl"><h1><span class="rv"><span>札幌の現場に</span></span><span class="rv l2"><span>確かな道具を</span></span><span class="rv l3"><span>届けて77年</span></span></h1>
+  <div class="ttl"><h1><span class="rv"><span>札幌の現場に</span></span><span class="rv l2"><span><em class="mk">確かな道具</em>を</span></span><span class="rv l3"><span>届けて77年</span></span></h1>
   <p class="tag fade"><b>1949</b><i>›››</i>Machine Tools &amp; Bearings</p></div>
   <p class="lead fade kp">長谷機械商事は<wbr>札幌市東区伏古の<wbr>機械工具商社です。<wbr>ベアリングや<wbr>測定器から<wbr>安全保護具まで、<wbr>工場と設備の<wbr>現場で必要なものを<wbr>そろえて<wbr>お届けしています。</p>
   <p class="scroll">Scroll to Discover</p>
@@ -242,16 +256,15 @@ section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 30px) }
 <section class="about" id="about">
   <span class="bn" aria-hidden="true">02</span>
   <div class="wrap in">
-    <div class="collage">
-      <div class="ph c1"><img src="/hase-test/img/warehouse.jpg" alt="倉庫の棚"></div>
-      <div class="ph c2"><img src="/hase-test/img/bearing.jpg" alt="ベアリング"></div>
-      <div class="ph c3"><img src="/hase-test/img/measure.jpg" alt="ノギス"></div>
-      <div class="ph c4"><img src="/hase-test/img/tools.jpg" alt="工具"></div>
-      <div class="ph c5"><img src="/hase-test/img/pipe.jpg" alt="配管とバルブ"></div>
+    <div class="fig">
+      <span class="ring" aria-hidden="true"></span>
+      <div class="ph main"><img src="/hase-test/img/warehouse.jpg" alt="倉庫の棚"></div>
+      <div class="ph sub"><img src="/hase-test/img/bearing.jpg" alt="ベアリング"></div>
+      <p class="vt">在庫と配達</p>
     </div>
     <div class="body">
       <p class="lbl fade">About</p>
-      <h2 class="h2 xl" style="margin-top:26px"><span class="rv"><span>必要なものが</span></span><span class="rv"><span>必要なときに届くように</span></span></h2>
+      <h2 class="h2 xl" style="margin-top:26px"><span class="rv"><span>必要なものが</span></span><span class="rv"><span><em class="mk">必要なときに</em>届くように</span></span></h2>
       <p class="tx fade kp">工場の設備が<wbr>止まると、<wbr>その日の生産も<wbr>止まってしまいます。<wbr>私たちは<wbr>札幌市内と近郊の<wbr>工場や設備会社をまわり、<wbr>ベアリング<wbr>ひとつ、<wbr>ボルト1本から<wbr>ご注文を<wbr>伺ってきました。<wbr>品番が<wbr>わからないものも、<wbr>使う場所や<wbr>困りごとを<wbr>伺って<wbr>合うものを<wbr>お探しします。</p>
       <a class="btn fade" href="#company">About us</a>
     </div>
@@ -269,11 +282,16 @@ section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 30px) }
       </div>
     </div>
     <div class="pg">
-      <div class="pimg fade">
-        <img class="on" src="/hase-test/img/bearing.jpg" alt="ベアリング">
-        <img src="/hase-test/img/measure.jpg" alt="測定工具">
-        <img src="/hase-test/img/pump.jpg" alt="ポンプ">
-        <img src="/hase-test/img/protect.jpg" alt="安全保護具">
+      <div class="fig pfig fade">
+        <span class="ring" aria-hidden="true"></span>
+        <div class="pimg main">
+          <img class="on" src="/hase-test/img/bearing.jpg" alt="ベアリング">
+          <img src="/hase-test/img/measure.jpg" alt="測定工具">
+          <img src="/hase-test/img/pump.jpg" alt="ポンプ">
+          <img src="/hase-test/img/protect.jpg" alt="安全保護具">
+        </div>
+        <div class="sub"><img src="/hase-test/img/tools.jpg" alt="工具の棚"></div>
+        <p class="vt" id="pvt">ベアリング</p>
       </div>
       <div class="rows" id="rows">
         <div class="row" data-i="0"><p class="n">01</p><div><h3>ベアリング・伝動用品</h3><span class="e">Bearings &amp; Power Transmission</span></div><p class="d kp">各種ベアリングと、<wbr>ベルトや<wbr>チェーンなど<wbr>回転を伝える部品</p><span class="ar">→</span></div>
@@ -292,13 +310,15 @@ section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 30px) }
   <div class="wrap in">
     <div>
       <p class="lbl fade">Service</p>
-      <h2 class="h2 xl"><span class="rv"><span>札幌市内と近郊へ</span></span><span class="rv"><span>自社の車でお届けします</span></span></h2>
+      <h2 class="h2 xl"><span class="rv"><span>札幌市内と近郊へ</span></span><span class="rv"><span><em class="mk">自社の車</em>でお届けします</span></span></h2>
       <p class="tx fade kp">ご注文の品は<wbr>営業が<wbr>自社の車で<wbr>お届けします。<wbr>お見積りは<wbr>電話・<wbr>FAX・<wbr>フォームで<wbr>承ります。<wbr>ポンプなど<wbr>機械器具の<wbr>設置工事も<wbr>ご相談ください。</p>
       <a class="btn fade" href="#contact">Contact</a>
     </div>
-    <div class="pics">
-      <div class="ph p1"><img src="/hase-test/img/hero.jpg" alt="工場の中"></div>
-      <div class="ph p2"><img src="/hase-test/img/worker.jpg" alt="現場で働く人"></div>
+    <div class="fig">
+      <span class="ring" aria-hidden="true"></span>
+      <div class="ph main"><img src="/hase-test/img/hero.jpg" alt="工場の中"></div>
+      <div class="ph sub"><img src="/hase-test/img/worker.jpg" alt="現場で働く人"></div>
+      <p class="vt">配達と設置工事</p>
     </div>
   </div>
 </section>
@@ -308,13 +328,18 @@ section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 30px) }
   <div class="wrap in">
     <div>
       <p class="lbl fade">Recruit</p>
-      <h2 class="h2"><span class="rv"><span>札幌の現場を一緒に支える</span></span><span class="rv"><span>仲間を募集しています</span></span></h2>
+      <h2 class="h2"><span class="rv"><span>札幌の現場を<em class="mk">一緒に支える</em></span></span><span class="rv"><span>仲間を募集しています</span></span></h2>
       <div class="rows" style="margin-top:34px">
         <div class="row"><p class="n">01</p><div><h3>ルート営業</h3><span class="e">Route Sales</span></div><p class="d kp">取引先の<wbr>工場や<wbr>設備会社を<wbr>まわり、<wbr>ご注文を伺って<wbr>品物を<wbr>お届けします</p><span class="ar">→</span></div>
         <div class="row"><p class="n">02</p><div><h3>事務</h3><span class="e">Office</span></div><p class="d kp">電話の応対や<wbr>見積・受注の入力、<wbr>請求書類の<wbr>作成を<wbr>担当します</p><span class="ar">→</span></div>
       </div>
     </div>
-    <div class="g"><div class="ph"><img src="/hase-test/img/office.jpg" alt="事務所"></div></div>
+    <div class="fig">
+      <span class="ring" aria-hidden="true"></span>
+      <div class="ph main"><img src="/hase-test/img/office.jpg" alt="事務所"></div>
+      <div class="ph sub"><img src="/hase-test/img/measure.jpg" alt="ノギス"></div>
+      <p class="vt">ルート営業と事務</p>
+    </div>
   </div>
 </section>
 
@@ -364,6 +389,8 @@ section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 30px) }
     </div>
   </div>
 </footer>
+
+<nav class="bar" id="bar" aria-label="お問い合わせ"><a href="tel:0117855531">電話する</a><a class="q" href="#contact">見積を頼む</a></nav>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -447,14 +474,15 @@ section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 30px) }
 
   /* ---------- ヘッダー・フォーム ---------- */
   const hd = document.getElementById("hd");
-  const onScroll = () => hd.classList.toggle("on", scrollY > 30);
+  const bar = document.getElementById("bar"), contactEl = document.getElementById("contact");
+  const onScroll = () => { hd.classList.toggle("on", scrollY > 30); const c = contactEl.getBoundingClientRect(); bar.classList.toggle("on", scrollY > innerHeight * .8 && !(c.top < innerHeight && c.bottom > 0)); };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const form = document.getElementById("form");
   form.addEventListener("submit", (e) => { e.preventDefault(); document.getElementById("done").style.display = "block"; form.querySelector("button").disabled = true; });
 
   /* ---------- 品目の行に合わせて写真を切りかえる ---------- */
-  const rows = document.getElementById("rows"), imgs = document.querySelectorAll(".pimg img");
-  const show = (i) => { rows.classList.add("has"); rows.querySelectorAll(".row").forEach((r) => r.classList.toggle("on", +r.dataset.i === i)); imgs.forEach((im, k) => im.classList.toggle("on", k === i)); };
+  const rows = document.getElementById("rows"), imgs = document.querySelectorAll(".pimg img"), pvt = document.getElementById("pvt"), names = ["ベアリング", "工具と測定器", "ポンプと継手", "保護具と補修剤"];
+  const show = (i) => { rows.classList.add("has"); rows.querySelectorAll(".row").forEach((r) => r.classList.toggle("on", +r.dataset.i === i)); imgs.forEach((im, k) => im.classList.toggle("on", k === i)); pvt.textContent = names[i]; };
   rows.querySelectorAll(".row").forEach((r) => { r.addEventListener("mouseenter", () => show(+r.dataset.i)); r.addEventListener("click", () => show(+r.dataset.i)); });
 
   if (!window.gsap || reduce) { document.querySelectorAll(".fade").forEach((n) => { n.style.opacity = 1; n.style.transform = "none"; }); return; }
@@ -472,12 +500,10 @@ section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 30px) }
   gsap.utils.toArray("main section:not(.kv) .rv > span").forEach((s) => gsap.from(s, { yPercent: 105, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: s.parentNode, start: "top 88%" } }));
   gsap.utils.toArray("main section:not(.kv) .fade").forEach((n) => gsap.to(n, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: n, start: "top 90%" } }));
   // 写真は幕が上がるように出て、枠の中でゆっくり動く
-  gsap.utils.toArray(".collage .ph, .svc .ph, .rec .ph").forEach((ph, i) => {
+  gsap.utils.toArray(".fig .ph").forEach((ph, i) => {
     gsap.fromTo(ph, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.out", delay: (i % 5) * .08, scrollTrigger: { trigger: ph, start: "top 90%" } });
     gsap.fromTo(ph.querySelector("img"), { scale: 1.18, yPercent: -4 }, { scale: 1.05, yPercent: 4, ease: "none", scrollTrigger: { trigger: ph, start: "top bottom", end: "bottom top", scrub: true } });
   });
-  // コラージュは写真ごとに違う速さで流れる
-  if (innerWidth >= 900) gsap.utils.toArray(".collage .ph").forEach((ph, i) => gsap.to(ph, { y: [-40, 30, -70, 20, -30][i], ease: "none", scrollTrigger: { trigger: ".collage", start: "top bottom", end: "bottom top", scrub: true } }));
   // 画面いっぱいの写真は、スクロールでゆっくり動く
   gsap.fromTo(".full img", { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".full", start: "top bottom", end: "bottom top", scrub: true } });
   // スマホでは品目の写真をスクロールで切りかえる
