@@ -6,374 +6,333 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="format-detection" content="telephone=no">
 <title>長谷機械商事株式会社｜札幌市東区の機械工具・ベアリング・測定器の商社</title>
-<meta name="description" content="札幌市東区伏古の機械工具商社。ベアリング・ポンプ・測定器・工具・継手・安全保護具を、札幌の工場と設備の現場へ届けます。1949年設立。">
+<meta name="description" content="長谷機械商事は札幌市東区伏古の機械工具商社です。ベアリングや測定器から安全保護具まで、工場と設備の現場で必要なものをそろえてお届けしています。1949年設立。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#15181b; --sub:#59616a; --line:#c9ced3; --rule:#e2e5e8;
-  --bg:#f4f5f6; --white:#fff; --yel:#f5c400; --yel-d:#c99d00;
-  --pad:22px; --en:"Barlow Condensed",sans-serif;
+  --bg:#f7f8f9; --ink:#222527; --sub:#6b7176; --mute:#9aa0a5; --line:#d8dbde; --card:#fff;
+  --dark:#232628; --yel:#e8b800; --pad:24px; --en:"Jost",sans-serif;
 }
 *{ box-sizing:border-box; margin:0; padding:0 }
-html{ -webkit-text-size-adjust:100%; scroll-padding-top:64px }
-body{ font-family:"Noto Sans JP",sans-serif; color:var(--ink); background:var(--white); font-size:15px; line-height:1.85; letter-spacing:.02em; line-break:strict; -webkit-font-smoothing:antialiased; overflow-x:hidden }
+html{ -webkit-text-size-adjust:100%; scroll-padding-top:70px }
+body{ font-family:"Noto Sans JP",sans-serif; color:var(--ink); background:var(--bg); font-size:14px; line-height:2; letter-spacing:.04em; line-break:strict; -webkit-font-smoothing:antialiased; overflow-x:hidden }
 a{ color:inherit; text-decoration:none } ul{ list-style:none }
 button,input,textarea{ font:inherit; color:inherit }
 img{ display:block; width:100%; height:100%; object-fit:cover }
-.en{ font-family:var(--en); letter-spacing:.04em }
+.en{ font-family:var(--en) }
 .kp{ word-break:keep-all; overflow-wrap:anywhere }
-.wrap{ padding-left:var(--pad); padding-right:var(--pad); max-width:1240px; margin:0 auto }
-.ph{ position:relative; overflow:hidden; background:#d9dde1 }
-.ph img{ position:absolute; left:0; top:-10%; height:120% }
+.wrap{ position:relative; z-index:1; padding:0 var(--pad); max-width:1280px; margin:0 auto }
+
+/* 粒子は画面の後ろでずっと流れる */
+#flow{ position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none }
+main,footer{ position:relative; z-index:1 }
 
 /* ヘッダー */
-.hd{ position:fixed; inset:0 0 auto 0; z-index:40; height:60px; display:flex; align-items:center; justify-content:space-between; padding:0 14px 0 18px; transition:background .3s }
-.hd.on{ background:rgba(255,255,255,.94); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--rule) }
-.logo b{ font-size:16px; font-weight:900; letter-spacing:.1em; line-height:1.2; display:block }
-.logo small{ font-family:var(--en); font-size:10px; font-weight:600; letter-spacing:.24em; color:var(--sub); display:block; line-height:1.3 }
+.hd{ position:fixed; inset:0 0 auto 0; z-index:30; height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 18px 0 24px; transition:background .4s, box-shadow .4s }
+.hd.on{ background:rgba(247,248,249,.86); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:0 1px 0 rgba(0,0,0,.05) }
+.logo{ display:flex; flex-direction:column; line-height:1.25 }
+.logo b{ font-size:15px; font-weight:700; letter-spacing:.14em }
+.logo small{ font-family:var(--en); font-size:10px; letter-spacing:.2em; color:var(--sub) }
 .nav{ display:none }
-.hd-act{ display:flex; gap:8px }
-.hd-act a{ height:38px; padding:0 14px; display:flex; align-items:center; font-size:13px; font-weight:700; border-radius:2px }
-.hd-act .tel{ border:1.5px solid var(--ink); background:rgba(255,255,255,.7) }
-.hd-act .est{ background:var(--ink); color:#fff }
+.menu{ width:40px; height:40px; display:flex; flex-direction:column; justify-content:center; gap:7px; align-items:flex-end; background:none; border:0 }
+.menu i{ display:block; height:1px; background:var(--ink); width:28px } .menu i+i{ width:20px }
+
+/* ボタン */
+.btn{ display:inline-flex; align-items:center; gap:14px; height:42px; padding:0 22px; border-radius:999px; background:var(--dark); color:#fff; font-family:var(--en); font-size:13px; letter-spacing:.06em }
+.btn::after{ content:"→"; transition:transform .35s cubic-bezier(.2,.7,.2,1) }
+.btn:hover::after{ transform:translateX(4px) }
+
+/* 章の見出し */
+.lbl{ display:flex; align-items:center; gap:14px; font-family:var(--en); font-size:16px; font-weight:500; letter-spacing:.04em }
+.lbl::after{ content:""; width:28px; height:1px; background:var(--ink) }
+.h2{ font-size:clamp(22px,5.6vw,34px); font-weight:500; line-height:1.7; letter-spacing:.08em }
+.tx{ color:#45494d; font-size:13.5px; line-height:2.1 }
+.rv{ display:block; overflow:hidden } .rv > span{ display:block }
 
 /* 最初の画面 */
-.hero{ position:relative; height:100svh; min-height:640px; overflow:hidden; background:var(--white) }
-.copy{ position:absolute; z-index:3; left:var(--pad); right:var(--pad); top:94px }
-.eyebrow{ font-family:var(--en); font-size:12px; font-weight:600; letter-spacing:.28em; color:var(--sub) }
-.copy h1{ font-size:clamp(40px,11vw,100px); font-weight:900; line-height:1.2; letter-spacing:.04em; margin-top:12px }
-.ln{ display:block; overflow:hidden; padding-bottom:.04em }
-.ln > span{ display:block }
-.since{ margin-top:14px; font-size:15px; font-weight:700; display:flex; align-items:baseline; gap:10px }
-.since .en{ font-size:30px; font-weight:700; letter-spacing:.02em }
-.since i{ font-style:normal; font-family:var(--en); color:var(--yel-d); font-size:20px; letter-spacing:-.05em }
-.frame{ position:absolute; inset:0; z-index:1; clip-path:inset(47% 6% 7% 24% round 3px); will-change:clip-path }
-.frame img{ transform-origin:50% 60% }
-.shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,12,14,.15) 0%, rgba(10,12,14,.25) 45%, rgba(10,12,14,.72) 100%); opacity:0 }
-.over{ position:absolute; left:var(--pad); right:var(--pad); bottom:9svh; color:#fff; z-index:2 }
-.over p.k{ font-family:var(--en); font-size:13px; font-weight:600; letter-spacing:.3em; color:var(--yel) }
-.over h2{ font-size:clamp(38px,10vw,92px); font-weight:900; line-height:1.25; letter-spacing:.05em; margin-top:8px }
-.over p.s{ margin-top:12px; font-size:15px; font-weight:500; max-width:28em; color:#e6e9ec }
-.over > *{ opacity:0 }
-.sm{ position:absolute; z-index:2; overflow:hidden; border-radius:3px; box-shadow:0 18px 40px rgba(21,24,27,.18) }
-.s1{ left:5%; top:41%; width:31vw; aspect-ratio:3/4 }
-.s2{ right:4%; top:36%; width:21vw; aspect-ratio:1 }
-.s3{ left:10%; bottom:3%; width:22vw; aspect-ratio:4/3 }
-.s4{ display:none }
-.cue{ position:absolute; right:var(--pad); top:calc(100svh - 120px); z-index:3; writing-mode:vertical-rl; font-family:var(--en); font-size:11px; font-weight:600; letter-spacing:.3em; color:var(--sub); display:none }
+.kv{ position:relative; height:100svh; min-height:620px }
+.kv .ttl{ position:absolute; left:var(--pad); right:var(--pad); top:34svh }
+.kv h1{ font-size:clamp(22px,6.2vw,72px); font-weight:500; line-height:1.5; letter-spacing:.06em; white-space:nowrap }
+.kv h1 .l2{ padding-left:6vw }
+.kv .tag{ margin:18px 0 0 6vw; font-family:var(--en); font-size:14px; letter-spacing:.04em }
+.kv .tag i{ font-style:normal; color:var(--yel); margin:0 8px; letter-spacing:-.06em }
+.kv .tag b{ font-weight:500 }
+.kv .lead{ position:absolute; left:var(--pad); right:var(--pad); bottom:84px; max-width:30em; font-size:12.5px; line-height:2.1; color:#45494d }
+.kv .scroll{ position:absolute; right:var(--pad); bottom:28px; font-family:var(--en); font-size:11px; letter-spacing:.1em; color:var(--sub); display:flex; align-items:center; gap:8px }
+.kv .scroll::before{ content:"↓"; display:inline-block; animation:drop 2.4s ease-in-out infinite }
+@keyframes drop{ 0%,100%{ transform:translateY(-2px) } 50%{ transform:translateY(3px) } }
 
-/* 前置き */
-.lead{ padding:110px 0 96px }
-.lead p.big{ font-size:clamp(24px,6.4vw,46px); font-weight:900; line-height:1.6; letter-spacing:.04em }
-.lead p.big em{ font-style:normal; background:linear-gradient(transparent 62%, var(--yel) 62%) }
-.lead p.s{ margin-top:22px; color:var(--sub); max-width:34em }
+/* News */
+.news{ padding:110px 0 120px }
+.cards{ display:grid; gap:14px; margin-top:34px }
+.card{ background:var(--card); display:grid; grid-template-columns:120px 1fr; gap:14px; padding:12px; transition:box-shadow .4s }
+.card:hover{ box-shadow:0 14px 34px rgba(0,0,0,.06) }
+.card .im{ aspect-ratio:1; overflow:hidden } .card .im img{ transition:transform .8s cubic-bezier(.2,.7,.2,1) } .card:hover .im img{ transform:scale(1.05) }
+.card .meta{ display:flex; align-items:center; gap:8px; font-family:var(--en); font-size:11px; color:var(--sub) }
+.card .meta span{ font-family:"Noto Sans JP",sans-serif; font-size:10px; border:1px solid #7fb2d9; color:#3f7fb0; border-radius:999px; padding:0 8px; line-height:1.8 }
+.card p{ font-size:12.5px; line-height:1.85; margin-top:6px }
+.more{ margin-top:30px; display:flex; justify-content:flex-end }
 
-/* 流れる帯 */
-.band{ background:var(--yel); overflow:hidden; white-space:nowrap; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink) }
-.band div{ display:inline-flex; padding:14px 0; animation:flow 40s linear infinite }
-.band span{ font-size:17px; font-weight:900; letter-spacing:.1em; padding:0 22px; display:flex; align-items:center; gap:22px }
-.band span::after{ content:""; width:9px; height:9px; border:2px solid var(--ink); border-radius:50% }
-@keyframes flow{ to{ transform:translateX(-50%) } }
+/* About */
+.about{ padding:60px 0 130px }
+.collage{ position:relative; display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start }
+.collage .ph{ overflow:hidden; background:#e3e6e8 }
+.c1{ aspect-ratio:4/3; grid-column:1/3 } .c2{ aspect-ratio:3/4 } .c3{ aspect-ratio:1; margin-top:40px } .c4{ aspect-ratio:4/3 } .c5{ aspect-ratio:4/3; margin-top:-30px }
+.about .body{ margin-top:46px }
+.about .body .tx{ margin-top:22px; max-width:34em }
+.about .btn{ margin-top:30px }
 
-/* 品目 */
-.cat{ position:relative; padding:88px 0 96px; overflow:hidden }
-.cat:nth-of-type(even){ background:var(--bg) }
-.cat .ghost{ position:absolute; right:-.04em; top:26px; font-family:var(--en); font-weight:700; font-size:clamp(84px,26vw,300px); line-height:.8; color:rgba(21,24,27,.05); pointer-events:none; white-space:nowrap }
-.cat-g{ display:grid; gap:30px; position:relative }
-.cat .ph{ aspect-ratio:4/5; border-radius:3px }
-.cat-no{ display:flex; align-items:baseline; gap:12px }
-.cat-no .en{ font-size:18px; font-weight:700; color:var(--yel-d) }
-.cat-no small{ font-family:var(--en); font-size:13px; font-weight:600; letter-spacing:.26em; color:var(--sub) }
-.cat h2{ font-size:clamp(46px,13vw,88px); font-weight:900; line-height:1.1; letter-spacing:.06em; margin-top:8px }
-.cat p.t{ margin-top:16px; font-size:16px; font-weight:500; max-width:26em }
-.chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px }
-.chips li{ font-size:13px; font-weight:700; padding:6px 12px; border:1.5px solid var(--ink); border-radius:999px; background:var(--white) }
+/* Products */
+.prod{ padding:110px 0 120px }
+.prod .intro{ margin-top:28px }
+.prod .intro p.en{ font-size:22px; font-weight:500; letter-spacing:.02em }
+.prod .intro .tx{ margin-top:14px; max-width:34em }
+.pg{ margin-top:50px; display:grid; gap:34px }
+.pimg{ position:relative; aspect-ratio:4/3; overflow:hidden; background:#e3e6e8 }
+.pimg img{ position:absolute; inset:0; opacity:0; transition:opacity .7s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); transform:scale(1.06) }
+.pimg img.on{ opacity:1; transform:scale(1) }
+.rows{ border-top:1px solid var(--line) }
+.row{ display:grid; grid-template-columns:1fr 24px; gap:8px 12px; padding:22px 0 24px; border-bottom:1px solid var(--line); cursor:pointer; transition:color .4s }
+.row .n{ grid-column:1/3; font-family:var(--en); font-size:11px; color:var(--sub) }
+.row h3{ font-size:19px; font-weight:500; letter-spacing:.08em; line-height:1.5; transition:color .4s }
+.row .e{ font-family:var(--en); font-size:11px; color:var(--sub); letter-spacing:.04em; margin-top:2px; display:block }
+.row .d{ grid-column:1/2; font-size:12.5px; color:#5a5f63; line-height:1.9 }
+.row .ar{ grid-row:2; grid-column:2; align-self:center; font-family:var(--en); transition:transform .35s }
+.rows.has .row:not(.on) h3{ color:var(--mute) }
+.row.on .ar{ transform:translateX(4px) }
 
-/* 届ける */
-.dlv{ position:relative; height:110svh; min-height:640px; overflow:hidden; color:#fff }
-.dlv .ph{ position:absolute; inset:0 }
-.dlv .ph::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,12,14,.05) 30%, rgba(10,12,14,.75) 100%) }
-.dlv .in{ position:absolute; left:0; right:0; bottom:10svh }
-.dlv .cat-no small{ color:#d5dade }
-.dlv h2{ font-size:clamp(32px,8.4vw,64px); font-weight:900; line-height:1.4; letter-spacing:.05em; margin-top:10px }
-.dlv p.t{ margin-top:14px; color:#e6e9ec; max-width:30em }
+/* Service */
+.svc{ padding:110px 0 120px }
+.svc .h2{ margin-top:26px }
+.svc .tx{ margin-top:20px; max-width:34em }
+.svc .btn{ margin-top:30px }
+.svc .pics{ margin-top:46px; display:grid; grid-template-columns:1.4fr 1fr; gap:12px; align-items:end }
+.svc .pics .ph{ overflow:hidden; background:#e3e6e8 } .svc .p1{ aspect-ratio:4/5 } .svc .p2{ aspect-ratio:3/4; margin-bottom:-36px }
 
-/* 数字 */
-.nums{ padding:96px 0 40px }
-.nums ul{ display:grid; grid-template-columns:1fr }
-.nums li{ border-top:2px solid var(--ink); padding:18px 0 26px; display:flex; align-items:baseline; justify-content:space-between; gap:16px }
-.nums li small{ font-size:14px; font-weight:700 }
-.nums li b{ font-family:var(--en); font-weight:700; font-size:clamp(64px,19vw,128px); line-height:.9; letter-spacing:.01em }
-.nums li b u{ text-decoration:none; font-family:"Noto Sans JP",sans-serif; font-size:18px; font-weight:900; margin-left:6px }
+/* Recruit */
+.rec{ padding:120px 0 110px }
+.rec .h2{ margin-top:26px }
+.rec .g{ margin-top:40px; display:grid; gap:30px }
+.rec .ph{ aspect-ratio:16/10; overflow:hidden; background:#e3e6e8 }
+.rec .row{ cursor:default }
 
-/* 会社 */
-.co{ padding:60px 0 100px }
-.hh{ display:flex; flex-direction:column; gap:2px; margin-bottom:26px }
-.hh .en{ font-size:15px; font-weight:700; letter-spacing:.26em; color:var(--sub) }
-.hh h2{ font-size:clamp(28px,7vw,44px); font-weight:900; letter-spacing:.06em; line-height:1.4 }
-.co .ph{ aspect-ratio:16/10; border-radius:3px; margin-bottom:30px }
+/* Company / Contact */
+.co{ padding:110px 0 130px }
+.co .g{ margin-top:34px; display:grid; gap:56px }
 .tbl{ border-top:1px solid var(--line) }
-.tbl div{ display:grid; grid-template-columns:6.5em 1fr; gap:12px; padding:16px 0; border-bottom:1px solid var(--line); font-size:14.5px }
-.tbl dt{ font-weight:700; color:var(--sub) }
+.tbl div{ display:grid; grid-template-columns:6em 1fr; gap:14px; padding:15px 0; border-bottom:1px solid var(--line); font-size:13px }
+.tbl dt{ color:var(--sub) }
+.contact{ background:var(--card); padding:30px 24px 34px }
+.contact .k{ font-size:12px; color:var(--sub) }
+.contact .tel{ display:block; font-family:var(--en); font-size:clamp(34px,9vw,44px); letter-spacing:.02em; line-height:1.2; margin-top:4px }
+.contact .fx{ font-family:var(--en); font-size:20px; margin-top:6px; letter-spacing:.02em }
+.contact .fx small{ font-family:"Noto Sans JP",sans-serif; font-size:11px; color:var(--sub); margin-right:8px }
+.contact .h{ font-size:12px; color:var(--sub); margin-top:6px }
+form{ margin-top:26px; border-top:1px solid var(--line); padding-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:14px }
+form label{ font-size:12px; color:var(--sub) } form label.w{ grid-column:1/-1 }
+form input,form textarea{ display:block; width:100%; margin-top:6px; border:0; border-bottom:1px solid var(--line); background:transparent; padding:8px 0; font-size:16px; outline:none; transition:border-color .3s }
+form input:focus,form textarea:focus{ border-color:var(--ink) }
+form textarea{ min-height:80px; resize:vertical }
+form .btn{ grid-column:1/-1; justify-self:start; border:0; cursor:pointer; margin-top:8px }
+.done{ grid-column:1/-1; font-size:13px; display:none }
 
-/* 採用 */
-.rec{ padding:100px 0; background:var(--bg) }
-.rec .lead2{ font-size:clamp(20px,5.2vw,34px); font-weight:900; line-height:1.6; letter-spacing:.04em; margin-bottom:34px }
-.jobs{ display:grid; gap:22px }
-.job{ background:var(--white); border:1.5px solid var(--ink) }
-.job .ph{ aspect-ratio:4/3 }
-.job .b{ padding:22px 22px 26px }
-.job .k{ font-family:var(--en); font-size:13px; font-weight:700; letter-spacing:.24em; color:var(--yel-d) }
-.job h3{ font-size:24px; font-weight:900; letter-spacing:.06em; margin-top:4px }
-.job p{ margin-top:10px; font-size:14.5px; color:var(--sub) }
-.job ul{ margin-top:14px; border-top:1px solid var(--rule) }
-.job li{ font-size:14px; padding:10px 0 10px 18px; border-bottom:1px solid var(--rule); position:relative }
-.job li::before{ content:""; position:absolute; left:0; top:19px; width:8px; height:8px; border-radius:50%; border:2px solid var(--ink) }
+/* フッター */
+footer{ background:var(--dark); color:#c9cdd0; padding:56px 0 34px }
+footer .cols{ display:grid; grid-template-columns:1fr 1fr; gap:0 24px }
+footer .cols a{ display:block; font-family:var(--en); font-size:14px; color:#fff; padding:12px 0; border-top:1px solid #3a3e41 }
+footer .info{ margin-top:36px; font-size:12px; line-height:2 }
+footer .info b{ display:block; color:#fff; font-weight:500; font-size:14px; letter-spacing:.1em; margin-bottom:4px }
+footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacing:.08em; color:#7d8286 }
 
-/* 問い合わせ */
-.ct{ padding:100px 0 120px }
-.ct-g{ display:grid; gap:40px }
-.telbox{ border:2px solid var(--ink); padding:26px 22px }
-.telbox small{ font-size:13px; font-weight:700; color:var(--sub); display:block }
-.telbox a.n{ display:block; font-family:var(--en); font-size:clamp(40px,11vw,58px); font-weight:700; line-height:1.1; margin-top:6px; letter-spacing:.02em }
-.telbox p{ font-size:14px; margin-top:8px }
-.telbox .fx{ margin-top:18px; padding-top:16px; border-top:1px solid var(--rule) }
-.telbox .fx b{ font-family:var(--en); font-size:30px; font-weight:700; letter-spacing:.02em; display:block; line-height:1.2 }
-form .row{ display:grid; gap:16px; grid-template-columns:1fr 1fr }
-form label{ display:block; font-size:13px; font-weight:700 }
-form label.w{ grid-column:1/-1 }
-form input,form textarea{ display:block; width:100%; margin-top:6px; border:1.5px solid var(--line); background:var(--bg); padding:12px; font-size:16px; border-radius:2px; outline:none; transition:border-color .2s, background .2s }
-form input:focus,form textarea:focus{ border-color:var(--ink); background:#fff }
-form textarea{ min-height:120px; resize:vertical }
-form button{ margin-top:22px; width:100%; height:58px; border:0; background:var(--yel); font-size:16px; font-weight:900; letter-spacing:.1em; cursor:pointer; border-radius:2px; box-shadow:inset 0 0 0 2px var(--ink); transition:background .2s }
-form button:hover{ background:var(--yel-d) }
-.done{ margin-top:14px; font-weight:700; display:none }
+/* 出る動き */
+.fade{ opacity:0; transform:translateY(16px) }
+.ph{ clip-path:inset(0) }
 
-.ft{ background:var(--ink); color:#c5cbd1; padding:44px 0 36px; font-size:13px }
-.ft b{ color:#fff; font-size:15px; letter-spacing:.08em; display:block; margin-bottom:6px }
-.ft .c{ margin-top:22px; font-family:var(--en); letter-spacing:.2em; font-size:11px; color:#7c858d }
-
-.up{ opacity:0; transform:translateY(18px) }
-
-@media (min-width:860px){
-  :root{ --pad:48px }
-  .nav{ display:flex; gap:28px; font-size:13.5px; font-weight:700 }
-  .nav a{ position:relative; padding:4px 0 }
-  .nav a::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--yel); transform:scaleX(0); transform-origin:left; transition:transform .3s }
-  .nav a:hover::after{ transform:scaleX(1) }
-  .hd{ height:68px; padding:0 22px 0 32px }
-  .copy{ top:auto; bottom:13svh; right:auto; width:46% }
-  .frame{ clip-path:inset(13% 5% 15% 50% round 3px) }
-  .s1{ left:39%; top:10%; width:12vw; aspect-ratio:3/4 }
-  .s2{ right:2.5%; top:auto; bottom:5%; width:13vw; aspect-ratio:4/3 }
-  .s3{ left:44%; bottom:6%; width:10vw; aspect-ratio:1 }
-  .s4{ display:block; right:28%; top:5%; width:9vw; aspect-ratio:1 }
-  .over{ left:var(--pad); right:auto; width:60%; bottom:12svh }
-  .cue{ display:block }
-  .cat-g{ grid-template-columns:1fr 1fr; align-items:center; gap:64px }
-  .cat:nth-of-type(odd) .ph{ order:-1 }
-  .dlv .in{ bottom:14svh }
-  .nums ul{ grid-template-columns:repeat(3,1fr); gap:0 36px }
-  .co-g{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start }
-  .co .ph{ aspect-ratio:4/5; margin:0 }
-  .jobs{ grid-template-columns:1fr 1fr }
-  .ct-g{ grid-template-columns:.9fr 1.1fr; align-items:start }
+@media (min-width:900px){
+  :root{ --pad:56px }
+  .hd{ height:76px; padding:0 40px }
+  .nav{ display:flex; gap:30px; font-family:var(--en); font-size:13.5px; letter-spacing:.03em }
+  .nav a{ position:relative } .nav a::after{ content:""; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:var(--ink); transform:scaleX(0); transform-origin:right; transition:transform .4s } .nav a:hover::after{ transform:scaleX(1); transform-origin:left }
+  .menu{ display:none }
+  .kv .ttl{ top:28svh } .kv h1{ font-size:clamp(40px,5vw,72px) } .kv h1 .l2{ padding-left:22vw }
+  .kv .tag{ margin-left:22vw; font-size:17px }
+  .kv .lead{ bottom:64px; font-size:13px }
+  .cards{ grid-template-columns:repeat(3,1fr); gap:20px }
+  .card{ grid-template-columns:1fr; padding:0 0 18px } .card .im{ aspect-ratio:16/10 } .card .meta,.card p{ padding:0 18px } .card .meta{ margin-top:14px }
+  .about .in{ display:grid; grid-template-columns:1.15fr .85fr; gap:70px; align-items:center }
+  .collage{ display:block; height:640px }
+  .collage .ph{ position:absolute }
+  .c1{ left:0; top:60px; width:46%; aspect-ratio:4/3 } .c2{ left:52%; top:0; width:22%; aspect-ratio:3/4; margin:0 } .c3{ left:68%; top:250px; width:32%; aspect-ratio:4/3; margin:0 } .c4{ left:8%; top:400px; width:40%; aspect-ratio:16/9 } .c5{ left:52%; top:480px; width:16%; aspect-ratio:1; margin:0 }
+  .about .body{ margin-top:0 }
+  .prod .head{ display:grid; grid-template-columns:1fr 2fr; gap:40px } .prod .intro{ margin-top:0 }
+  .pg{ grid-template-columns:1fr 1fr; gap:80px; align-items:start; margin-top:70px }
+  .pimg{ position:sticky; top:120px; aspect-ratio:4/5 }
+  .row{ padding:30px 0 32px } .row h3{ font-size:22px }
+  .svc .in{ display:grid; grid-template-columns:.9fr 1.1fr; gap:80px; align-items:center } .svc .pics{ margin-top:0 }
+  .rec .in{ display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start } .rec .g{ margin-top:0 }
+  .co .g{ grid-template-columns:1.1fr .9fr; gap:80px; align-items:start }
+  .contact{ padding:40px 40px 44px }
+  footer .cols{ grid-template-columns:repeat(6,1fr) }
+  footer .bottom{ display:flex; justify-content:space-between; align-items:flex-end }
 }
 @media (max-width:359px){
-  :root{ --pad:16px }
-  .hd-act .tel{ display:none }
-  .tbl div{ grid-template-columns:5.5em 1fr }
-  form .row{ grid-template-columns:1fr }
+  :root{ --pad:18px }
+  form{ grid-template-columns:1fr }
+  .card{ grid-template-columns:96px 1fr }
 }
 @media (prefers-reduced-motion:reduce){
-  .up,.over > *{ opacity:1; transform:none }
-  .band div{ animation:none }
+  .fade{ opacity:1; transform:none }
+  .kv .scroll::before{ animation:none }
 }
 </style>
 </head>
 <body>
+<canvas id="flow" aria-hidden="true"></canvas>
 
 <header class="hd" id="hd">
-  <a class="logo" href="#top" aria-label="長谷機械商事 トップへ"><b>長谷機械商事</b><small>HASE KIKAI SHOJI</small></a>
-  <nav class="nav" aria-label="ページ内"><a href="#items">取扱品目</a><a href="#delivery">配達</a><a href="#company">会社案内</a><a href="#recruit">採用</a><a href="#contact">お問い合わせ</a></nav>
-  <div class="hd-act"><a class="tel" href="tel:0117855531">電話</a><a class="est" href="#contact">見積の依頼</a></div>
+  <a class="logo" href="#top"><b>長谷機械商事</b><small>HASE KIKAI SHOJI</small></a>
+  <nav class="nav" aria-label="メニュー"><a href="#news">News</a><a href="#about">About</a><a href="#products">Products</a><a href="#service">Service</a><a href="#recruit">Recruit</a><a href="#company">Company</a><a href="#contact">Contact</a></nav>
+  <button class="menu" aria-label="メニュー"><i></i><i></i></button>
 </header>
 
-<section class="hero" id="top">
-  <div class="frame" id="frame">
-    <img src="/hase-test/img/hero.jpg" alt="工場の機械">
-    <div class="shade"></div>
-    <div class="over">
-      <p class="k">SINCE 1949 — SAPPORO</p>
-      <h2>選んで、<br>届ける。</h2>
-      <p class="s kp">工具・測定器・<wbr>ベアリング・<wbr>ポンプ。<wbr>札幌の<wbr>工場と<wbr>設備の<wbr>現場で<wbr>使うものを。</p>
-    </div>
-  </div>
-  <div class="sm s1"><img src="/hase-test/img/bearing.jpg" alt=""></div>
-  <div class="sm s2"><img src="/hase-test/img/measure.jpg" alt=""></div>
-  <div class="sm s3"><img src="/hase-test/img/tools.jpg" alt=""></div>
-  <div class="sm s4"><img src="/hase-test/img/pump.jpg" alt=""></div>
-  <div class="copy">
-    <p class="eyebrow">MACHINE TOOLS &amp; BEARINGS — SAPPORO</p>
-    <h1><span class="ln"><span>回るものを、</span></span><span class="ln"><span>止めない。</span></span></h1>
-    <p class="since"><span class="en">1949</span><i>›››</i>札幌の現場へ</p>
-  </div>
-  <p class="cue">SCROLL</p>
+<main>
+<section class="kv" id="top">
+  <div class="ttl"><h1><span class="rv"><span>札幌の現場に</span></span><span class="rv l2"><span>確かな道具を届けて77年</span></span></h1>
+  <p class="tag fade"><b>1949</b><i>›››</i>Machine Tools &amp; Bearings</p></div>
+  <p class="lead fade kp">長谷機械商事は<wbr>札幌市東区伏古の<wbr>機械工具商社です。<wbr>ベアリングや<wbr>測定器から<wbr>安全保護具まで、<wbr>工場と設備の<wbr>現場で必要なものを<wbr>そろえて<wbr>お届けしています。</p>
+  <p class="scroll">Scroll to Discover</p>
 </section>
 
-<section class="lead">
+<section class="news" id="news">
   <div class="wrap">
-    <p class="big up">工具、測定器、ベアリング、ポンプ。<br>工場と設備の現場で使うものを、<br><em>選んで、届ける。</em></p>
-    <p class="s up kp">札幌市東区伏古の<wbr>機械工具商社です。<wbr>品番が<wbr>わかるものも、<wbr>わからないものも。<wbr>使う場所と<wbr>困りごとを<wbr>聞いて、<wbr>合うものを<wbr>探して<wbr>お持ちします。</p>
+    <p class="lbl fade">News</p>
+    <div class="cards">
+      <a class="card fade" href="#news"><div class="im"><img src="/hase-test/img/delivery.jpg" alt=""></div><div><p class="meta">2025.11.10<span>お知らせ</span></p><p class="kp">本店を<wbr>札幌市東区<wbr>伏古3条5丁目へ<wbr>移転しました</p></div></a>
+      <a class="card fade" href="#news"><div class="im"><img src="/hase-test/img/hero.jpg" alt=""></div><div><p class="meta">2026.12.01<span>お知らせ</span></p><p class="kp">年末年始の<wbr>営業日の<wbr>ご案内</p></div></a>
+      <a class="card fade" href="#news"><div class="im"><img src="/hase-test/img/pump.jpg" alt=""></div><div><p class="meta">2026.10.15<span>取扱商品</span></p><p class="kp">ベルゾナ製品による<wbr>設備の補修の<wbr>ご相談を<wbr>承っています</p></div></a>
+    </div>
+    <div class="more fade"><a class="btn" href="#news">News</a></div>
   </div>
 </section>
 
-<div class="band" aria-hidden="true"><div>
-  <span>ベアリング</span><span>測定器</span><span>切削工具</span><span>作業工具</span><span>ポンプ</span><span>バルブ</span><span>チューブ継手</span><span>パッキン</span><span>ボルト・ナット</span><span>安全保護具</span><span>ベルゾナ製品</span><span>化学製品</span>
-  <span>ベアリング</span><span>測定器</span><span>切削工具</span><span>作業工具</span><span>ポンプ</span><span>バルブ</span><span>チューブ継手</span><span>パッキン</span><span>ボルト・ナット</span><span>安全保護具</span><span>ベルゾナ製品</span><span>化学製品</span>
-</div></div>
-
-<div id="items">
-<section class="cat">
-  <p class="ghost">ROTATE</p>
-  <div class="wrap cat-g">
-    <div>
-      <p class="cat-no up"><span class="en">01</span><small>ROTATE</small></p>
-      <h2 class="up">回す。</h2>
-      <p class="t up kp">止まると困る、<wbr>回るもの。<wbr>ベアリングの<wbr>型番ひとつから、<wbr>ポンプや<wbr>バルブまで。</p>
-      <ul class="chips up"><li>各種ベアリング</li><li>ポンプ</li><li>バルブ</li><li>伝動用品</li></ul>
+<section class="about" id="about">
+  <div class="wrap in">
+    <div class="collage">
+      <div class="ph c1"><img src="/hase-test/img/warehouse.jpg" alt="倉庫の棚"></div>
+      <div class="ph c2"><img src="/hase-test/img/bearing.jpg" alt="ベアリング"></div>
+      <div class="ph c3"><img src="/hase-test/img/measure.jpg" alt="ノギス"></div>
+      <div class="ph c4"><img src="/hase-test/img/tools.jpg" alt="工具"></div>
+      <div class="ph c5"><img src="/hase-test/img/pipe.jpg" alt="配管とバルブ"></div>
     </div>
-    <div class="ph"><img src="/hase-test/img/bearing.jpg" alt="ベアリング"></div>
-  </div>
-</section>
-<section class="cat">
-  <p class="ghost">MEASURE</p>
-  <div class="wrap cat-g">
-    <div>
-      <p class="cat-no up"><span class="en">02</span><small>MEASURE</small></p>
-      <h2 class="up">測る。</h2>
-      <p class="t up kp">ノギスや<wbr>マイクロメーターから、<wbr>測定器まで。<wbr>正しく<wbr>測れる道具を、<wbr>現場に<wbr>合わせて。</p>
-      <ul class="chips up"><li>測定工具</li><li>測定器</li><li>切削工具</li><li>作業工具</li></ul>
+    <div class="body">
+      <p class="lbl fade">About</p>
+      <h2 class="h2" style="margin-top:26px"><span class="rv"><span>必要なものが</span></span><span class="rv"><span>必要なときに届くように</span></span></h2>
+      <p class="tx fade kp">工場の設備が<wbr>止まると、<wbr>その日の生産も<wbr>止まってしまいます。<wbr>私たちは<wbr>札幌市内と近郊の<wbr>工場や設備会社をまわり、<wbr>ベアリング<wbr>ひとつ、<wbr>ボルト1本から<wbr>ご注文を<wbr>伺ってきました。<wbr>品番が<wbr>わからないものも、<wbr>使う場所や<wbr>困りごとを<wbr>伺って<wbr>合うものを<wbr>お探しします。</p>
+      <a class="btn fade" href="#company">About us</a>
     </div>
-    <div class="ph"><img src="/hase-test/img/measure.jpg" alt="測定工具"></div>
   </div>
-</section>
-<section class="cat">
-  <p class="ghost">CONNECT</p>
-  <div class="wrap cat-g">
-    <div>
-      <p class="cat-no up"><span class="en">03</span><small>CONNECT</small></p>
-      <h2 class="up">つなぐ。</h2>
-      <p class="t up kp">配管の継手、<wbr>パッキン、<wbr>ボルト・ナット。<wbr>設備を<wbr>つなぐ<wbr>小さな部品まで、<wbr>そろえます。</p>
-      <ul class="chips up"><li>ロックリング継手</li><li>チューブ継手</li><li>パッキン類</li><li>ボルト・ナット</li></ul>
-    </div>
-    <div class="ph"><img src="/hase-test/img/pipe.jpg" alt="配管とバルブ"></div>
-  </div>
-</section>
-<section class="cat">
-  <p class="ghost">PROTECT</p>
-  <div class="wrap cat-g">
-    <div>
-      <p class="cat-no up"><span class="en">04</span><small>PROTECT</small></p>
-      <h2 class="up">守る。</h2>
-      <p class="t up kp">安全保護具と、<wbr>機械を<wbr>直して<wbr>長く使う<wbr>補修剤。<wbr>人と設備の<wbr>両方を守る。</p>
-      <ul class="chips up"><li>安全保護具</li><li>ベルゾナ製品</li><li>モレキュラー補修剤</li><li>化学製品</li></ul>
-    </div>
-    <div class="ph"><img src="/hase-test/img/protect.jpg" alt="安全保護具"></div>
-  </div>
-</section>
-</div>
-
-<section class="dlv" id="delivery">
-  <div class="ph"><img src="/hase-test/img/delivery.jpg" alt="雪の札幌の街"></div>
-  <div class="in"><div class="wrap">
-    <p class="cat-no up"><span class="en">05</span><small>DELIVERY</small></p>
-    <h2 class="up">伏古から、<br>札幌の工場と現場へ。</h2>
-    <p class="t up kp">急ぎの部品も、<wbr>営業が<wbr>車で<wbr>届けます。<wbr>札幌市内と<wbr>近郊へ。</p>
-  </div></div>
 </section>
 
-<section class="nums">
+<section class="prod" id="products">
   <div class="wrap">
-    <ul>
-      <li class="up"><small>設立</small><b data-n="1949">1949<u>年</u></b></li>
-      <li class="up"><small>現場に届けて</small><b data-n="77">77<u>年</u></b></li>
-      <li class="up"><small>社員</small><b data-n="17">17<u>人</u></b></li>
-    </ul>
+    <div class="head">
+      <p class="lbl fade">Products</p>
+      <div class="intro">
+        <p class="en fade">Machine Tools &amp; Bearings</p>
+        <p class="tx fade kp">工具、<wbr>測定器、<wbr>ベアリング、<wbr>ポンプから<wbr>安全保護具まで、<wbr>現場で使うものを<wbr>幅広く<wbr>取り扱っています。</p>
+      </div>
+    </div>
+    <div class="pg">
+      <div class="pimg fade">
+        <img class="on" src="/hase-test/img/bearing.jpg" alt="ベアリング">
+        <img src="/hase-test/img/measure.jpg" alt="測定工具">
+        <img src="/hase-test/img/pump.jpg" alt="ポンプ">
+        <img src="/hase-test/img/protect.jpg" alt="安全保護具">
+      </div>
+      <div class="rows" id="rows">
+        <div class="row" data-i="0"><p class="n">01</p><div><h3>ベアリング・伝動用品</h3><span class="e">Bearings &amp; Power Transmission</span></div><p class="d kp">各種ベアリングと、<wbr>ベルトや<wbr>チェーンなど<wbr>回転を伝える部品</p><span class="ar">→</span></div>
+        <div class="row" data-i="1"><p class="n">02</p><div><h3>工具・測定器</h3><span class="e">Tools &amp; Measuring Instruments</span></div><p class="d kp">切削工具・<wbr>作業工具と、<wbr>ノギスや<wbr>マイクロメーターなどの<wbr>測定工具</p><span class="ar">→</span></div>
+        <div class="row" data-i="2"><p class="n">03</p><div><h3>ポンプ・バルブ・継手</h3><span class="e">Pumps, Valves &amp; Fittings</span></div><p class="d kp">ポンプや<wbr>バルブ、<wbr>ロックリング継手・<wbr>チューブ継手、<wbr>パッキン、<wbr>ボルト・ナット</p><span class="ar">→</span></div>
+        <div class="row" data-i="3"><p class="n">04</p><div><h3>安全保護具・補修剤</h3><span class="e">Safety &amp; Maintenance</span></div><p class="d kp">ヘルメットや<wbr>手袋などの<wbr>保護具と、<wbr>ベルゾナ製品・<wbr>モレキュラー補修剤</p><span class="ar">→</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="co" id="company">
-  <div class="wrap co-g">
-    <div class="ph up"><img src="/hase-test/img/warehouse.jpg" alt="倉庫の棚"></div>
+<section class="svc" id="service">
+  <div class="wrap in">
     <div>
-      <div class="hh up"><span class="en">COMPANY</span><h2>会社案内</h2></div>
-      <dl class="tbl up kp">
-        <div><dt>会社名</dt><dd>長谷機械商事株式会社</dd></div>
-        <div><dt>代表者</dt><dd>代表取締役　長谷 順二</dd></div>
-        <div><dt>設立</dt><dd>1949年1月</dd></div>
-        <div><dt>資本金</dt><dd>1,000万円</dd></div>
-        <div><dt>社員</dt><dd>17人</dd></div>
-        <div><dt>所在地</dt><dd>〒007-0863<br>北海道札幌市東区<wbr>伏古3条5丁目3-2</dd></div>
-        <div><dt>事業</dt><dd>機械工具・<wbr>測定器・<wbr>ベアリング・<wbr>ポンプ・<wbr>バルブ・<wbr>継手・<wbr>安全保護具・<wbr>化学製品の<wbr>販売、<wbr>機械器具の<wbr>設置工事</dd></div>
-        <div><dt>許可</dt><dd>建設業　<wbr>北海道知事許可<wbr>（機械器具<wbr>設置工事業）</dd></div>
-      </dl>
+      <p class="lbl fade">Service</p>
+      <h2 class="h2"><span class="rv"><span>札幌市内と近郊へ</span></span><span class="rv"><span>自社の車でお届けします</span></span></h2>
+      <p class="tx fade kp">ご注文の品は<wbr>営業が<wbr>自社の車で<wbr>お届けします。<wbr>お見積りは<wbr>電話・<wbr>FAX・<wbr>フォームで<wbr>承ります。<wbr>ポンプなど<wbr>機械器具の<wbr>設置工事も<wbr>ご相談ください。</p>
+      <a class="btn fade" href="#contact">Contact</a>
+    </div>
+    <div class="pics">
+      <div class="ph p1"><img src="/hase-test/img/delivery.jpg" alt="雪の札幌の街"></div>
+      <div class="ph p2"><img src="/hase-test/img/worker.jpg" alt="現場で働く人"></div>
     </div>
   </div>
 </section>
 
 <section class="rec" id="recruit">
-  <div class="wrap">
-    <div class="hh up"><span class="en">RECRUIT</span><h2>採用</h2></div>
-    <p class="lead2 up">機械のことは、<br>入ってから覚えれば大丈夫。<br>現場の「困った」に、<br>一緒に応える仲間を探しています。</p>
-    <div class="jobs">
-      <article class="job up">
-        <div class="ph"><img src="/hase-test/img/worker.jpg" alt="工場で働く人"></div>
-        <div class="b"><p class="k">ROUTE SALES</p><h3>ルート営業</h3><p class="kp">いつもの<wbr>取引先の<wbr>工場や<wbr>設備会社を<wbr>回り、<wbr>注文を<wbr>聞いて、<wbr>品物を<wbr>届けます。</p>
-          <ul><li>正社員</li><li>札幌市内と近郊を車で回ります</li><li>普通自動車免許</li></ul></div>
-      </article>
-      <article class="job up">
-        <div class="ph"><img src="/hase-test/img/office.jpg" alt="事務所"></div>
-        <div class="b"><p class="k">OFFICE</p><h3>事務</h3><p class="kp">電話の応対、<wbr>見積と<wbr>受注の入力、<wbr>請求の<wbr>書類づくり。<wbr>営業と<wbr>現場を<wbr>支えます。</p>
-          <ul><li>正社員</li><li>伏古の本社で働きます</li><li>パソコンの基本操作</li></ul></div>
-      </article>
+  <div class="wrap in">
+    <div>
+      <p class="lbl fade">Recruit</p>
+      <h2 class="h2"><span class="rv"><span>札幌の現場を一緒に支える</span></span><span class="rv"><span>仲間を募集しています</span></span></h2>
+      <div class="rows" style="margin-top:34px">
+        <div class="row"><p class="n">01</p><div><h3>ルート営業</h3><span class="e">Route Sales</span></div><p class="d kp">取引先の<wbr>工場や<wbr>設備会社を<wbr>まわり、<wbr>ご注文を伺って<wbr>品物を<wbr>お届けします</p><span class="ar">→</span></div>
+        <div class="row"><p class="n">02</p><div><h3>事務</h3><span class="e">Office</span></div><p class="d kp">電話の応対や<wbr>見積・受注の入力、<wbr>請求書類の<wbr>作成を<wbr>担当します</p><span class="ar">→</span></div>
+      </div>
     </div>
+    <div class="g"><div class="ph"><img src="/hase-test/img/office.jpg" alt="事務所"></div></div>
   </div>
 </section>
 
-<section class="ct" id="contact">
+<section class="co" id="company">
   <div class="wrap">
-    <div class="hh up"><span class="en">CONTACT</span><h2>見積・お問い合わせ</h2></div>
-    <div class="ct-g">
-      <div class="telbox up">
-        <small>お電話</small>
-        <a class="n" href="tel:0117855531">011-785-5531</a>
-        <p>平日 8:30〜17:30</p>
-        <div class="fx"><small>FAX</small><b>011-785-5537</b></div>
-      </div>
-      <form class="up" id="form">
-        <div class="row">
+    <p class="lbl fade">Company</p>
+    <div class="g">
+      <dl class="tbl fade kp">
+        <div><dt>会社名</dt><dd>長谷機械商事株式会社</dd></div>
+        <div><dt>代表者</dt><dd>代表取締役　長谷 順二</dd></div>
+        <div><dt>設立</dt><dd>1949年1月</dd></div>
+        <div><dt>資本金</dt><dd>1,000万円</dd></div>
+        <div><dt>社員</dt><dd>17名</dd></div>
+        <div><dt>所在地</dt><dd>〒007-0863<br>北海道札幌市東区<wbr>伏古3条5丁目3-2</dd></div>
+        <div><dt>事業</dt><dd>機械工具・<wbr>測定器・<wbr>ベアリング・<wbr>ポンプ・<wbr>バルブ・<wbr>継手・<wbr>安全保護具・<wbr>化学製品の<wbr>販売、<wbr>機械器具設置工事</dd></div>
+        <div><dt>許可</dt><dd>建設業　<wbr>北海道知事許可<wbr>（機械器具<wbr>設置工事業）</dd></div>
+      </dl>
+      <div class="contact fade" id="contact">
+        <p class="lbl">Contact</p>
+        <p class="k" style="margin-top:22px">お電話でのお問い合わせ</p>
+        <a class="tel" href="tel:0117855531">011-785-5531</a>
+        <p class="fx"><small>FAX</small>011-785-5537</p>
+        <p class="h">平日 8:30〜17:30</p>
+        <form id="form">
           <label>会社名<input name="company" autocomplete="organization"></label>
           <label>お名前<input name="name" autocomplete="name"></label>
           <label>電話番号<input name="tel" type="tel" autocomplete="tel"></label>
           <label>希望の納期<input name="due"></label>
           <label class="w">品名・品番・数量<input name="item"></label>
           <label class="w">内容<textarea name="body"></textarea></label>
-        </div>
-        <button type="submit">見積を依頼する</button>
-        <p class="done" id="done">受け付けました。折り返しご連絡します。</p>
-      </form>
+          <button class="btn" type="submit">Send</button>
+          <p class="done" id="done">お問い合わせを受け付けました。担当者から折り返しご連絡します。</p>
+        </form>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
-<footer class="ft">
+<footer>
   <div class="wrap">
-    <b>長谷機械商事株式会社</b>
-    〒007-0863 北海道札幌市東区伏古3条5丁目3-2<br>TEL 011-785-5531　FAX 011-785-5537
-    <p class="c">© HASE KIKAI SHOJI CO., LTD.</p>
+    <div class="cols"><a href="#news">News</a><a href="#about">About</a><a href="#products">Products</a><a href="#service">Service</a><a href="#recruit">Recruit</a><a href="#company">Company</a></div>
+    <div class="bottom">
+      <p class="info"><b>長谷機械商事株式会社</b>〒007-0863 北海道札幌市東区伏古3条5丁目3-2<br>TEL 011-785-5531　FAX 011-785-5537</p>
+      <p class="c">© HASE KIKAI SHOJI CO., LTD.</p>
+    </div>
   </div>
 </footer>
 
@@ -381,63 +340,116 @@ form button:hover{ background:var(--yel-d) }
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
 (() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 金属の粒子の渦 ---------- */
+  const cv = document.getElementById("flow"), ctx = cv.getContext("2d");
+  const COLORS = [
+    { c: "rgba(116,126,135,", w: 34 }, { c: "rgba(160,168,176,", w: 30 }, { c: "rgba(60,70,80,", w: 18 },
+    { c: "rgba(40,58,78,", w: 12 }, { c: "rgba(232,184,0,", w: 3 },
+  ];
+  let W, H, dpr, P = [], cx, cy, R, groups;
+  const view = { fade: 1, lift: 0 };          // スクロールで薄く・上へ
+  const ptr = { x: -9999, y: -9999, on: 0 };
+  let seed = 7; const rnd = () => { const x = Math.sin(seed++) * 10000; return x - Math.floor(x); };
+  const pick = () => { let t = rnd() * 97; for (const g of COLORS) { if (t < g.w) return g.c; t -= g.w; } return COLORS[0].c; };
+
+  function setup() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const wide = W >= 900;
+    cx = wide ? W * 0.66 : W * 0.56; cy = wide ? H * 0.5 : H * 0.42;
+    R = Math.hypot(W, H) * (wide ? 0.46 : 0.62);
+    const N = wide ? 4200 : 2300;
+    seed = 7; P = [];
+    for (let i = 0; i < N; i++) {
+      // 輪の帯に多く集まるように（渦の芯は空ける）
+      const band = 0.18 + Math.abs((rnd() + rnd() + rnd()) / 3 - 0.5) * 1.6;
+      const r = R * Math.min(1, band) * (0.55 + rnd() * 0.5);
+      P.push({ r, a: rnd() * Math.PI * 2, w: 0, c: pick(), len: 2 + rnd() * 7, z: 0.6 + rnd() * 0.8, j: rnd() * 6.28, ox: 0, oy: 0 });
+    }
+    groups = {}; for (const g of COLORS) groups[g.c] = [];
+    for (const p of P) groups[p.c].push(p);
+  }
+
+  let t = 0, last = performance.now();
+  const TILT = -0.32, SQ = 0.58;            // 傾けた楕円の渦
+  const cosT = Math.cos(TILT), sinT = Math.sin(TILT);
+  function pos(p, a) {
+    const breathe = 1 + Math.sin(t * 0.00035 + p.j) * 0.035;
+    const r = p.r * breathe;
+    const ex = Math.cos(a) * r, ey = Math.sin(a) * r * SQ;
+    return [cx + ex * cosT - ey * sinT + p.ox, cy - view.lift + ex * sinT + ey * cosT + p.oy];
+  }
+  function frame(now) {
+    const dt = Math.min(48, now - last); last = now; t += dt;
+    ctx.clearRect(0, 0, W, H);
+    for (const g of COLORS) {
+      const list = groups[g.c]; if (!list.length) continue;
+      const alpha = (g.c.includes("232,184") ? 0.9 : 0.55) * view.fade;
+      ctx.strokeStyle = g.c + alpha + ")";
+      ctx.lineWidth = g.c.includes("232,184") ? 1.4 : .9;
+      ctx.beginPath();
+      for (const p of list) {
+        const speed = 0.00042 * Math.pow(R / (p.r + R * 0.08), 0.85) * p.z;
+        p.a += speed * dt;
+        // 指・マウスからよける
+        if (ptr.on) {
+          const [x0, y0] = pos(p, p.a);
+          const dx = x0 - ptr.x, dy = y0 - ptr.y, d2 = dx * dx + dy * dy, rr = 120 * 120;
+          if (d2 < rr) { const f = (1 - d2 / rr) * 3.2 / Math.sqrt(d2 + 1); p.ox += dx * f; p.oy += dy * f; }
+        }
+        p.ox *= 0.94; p.oy *= 0.94;
+        const [x, y] = pos(p, p.a);
+        const [x2, y2] = pos(p, p.a - p.len / Math.max(p.r, 30));
+        ctx.moveTo(x2, y2); ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  setup(); requestAnimationFrame(frame);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { setup(); if (reduce) frame(performance.now()); }, 120); });
+  addEventListener("pointermove", (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = 1; }, { passive: true });
+  addEventListener("pointerleave", () => { ptr.on = 0; });
+  addEventListener("touchend", () => { ptr.on = 0; }, { passive: true });
+
+  /* ---------- ヘッダー・フォーム ---------- */
   const hd = document.getElementById("hd");
-  const onScroll = () => hd.classList.toggle("on", scrollY > 40);
+  const onScroll = () => hd.classList.toggle("on", scrollY > 30);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const form = document.getElementById("form");
   form.addEventListener("submit", (e) => { e.preventDefault(); document.getElementById("done").style.display = "block"; form.querySelector("button").disabled = true; });
 
-  if (!window.gsap || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.querySelectorAll(".up, .over > *").forEach((n) => { n.style.opacity = 1; n.style.transform = "none"; });
-    return;
-  }
+  /* ---------- 品目の行に合わせて写真を切りかえる ---------- */
+  const rows = document.getElementById("rows"), imgs = document.querySelectorAll(".pimg img");
+  const show = (i) => { rows.classList.add("has"); rows.querySelectorAll(".row").forEach((r) => r.classList.toggle("on", +r.dataset.i === i)); imgs.forEach((im, k) => im.classList.toggle("on", k === i)); };
+  rows.querySelectorAll(".row").forEach((r) => { r.addEventListener("mouseenter", () => show(+r.dataset.i)); r.addEventListener("click", () => show(+r.dataset.i)); });
+
+  if (!window.gsap || reduce) { document.querySelectorAll(".fade").forEach((n) => { n.style.opacity = 1; n.style.transform = "none"; }); return; }
   gsap.registerPlugin(ScrollTrigger);
 
-  // 読みこみ：写真が下からひらき、見出しが1行ずつ上がる
-  const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
-  intro.from(".frame img", { scale: 1.45, duration: 2.2 }, 0)
-    .fromTo(".sm", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, stagger: .12 }, .25)
-    .from(".sm img", { scale: 1.4, duration: 1.8, stagger: .12 }, .25)
-    .from(".ln > span", { yPercent: 110, duration: 1.2, stagger: .1 }, .35)
-    .from(".eyebrow, .since, .cue", { opacity: 0, y: 14, duration: 1, stagger: .08 }, .6);
+  // 最初の画面：見出しは1行ずつ下から、粒子は渦の外からふくらむ
+  gsap.from(".kv .rv > span", { yPercent: 105, duration: 1.4, ease: "expo.out", stagger: .14, delay: .2 });
+  gsap.to(".kv .fade", { opacity: 1, y: 0, duration: 1.2, ease: "power3.out", stagger: .12, delay: .8 });
+  gsap.from(view, { fade: 0, duration: 2.4, ease: "power2.out" });
+  // スクロールで粒子は上へ流れ、うすく背景になる
+  gsap.to(view, { fade: .38, lift: () => innerHeight * .25, ease: "none", scrollTrigger: { trigger: ".kv", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to(".kv .ttl", { y: -60, ease: "none", scrollTrigger: { trigger: ".kv", start: "top top", end: "bottom top", scrub: true } });
 
-  // 小さな写真はゆっくり漂う
-  gsap.utils.toArray(".sm").forEach((s, i) => gsap.to(s, { y: i % 2 ? 10 : -10, duration: 3 + i * .4, ease: "sine.inOut", yoyo: true, repeat: -1 }));
-
-  // スクロール：小さな写真が散り、大きな写真が画面いっぱいに広がる
-  const mm = gsap.matchMedia();
-  mm.add({ wide: "(min-width:860px)", narrow: "(max-width:859px)" }, (ctx) => {
-    const from = ctx.conditions.wide ? "inset(13% 5% 15% 50% round 3px)" : "inset(47% 6% 7% 24% round 3px)";
-    const tl = gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "+=160%", scrub: .7, pin: true, anticipatePin: 1 } });
-    tl.fromTo(".frame", { clipPath: from }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power2.inOut", duration: 1 }, 0)
-      .fromTo(".frame img", { scale: 1.2 }, { scale: 1, ease: "none", duration: 1 }, 0)
-      .to(".copy", { y: -80, opacity: 0, ease: "power1.in", duration: .45 }, 0)
-      .to(".cue", { opacity: 0, duration: .2 }, 0)
-      .to(".s1", { xPercent: -140, yPercent: -40, rotate: -6, opacity: 0, duration: .7 }, .05)
-      .to(".s2", { xPercent: 140, yPercent: -60, rotate: 6, opacity: 0, duration: .7 }, .05)
-      .to(".s3", { xPercent: -60, yPercent: 160, rotate: 4, opacity: 0, duration: .7 }, .05)
-      .to(".s4", { xPercent: 80, yPercent: -160, opacity: 0, duration: .7 }, .05)
-      .to(".shade", { opacity: 1, duration: .4 }, .55)
-      .fromTo(".over > *", { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: .08, duration: .3 }, .7);
+  // 見出しの行は下から
+  gsap.utils.toArray("main section:not(.kv) .rv > span").forEach((s) => gsap.from(s, { yPercent: 105, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: s.parentNode, start: "top 88%" } }));
+  gsap.utils.toArray("main section:not(.kv) .fade").forEach((n) => gsap.to(n, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: n, start: "top 90%" } }));
+  // 写真は幕が上がるように出て、枠の中でゆっくり動く
+  gsap.utils.toArray(".collage .ph, .svc .ph, .rec .ph").forEach((ph, i) => {
+    gsap.fromTo(ph, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.out", delay: (i % 5) * .08, scrollTrigger: { trigger: ph, start: "top 90%" } });
+    gsap.fromTo(ph.querySelector("img"), { scale: 1.18, yPercent: -4 }, { scale: 1.05, yPercent: 4, ease: "none", scrollTrigger: { trigger: ph, start: "top bottom", end: "bottom top", scrub: true } });
   });
-
-  // 文字が出る
-  gsap.utils.toArray(".up").forEach((n) => gsap.to(n, { opacity: 1, y: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: n, start: "top 88%" } }));
-
-  // 写真は枠の中でずれて動く（パララックス）、出るときは下からひらく
-  gsap.utils.toArray(".cat .ph, .co .ph, .job .ph, .dlv .ph").forEach((ph) => {
-    const img = ph.querySelector("img");
-    gsap.fromTo(img, { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: ph, start: "top bottom", end: "bottom top", scrub: true } });
-    if (!ph.closest(".dlv")) gsap.fromTo(ph, { clipPath: "inset(18% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "expo.out", duration: 1.4, scrollTrigger: { trigger: ph, start: "top 85%" } });
-  });
-  // 大きな英字は横に流れる
-  gsap.utils.toArray(".ghost").forEach((g) => gsap.fromTo(g, { xPercent: 12 }, { xPercent: -8, ease: "none", scrollTrigger: { trigger: g.parentNode, start: "top bottom", end: "bottom top", scrub: true } }));
-
-  // 数字を数える
-  document.querySelectorAll("[data-n]").forEach((b) => {
-    const n = +b.dataset.n, u = b.querySelector("u").outerHTML, o = { v: n > 1000 ? 1900 : 0 };
-    gsap.to(o, { v: n, duration: 1.6, ease: "power2.out", scrollTrigger: { trigger: b, start: "top 85%" }, onUpdate: () => b.innerHTML = Math.round(o.v) + u });
-  });
+  // コラージュは写真ごとに違う速さで流れる
+  if (innerWidth >= 900) gsap.utils.toArray(".collage .ph").forEach((ph, i) => gsap.to(ph, { y: [-40, 30, -70, 20, -30][i], ease: "none", scrollTrigger: { trigger: ".collage", start: "top bottom", end: "bottom top", scrub: true } }));
+  // スマホでは品目の写真をスクロールで切りかえる
+  if (innerWidth < 900) rows.querySelectorAll(".row").forEach((r) => ScrollTrigger.create({ trigger: r, start: "top 60%", end: "bottom 60%", onEnter: () => show(+r.dataset.i), onEnterBack: () => show(+r.dataset.i) }));
   addEventListener("load", () => ScrollTrigger.refresh());
 })();
 </script>
