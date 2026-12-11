@@ -156,12 +156,17 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
 .btn::after{ color:var(--yel) }
 .row .n{ color:#a88200 }
 .h2.xl{ font-size:clamp(20px,7.2vw,40px); line-height:1.6 }
-.prod{ background:var(--dark); color:#fff }
-.prod .lbl{ color:#fff } .prod .tx{ color:#b9bec2 }
-.prod .rows,.prod .row{ border-color:#3d4144 }
-.prod .row .n{ color:var(--yel) } .prod .row .e{ color:#8a9095 } .prod .row .d{ color:#a9aeb2 }
-.prod .rows.has .row:not(.on) h3{ color:#6b7176 }
-.prod .pimg{ background:#2d3134 }
+.prod{ background:linear-gradient(118deg,#c3c8cd 0%,#e9ecee 28%,#cdd2d6 46%,#f1f3f4 62%,#bcc2c7 84%,#d6dadd 100%) }
+.prod .row,.prod .rows{ border-color:rgba(34,37,39,.18) }
+.prod .row .n{ color:var(--ink) } .prod .row .d{ color:#3f4448 } .prod .tx{ color:#3f4448 }
+.prod .rows.has .row:not(.on) h3{ color:#7d848a }
+.prod .pimg{ background:#b9bfc4 }
+section{ position:relative }
+:root{ --bn:clamp(76px,22vw,168px) }
+section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 30px) }
+.bn{ position:absolute; z-index:0; top:40px; right:calc(var(--pad) - 4px); font-family:var(--en); font-weight:500; font-size:var(--bn); line-height:.8; letter-spacing:-.03em; pointer-events:none; user-select:none;
+  background:linear-gradient(165deg,#e3e6e9 0%,#a3aab0 38%,#eef0f2 55%,#9da4aa 78%,#cfd3d7 100%); -webkit-background-clip:text; background-clip:text; color:transparent }
+.prod .bn{ background:none; color:#fff }
 .full{ position:relative; height:78svh; min-height:420px; overflow:hidden; background:#2d3134 }
 .full img{ position:absolute; inset:-12% 0; height:124%; }
 .full p{ position:absolute; left:var(--pad); bottom:32px; color:#fff; font-family:var(--en); font-size:13px; letter-spacing:.12em; text-shadow:0 1px 12px rgba(0,0,0,.35) }
@@ -222,6 +227,7 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
 </section>
 
 <section class="news" id="news">
+  <span class="bn" aria-hidden="true">01</span>
   <div class="wrap">
     <p class="lbl fade">News</p>
     <div class="cards">
@@ -234,6 +240,7 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
 </section>
 
 <section class="about" id="about">
+  <span class="bn" aria-hidden="true">02</span>
   <div class="wrap in">
     <div class="collage">
       <div class="ph c1"><img src="/hase-test/img/warehouse.jpg" alt="倉庫の棚"></div>
@@ -252,6 +259,7 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
 </section>
 
 <section class="prod" id="products">
+  <span class="bn" aria-hidden="true">03</span>
   <div class="wrap">
     <div class="head">
       <p class="lbl fade">Products</p>
@@ -280,6 +288,7 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
 <section class="full" aria-label="札幌の街"><img src="/hase-test/img/delivery.jpg" alt="雪の札幌の街"><p>Sapporo, Hokkaido</p></section>
 
 <section class="svc" id="service">
+  <span class="bn" aria-hidden="true">04</span>
   <div class="wrap in">
     <div>
       <p class="lbl fade">Service</p>
@@ -295,6 +304,7 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
 </section>
 
 <section class="rec" id="recruit">
+  <span class="bn" aria-hidden="true">05</span>
   <div class="wrap in">
     <div>
       <p class="lbl fade">Recruit</p>
@@ -309,6 +319,7 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
 </section>
 
 <section class="co" id="company">
+  <span class="bn" aria-hidden="true">06</span>
   <div class="wrap">
     <p class="lbl fade">Company</p>
     <div class="g">
