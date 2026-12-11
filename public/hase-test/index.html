@@ -156,7 +156,7 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
 .prod .pimg{ background:#b9bfc4 }
 section{ position:relative }
 :root{ --bn:clamp(76px,22vw,168px) }
-section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 30px) }
+section:has(> .bn){ padding-top:calc(40px + var(--bn) * .8 + 64px) }
 .bn{ position:absolute; z-index:0; top:40px; right:calc(var(--pad) - 4px); font-family:var(--en); font-weight:500; font-size:var(--bn); line-height:.8; letter-spacing:-.03em; pointer-events:none; user-select:none; color:#dcdfe2 }
 .prod .bn{ background:none; color:#fff }
 .full{ position:relative; height:78svh; min-height:420px; overflow:hidden; background:#2d3134 }
@@ -287,6 +287,28 @@ main > section{ overflow-x:clip }
   .fade{ opacity:1; transform:none }
   .kv .scroll::before{ animation:none }
 }
+/* 7セグの大きい数字と、測定器の目盛り（2026-12-12） */
+@font-face{ font-family:"DSEG7"; src:url(https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2) format("woff2"); font-display:swap }
+.bn{ font-family:"DSEG7",var(--en); font-weight:400; letter-spacing:.02em }
+.bn{ color:#c4c9cd }
+.bn::before{ content:"88"; position:absolute; inset:0; z-index:-1; color:color-mix(in srgb,currentColor 22%,transparent) }
+.prod .bn::before{ color:rgba(255,255,255,.4) }
+:root{ --mm:5px }
+.ticks{ background:
+  repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px calc(var(--mm) * 10)) 0 0 / 100% 12px no-repeat,
+  repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px calc(var(--mm) * 5)) 0 0 / 100% 8px no-repeat,
+  repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px var(--mm)) 0 0 / 100% 4px no-repeat,
+  linear-gradient(currentColor,currentColor) 0 0 / 100% 1px no-repeat }
+.rule{ position:absolute; left:var(--pad); right:var(--pad); top:calc(40px + var(--bn) * .8 + 14px); height:26px; color:var(--ink); opacity:.5; pointer-events:none }
+.rule b{ position:absolute; top:13px; transform:translateX(-50%); font-family:var(--mono); font-size:9px; font-weight:400; line-height:1; letter-spacing:0 }
+.rule b:first-child{ transform:none }
+.marks .dim{ height:9px; bottom:-28px; background:none; opacity:.55; color:var(--ink); transform:scaleY(-1) }
+.vrule{ position:absolute; z-index:0; right:6px; top:84px; bottom:24px; width:12px; color:var(--ink); opacity:.4; pointer-events:none; background:
+  repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px calc(var(--mm) * 10)) 100% 0 / 12px 100% no-repeat,
+  repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px calc(var(--mm) * 5)) 100% 0 / 8px 100% no-repeat,
+  repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px var(--mm)) 100% 0 / 4px 100% no-repeat,
+  linear-gradient(currentColor,currentColor) 100% 0 / 1px 100% no-repeat }
+@media (min-width:900px){ .vrule{ right:14px; top:100px; bottom:40px } }
 </style>
 </head>
 <body>
@@ -299,6 +321,7 @@ main > section{ overflow-x:clip }
 
 <main>
 <section class="kv" id="top">
+  <span class="vrule" aria-hidden="true"></span>
   <div class="ttl"><h1><span class="rv"><span>札幌の現場に</span></span><span class="rv l2"><span><em class="mk">確かな道具</em>を</span></span><span class="rv l3"><span>届けて77年</span></span></h1>
   <p class="tag fade"><b>1949</b><i>›››</i>Machine Tools &amp; Bearings</p></div>
   <p class="lead fade kp">長谷機械商事は<wbr>札幌市東区伏古の<wbr>機械工具商社です。<wbr>ベアリングや<wbr>測定器から<wbr>安全保護具まで、<wbr>工場と設備の<wbr>現場で必要なものを<wbr>そろえて<wbr>お届けしています。</p>
@@ -485,7 +508,7 @@ main > section{ overflow-x:clip }
   const fk = document.querySelector(".fk"), figs = [...document.querySelectorAll(".fig")];
   const capText = (f, i) => { const v = f.querySelector(".vt"); return "FIG.0" + (i + 1) + (v ? " — " + v.textContent : ""); };
   figs.forEach((f, i) => { const m = document.createElement("div"); m.className = "marks";
-    m.innerHTML = '<i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="dim"></span><span class="cap">' + capText(f, i) + '</span>'; f.appendChild(m); f._m = m; });
+    m.innerHTML = '<i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="dim ticks"></span><span class="cap">' + capText(f, i) + '</span>'; f.appendChild(m); f._m = m; });
   const placeMk = () => figs.forEach((f) => { const t = f.querySelector(".main"), fr = f.getBoundingClientRect(), r = t.getBoundingClientRect(), vw = document.documentElement.clientWidth, L = Math.max(r.left, 10), R = Math.min(r.right, vw - 10);
     Object.assign(f._m.style, { left: (L - fr.left) + "px", top: (r.top - fr.top) + "px", width: (R - L) + "px", height: r.height + "px" }); });
   new MutationObserver(() => { const f = document.querySelector(".fp"); f._m.querySelector(".cap").textContent = capText(f, figs.indexOf(f)); }).observe(document.getElementById("pvt"), { childList: true });
@@ -500,7 +523,11 @@ main > section{ overflow-x:clip }
     lead.style.top = leadTop + "px"; lead.style.bottom = "auto";
     kvEl.style.height = Math.max(innerHeight, leadTop + lead.offsetHeight + 70) + "px";
   };
-  const placeAll = () => { placeMk(); placeTtl(); };
+  /* 章の頭に目盛りの帯 */
+  const rules = [...document.querySelectorAll("main section > .bn")].map((bn) => { const r = document.createElement("div"); r.className = "rule ticks"; r.setAttribute("aria-hidden", "true"); bn.after(r); return r; });
+  const placeRules = () => { const step = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--mm")) * 10;
+    rules.forEach((r) => { const n = Math.floor(r.clientWidth / step); r.innerHTML = Array.from({ length: n + 1 }, (_, k) => '<b style="left:' + k * step + 'px">' + k + "</b>").join(""); }); };
+  const placeAll = () => { placeMk(); placeTtl(); placeRules(); };
   placeAll(); addEventListener("resize", placeAll); addEventListener("load", placeAll); if (document.fonts) document.fonts.ready.then(placeAll);
   /* ---------- 品目の行に合わせて写真を切りかえる ---------- */
   const rows = document.getElementById("rows"), imgs = document.querySelectorAll(".pimg img"), pvt = document.getElementById("pvt"), names = ["ベアリング", "工具と測定器", "ポンプと継手", "保護具と補修剤"];
