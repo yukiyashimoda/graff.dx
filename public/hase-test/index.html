@@ -221,7 +221,6 @@
   // 最初の画面：見出しは1行ずつ下から
   gsap.from(".kv .rv > span", { yPercent: 105, duration: 1.4, ease: "expo.out", stagger: .14, delay: .2 });
   gsap.to(".kv .fade", { opacity: 1, y: 0, duration: 1.2, ease: "power3.out", stagger: .12, delay: .8 });
-  gsap.to(".kv .ttl", { y: -60, ease: "none", scrollTrigger: { trigger: ".kv", start: "top top", end: "bottom top", scrub: true } });
 
   // 画面いっぱいの写真は、スクロールでゆっくり動く
   gsap.fromTo(".full img", { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".full", start: "top bottom", end: "bottom top", scrub: true } });
