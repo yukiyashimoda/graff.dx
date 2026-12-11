@@ -55,8 +55,8 @@ main,footer{ position:relative; z-index:1 }
 .kv{ position:relative; height:100svh; min-height:620px }
 .kv .ttl{ position:absolute; left:var(--pad); right:var(--pad); top:34svh }
 .kv h1{ font-size:clamp(22px,6.2vw,72px); font-weight:500; line-height:1.5; letter-spacing:.06em; white-space:nowrap }
-.kv h1 .l2{ padding-left:6vw }
-.kv .tag{ margin:18px 0 0 6vw; font-family:var(--en); font-size:14px; letter-spacing:.04em }
+.kv h1 .l2{ padding-left:0 }
+.kv .tag{ margin:22px 0 0; font-family:var(--en); font-size:14px; letter-spacing:.04em }
 .kv .tag i{ font-style:normal; color:var(--yel); margin:0 8px; letter-spacing:-.06em }
 .kv .tag b{ font-weight:500 }
 .kv .lead{ position:absolute; left:var(--pad); right:var(--pad); bottom:84px; max-width:30em; font-size:12.5px; line-height:2.1; color:#45494d }
@@ -156,8 +156,8 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
   .nav{ display:flex; gap:30px; font-family:var(--en); font-size:13.5px; letter-spacing:.03em }
   .nav a{ position:relative } .nav a::after{ content:""; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:var(--ink); transform:scaleX(0); transform-origin:right; transition:transform .4s } .nav a:hover::after{ transform:scaleX(1); transform-origin:left }
   .menu{ display:none }
-  .kv .ttl{ top:28svh } .kv h1{ font-size:clamp(40px,5vw,72px) } .kv h1 .l2{ padding-left:22vw }
-  .kv .tag{ margin-left:22vw; font-size:17px }
+  .kv .ttl{ top:28svh } .kv h1{ font-size:clamp(40px,5vw,72px) } .kv h1 .l2{ padding-left:0 }
+  .kv .tag{ font-size:17px }
   .kv .lead{ bottom:64px; font-size:13px }
   .cards{ grid-template-columns:repeat(3,1fr); gap:20px }
   .card{ grid-template-columns:1fr; padding:0 0 18px } .card .im{ aspect-ratio:16/10 } .card .meta,.card p{ padding:0 18px } .card .meta{ margin-top:14px }
@@ -349,7 +349,7 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
     { c: "rgba(40,58,78,", w: 12 }, { c: "rgba(232,184,0,", w: 3 },
   ];
   let W, H, dpr, P = [], cx, cy, R, groups;
-  const view = { fade: 1, lift: 0 };          // スクロールで薄く・上へ
+  const view = { fade: 1, lift: 0, spread: 0, intro: 1 };   // スクロールで外へ散って消える
   const ptr = { x: -9999, y: -9999, on: 0 };
   let seed = 7; const rnd = () => { const x = Math.sin(seed++) * 10000; return x - Math.floor(x); };
   const pick = () => { let t = rnd() * 97; for (const g of COLORS) { if (t < g.w) return g.c; t -= g.w; } return COLORS[0].c; };
@@ -361,13 +361,13 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
     const wide = W >= 900;
     cx = wide ? W * 0.66 : W * 0.56; cy = wide ? H * 0.5 : H * 0.42;
     R = Math.hypot(W, H) * (wide ? 0.46 : 0.62);
-    const N = wide ? 4200 : 2300;
+    const N = wide ? 2200 : 1200;
     seed = 7; P = [];
     for (let i = 0; i < N; i++) {
       // 輪の帯に多く集まるように（渦の芯は空ける）
       const band = 0.18 + Math.abs((rnd() + rnd() + rnd()) / 3 - 0.5) * 1.6;
       const r = R * Math.min(1, band) * (0.55 + rnd() * 0.5);
-      P.push({ r, a: rnd() * Math.PI * 2, w: 0, c: pick(), len: 2 + rnd() * 7, z: 0.6 + rnd() * 0.8, j: rnd() * 6.28, ox: 0, oy: 0 });
+      P.push({ r, a: rnd() * Math.PI * 2, w: 0, c: pick(), len: 4 + rnd() * 10, z: 0.6 + rnd() * 0.8, j: rnd() * 6.28, ox: 0, oy: 0 });
     }
     groups = {}; for (const g of COLORS) groups[g.c] = [];
     for (const p of P) groups[p.c].push(p);
@@ -378,18 +378,20 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
   const cosT = Math.cos(TILT), sinT = Math.sin(TILT);
   function pos(p, a) {
     const breathe = 1 + Math.sin(t * 0.00035 + p.j) * 0.035;
-    const r = p.r * breathe;
+    const r = p.r * breathe * (1 + view.spread * (0.5 + p.z * 1.6));
     const ex = Math.cos(a) * r, ey = Math.sin(a) * r * SQ;
     return [cx + ex * cosT - ey * sinT + p.ox, cy - view.lift + ex * sinT + ey * cosT + p.oy];
   }
   function frame(now) {
     const dt = Math.min(48, now - last); last = now; t += dt;
     ctx.clearRect(0, 0, W, H);
+    if (view.fade < 0.01) { if (!reduce) requestAnimationFrame(frame); return; }
+    ctx.lineCap = "round";
     for (const g of COLORS) {
       const list = groups[g.c]; if (!list.length) continue;
-      const alpha = (g.c.includes("232,184") ? 0.9 : 0.55) * view.fade;
+      const alpha = (g.c.includes("232,184") ? 0.9 : 0.55) * view.fade * view.intro;
       ctx.strokeStyle = g.c + alpha + ")";
-      ctx.lineWidth = g.c.includes("232,184") ? 1.4 : .9;
+      ctx.lineWidth = g.c.includes("232,184") ? 3.4 : 2.6;
       ctx.beginPath();
       for (const p of list) {
         const speed = 0.00042 * Math.pow(R / (p.r + R * 0.08), 0.85) * p.z;
@@ -433,9 +435,9 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
   // 最初の画面：見出しは1行ずつ下から、粒子は渦の外からふくらむ
   gsap.from(".kv .rv > span", { yPercent: 105, duration: 1.4, ease: "expo.out", stagger: .14, delay: .2 });
   gsap.to(".kv .fade", { opacity: 1, y: 0, duration: 1.2, ease: "power3.out", stagger: .12, delay: .8 });
-  gsap.from(view, { fade: 0, duration: 2.4, ease: "power2.out" });
+  gsap.from(view, { intro: 0, duration: 2.4, ease: "power2.out" });
   // スクロールで粒子は上へ流れ、うすく背景になる
-  gsap.to(view, { fade: .38, lift: () => innerHeight * .25, ease: "none", scrollTrigger: { trigger: ".kv", start: "top top", end: "bottom top", scrub: true } });
+  gsap.fromTo(view, { fade: 1, spread: 0, lift: 0 }, { fade: 0, spread: 1, lift: () => innerHeight * .15, ease: "none", immediateRender: false, scrollTrigger: { trigger: ".kv", start: "top top", end: "60% top", scrub: true } });
   gsap.to(".kv .ttl", { y: -60, ease: "none", scrollTrigger: { trigger: ".kv", start: "top top", end: "bottom top", scrub: true } });
 
   // 見出しの行は下から
