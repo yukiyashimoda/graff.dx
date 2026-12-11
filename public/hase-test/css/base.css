@@ -366,3 +366,30 @@ section.phd:has(> .bn){ padding-top:calc(96px + var(--bn) * .8 + 64px) }
   .ask .in{ display:grid; grid-template-columns:1.2fr .8fr; gap:80px; align-items:end } .ask .tel{ margin-top:0 }
   .oth .rows{ display:grid; grid-template-columns:1fr 1fr; gap:0 56px; border-top:0 } .oth .row{ border-top:1px solid var(--line) }
 }
+.wrap.narrow > *{ max-width:760px }
+.cat .tbl{ margin-top:26px }
+.sign{ margin-top:26px; font-size:14px; font-weight:700; letter-spacing:.12em; text-align:right; max-width:34em }
+.tl{ list-style:none; margin-top:26px; border-top:1px solid var(--line) }
+.tl li{ display:grid; grid-template-columns:6.4em 1fr; gap:14px; padding:14px 0; border-bottom:1px solid var(--line); font-size:14px; line-height:1.8 }
+.tl li b{ font-family:var(--mono); font-weight:400; font-size:13px; color:#a88200; letter-spacing:.04em }
+.cap2{ margin-top:8px; font-size:12px; color:var(--sub) }
+.steps .row{ cursor:default; grid-template-columns:1fr }
+.steps .row .n{ color:#a88200 }
+.map{ aspect-ratio:4/3; background:#e3e6e8 }
+.map iframe{ display:block; width:100%; height:100%; border:0; filter:grayscale(1) contrast(1.05) }
+.nl{ padding-top:56px }
+.nl .cards{ margin-top:0 }
+.art{ padding-bottom:110px }
+.art .meta{ margin-top:26px; display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:12px; color:var(--sub) }
+.art .meta span{ font-family:"Noto Sans JP",sans-serif; font-size:10px; border:1px solid #7fb2d9; color:#3f7fb0; border-radius:999px; padding:0 8px; line-height:1.8 }
+.art .pt{ margin-top:12px }
+.art .body{ margin-top:30px; font-size:15px; line-height:2.1 }
+.art .body .tbl{ margin-top:26px }
+.art .back{ margin-top:44px }
+@media (min-width:900px){
+  .wrap.narrow{ display:grid; grid-template-columns:1fr }
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:0 28px; border-top:0 } .steps .row{ border-top:1px solid var(--line); align-content:start }
+  .wrap.narrow:has(.steps) > *{ max-width:none }
+  .tl li{ font-size:15px }
+  .nl .cards{ grid-template-columns:repeat(3,1fr) }
+}
