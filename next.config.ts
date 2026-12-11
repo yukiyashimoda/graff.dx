@@ -75,6 +75,8 @@ const nextConfig: NextConfig = {
       { source: "/kaigo-test/", destination: "/kaigo-test/index.html" },
       { source: "/hase-test", destination: "/hase-test/index.html" },
       { source: "/hase-test/", destination: "/hase-test/index.html" },
+      { source: "/hase-test/products", destination: "/hase-test/products/index.html" },
+      { source: "/hase-test/products/", destination: "/hase-test/products/index.html" },
       { source: "/cocodear-test", destination: "/cocodear-test/index.html" },
       { source: "/cocodear-test/", destination: "/cocodear-test/index.html" },
       { source: "/cocodear-test/recruit", destination: "/cocodear-test/recruit/index.html" },
