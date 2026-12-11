@@ -361,13 +361,13 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
     const wide = W >= 900;
     cx = wide ? W * 0.66 : W * 0.56; cy = wide ? H * 0.5 : H * 0.42;
     R = Math.hypot(W, H) * (wide ? 0.46 : 0.62);
-    const N = wide ? 2200 : 1200;
+    const N = wide ? 4200 : 2300;
     seed = 7; P = [];
     for (let i = 0; i < N; i++) {
       // 輪の帯に多く集まるように（渦の芯は空ける）
       const band = 0.18 + Math.abs((rnd() + rnd() + rnd()) / 3 - 0.5) * 1.6;
       const r = R * Math.min(1, band) * (0.55 + rnd() * 0.5);
-      P.push({ r, a: rnd() * Math.PI * 2, w: 0, c: pick(), len: 4 + rnd() * 10, z: 0.6 + rnd() * 0.8, j: rnd() * 6.28, ox: 0, oy: 0 });
+      P.push({ r, a: rnd() * Math.PI * 2, w: 0, c: pick(), len: 2 + rnd() * 7, z: 0.6 + rnd() * 0.8, j: rnd() * 6.28, ox: 0, oy: 0 });
     }
     groups = {}; for (const g of COLORS) groups[g.c] = [];
     for (const p of P) groups[p.c].push(p);
@@ -386,15 +386,14 @@ footer .c{ margin-top:28px; font-family:var(--en); font-size:11px; letter-spacin
     const dt = Math.min(48, now - last); last = now; t += dt;
     ctx.clearRect(0, 0, W, H);
     if (view.fade < 0.01) { if (!reduce) requestAnimationFrame(frame); return; }
-    ctx.lineCap = "round";
     for (const g of COLORS) {
       const list = groups[g.c]; if (!list.length) continue;
       const alpha = (g.c.includes("232,184") ? 0.9 : 0.55) * view.fade * view.intro;
       ctx.strokeStyle = g.c + alpha + ")";
-      ctx.lineWidth = g.c.includes("232,184") ? 3.4 : 2.6;
+      ctx.lineWidth = g.c.includes("232,184") ? 1.4 : .9;
       ctx.beginPath();
       for (const p of list) {
-        const speed = 0.00042 * Math.pow(R / (p.r + R * 0.08), 0.85) * p.z;
+        const speed = 0.00021 * Math.pow(R / (p.r + R * 0.08), 0.85) * p.z;
         p.a += speed * dt;
         // 指・マウスからよける
         if (ptr.on) {
