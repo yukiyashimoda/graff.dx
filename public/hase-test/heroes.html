@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>最初の画面の動きの比べ（長谷機械商事 デモ）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{ box-sizing:border-box; margin:0; padding:0 }
+html{ -webkit-text-size-adjust:100% }
+body{ font-family:"Noto Sans JP",sans-serif; color:#222527; background:#f7f8f9; -webkit-font-smoothing:antialiased }
+.p{ position:relative; height:100svh; min-height:560px; overflow:hidden; border-bottom:1px solid #d8dbde }
+.p canvas{ position:absolute; inset:0; width:100%; height:100% }
+.tag{ position:absolute; left:24px; top:22px; z-index:2; display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; letter-spacing:.06em }
+.tag b{ display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#232628; color:#fff; font-family:"Jost",sans-serif; font-weight:500 }
+.ttl{ position:absolute; z-index:2; left:24px; right:24px; top:34svh; pointer-events:none }
+.ttl h1{ font-size:clamp(22px,6.2vw,64px); font-weight:500; line-height:1.5; letter-spacing:.06em; white-space:nowrap }
+.ttl p{ margin-top:20px; font-family:"Jost",sans-serif; font-size:14px; letter-spacing:.04em }
+.ttl p i{ font-style:normal; color:#e8b800; margin:0 8px }
+@media (min-width:900px){ .tag{ left:56px; top:30px } .ttl{ left:56px; top:30svh } .ttl p{ font-size:17px } }
+</style>
+</head>
+<body>
+<section class="p" data-k="iron"><canvas></canvas><p class="tag"><b>A</b>鉄粉と磁力線</p><div class="ttl"><h1>札幌の現場に<br>確かな道具を届けて77年</h1><p>1949<i>›››</i>Machine Tools &amp; Bearings</p></div></section>
+<section class="p" data-k="bearing"><canvas></canvas><p class="tag"><b>B</b>ベアリングの輪</p><div class="ttl"><h1>札幌の現場に<br>確かな道具を届けて77年</h1><p>1949<i>›››</i>Machine Tools &amp; Bearings</p></div></section>
+<section class="p" data-k="scale"><canvas></canvas><p class="tag"><b>C</b>測定の目盛り</p><div class="ttl"><h1>札幌の現場に<br>確かな道具を届けて77年</h1><p>1949<i>›››</i>Machine Tools &amp; Bearings</p></div></section>
+<section class="p" data-k="flow"><canvas></canvas><p class="tag"><b>D</b>鋼色の流線</p><div class="ttl"><h1>札幌の現場に<br>確かな道具を届けて77年</h1><p>1949<i>›››</i>Machine Tools &amp; Bearings</p></div></section>
+
+<script>
+(() => {
+  const GRAY = "rgba(96,104,111,", LIGHT = "rgba(150,158,165,", NAVY = "rgba(40,58,78,", YEL = "rgba(232,184,0,";
+  let seed = 3; const rnd = () => { const x = Math.sin(seed++) * 10000; return x - Math.floor(x); };
+
+  /* A：鉄粉と磁力線。2つの磁石がゆっくり動き、指・マウスが3つ目の磁石になる */
+  function iron(ctx, W, H) {
+    seed = 11; const wide = W >= 900, N = wide ? 3200 : 1700, F = [];
+    for (let i = 0; i < N; i++) F.push({ x: rnd() * W, y: rnd() * H, a: 0, y2: rnd() < .03 });
+    const ptr = { x: 0, y: 0, on: 0 };
+    return {
+      ptr,
+      draw(t) {
+        const cx = wide ? W * .66 : W * .55, cy = H * .5, R = Math.min(W, H) * (wide ? .2 : .24);
+        const poles = [
+          { x: cx + Math.cos(t * .00012) * R, y: cy + Math.sin(t * .00017) * R * .6, q: 1 },
+          { x: cx - Math.cos(t * .00012) * R, y: cy - Math.sin(t * .00017) * R * .6, q: -1 },
+        ];
+        if (ptr.on) poles.push({ x: ptr.x, y: ptr.y, q: .8 });
+        ctx.clearRect(0, 0, W, H);
+        ctx.lineWidth = 1;
+        for (const pass of [0, 1]) {
+          ctx.beginPath();
+          for (const f of F) {
+            if (f.y2 !== !!pass) continue;
+            let ex = 0, ey = 0, near = 1e9;
+            for (const p of poles) { const dx = f.x - p.x, dy = f.y - p.y, d2 = dx * dx + dy * dy + 400, d = Math.sqrt(d2); ex += p.q * dx / (d2 * d); ey += p.q * dy / (d2 * d); near = Math.min(near, d); }
+            const target = Math.atan2(ey, ex);
+            let da = target - f.a; da = Math.atan2(Math.sin(da), Math.cos(da)); f.a += da * .12;
+            if (near < 26) continue;
+            const L = Math.max(3, Math.min(11, 2600 / near));
+            const c = Math.cos(f.a) * L / 2, s = Math.sin(f.a) * L / 2;
+            ctx.moveTo(f.x - c, f.y - s); ctx.lineTo(f.x + c, f.y + s);
+          }
+          ctx.strokeStyle = pass ? YEL + ".9)" : GRAY + ".55)"; ctx.stroke();
+        }
+      }
+    };
+  }
+
+  /* B：ベアリングの輪。同心円の輪が違う速さで回り、輪の間を玉が転がる */
+  function bearing(ctx, W, H) {
+    const wide = W >= 900, cx = wide ? W * .7 : W * .62, cy = wide ? H * .52 : H * .62, base = Math.min(W, H) * (wide ? .46 : .62);
+    const rings = [1, .93, .78, .72, .5, .45, .3, .27].map((k) => k * base);
+    const races = [{ r: (rings[1] + rings[2]) / 2, n: 18, s: .00006 }, { r: (rings[3] + rings[4]) / 2, n: 14, s: -.00009 }, { r: (rings[5] + rings[6]) / 2, n: 9, s: .00014 }];
+    return {
+      ptr: { on: 0 },
+      draw(t) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.lineWidth = 1;
+        rings.forEach((r, i) => {
+          ctx.strokeStyle = (i % 2 ? LIGHT : GRAY) + ".6)"; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+          // 輪の目盛り（輪ごとに違う向き・速さで回る）
+          const n = 120 + i * 12, rot = t * .00004 * (i % 2 ? -1 : 1) * (1 + i * .3);
+          ctx.beginPath();
+          for (let k = 0; k < n; k++) { const a = rot + k / n * Math.PI * 2, l = k % 10 ? 4 : 9, dir = i % 2 ? 1 : -1; ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); ctx.lineTo(cx + Math.cos(a) * (r + l * dir), cy + Math.sin(a) * (r + l * dir)); }
+          ctx.strokeStyle = LIGHT + ".45)"; ctx.stroke();
+        });
+        races.forEach((race, j) => {
+          const br = (j === 0 ? rings[1] - rings[2] : j === 1 ? rings[3] - rings[4] : rings[5] - rings[6]) * .42;
+          for (let k = 0; k < race.n; k++) {
+            const a = t * race.s + k / race.n * Math.PI * 2, x = cx + Math.cos(a) * race.r, y = cy + Math.sin(a) * race.r;
+            ctx.beginPath(); ctx.arc(x, y, br, 0, Math.PI * 2); ctx.strokeStyle = GRAY + ".7)"; ctx.stroke();
+            // 玉の光（玉ごとに回る短い弧）
+            ctx.beginPath(); ctx.arc(x, y, br * .62, a * 3 - .5, a * 3 + .5); ctx.strokeStyle = (k === 0 && j === 1 ? YEL + ".95)" : LIGHT + ".7)"); ctx.stroke();
+          }
+        });
+      }
+    };
+  }
+
+  /* C：測定の目盛り。目盛りの帯が横へ流れ、波のように長さが変わる */
+  function scale(ctx, W, H) {
+    const wide = W >= 900, rows = wide ? 9 : 7, gap = wide ? 34 : 28, top = (wide ? H * .76 : H * .72) - rows * gap / 2, step = wide ? 9 : 8;
+    return {
+      ptr: { on: 0 },
+      draw(t) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.lineWidth = 1;
+        for (let r = 0; r < rows; r++) {
+          const y0 = top + r * gap, speed = (r % 2 ? -1 : 1) * (.012 + r * .003), off = (t * speed) % (step * 10);
+          ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(W, y0); ctx.strokeStyle = LIGHT + ".5)"; ctx.stroke();
+          ctx.beginPath();
+          const yl = [];
+          for (let k = -12; k < W / step + 12; k++) {
+            const x = k * step + off, idx = k;
+            const wave = (Math.sin(x * .006 - t * .0007 + r * .7) + 1) / 2;
+            const L = (idx % 10 === 0 ? 16 : idx % 5 === 0 ? 10 : 5) * (.45 + wave * .9);
+            ctx.moveTo(x, y0); ctx.lineTo(x, y0 - L);
+            if (idx % 40 === 0 && r === 3) yl.push(x);
+          }
+          ctx.strokeStyle = GRAY + ".6)"; ctx.stroke();
+          if (yl.length) { ctx.beginPath(); for (const x of yl) { ctx.moveTo(x, y0 + 4); ctx.lineTo(x, y0 - 22); } ctx.strokeStyle = YEL + ".95)"; ctx.lineWidth = 1.6; ctx.stroke(); ctx.lineWidth = 1; }
+        }
+      }
+    };
+  }
+
+  /* D：鋼色の流線。何百本もの細い線が波打ちながら斜めに流れる */
+  function flow(ctx, W, H) {
+    seed = 42; const wide = W >= 900, N = wide ? 150 : 110, L = [];
+    const cols = [[GRAY, 34], [LIGHT, 34], [NAVY, 22], [YEL, 6]];
+    const pick = () => { let v = rnd() * 96; for (const [c, w] of cols) { if (v < w) return c; v -= w; } return GRAY; };
+    for (let i = 0; i < N; i++) L.push({ amp: Math.pow(rnd(), 3) * 34 + 8, fr: rnd() * .006 + .001, sp: rnd() * .0006 + .0005, ph: rnd() * 15, off: (rnd() - .5) * (wide ? 90 : 70), c: pick() });
+    return {
+      ptr: { on: 0 },
+      draw(t) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.lineWidth = 1;
+        const y0 = H * (wide ? .98 : .92), slope = -(H * (wide ? .42 : .26)) / W, pulse = 1.3 + Math.sin(t * .00035) * .5;
+        for (const l of L) {
+          ctx.beginPath();
+          for (let x = -20; x <= W + 20; x += 12) {
+            const y = y0 + l.off * pulse + x * slope + Math.cos(x * l.fr + t * l.sp + l.ph) * l.amp + Math.sin(x * l.fr * 1.6 - t * l.sp * .5) * l.amp * .5;
+            x < -10 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = l.c + (l.c === YEL ? ".85)" : ".5)"); ctx.stroke();
+        }
+      }
+    };
+  }
+
+  const makers = { iron, bearing, scale, flow };
+  const panels = [...document.querySelectorAll(".p")].map((sec) => {
+    const cv = sec.querySelector("canvas"), ctx = cv.getContext("2d"), o = { sec, cv, ctx, vis: false, scene: null };
+    o.setup = () => { const d = Math.min(devicePixelRatio || 1, 2), W = sec.clientWidth, H = sec.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); o.scene = makers[sec.dataset.k](ctx, W, H); };
+    o.setup();
+    sec.addEventListener("pointermove", (e) => { const r = sec.getBoundingClientRect(); Object.assign(o.scene.ptr, { x: e.clientX - r.left, y: e.clientY - r.top, on: 1 }); });
+    sec.addEventListener("pointerleave", () => { o.scene.ptr.on = 0; });
+    return o;
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { const p = panels.find((q) => q.sec === e.target); p.vis = e.isIntersecting; }), { threshold: 0 });
+  panels.forEach((p) => io.observe(p.sec));
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => panels.forEach((p) => p.setup()), 150); });
+  const loop = (t) => { for (const p of panels) if (p.vis) p.scene.draw(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
