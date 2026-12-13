@@ -1,9 +1,7 @@
 /* ONEART 札幌 ギャラリー案（proposal-gallery）共通の見た目 */
 :root {
   --bg: #FFFFFF;
-  --wall: #F4F6F9;      /* 壁の奥のうすい陰（青みのある明るい灰） */
-  --floor: #EAEEF3;     /* 床 */
-  --line: #E3E7EC;      /* 区切り線 */
+    --line: #E3E7EC;      /* 区切り線 */
   --ink: #141414;       /* 文字（既存ページと同じ） */
   --sub: #4B5058;       /* 小さな説明の字 */
   --pink: #FF4FA3;      /* ロゴの3色（点・小さな印だけに使う） */
@@ -35,29 +33,52 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nav__menu { font-family: var(--f-latin); font-size: 13px; font-weight: 600; letter-spacing: .06em; height: 40px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 20px; }
 @media (min-width: 1000px) { .nav__links { display: flex; } .nav__menu { display: none; } .nav { height: 84px; } .nav__logo img { height: 30px; } }
 
-/* ---------- 最初の画面（ギャラリー） ---------- */
-.hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden;
-  background:
-    radial-gradient(60% 40% at 52% 40%, #FFFFFF 0%, rgba(255,255,255,0) 70%),
-    linear-gradient(180deg, #FFFFFF 0%, var(--wall) 58%, var(--floor) 58.2%, #F6F8FA 100%); }
-.hero[data-scroll="page"] { height: 320vh; overflow: visible; background: none; }
-.hero[data-scroll="page"] .hero__pin { position: sticky; top: 0; height: 100vh; overflow: hidden;
-  background:
-    radial-gradient(60% 40% at 52% 40%, #FFFFFF 0%, rgba(255,255,255,0) 70%),
-    linear-gradient(180deg, #FFFFFF 0%, var(--wall) 58%, var(--floor) 58.2%, #F6F8FA 100%); }
-.hero__pin { position: absolute; inset: 0; }
-.stage { position: absolute; inset: 0; perspective: var(--p, 1200px); perspective-origin: 50% 40%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+/* ---------- 最初の画面（展示室） ---------- */
+/* 地は白〜青みのある明るい灰。照明の暖かさは作品ごとの光だけ（地の色にはしない） */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
+.hero[data-scroll="page"] { height: 320vh; overflow: visible; }
+.hero__pin { position: absolute; inset: 0; overflow: hidden; }
+.hero[data-scroll="page"] .hero__pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; }
+.stage { position: absolute; inset: 0; perspective: var(--p, 1200px); perspective-origin: 50% var(--eye, 40%); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+  /* 床（壁の下に見える所）：奥は壁の明るさを映し、手前ほど白く */
+  background: linear-gradient(180deg, #EDF0F3 0%, #EDF0F3 var(--eye, 40%), #E6E9EE calc(var(--eye, 40%) + 1px), #EDF0F3 70%, #F5F6F8 100%); }
 .stage.is-drag { cursor: grabbing; }
 .world { position: absolute; left: 50%; top: 40%; width: 0; height: 0; transform-style: preserve-3d; }
+
+/* 壁：細い板をつないだ曲面。上は天井の陰、足もとに幅木と床ぎわの陰 */
+.wall { position: absolute; left: 0; top: 0; pointer-events: none; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  background: linear-gradient(180deg, #E9ECF0 0%, #F2F4F6 40%, #F7F8FA 72%, #F4F6F8 92%, #E7EAEE 98.4%, #C9CFD7 98.4%, #D2D7DE 100%); }
+/* 作品ごとのスポットの光（ほんのり暖かい明るさ）。陰の上に重ね、位置と大きさは JS が --bs・--bp で決める */
+.wall::after { content: ""; position: absolute; inset: 0; background-repeat: no-repeat; background-size: var(--bs); background-position: var(--bp);
+  background-image: radial-gradient(closest-side, rgba(255,252,246,1) 0%, rgba(255,251,243,.8) 38%, rgba(255,251,245,.3) 70%, rgba(255,251,245,0) 100%); }
+.wall__shade { position: absolute; inset: 0; background: #B4BCC8; opacity: 0; }
+
+/* 床への映り込み */
+.refl { position: absolute; left: 0; top: 0; pointer-events: none; background: #fff; border: calc(var(--s) * .014) solid #1C1D20; padding: calc(var(--s) * .06);
+  -webkit-mask-image: linear-gradient(180deg, transparent 35%, #000 100%); mask-image: linear-gradient(180deg, transparent 35%, #000 100%); }
+.refl img { width: 100%; aspect-ratio: 1400 / 989; object-fit: cover; }
+
+/* 額：細い黒の縁＋白い余白。壁に落ちる影で厚みを出す */
 .piece { position: absolute; left: 0; top: 0; transform-style: preserve-3d; will-change: transform, opacity; }
-.piece__frame { position: relative; background: #fff; padding: 4%; box-shadow: 0 1px 2px rgba(20,20,20,.08), 0 14px 30px -18px rgba(20,30,50,.35); transition: box-shadow .4s var(--ease); }
-.piece__frame img { width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
-.piece.is-orig .piece__frame { background: #fff; padding: 6%; }
-.piece.is-focus .piece__frame { box-shadow: 0 2px 4px rgba(20,20,20,.06), 0 40px 60px -28px rgba(20,30,50,.45); }
-.piece__cap { position: absolute; left: 0; top: 100%; margin-top: 10px; font-size: 11px; line-height: 1.5; white-space: nowrap; }
+.piece__frame { position: relative; background: #fff; padding: calc(var(--s) * .06);
+  border: calc(var(--s) * .014) solid; border-color: #34363A #1C1D20 #111214 #26282B;
+  box-shadow: 0 0 0 1px rgba(10,12,16,.3), 0 calc(var(--s) * .018) calc(var(--s) * .03) rgba(28,34,46,.22), 0 calc(var(--s) * .09) calc(var(--s) * .12) calc(var(--s) * -.03) rgba(28,34,46,.3);
+  transition: box-shadow .5s var(--ease); }
+.piece.is-focus .piece__frame { box-shadow: 0 0 0 1px rgba(10,12,16,.3), 0 calc(var(--s) * .04) calc(var(--s) * .06) rgba(28,34,46,.16), 0 calc(var(--s) * .2) calc(var(--s) * .26) calc(var(--s) * -.06) rgba(28,34,46,.38); }
+.piece__img { position: relative; aspect-ratio: 1400 / 989; background: #fff; box-shadow: 0 0 0 1px rgba(20,24,30,.07), inset 0 1px 2px rgba(20,24,30,.08); overflow: hidden; }
+.piece__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.piece__img img.a { opacity: 0; transition: opacity 1.2s ease; }
+.piece.is-done .piece__img img.a { opacity: 1; }
+.piece.is-instant .piece__img img.a { transition: none; }
+.piece__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* 作品名の札（壁に貼った小さな文字。画面の上での大きさがほぼ一定になるよう --lab で決める） */
+.piece__cap { position: absolute; left: 0; top: 100%; margin-top: calc(var(--lab, 12px) * 1.1); font-size: var(--lab, 12px); line-height: 1.45; white-space: nowrap; transition: opacity .3s; }
 .piece__cap b { display: block; font-weight: 700; }
-.piece__cap span { color: var(--sub); }
-.piece__tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-latin); font-size: 10px; letter-spacing: .08em; }
+.piece__cap > span { color: var(--sub); }
+.piece__tag { display: flex; align-items: center; gap: .5em; font-size: .86em; font-weight: 700; margin-bottom: .2em; }
+.piece__tag em { font-style: normal; }
+.piece__tag .dot { width: .6em; height: .6em; }
+.piece.is-far .piece__cap, .piece.is-past .piece__cap { opacity: 0; }
 .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: none; }
 .dot--pink { background: var(--pink); } .dot--yellow { background: var(--yellow); box-shadow: inset 0 0 0 1px rgba(20,20,20,.12); } .dot--blue { background: var(--blue); }
 
@@ -65,51 +86,61 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .peek { position: absolute; z-index: 5; pointer-events: none; font-size: 12px; font-weight: 600; background: var(--ink); color: #fff; height: 30px; padding: 0 14px; border-radius: 15px; display: flex; align-items: center; opacity: 0; transform: translate(-50%, -50%) scale(.9); transition: opacity .2s, transform .2s; }
 .peek.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-@media (max-aspect-ratio: 1/1) {
-  .world { top: 36%; } .stage { perspective-origin: 50% 36%; }
-  .hero, .hero[data-scroll="page"] .hero__pin { background: radial-gradient(70% 30% at 50% 36%, #FFFFFF 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, #FFFFFF 0%, var(--wall) 50%, var(--floor) 50.2%, #F6F8FA 100%); }
-}
-/* 下の見出しと操作 */
-.hero__foot { position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; padding: 0 var(--pad) 28px; pointer-events: none; }
+/* 下の見出しと操作（展示室の上に重ねる） */
+.hero__foot { position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; padding: 56px var(--pad) 22px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(244,246,248,0) 0%, rgba(244,246,248,.72) 46%, rgba(246,247,249,.9) 100%); }
 .hero__foot > * { pointer-events: auto; }
-.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; margin: 0 0 6px; }
-.headline { font-family: var(--f-latin); font-stretch: 75%; font-variation-settings: "wdth" 75; font-weight: 700; font-size: 72px; line-height: .86; letter-spacing: -.01em; margin: 0; }
-.headline span { display: block; }
-.enter { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
-.controls { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; }
+.now { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; margin: 0 0 10px; }
+.headline { font-family: var(--f-latin); font-stretch: 75%; font-variation-settings: "wdth" 75; font-weight: 700; font-size: 64px; line-height: .88; letter-spacing: -.005em; margin: 0; color: var(--ink); }
+.headline span { display: block; width: max-content; }
+/* ロゴの3色：黄は文字色にせず、ONEART の下に引いた線（ロゴの O の黄） */
+.headline__a { background: linear-gradient(transparent 66%, var(--yellow) 66%, var(--yellow) 88%, transparent 88%); padding-right: .04em; }
+.headline__b { color: var(--blue); }
+.headline__dot { display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: var(--pink); margin-left: .06em; vertical-align: baseline; }
+.enter { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--pink); padding-bottom: 2px; }
+.controls { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
 .arrows { display: flex; gap: 10px; }
-.arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); background: rgba(255,255,255,.8); display: flex; align-items: center; justify-content: center; }
+.arrow { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--ink); background: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center; }
 .arrow svg { width: 18px; height: 18px; }
-.toggle { display: inline-flex; padding: 4px; border: 1px solid var(--ink); border-radius: 26px; background: rgba(255,255,255,.85); }
-.toggle button { height: 38px; padding: 0 18px; border-radius: 19px; font-size: 13px; font-weight: 600; }
+.toggle { display: inline-flex; padding: 4px; border: 1px solid var(--ink); border-radius: 26px; background: rgba(255,255,255,.92); }
+.toggle button { height: 36px; padding: 0 16px; border-radius: 18px; font-size: 13px; font-weight: 600; }
 .toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .hint { display: none; font-size: 12px; color: var(--sub); }
-.now { font-size: 12px; line-height: 1.6; min-height: 40px; margin: 0 0 18px; }
-.now b { display: block; font-size: 15px; }
 
+/* スマホ：見出しの下は操作の1行だけ */
+@media (max-width: 699px) {
+  .hero__title .enter { display: none; }   /* すぐ下の「一覧」と同じ働きなので、スマホでは出さない */
+}
+@media (max-width: 359px) {
+  .headline { font-size: 54px; }
+  .eyebrow { font-size: 12px; }
+  .toggle button { padding: 0 12px; }
+}
+@media (max-width: 699px) and (max-height: 620px) {
+  .headline { font-size: 50px; }
+  .hero__foot { padding-top: 40px; padding-bottom: 16px; }
+  .controls { margin-top: 12px; }
+}
 @media (min-width: 700px) {
-  .headline { font-size: 132px; }
-  .hero__foot { padding-bottom: 40px; display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 32px; }
-  .hero__foot .now { display: none; }
+  .headline { font-size: 120px; }
+  .hero__foot { padding-top: 80px; padding-bottom: 40px; display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 32px; }
   .controls { margin-top: 0; flex-direction: column; align-items: flex-end; gap: 16px; }
   .eyebrow { font-size: 14px; }
+  .arrow { width: 48px; height: 48px; }
+  .toggle button { height: 38px; padding: 0 18px; }
 }
 @media (min-width: 1200px) {
-  .headline { font-size: 176px; }
-  .headline span { display: inline; }
+  .headline { font-size: 160px; }
+  .headline span { display: inline-block; }
   .hero__foot { padding-bottom: 48px; }
   .hint { display: block; text-align: right; }
   .controls { flex-direction: row; align-items: center; gap: 20px; }
   .controls__right { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
 }
-
 @media (min-width: 1200px) and (max-height: 780px) {
-  .headline { font-size: 128px; }
+  .headline { font-size: 120px; }
   .hero__foot { padding-bottom: 32px; }
-}
-@media (max-width: 699px) and (max-height: 700px) {
-  .headline { font-size: 60px; }
-  .now { display: none; }
 }
 
 /* ---------- 作品を開いたところ ---------- */
@@ -149,7 +180,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .is-list .stage, .is-list .hero__foot .now, .is-list .hint, .is-list .arrows { display: none; }
 .is-list .hero { height: auto; min-height: 0; overflow: visible; background: var(--bg); }
 .is-list .hero__pin { position: static; }
-.is-list .hero__foot { position: fixed; display: flex; justify-content: flex-end; align-items: end; padding-bottom: 24px; }
+.is-list .hero__foot { background: none; position: fixed; display: flex; justify-content: flex-end; align-items: end; padding-bottom: 24px; }
 .is-list .hero__foot .eyebrow, .is-list .hero__foot .headline, .is-list .hero__foot .enter { display: none; }
 .is-list .controls { margin: 0; }
 .list__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
@@ -234,9 +265,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .row { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .stage, .arrows, .hint, .peek { display: none !important; }
-  .row { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad); position: absolute; left: 0; right: 0; top: 18%; padding: 0 var(--pad) 12px; }
+  .hero__pin { background: linear-gradient(180deg, #F4F6F8 0%, #FFFFFF 60%); }
+  .row { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad); position: absolute; left: 0; right: 0; top: 96px; padding: 0 var(--pad) 12px; }
   .row button { flex: none; width: 62%; max-width: 420px; scroll-snap-align: start; text-align: left; }
-  .row img { width: 100%; height: auto; border: 8px solid #fff; box-shadow: 0 12px 26px -18px rgba(20,30,50,.5); }
+  .row img { width: 100%; height: auto; border: 3px solid #1C1D20; padding: 8px; background: #fff; box-shadow: 0 14px 26px -16px rgba(20,30,50,.45); }
   .row span { display: block; font-size: 12px; margin-top: 8px; }
   * { transition: none !important; animation: none !important; }
 }
