@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<title>ONEART 札幌 ギャラリー案 一覧（手元）</title>
+<style>
+body{margin:0;background:#F1F3F6;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#141414}
+#wrap{position:relative;transform-origin:0 0}
+.note{position:absolute;font-size:44px;font-weight:800;line-height:1.35;white-space:nowrap}
+.board{position:absolute}
+.board .t{font-size:15px;font-weight:700;margin-bottom:10px;width:100%}
+.board iframe{border:0;background:#fff;display:block;box-shadow:0 1px 3px rgba(20,20,20,.08)}
+#bar{position:fixed;top:0;left:0;right:0;z-index:9;background:#fff;border-bottom:1px solid #E3E7EC;padding:10px 16px;font-size:13px;display:flex;gap:20px;align-items:center}
+#bar a{color:inherit}
+</style>
+</head>
+<body>
+<div id="bar"><b>ONEART 札幌 ギャラリー案（project/canvas.json の配置どおり）</b><label>拡大率 <input id="z" type="range" min="0.15" max="1" step="0.05" value="0.4"></label><a href="lp.html" target="_blank">通しで見る（lp.html）</a></div>
+<div id="wrap" style="margin-top:56px"></div>
+<script>
+// file:// では読めないので、proposal-gallery で `python3 -m http.server 8000` を動かして http://localhost:8000 を開く
+fetch("project/canvas.json").then(r => r.json()).then(c => {
+  const wrap = document.getElementById("wrap");
+  for (const id of c.noteOrder || []) {
+    const n = c.notes[id]; const el = document.createElement("div");
+    el.className = "note"; el.textContent = n.text; el.style.left = n.x + "px"; el.style.top = n.y + "px"; el.style.maxWidth = n.maxW + "px"; wrap.appendChild(el);
+  }
+  for (const f of c.order) {
+    const b = c.boards[f]; const el = document.createElement("div");
+    el.className = "board"; el.style.left = b.x + "px"; el.style.top = (b.y + 40) + "px"; el.style.width = b.w + "px";
+    el.innerHTML = `<div class="t"></div><iframe loading="lazy" width="${b.w}" height="${b.h}"></iframe>`;
+    el.querySelector(".t").textContent = b.title + "（" + f + "）";
+    el.querySelector("iframe").src = "project/" + f;
+    wrap.appendChild(el);
+  }
+  const z = document.getElementById("z");
+  const apply = () => { wrap.style.transform = `scale(${z.value})`; };
+  z.oninput = apply; apply();
+});
+</script>
+</body>
+</html>

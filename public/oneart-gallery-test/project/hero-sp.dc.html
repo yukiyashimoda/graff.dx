@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONEART 01 ギャラリーを歩く（最初の画面） スマホ 390</title>
+</head>
+<body data-focus="1">
+<x-dc>
+<helmet><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Noto+Sans+JP:wght@400;700;800&amp;display=swap"><link rel="stylesheet" href="../assets/gallery.css?v=1797182105"></helmet>
+<div class="board" style="width:390px;min-height:844px;position:relative">
+<header class="nav">
+  <a class="nav__logo" href="#"><img src="../assets/oneart-logo.png" alt="ONEART"></a>
+  <nav class="nav__links"><a href="#works">作品</a><a href="#about">ONEARTについて</a><a href="#support">サポーター募集</a></nav>
+  <button class="nav__menu">MENU</button>
+</header><section class="hero" id="works" data-scroll="wheel" aria-label="作品">
+ <div class="hero__pin">
+  <div class="stage"><div class="world"></div><div class="peek">作品を開く</div></div>
+  <div class="row" aria-label="作品の一覧"></div>
+  <div class="list">
+   <div class="list__head"><h2 class="list__title">WORKS</h2><span class="list__count">原画と作品 6組</span></div>
+   <ul class="grid"></ul>
+  </div>
+  <div class="hero__foot">
+   <p class="now" aria-live="polite"></p>
+   <div>
+    <p class="eyebrow"><i class="dot dot--pink"></i>子どもたちが描いた絵が、アート作品になる</p>
+    <h1 class="headline"><span>ONEART</span> <span>SAPPORO</span></h1>
+    <a class="enter" href="#" data-enter>作品をぜんぶ見る <span aria-hidden="true">→</span></a>
+   </div>
+   <div class="controls">
+    <div class="arrows"><button class="arrow" data-step="-1" aria-label="前へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow" data-step="1" aria-label="次へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="controls__right">
+     <p class="hint">ドラッグで歩く　押すと開く</p>
+     <div class="toggle" role="group" aria-label="見せ方"><button data-view="gallery" aria-pressed="true">ギャラリー</button><button data-view="list" aria-pressed="false">一覧</button></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+</div>
+</x-dc>
+<script src="../assets/gallery.js?v=1797182105"></script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>class Component extends DCLogic { renderVals() { return {} } }</script>
+</body>
+</html>

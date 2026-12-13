@@ -1,0 +1,187 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "hero-sp.dc.html": {
+   "h": 844,
+   "title": "01 ギャラリーを歩く（最初の画面）（スマホ 390）",
+   "w": 390,
+   "x": 0,
+   "y": 140
+  },
+  "hero-tab.dc.html": {
+   "h": 1112,
+   "title": "01 ギャラリーを歩く（最初の画面）（タブレット 834）",
+   "w": 834,
+   "x": 470,
+   "y": 140
+  },
+  "hero-pc.dc.html": {
+   "h": 900,
+   "title": "01 ギャラリーを歩く（最初の画面）（パソコン 1440）",
+   "w": 1440,
+   "x": 1384,
+   "y": 140
+  },
+  "open-sp.dc.html": {
+   "h": 844,
+   "title": "02 作品を開いたところ（スマホ 390）",
+   "w": 390,
+   "x": 0,
+   "y": 1652
+  },
+  "open-tab.dc.html": {
+   "h": 1112,
+   "title": "02 作品を開いたところ（タブレット 834）",
+   "w": 834,
+   "x": 470,
+   "y": 1652
+  },
+  "open-pc.dc.html": {
+   "h": 900,
+   "title": "02 作品を開いたところ（パソコン 1440）",
+   "w": 1440,
+   "x": 1384,
+   "y": 1652
+  },
+  "list-sp.dc.html": {
+   "h": 2580,
+   "title": "03 一覧（スマホ 390）",
+   "w": 390,
+   "x": 0,
+   "y": 3164
+  },
+  "list-tab.dc.html": {
+   "h": 1540,
+   "title": "03 一覧（タブレット 834）",
+   "w": 834,
+   "x": 470,
+   "y": 3164
+  },
+  "list-pc.dc.html": {
+   "h": 1254,
+   "title": "03 一覧（パソコン 1440）",
+   "w": 1440,
+   "x": 1384,
+   "y": 3164
+  },
+  "about-sp.dc.html": {
+   "h": 2914,
+   "title": "04 ONEARTについて（スマホ 390）",
+   "w": 390,
+   "x": 0,
+   "y": 6144
+  },
+  "about-tab.dc.html": {
+   "h": 2738,
+   "title": "04 ONEARTについて（タブレット 834）",
+   "w": 834,
+   "x": 470,
+   "y": 6144
+  },
+  "about-pc.dc.html": {
+   "h": 2440,
+   "title": "04 ONEARTについて（パソコン 1440）",
+   "w": 1440,
+   "x": 1384,
+   "y": 6144
+  },
+  "support-sp.dc.html": {
+   "h": 2184,
+   "title": "05 サポーター募集（スマホ 390）",
+   "w": 390,
+   "x": 0,
+   "y": 9458
+  },
+  "support-tab.dc.html": {
+   "h": 1797,
+   "title": "05 サポーター募集（タブレット 834）",
+   "w": 834,
+   "x": 470,
+   "y": 9458
+  },
+  "support-pc.dc.html": {
+   "h": 1894,
+   "title": "05 サポーター募集（パソコン 1440）",
+   "w": 1440,
+   "x": 1384,
+   "y": 9458
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-14T00:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "t-hero",
+  "t-open",
+  "t-list",
+  "t-about",
+  "t-support"
+ ],
+ "notes": {
+  "t-hero": {
+   "kind": "title1",
+   "maxW": 2900,
+   "text": "01 ギャラリーを歩く（最初の画面）　曲がった壁に原画と作品が交互に並び、スクロール・ドラッグ・← → で前を通りすぎる。手前の1点が少し浮いてこちらを向く",
+   "w": 240,
+   "x": 0,
+   "y": 0
+  },
+  "t-open": {
+   "kind": "title1",
+   "maxW": 2900,
+   "text": "02 作品を開いたところ　押した作品が壁から前へ出て大きくなる。原画を横に添える。ESC・何もない所を押すと戻る",
+   "w": 240,
+   "x": 0,
+   "y": 1512
+  },
+  "t-list": {
+   "kind": "title1",
+   "maxW": 2900,
+   "text": "03 一覧　右下の「一覧」で切り替え。6組を作品＋右下に原画で並べる",
+   "w": 240,
+   "x": 0,
+   "y": 3024
+  },
+  "t-about": {
+   "kind": "title1",
+   "maxW": 2900,
+   "text": "04 ONEARTについて　白地のまま。原画→作品を大きく1組、作品ができるまでの5段階、展示会の写真と日程",
+   "w": 240,
+   "x": 0,
+   "y": 6004
+  },
+  "t-support": {
+   "kind": "title1",
+   "maxW": 2900,
+   "text": "05 サポーター募集　30万円・10万円（1年間）を同じ形の2枚で並べる。色は点だけ",
+   "w": 240,
+   "x": 0,
+   "y": 9318
+  }
+ },
+ "order": [
+  "hero-sp.dc.html",
+  "hero-tab.dc.html",
+  "hero-pc.dc.html",
+  "open-sp.dc.html",
+  "open-tab.dc.html",
+  "open-pc.dc.html",
+  "list-sp.dc.html",
+  "list-tab.dc.html",
+  "list-pc.dc.html",
+  "about-sp.dc.html",
+  "about-tab.dc.html",
+  "about-pc.dc.html",
+  "support-sp.dc.html",
+  "support-tab.dc.html",
+  "support-pc.dc.html"
+ ],
+ "pages": [],
+ "title": "ONEART 札幌 ギャラリー案"
+}
