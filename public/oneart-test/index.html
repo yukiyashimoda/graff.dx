@@ -80,20 +80,48 @@ main { position: relative; overflow-x: clip; }
 .light { background: var(--light); }
 
 /* 最初の画面 */
-.hero { height: 768px; }
-.hero__win { position: absolute; left: calc(var(--u) * 125); right: calc(var(--u) * 125); top: 92px; height: 450px; border-radius: 20px; overflow: hidden; }
-.hero__win img { width: 100%; height: 100%; object-fit: cover; }
-.hero .rings { left: 50%; top: 384px; width: 1200px; height: 1200px; transform: translate(-50%, -50%); }
-.hero__tag { position: absolute; right: var(--side); top: 284px; width: 20px; height: 200px; border: 1px solid var(--ink); border-radius: 10px; writing-mode: vertical-rl; font-family: var(--en); font-weight: 700; font-size: 9px; letter-spacing: .12em; display: grid; place-items: center; }
-.hero__lead { position: absolute; left: 50px; top: 563px; font-size: 24px; font-weight: 700; letter-spacing: .15em; line-height: 1.45; }
-.hero__big { position: absolute; left: 38px; top: 608px; font-family: var(--en); font-weight: 700; font-size: calc(var(--u) * 160); line-height: 1; white-space: nowrap; color: var(--ink); }
-.hero__big em { font-style: normal; color: var(--accent); }
-.hero__big br { display: none; }
-.hero__msg { position: absolute; right: 50px; top: 666px; width: 226px; font-family: var(--en); font-size: 12px; line-height: 20px; letter-spacing: .05em; color: var(--sub); }
-.hero__pill { display: none; }
-.hero__line { position: absolute; left: 50px; right: 50px; top: 787px; border-top: 1px solid var(--line); }
 
 /* 原画の帯 */
+/* 最初の画面：展覧会を歩く（2026-12-16）。白い壁の作品へ近づき、作品の前を横へ歩く。
+   GSAP ScrollTrigger で画面を止めてカメラ（位置と倍率）を動かす。壁は平面のまま、床の目地だけ遠近で描く。
+   CSS の 3D・filter: blur・グラデーションは使わない（iPhone の Safari 対策）。 */
+.room { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--paper); }
+.room__floor { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.room__world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.room__work { position: absolute; width: 520px; }
+.room__frame { background: #fff; border: 10px solid var(--ink); padding: 26px; box-shadow: 0 18px 30px rgba(0,0,0,.12), 0 2px 4px rgba(0,0,0,.08); }
+.room__frame img { display: block; width: 100%; aspect-ratio: 1400 / 989; object-fit: cover; }
+.room__plate { position: absolute; left: calc(100% + 34px); bottom: 0; width: 190px; background: #fff; border: 1px solid #d9d9d9; padding: 14px 14px 12px; }
+.room__plate b { display: block; font-family: var(--en); font-weight: 700; font-size: 12px; letter-spacing: .12em; color: var(--sub); }
+.room__plate strong { display: block; margin-top: 6px; font-size: 15px; letter-spacing: .06em; line-height: 1.45; }
+.room__plate span { display: block; margin-top: 2px; font-size: 12px; color: var(--sub); }
+.room__plate figure { margin: 12px 0 0; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.room__plate figure img { width: 64px; aspect-ratio: 1400 / 989; object-fit: cover; border: 1px solid #e3e3e3; }
+.room__sign { position: absolute; margin: 0; font-family: var(--en); font-weight: 700; letter-spacing: .14em; }
+.room__copy { position: absolute; left: 50px; bottom: 7vh; z-index: 5; pointer-events: none; }
+.room__copy p { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: .15em; }
+.room__copy h1 { margin: 6px 0 0; font-family: var(--en); font-weight: 700; font-size: min(11.4vw, 160px); line-height: 1; letter-spacing: 0; }
+.room__copy h1 em { font-style: normal; color: var(--accent); }
+.room__count { position: absolute; right: 50px; bottom: 7vh; z-index: 5; margin: 0; opacity: 0; font-family: var(--en); font-weight: 700; font-size: 14px; letter-spacing: .14em; display: flex; align-items: center; gap: 14px; }
+.room__count i { display: block; width: 120px; height: 1.5px; background: #d9d9d9; position: relative; overflow: hidden; }
+.room__count i::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform-origin: 0 0; transform: scaleX(var(--p, 0)); }
+.room__hint { position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); z-index: 5; margin: 0; font-family: var(--en); font-weight: 700; font-size: 12px; letter-spacing: .2em; color: var(--sub); }
+@media (min-width: 768px) and (max-width: 1099px) { .room__copy { left: 30px; } .room__count { right: 30px; } }
+@media (max-width: 767px) {
+  .room__copy { left: 16px; right: 16px; bottom: 9vh; }
+  .room__copy p { font-size: 15px; letter-spacing: .06em; }
+  .room__copy h1 { font-size: 21vw; }
+  .room__count { right: 16px; bottom: 3.5vh; font-size: 12px; } .room__count i { width: 70px; }
+  .room__hint { display: none; }
+  .room__plate { left: 0; right: 0; width: auto; bottom: auto; top: calc(100% + 26px); display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 18px 20px; }
+  .room__plate b { font-size: 16px; } .room__plate strong { font-size: 24px; } .room__plate span { font-size: 17px; }
+  .room__plate figure { margin: 0; grid-row: 1 / span 3; grid-column: 2; flex-direction: column; font-size: 14px; } .room__plate figure img { width: 120px; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .room__copy { bottom: 5vh; }
+  .room__copy p { font-size: 13px; letter-spacing: .04em; white-space: nowrap; }
+  .room__copy h1 { font-size: 17vw; }
+}
 .strip { position: relative; z-index: 2; height: 280px; display: flex; align-items: center; overflow: hidden; }
 .strip__row { display: flex; gap: 40px; padding-left: 40px; }
 .strip__row img { width: 180px; height: 130px; object-fit: cover; border-radius: 6px; flex: none; box-shadow: 0 0 0 1px rgba(28,28,28,.08); }
@@ -333,14 +361,6 @@ main { position: relative; overflow-x: clip; }
   .hd { padding: 22px 30px; }
   .hd__nav a { display: none; }
   .hl__en { font-size: 84px; }
-  .hero { height: 640px; }
-  .hero__win { top: 92px; height: 330px; left: 30px; right: 30px; }
-  .hero__lead { left: 30px; top: 445px; font-size: 20px; }
-  .hero__big { left: 22px; top: 490px; font-size: 128px; }
-  .hero__msg { display: none; }
-  .hero__line { top: 659px; left: 30px; right: 30px; }
-  .hero .rings { top: 320px; width: 900px; height: 900px; }
-  .hero__tag { display: none; }
   .strip { height: 200px; margin-top: 20px; }
   .about { height: 860px; margin-top: -160px; }
   .about .hl { top: 170px; }
@@ -395,16 +415,6 @@ main { position: relative; overflow-x: clip; }
   .btn { width: 100%; max-width: 340px; height: 56px; }
   .lede { font-size: 16.64px; }
   .body { font-size: 14.56px; line-height: 36.4px; letter-spacing: .05em; }
-  .hero { height: 100svh; min-height: 640px; }
-  .hero__win { left: 0; right: 0; top: 80px; height: calc(54% - 80px - 64px); border-radius: 0; }
-  .hero .rings { top: 32%; width: 760px; height: 760px; }
-  .hero__tag { display: none; }
-  .hero__lead { left: 16px; right: 16px; top: auto; bottom: calc(46% + 8px); font-size: 16.64px; letter-spacing: .05em; }
-  .hero__big { left: 12px; top: auto; bottom: calc(46% - 180px); font-size: 83.2px; white-space: normal; }
-  .hero__big br { display: inline; }
-  .hero__msg { right: 16px; width: 150px; top: auto; bottom: calc(46% - 170px); font-size: 10.4px; line-height: 17px; }
-  .hero__pill { display: grid; position: absolute; left: 50%; transform: translateX(-50%); bottom: 12%; width: 230px; height: 24px; border: 1px solid var(--ink); border-radius: 12px; place-items: center; font-family: var(--en); font-weight: 700; font-style: italic; font-size: 13px; letter-spacing: .05em; }
-  .hero__line { display: none; }
   .strip { height: 170px; }
   .strip__row { gap: 20px; padding-left: 20px; }
   .strip__row img { width: 120px; height: 86px; }
@@ -547,15 +557,22 @@ main { position: relative; overflow-x: clip; }
 </div>
 
 <main>
-  <section class="sec hero">
-    <div class="hero__win"><img src="/oneart-test/assets/img/expo-1.jpg" alt="ONEART SAPPORO 2026 の会場"></div>
-    <svg class="rings" viewBox="0 0 1200 1200" aria-hidden="true"><circle cx="420" cy="560" r="330"/><circle cx="780" cy="560" r="330"/><circle cx="600" cy="740" r="300"/></svg>
-    <p class="hero__tag">ONEART SAPPORO 2026</p>
-    <p class="hero__lead">子どもたちが描いた絵が、アート作品になる。</p>
-    <h1 class="hero__big"><em>O</em>NE<br> ART.</h1>
-    <p class="hero__msg">Children draw freely with their hands and bodies. Artists finish each drawing into a work of art.</p>
-    <p class="hero__pill">Art Has No Barriers.</p>
-    <div class="hero__line"></div>
+  <section class="sec room" id="room" aria-label="展示室">
+    <svg class="room__floor" id="roomFloor" aria-hidden="true"></svg>
+    <div class="room__world" id="roomWorld">
+      <p class="room__sign" style="left:90px;top:236px;font-size:28px;line-height:1.5">ONEART<br>SAPPORO<br>2026</p>
+      <div class="room__work" style="left:440px;top:230px"><div class="room__frame"><img src="/oneart-test/assets/img/works/a1.jpg" alt="重ねた出来事が色になる"></div>
+        <div class="room__plate"><b>WORKS 01</b><strong>重ねた出来事が色になる</strong><span>けみ芥見</span><figure><img src="/oneart-test/assets/img/works/o1.jpg" alt="重ねた出来事が色になる の原画">原画</figure></div></div>
+      <div class="room__work" style="left:1340px;top:230px"><div class="room__frame"><img src="/oneart-test/assets/img/works/a2.jpg" alt="カラフルモンスター"></div>
+        <div class="room__plate"><b>WORKS 02</b><strong>カラフルモンスター</strong><span>けみ芥見</span><figure><img src="/oneart-test/assets/img/works/o2.jpg" alt="カラフルモンスター の原画">原画</figure></div></div>
+      <div class="room__work" style="left:2240px;top:230px"><div class="room__frame"><img src="/oneart-test/assets/img/works/a3.jpg" alt="悠久龍"></div>
+        <div class="room__plate"><b>WORKS 03</b><strong>悠久龍</strong><span>彫師 美漸</span><figure><img src="/oneart-test/assets/img/works/o3.jpg" alt="悠久龍 の原画">原画</figure></div></div>
+      <div class="room__work" style="left:3140px;top:230px"><div class="room__frame"><img src="/oneart-test/assets/img/works/a4.jpg" alt="個性たちの交響曲"></div>
+        <div class="room__plate"><b>WORKS 04</b><strong>個性たちの交響曲</strong><span>Annco Miura</span><figure><img src="/oneart-test/assets/img/works/o4.jpg" alt="個性たちの交響曲 の原画">原画</figure></div></div>
+    </div>
+    <div class="room__copy" id="roomCopy"><p>子どもたちが描いた絵が、アート作品になる。</p><h1><em>O</em>NE ART.</h1></div>
+    <p class="room__count" id="roomCount" aria-hidden="true"><span id="roomNo">01</span><i></i><span>04</span></p>
+    <p class="room__hint" id="roomHint" aria-hidden="true">SCROLL</p>
   </section>
 
   <div class="strip" aria-label="子どもたちの原画">
@@ -894,6 +911,73 @@ main { position: relative; overflow-x: clip; }
     if (d.fetchedAt) document.getElementById('newsUpdated').textContent = '最終取得：' + date(d.fetchedAt.slice(0, 10));
   }).catch(function () {
     box.innerHTML = '<p class="news__lead">お知らせを読み込めませんでした。ゆめいく公式サイトでご覧ください。</p>';
+  });
+})();
+</script>
+<script src="/oneart-test/vendor/gsap.min.js"></script>
+<script src="/oneart-test/vendor/ScrollTrigger.min.js"></script>
+<script>
+// 最初の画面：展覧会を歩く（2026-12-16）
+(function () {
+  var room = document.getElementById('room'), world = document.getElementById('roomWorld'), floor = document.getElementById('roomFloor');
+  var copy = document.getElementById('roomCopy'), count = document.getElementById('roomCount'), no = document.getElementById('roomNo'), hint = document.getElementById('roomHint');
+  if (!room || !window.gsap) return;
+  var LEFTS = [440, 1340, 2240, 3140], WORKS = [], SEAM = 300, ENTER = 0.18;
+  var cam = { x: 0, y: 0, z: 1 }, vw = 0, vh = 0, zNear = 1, zFar = 1, mobile = false, top = 92, p = 0;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function measure() {
+    vw = room.clientWidth; vh = room.clientHeight; mobile = vw < 768; top = mobile ? 80 : 92;
+    WORKS = LEFTS.map(function (l) { return l + (mobile ? 260 : 372); });
+    // 近く：作品1点が主役になる倍率。遠く：壁全体と見出しが入る倍率
+    zNear = mobile ? Math.min((vw * 0.88) / 520, ((vh - top) * 0.6) / 600) : Math.min((vw * 0.5) / 520, (vh * 0.56) / 420);
+    zFar = zNear * (mobile ? 0.42 : 0.36);
+  }
+  function render() {
+    var z = cam.z, tx = vw / 2 - cam.x * z, ty = top + (vh - top) * (mobile ? 0.44 : 0.46) - cam.y * z;
+    world.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')';
+    // 床：壁の下端から手前へ。縦の目地は手前ほど広がり、横の目地は手前ほど間が広い
+    var baseY = ty + (mobile ? 930 : 760) * z, k = 2.6, h = Math.max(0, vh - baseY);
+    var out = '<rect x="0" y="' + baseY + '" width="' + vw + '" height="' + h + '" fill="#efefef"/><line x1="0" x2="' + vw + '" y1="' + baseY + '" y2="' + baseY + '" stroke="#cfcfcf"/>';
+    var first = Math.floor((cam.x - vw / z) / SEAM) - 4, last = Math.ceil((cam.x + vw / z) / SEAM) + 4;
+    for (var i = first; i <= last; i++) {
+      var d = (i * SEAM - cam.x) * z;
+      out += '<line x1="' + (vw / 2 + d) + '" y1="' + baseY + '" x2="' + (vw / 2 + d * k) + '" y2="' + (vh + h * 0.6) + '" stroke="#dedede"/>';
+    }
+    for (var j = 1; j <= 5; j++) { var y = baseY + h * Math.pow(j / 5, 2.2); out += '<line x1="0" x2="' + vw + '" y1="' + y + '" y2="' + y + '" stroke="#e4e4e4"/>'; }
+    floor.setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
+    floor.innerHTML = out;
+  }
+  // 進み具合 0〜1 → 入口の引き → 1点目へ近づく → 作品ごとに止まりながら横へ歩く
+  function camAt(q) {
+    var cy = mobile ? 520 : 445;
+    if (q <= ENTER) {
+      var e = gsap.parseEase('power2.inOut')(q / ENTER);
+      return { x: gsap.utils.interpolate(mobile ? WORKS[0] + 260 : 1500, WORKS[0], e), y: gsap.utils.interpolate(mobile ? 560 : 470, cy, e), z: gsap.utils.interpolate(zFar, zNear, e), i: 0, enter: e };
+    }
+    var r = (q - ENTER) / (1 - ENTER), seg = 1 / (WORKS.length - 1), n = Math.min(WORKS.length - 2, Math.floor(r / seg)), t = (r - n * seg) / seg;
+    var hold = 0.18, w = gsap.utils.clamp(0, 1, (t - hold) / (1 - hold * 2)), e2 = gsap.parseEase('sine.inOut')(w);
+    var bob = (w > 0 && w < 1) ? Math.sin(w * Math.PI * 4) * 3 : 0;
+    return { x: gsap.utils.interpolate(WORKS[n], WORKS[n + 1], e2), y: cy + bob, z: zNear * (1 - Math.sin(w * Math.PI) * 0.06), i: e2 > 0.5 ? n + 1 : n, enter: 1 };
+  }
+  function apply(q) {
+    var c = camAt(q); cam.x = c.x; cam.y = c.y; cam.z = c.z; render();
+    copy.style.opacity = String(1 - gsap.utils.clamp(0, 1, c.enter * 1.6));
+    copy.style.transform = 'translateY(' + (-40 * c.enter) + 'px)';
+    hint.style.opacity = String(1 - c.enter);
+    count.style.opacity = String(gsap.utils.clamp(0, 1, (c.enter - 0.6) / 0.4));
+    no.textContent = '0' + (c.i + 1);
+    count.style.setProperty('--p', String(gsap.utils.clamp(0, 1, (q - ENTER) / (1 - ENTER))));
+  }
+  measure(); apply(0);
+  window.addEventListener('resize', function () { measure(); apply(p); });
+  if (still || !window.ScrollTrigger) return; // 動きを減らす設定では入口の絵のまま止める
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.create({
+    trigger: room, start: 'top top', end: function () { return '+=' + Math.round(room.clientHeight * 4.5); },
+    pin: true, scrub: 0.6, invalidateOnRefresh: true,
+    snap: { snapTo: [0, ENTER, ENTER + (1 - ENTER) / 3, ENTER + (1 - ENTER) * 2 / 3, 1], duration: { min: 0.3, max: 0.8 }, ease: 'power1.inOut' },
+    onRefresh: function (st) { measure(); apply(st.progress); },
+    onUpdate: function (st) { p = st.progress; apply(p); }
   });
 })();
 </script>
