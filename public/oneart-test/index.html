@@ -8,7 +8,7 @@
 <title>ONEART LP 試作（白い地）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&display=swap">
 <style>
 /* ONEART LP 試作（2026-12-16）
    作り：onecruise.co.jp のトップを測った数値で写し、白い地にしたもの。
@@ -543,6 +543,119 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   .ft > div:first-child { grid-column: 1 / -1; }
   .ft__copy { margin-top: 40px; flex-direction: column-reverse; gap: 16px; }
 }
+
+/* ===== 文字と余白の決まり（2026-12-16。growin.jp 採用ページの値を参考に、上の指定を上書きする） =====
+   本文 16px（スマホ15px）・太さ450・行間1.8・文字間0.05em。見出しは太さ600〜700・文字間0.05em。
+   英語の大見出しは行間1.0・文字間-0.02em。左右の余白はパソコン 8vw・タブレット 48px・スマホ 24px。
+   章の上下 --sec：パソコン 200px・タブレット 150px・スマホ 100px。章の中の大きな区切り --blk：120 / 96 / 72px。
+   要素どうしの間は 16・24・40・64px の段だけを使う。 */
+:root { --side: 8vw; --sec: 200px; --blk: 120px; }
+body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 450; line-break: strict; }
+.hl { gap: 0 40px; }
+.hl__en { line-height: 1; letter-spacing: -.02em; }
+.hl__ja { font-size: 22px; font-weight: 600; letter-spacing: .05em; line-height: 1.5; padding-bottom: calc(var(--u) * 8); }
+.lede { font-size: max(calc(var(--u) * 30), 18px); font-weight: 600; letter-spacing: .05em; line-height: 1.6; }
+.lede::before { margin-top: .6em; }
+.body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 450; }
+.btn { font-weight: 600; letter-spacing: .05em; }
+.pill, .kari { letter-spacing: .05em; }
+
+/* 活動紹介：決め打ちの位置をやめ、上から順に流す */
+.about { height: auto; margin-top: 0; padding: var(--sec) var(--side); }
+.about .hl, .about .lede, .about .body { position: relative; left: auto; top: auto; }
+.about .lede { margin-top: 64px; }
+.about .body { margin-top: 24px; width: min(640px, 100%); }
+.about .sq--tl, .about .sq--tr { top: 64px; } .about .sq--bl, .about .sq--br { top: auto; bottom: 64px; }
+.about .rings { top: 50%; transform: translateY(-50%); }
+
+/* 章の上下 */
+.panel-wrap { padding: 0 calc(var(--u) * 37) var(--sec); }
+.panel { padding: 120px 0 140px; }
+.sap, .org, .next, .rental { padding: var(--sec) 0; }
+.works { padding: var(--sec) 0; }
+.news { padding: var(--sec) var(--side); }
+.finale { padding: var(--sec) var(--side) 120px; }
+
+/* 章の中：見出し→一言 64、一言→本文 24、本文→ボタン 40、大きな区切り --blk */
+.sap__lead, .rental .lede { margin-top: 64px; }
+.rental__lead, .news__lead, .works__lead { margin-top: 24px; }
+.works__lead { padding-top: 0; }
+.sap__win, .org__grid, .next__list, .cards, .rows, .vals, .logos, .recruit { margin-top: 64px; }
+.cards { padding-top: 0; } .rows { padding-top: 0; }
+.stats, .sched, .photos, .fac, .share, .group, .terms { margin-top: var(--blk); }
+.steps, .cta { margin-top: 64px; }
+.org__body .btn, .recruit__copy .btn, .finale__btns { margin-top: 40px; }
+.works__more, .news__foot { margin-top: 64px; }
+.finale__logo { margin-top: var(--blk); }
+
+/* 本文にあたる文：太字をやめる */
+.works__lead, .news__lead, .share__text, .recruit__copy > p:not(.kari), .val p { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 450; }
+.row__t { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 450; }
+.row__name { font-size: 20px; font-weight: 600; letter-spacing: .05em; }
+.row__box { padding: 32px; }
+.city li, .card__box, .gal p { font-weight: 450; letter-spacing: .05em; }
+.city li { font-size: 15px; line-height: 1.7; }
+.sched li small, .venue small, .tier li small { letter-spacing: .05em; }
+
+/* 見出しにあたる文：太さ600・文字間0.05em */
+.fac h3, .share h3, .recruit h3, .viewer__head h3 { font-weight: 600; letter-spacing: .05em; }
+.city summary b, .next__list li > span, .step p, .sched li span, .venue span, .tier li b, .topic__t, .val b, .org__name b { font-weight: 600; letter-spacing: .05em; }
+.topic__t { font-size: 16px; line-height: 1.7; }
+.finale__text { font-weight: 600; letter-spacing: .05em; line-height: 1.6; }
+.stat dt, .terms dt, .city summary small, .group__h span, .recruit__en { letter-spacing: .08em; font-weight: 600; }
+.ft__col a, .ft__co { font-weight: 600; letter-spacing: .05em; }
+
+/* 英語の小見出し：文字間を詰める */
+.sched h3, .group__h b, .val > span { letter-spacing: .02em; }
+
+/* タブレット */
+@media (min-width: 768px) and (max-width: 1099px) {
+  :root { --side: 48px; --sec: 150px; --blk: 96px; }
+  .panel > .hl, .rows { padding-left: 32px; padding-right: 32px; }
+  .vals, .logos, .recruit, .partners .panel > .kari { margin-left: 32px; margin-right: 32px; }
+  .cards { padding: 0 var(--side); }
+  .sap__win { margin-left: var(--side); margin-right: var(--side); }
+  .works__head .btn { margin: 40px 0 0; }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  :root { --side: 24px; --sec: 100px; --blk: 72px; }
+  body { font-size: 15px; }
+  .hl__en { letter-spacing: -.01em; line-height: 1.05; }
+  .hl__ja { font-size: 16px; padding: 12px 0 0; }
+  .lede { font-size: 18px; }
+  .body { font-size: 15px; line-height: 1.8; }
+  .about { padding: var(--sec) var(--side); }
+  .about .lede { margin-top: 40px; }
+  .about .sq--tl, .about .sq--bl { left: var(--side); } .about .sq--tr, .about .sq--br { right: var(--side); }
+  .about .sq--tl, .about .sq--tr { top: 40px; } .about .sq--bl, .about .sq--br { bottom: 40px; }
+  .about .rings { left: 30%; }
+  .panel-wrap { padding: 0 0 var(--sec); }
+  .panel { padding: 80px 0 64px; }
+  .panel > .hl { padding: 0 var(--side); }
+  .rows { padding: 0 16px; margin-top: 40px; gap: 24px; }
+  .row__box { padding: 24px; }
+  .row__name { font-size: 17px; }
+  .row__t { font-size: 15px; }
+  .sap__lead, .rental .lede { margin-top: 40px; }
+  .sap__win, .org__grid, .next__list, .cards, .vals, .logos, .recruit, .steps, .cta { margin-top: 40px; }
+  .sap__venues { padding: 16px var(--side) 0; }
+  .vals, .logos, .recruit { margin-left: 16px; margin-right: 16px; }
+  .recruit { padding: 32px 24px; }
+  .cards { padding: 0 var(--side); }
+  .news { padding: var(--sec) var(--side); }
+  .finale { padding: var(--sec) var(--side) 80px; }
+  .works__lead, .news__lead, .share__text, .recruit__copy > p:not(.kari), .val p, .city li { font-size: 15px; }
+  .topic__t { font-size: 15px; }
+  .topic { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; }
+  .ft { padding: 64px var(--side) 32px; }
+  .menu { padding: 96px var(--side) 40px; }
+  .hd { padding: 0 var(--side); }
+}
+
+/* Safari などで言葉の途中で割らない（上の oneartPhrase が区切りを入れた所だけで改行） */
+.is-phrased { word-break: keep-all; overflow-wrap: anywhere; }
 </style>
 <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 </head>
@@ -932,6 +1045,32 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
+<script>
+// 言葉の途中で改行しない（2026-12-16）。Chrome は word-break: auto-phrase で済むので、効かないブラウザー（Safari など）だけ、
+// 日本語の単語の区切りで改行してよい位置を入れる。ひらがな・句読点の前では切らず、漢字・カタカナ・英数字が始まる所だけで切る。
+window.oneartPhrase = function (root) {
+  if (window.CSS && CSS.supports('word-break', 'auto-phrase')) return;
+  if (!window.Intl || !Intl.Segmenter) return;
+  var seg = new Intl.Segmenter('ja', { granularity: 'word' });
+  var head = /^[\u4E00-\u9FFF\u3005\u30A1-\u30FAA-Za-z0-9「『（(]/;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+    var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || p.closest('.hl__en, svg')) return NodeFilter.FILTER_REJECT;
+    return /[\u3040-\u30FF\u4E00-\u9FFF]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+  } });
+  var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function (n) {
+    var frag = document.createDocumentFragment(), buf = '', first = true;
+    Array.from(seg.segment(n.nodeValue)).forEach(function (s) {
+      if (!first && head.test(s.segment) && buf) { frag.appendChild(document.createTextNode(buf)); frag.appendChild(document.createElement('wbr')); buf = ''; }
+      buf += s.segment; first = false;
+    });
+    frag.appendChild(document.createTextNode(buf));
+    n.parentNode.replaceChild(frag, n);
+  });
+  root.classList.add('is-phrased');
+};
+</script>
+<script>window.oneartPhrase(document.querySelector('main')); window.oneartPhrase(document.querySelector('.ft'));</script>
 <script src="/oneart-test/vendor/gsap.min.js"></script>
 <script src="/oneart-test/vendor/ScrollTrigger.min.js"></script>
 <script src="/oneart-test/js/ink.js"></script>

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <title>参加アーティスト一覧｜ONEART</title>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&display=swap">
 <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <style>
 /* 参加アーティスト一覧（2026-12-16）
@@ -83,6 +83,28 @@ p, h1, h2, ul { margin: 0; }
   .ac-photo { width: 64px; height: 64px; }
   .ac-name { font-size: 17px; } .ac-bio { font-size: 13px; }
 }
+
+/* 文字と余白の決まり（2026-12-16。トップページと同じ：本文 太さ450・行間1.8・文字間0.05em、見出し 太さ600。左右の余白 パソコン8vw・スマホ24px） */
+body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 450; line-break: strict; }
+.info__name, .ac-name { font-weight: 600; letter-spacing: .05em; }
+.info__bio { font-size: 15px; line-height: 1.8; letter-spacing: .05em; font-weight: 450; }
+.info__role, .ac-role { letter-spacing: .04em; }
+.ac-bio { font-size: 15px; line-height: 1.8; letter-spacing: .05em; font-weight: 450; }
+.listview { padding: calc(var(--hh) + 64px) max(8vw, 110px) 120px 8vw; max-width: none; }
+.ac-bio { max-width: 720px; }
+.listview__head h1 { letter-spacing: -.01em; }
+.ac { gap: 8px 32px; padding: 40px 0; }
+.credit { margin-top: 64px; letter-spacing: .05em; }
+@media (max-width: 767px) {
+  body { font-size: 15px; }
+  .ah { padding: 0 24px; }
+  .info__bio, .ac-bio { font-size: 14px; }
+  .listview { padding: calc(var(--hh) + 40px) 24px 100px; }
+  .ac { gap: 4px 20px; padding: 28px 52px 28px 0; }
+}
+
+/* Safari などで言葉の途中で割らない（上の oneartPhrase が区切りを入れた所だけで改行） */
+.is-phrased { word-break: keep-all; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -391,6 +413,32 @@ p, h1, h2, ul { margin: 0; }
 
 <button class="search" id="search" type="button" aria-pressed="false"><span id="searchLabel">SEARCH</span></button>
 
+<script>
+// 言葉の途中で改行しない（2026-12-16）。Chrome は word-break: auto-phrase で済むので、効かないブラウザー（Safari など）だけ、
+// 日本語の単語の区切りで改行してよい位置を入れる。ひらがな・句読点の前では切らず、漢字・カタカナ・英数字が始まる所だけで切る。
+window.oneartPhrase = function (root) {
+  if (window.CSS && CSS.supports('word-break', 'auto-phrase')) return;
+  if (!window.Intl || !Intl.Segmenter) return;
+  var seg = new Intl.Segmenter('ja', { granularity: 'word' });
+  var head = /^[\u4E00-\u9FFF\u3005\u30A1-\u30FAA-Za-z0-9「『（(]/;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+    var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || p.closest('.hl__en, svg')) return NodeFilter.FILTER_REJECT;
+    return /[\u3040-\u30FF\u4E00-\u9FFF]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+  } });
+  var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function (n) {
+    var frag = document.createDocumentFragment(), buf = '', first = true;
+    Array.from(seg.segment(n.nodeValue)).forEach(function (s) {
+      if (!first && head.test(s.segment) && buf) { frag.appendChild(document.createTextNode(buf)); frag.appendChild(document.createElement('wbr')); buf = ''; }
+      buf += s.segment; first = false;
+    });
+    frag.appendChild(document.createTextNode(buf));
+    n.parentNode.replaceChild(frag, n);
+  });
+  root.classList.add('is-phrased');
+};
+</script>
+<script>window.oneartPhrase(document.getElementById('listview'));</script>
 <script src="/oneart-test/vendor/gsap.min.js"></script>
 <script>
 (function () {
@@ -429,7 +477,7 @@ p, h1, h2, ul { margin: 0; }
       return;
     }
     info.style.left = ''; info.style.width = ''; info.style.transform = ''; info.classList.remove('is-side');
-    var short = h < 620;
+    var short = h < 760;
     var s = m ? (short ? 64 : 92) : 116, gap = short ? 14 : (m ? 20 : 28);
     var S = m ? Math.min(210, w * 0.54, short ? h * 0.3 : 999) : 260;
     var topPad = short ? -s * 0.35 : (m ? 18 : 26);                 // 背の低い画面では前の人は上の端からのぞく
@@ -464,6 +512,7 @@ p, h1, h2, ul { margin: 0; }
     var a = A[i];
     info.innerHTML = '<p class="info__no">' + a.no + '</p><h2 class="info__name">' + a.name + '</h2>' + (a.role ? '<p class="info__role">' + a.role + '</p>' : '') + '<p class="info__bio">' + a.bio + '</p>' + (a.links ? '<p class="info__links">' + a.links + '</p>' : '');
     info.scrollTop = 0;
+    window.oneartPhrase(info);
   }
   function go(i) {
     var target = state.pos + wrapD(i - state.pos);
