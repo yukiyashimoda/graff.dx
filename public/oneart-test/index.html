@@ -1,563 +1,414 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="robots" content="noindex,nofollow" />
-  <base href="/oneart-test/" />
-  <meta name="theme-color" content="#ffffff" />
-  <title>ONEART LP 試作 第2案（concept-v2）</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='26' cy='30' r='18' fill='%23ff4fa3'/%3E%3Ccircle cx='38' cy='30' r='18' fill='%232f52ff' style='mix-blend-mode:multiply'/%3E%3Ccircle cx='32' cy='40' r='18' fill='%23ffe500' style='mix-blend-mode:multiply'/%3E%3C/svg%3E" />
-  <link rel="preload" href="./assets/fonts/bricolage-sub.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./css/style.css?v=1797357428" />
-  <link rel="stylesheet" href="./css/calm.css?v=1797357428" />
-  <script>
-    /* 動きを付けてよい環境かを最初に判定（動きを減らす設定ではローディング幕も出さない） */
-    (function () {
-      var d = document.documentElement;
-      d.classList.add('js');
-      d.classList.add('calm'); /* 落ち着いた案 */
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
-    })();
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex,nofollow">
+<title>ONEART LP 試作（白い地）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<script>(function(){var v=new URLSearchParams(location.search).get('vh');if(v)document.documentElement.style.setProperty('--vh',(v/100)+'px');})();</script>
+<style>
+/* onecruise.co.jp のトップを、測った数値どおりに写した試作（2026-12-16）。
+   中身だけ ONEART に。差し色のミント #00FFCB はロゴの黄色に置き換え。
+   パソコンの数値は幅 1400 で測ったもの。--u = 1400 幅を 1 とした長さ。 */
+:root {
+  --bg: #1c1c1c; --light: #ebebeb; --gray: #d1d1d1; --white: #fff;
+  --accent: #fbe214; --accent2: #f6b500;
+  --en: "Chillax", sans-serif;
+  --ja: "Noto Sans JP", "Hiragino Sans", sans-serif;
+  --u: min(1px, calc(100vw / 1400));
+  --vh: 1vh;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--white); font-family: var(--ja); -webkit-font-smoothing: antialiased; overflow-x: hidden; font-feature-settings: "palt"; word-break: auto-phrase; text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+p, h1, h2, h3 { margin: 0; }
+
+/* 地：ぼかした色の光（手本は茶と青緑） */
+.bgfx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bgfx i { position: absolute; border-radius: 50%; filter: blur(120px); }
+.bgfx i:nth-child(1) { width: 52vw; height: 52vw; left: -8vw; top: -12vw; background: rgba(120, 58, 30, .55); }
+.bgfx i:nth-child(2) { width: 58vw; height: 58vw; right: -14vw; top: 18vh; background: rgba(28, 98, 96, .55); }
+main, header, footer { position: relative; z-index: 1; }
+main { overflow-x: clip; }
+
+/* ヘッダー */
+.hd { position: fixed; top: 0; left: 0; right: 0; z-index: 10; height: 140px; padding: 25px 50px; display: flex; justify-content: space-between; align-items: flex-start; background: linear-gradient(to top, rgba(28,28,28,0), var(--bg)); }
+.hd__logo { margin-top: 6px; height: 28px; width: auto; }
+.hd__nav { display: flex; gap: 40px; align-items: flex-start; }
+.hd__nav a { display: grid; gap: 2px; }
+.hd__nav b { font-family: var(--en); font-weight: 700; font-size: 16px; letter-spacing: .1em; line-height: 23px; }
+.hd__nav small { font-size: 12px; font-weight: 700; color: var(--gray); line-height: 17px; }
+.hd__burger { width: 40px; height: 12px; margin: 14px 0 0 20px; border-top: 1px solid #fff; border-bottom: 1px solid #fff; }
+
+/* 共通：章の見出し・ボタン・四隅の印・点線の円 */
+.sec { position: relative; }
+.hl { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 0 50px; }
+.hl__en { font-family: var(--en); font-weight: 700; font-size: calc(var(--u) * 120); line-height: 1.32; letter-spacing: .15em; }
+.hl__ja { font-size: 24px; font-weight: 700; letter-spacing: .15em; line-height: 1.45; padding-bottom: calc(var(--u) * 34); }
+.btn { display: flex; align-items: center; justify-content: space-between; width: 300px; height: 60px; padding: 0 30px; border-radius: 30px; border: 1px solid #fff; background: var(--bg); font-size: 16px; font-weight: 700; letter-spacing: .1em; }
+.btn::after { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+.btn--w { background: #fff; color: var(--bg); }
+.sq { position: absolute; width: 15px; height: 15px; border: 0 solid rgba(255,255,255,.7); }
+.sq--tl { border-width: 1px 0 0 1px; } .sq--tr { border-width: 1px 1px 0 0; } .sq--bl { border-width: 0 0 1px 1px; } .sq--br { border-width: 0 1px 1px 0; }
+.rings { position: absolute; pointer-events: none; }
+.rings circle { fill: none; stroke: rgba(255,255,255,.75); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.rings--dash circle { stroke-dasharray: 2 4; }
+.lede { display: flex; gap: 14px; color: var(--accent); font-size: calc(max(var(--u) * 32, 17px)); font-weight: 700; letter-spacing: .15em; line-height: 1.45; }
+.lede::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: .55em; border: 1.5px solid var(--accent); border-radius: 2px; }
+
+/* 01 最初の画面 */
+.hero { height: 768px; }
+.hero__win { position: absolute; left: calc(var(--u) * 125); right: calc(var(--u) * 125); top: 70px; height: 630px; border-radius: 20px; overflow: hidden; }
+.hero__win img { width: 100%; height: 100%; object-fit: cover; }
+.hero__win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,28,28,0) 45%, rgba(28,28,28,.85)); }
+.hero .rings { left: 50%; top: 384px; width: 1200px; height: 1200px; transform: translate(-50%, -50%); }
+.hero__tag { position: absolute; right: calc(var(--u) * 67); top: 284px; width: 20px; height: 200px; border: 1px solid #fff; border-radius: 10px; writing-mode: vertical-rl; font-family: var(--en); font-weight: 700; font-size: 9px; letter-spacing: .12em; display: grid; place-items: center; }
+.hero__lead { position: absolute; left: 50px; top: 563px; font-size: 24px; font-weight: 700; letter-spacing: .15em; line-height: 1.45; }
+.hero__big { position: absolute; left: 38px; top: 608px; font-family: var(--en); font-weight: 700; font-size: calc(var(--u) * 160); line-height: 1; white-space: nowrap;
+  background: linear-gradient(180deg, #fff 0%, #fff 45%, #9a9a9a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero__big em { font-style: normal; background: linear-gradient(-90deg, var(--accent) 0%, var(--accent2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero__msg { position: absolute; right: 50px; top: 666px; width: 226px; font-family: var(--en); font-size: 12px; line-height: 20px; letter-spacing: .05em; color: var(--gray); }
+.hero__line { position: absolute; left: 50px; right: 50px; top: 787px; border-top: 1px solid rgba(255,255,255,.25); }
+
+/* 原画の帯（手本は取引先のロゴの帯） */
+.strip { height: 280px; display: flex; align-items: center; overflow: hidden; }
+.strip__row { display: flex; gap: 40px; padding-left: 40px; }
+.strip__row img { width: 180px; height: 130px; object-fit: cover; border-radius: 6px; flex: none; }
+
+/* 02 ABOUT（手本の COMPANY） */
+.about { height: 1016px; margin-top: -260px; }
+.strip { position: relative; z-index: 2; }
+.about .sq--tl { left: 51px; top: 224px; } .about .sq--tr { right: 51px; top: 224px; } .about .sq--bl { left: 51px; top: 902px; } .about .sq--br { right: 51px; top: 902px; }
+.about .hl { position: absolute; left: calc(var(--u) * 67); top: 300px; }
+.about .lede { position: absolute; left: calc(var(--u) * 67); top: 498px; }
+.about__body { position: absolute; left: calc(var(--u) * 67); top: 641px; width: 520px; font-size: 14px; line-height: 35px; letter-spacing: .15em; font-weight: 700; }
+.about .btn { position: absolute; right: calc(var(--u) * 67); top: 756px; }
+.about .rings { left: 50%; top: 380px; width: 700px; height: 520px; }
+
+/* 03 WORKS（手本の SERVICE：明るい地） */
+.light { background: var(--light); color: var(--bg); }
+.works { padding: 85px 0 120px; overflow: hidden; }
+.works .hl { padding: 0 calc(var(--u) * 67); }
+.works .btn { position: absolute; right: calc(var(--u) * 67); top: 147px; }
+.works__lead { padding: 30px calc(var(--u) * 67) 0; font-size: 14px; letter-spacing: .05em; }
+.works__ghost { position: absolute; left: -2%; bottom: 40px; font-family: var(--en); font-weight: 700; font-style: italic; font-size: calc(var(--u) * 230); letter-spacing: .05em; color: #fff; line-height: 1; white-space: nowrap; }
+.cards { position: relative; display: flex; gap: calc(var(--u) * 40); padding: 60px calc(var(--u) * 67) 0; }
+.card { position: relative; flex: none; width: calc(var(--u) * 280); height: calc(var(--u) * 330); min-width: 230px; min-height: 271px; border-radius: 10px; overflow: visible; color: #fff; }
+.card__img { position: absolute; inset: 0; right: 22px; border-radius: 10px 0 10px 10px; overflow: hidden; background: #111; }
+.card__img img { width: 100%; height: 100%; object-fit: cover; opacity: .7; }
+.card__tab { position: absolute; right: 0; top: 18px; width: 22px; height: 150px; background: var(--bg); border-radius: 0 6px 6px 0; writing-mode: vertical-rl; font-family: var(--en); font-weight: 700; font-size: 11px; letter-spacing: .12em; display: grid; place-items: center; color: #fff; }
+.card__arrow { position: absolute; right: 36px; top: 12px; width: 32px; height: 32px; border-radius: 6px; background: #fff; display: grid; place-items: center; }
+.card__arrow::before { content: ""; width: 8px; height: 8px; border-top: 1.5px solid var(--bg); border-right: 1.5px solid var(--bg); transform: translate(-1px, 1px); }
+.card__arrow::after { content: ""; position: absolute; width: 11px; height: 1.5px; background: var(--bg); transform: rotate(-45deg); }
+.card__body { position: absolute; left: 10px; right: 32px; bottom: 10px; }
+.card__en { font-family: var(--en); font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--gray); padding-left: 10px; }
+.card__t { font-size: 20px; font-weight: 700; letter-spacing: .05em; color: var(--accent); padding: 0 0 12px 10px; line-height: 1.45; }
+.card__box { border: 1px solid #fff; border-radius: 10px; background: rgba(255,255,255,.05); padding: 10px 11px; font-size: 12px; line-height: 1.8; min-height: 80px; }
+
+/* 04 PROCESS（手本の INTERVIEW：灰色の大きな面） */
+.process-wrap { background: var(--light); padding: 0 calc(var(--u) * 37) 80px; }
+.process { position: relative; background: var(--gray); color: var(--bg); border-radius: 20px; padding: 100px 0 120px; overflow: hidden; }
+.process .hl { padding: 0 calc(var(--u) * 30); display: block; }
+.process .hl__ja { padding: 0; }
+.process .btn { position: absolute; right: calc(var(--u) * 30); top: 150px; }
+.process__guides { position: absolute; inset: 0; pointer-events: none; background-image: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(255,255,255,.7) calc(25% - 1px) 25%); -webkit-mask: repeating-linear-gradient(180deg, #000 0 4px, transparent 4px 9px); mask: repeating-linear-gradient(180deg, #000 0 4px, transparent 4px 9px); opacity: .9; }
+.rows { position: relative; display: grid; gap: 50px; padding: 50px calc(var(--u) * 30) 0 calc(var(--u) * 163); }
+.row { display: grid; grid-template-columns: calc(var(--u) * 400) 1fr; gap: calc(var(--u) * 35); align-items: start; }
+.row__img { border-radius: 10px; overflow: hidden; aspect-ratio: 400 / 250; background: #fff; }
+.row__img img { width: 100%; height: 100%; object-fit: cover; }
+.row__box { background: #fff; border-radius: 10px; padding: 30px; min-height: 210px; }
+.row__name { display: flex; align-items: center; gap: 10px; font-size: 18.72px; font-weight: 700; line-height: 1.45; }
+.row__icon { width: 40px; height: 40px; border-radius: 50%; background: var(--gray); display: grid; place-items: center; font-family: var(--en); font-weight: 700; font-size: 13px; }
+.row__t { margin-top: 16px; font-size: 20px; line-height: 30px; font-weight: 700; letter-spacing: .05em; }
+.labels { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
+.labels b { font-family: var(--en); font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--gray); }
+.labels span { min-width: 144px; height: 20px; border: 1px solid var(--gray); border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--gray); display: grid; place-items: center; padding: 0 12px; }
+
+/* 05 NEWS（手本の TOPICS） */
+.news { padding: 120px calc(var(--u) * 67) 140px; }
+.news .sq--tl { left: 51px; top: 40px; } .news .sq--tr { right: 51px; top: 40px; }
+.news .btn { position: absolute; right: calc(var(--u) * 67); top: 199px; }
+.news .hl__en { letter-spacing: .15em; }
+.topics { display: grid; grid-template-columns: 1fr 1fr; gap: 50px calc(var(--u) * 60); margin-top: 50px; }
+.topic { display: grid; grid-template-columns: calc(var(--u) * 270) 1fr; gap: 30px; align-items: start; }
+.topic__img { aspect-ratio: 270 / 170; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 20% 80%, rgba(150,70,30,.7), transparent 60%), radial-gradient(circle at 80% 20%, rgba(30,110,120,.8), transparent 60%), #151515; position: relative; }
+.topic__img img { width: 46%; }
+.topic__t { margin-top: 20px; font-size: 20px; line-height: 30px; font-weight: 700; letter-spacing: .05em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.topic__d { margin-top: 20px; font-family: var(--en); font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--gray); }
+.topic .labels { margin-top: 6px; }
+
+/* 06 SAPPORO（手本の CONTACT：縦書き） */
+.sapporo { height: 848px; }
+.sapporo .hl { position: absolute; left: calc(var(--u) * 67); top: 110px; }
+.sapporo__v { position: absolute; left: calc(var(--u) * 140); top: 316px; display: flex; flex-direction: row-reverse; gap: calc(var(--u) * 52); }
+.sapporo__v p { writing-mode: vertical-rl; font-size: 20px; line-height: 29px; font-weight: 700; letter-spacing: .1em; }
+.sapporo .btn { position: absolute; right: calc(var(--u) * 67); top: 638px; }
+.sapporo .rings { right: -6%; top: 60px; width: 900px; height: 820px; }
+
+/* フッター */
+.ft { padding: 80px 50px 40px; display: grid; grid-template-columns: 1fr auto auto; gap: 0 calc(var(--u) * 200); font-size: 12px; }
+.ft__logo { height: 24px; width: auto; }
+.ft__co { margin-top: 18px; font-weight: 700; letter-spacing: .12em; font-size: 14px; }
+.ft__col { display: grid; gap: 14px; align-content: start; }
+.ft__col a { font-weight: 700; letter-spacing: .05em; }
+.ft__col .big { font-size: 18px; display: flex; gap: 8px; align-items: center; }
+.ft__col .big::before { content: ""; width: 7px; height: 7px; border: 1.5px solid var(--accent); border-radius: 1px; }
+.ft__copy { grid-column: 1 / -1; margin-top: 120px; display: flex; justify-content: space-between; color: #fff; font-size: 11px; }
+.ft__copy u { text-decoration: underline; text-underline-offset: 3px; margin-right: 30px; }
+
+/* スマホ（手本の 390 幅の数値） */
+@media (max-width: 767px) {
+  .hd { height: 80px; padding: 18px 16px; }
+  .hd__logo { height: 20px; margin-top: 4px; }
+  .hd__nav a { display: none; }
+  .hd__burger { margin: 8px 0 0; width: 34px; }
+  .hl { display: block; }
+  .hl__en { font-size: 45.76px; letter-spacing: .1em; line-height: 60px; }
+  .hl__ja { font-size: 16.64px; padding: 4px 0 0; }
+  .btn { position: static !important; width: 100%; max-width: 312px; height: 56px; margin: 40px auto 0; }
+  .hero { height: calc(var(--vh) * 100); min-height: 640px; }
+  .hero__win { left: 0; right: 0; top: 0; height: 52%; border-radius: 0; }
+  .hero .rings { top: 32%; width: 760px; height: 760px; }
+  .hero__tag { display: none; }
+  .hero__lead { left: 16px; right: 16px; top: auto; bottom: calc(46% + 8px); font-size: 16.64px; letter-spacing: .05em; }
+  .hero__big { left: 12px; top: auto; bottom: calc(46% - 180px); font-size: 83.2px; line-height: 1; white-space: normal; }
+  .hero__big br { display: inline; }
+  .hero__msg { right: 16px; width: 150px; top: auto; bottom: calc(46% - 170px); font-size: 10.4px; line-height: 17px; }
+  .hero__pill { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12%; width: 230px; height: 24px; border: 1px solid #fff; border-radius: 12px; display: grid; place-items: center; font-family: var(--en); font-weight: 700; font-style: italic; font-size: 13px; letter-spacing: .05em; }
+  .hero__line { display: none; }
+  .strip { height: 170px; }
+  .strip__row { gap: 20px; padding-left: 20px; }
+  .strip__row img { width: 120px; height: 86px; }
+  .about { height: auto; margin-top: 0; padding: 60px 16px 100px; }
+  .about .hl, .about .lede, .about__body { position: static; }
+  .about .lede { margin-top: 30px; font-size: 16.64px; letter-spacing: .15em; }
+  .about__body { width: auto; margin-top: 30px; font-size: 14.56px; line-height: 36.4px; letter-spacing: .05em; }
+  .about .sq--tl, .about .sq--tr { top: 20px; } .about .sq--bl, .about .sq--br { top: auto; bottom: 40px; }
+  .about .sq--tl, .about .sq--bl { left: 16px; } .about .sq--tr, .about .sq--br { right: 16px; }
+  .about .rings { left: 30%; top: 0; width: 420px; height: 520px; }
+  .works { padding: 72.8px 0 80px; }
+  .works .hl, .works__lead { padding-left: 16px; padding-right: 16px; }
+  .works__lead { font-size: 14px; line-height: 2; }
+  .cards { overflow-x: auto; padding: 40px 16px 10px; gap: 16px; scrollbar-width: none; }
+  .card { width: 260px; height: 306px; }
+  .works__ghost { font-size: 110px; bottom: 150px; }
+  .process-wrap { padding: 0 0 40px; }
+  .process { border-radius: 20px; padding: 72.8px 0 60px; }
+  .process .hl { padding: 0 16px; }
+  .process__guides { display: none; }
+  .rows { padding: 40px 12px 0; gap: 30px; }
+  .row { grid-template-columns: 1fr; gap: 0; }
+  .row__img { border-radius: 10px 10px 0 0; }
+  .row__box { border-radius: 0 0 10px 10px; padding: 20px 16px; min-height: 0; }
+  .row__name { font-size: 15px; }
+  .row__t { font-size: 16.64px; line-height: 1.5; margin-top: 12px; }
+  .labels span { min-width: 110px; }
+  .news { padding: 83.2px 12px 80px; }
+  .news .sq--tl, .news .sq--tr { display: none; }
+  .news .hl { display: flex; align-items: flex-end; gap: 24px; }
+  .news .hl__en { font-size: 45.76px; }
+  .news .hl__ja { padding-bottom: 12px; }
+  .topics { grid-template-columns: 1fr; gap: 24px; margin-top: 30px; }
+  .topic { grid-template-columns: 136px 1fr; gap: 14px; }
+  .topic__t { margin-top: 0; font-size: 16.64px; line-height: 1.5; }
+  .topic__d { margin-top: 8px; }
+  .topic .labels { display: none; }
+  .sapporo { height: auto; padding: 52px 16px 80px; overflow: hidden; }
+  .sapporo .hl { position: static; }
+  .sapporo__v { position: static; margin: 40px auto 0; justify-content: center; gap: 22px; }
+  .sapporo__v p { font-size: 15px; line-height: 22px; }
+  .sapporo .rings { right: -60%; top: 40px; width: 620px; height: 620px; }
+  .ft { grid-template-columns: 1fr 1fr; padding: 60px 16px 30px; gap: 30px 20px; }
+  .ft > div:first-child { grid-column: 1 / -1; }
+  .ft__copy { margin-top: 40px; flex-direction: column-reverse; gap: 16px; }
+}
+@media (min-width: 768px) { .hero__big br, .hero__pill { display: none; } }
+/* タブレット（768〜1099）：パソコンの組みを縮め、字は読める大きさを保つ */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .hd { padding: 22px 30px; }
+  .hd__nav a { display: none; }
+  .hero { height: 640px; }
+  .hero__win { top: 70px; height: 520px; left: 30px; right: 30px; }
+  .hero__lead { left: 30px; top: 445px; font-size: 20px; }
+  .hero__big { left: 22px; top: 490px; font-size: 128px; }
+  .hero__msg { display: none; }
+  .hero__line { top: 659px; left: 30px; right: 30px; }
+  .hero .rings { top: 320px; width: 900px; height: 900px; }
+  .strip { height: 200px; }
+  .about { height: 860px; margin-top: -160px; }
+  .strip { margin-top: 20px; }
+  .about .hl { top: 170px; }
+  .about .hl__en { font-size: 84px; }
+  .about .lede { top: 340px; font-size: 24px; }
+  .about__body { top: 430px; width: 480px; }
+  .about .btn { top: 690px; }
+  .about .sq--tl, .about .sq--tr { top: 120px; } .about .sq--bl, .about .sq--br { top: 790px; }
+  .about .sq--tl, .about .sq--bl { left: 30px; } .about .sq--tr, .about .sq--br { right: 30px; }
+  .works .hl__en, .process .hl__en, .news .hl__en, .sapporo .hl__en { font-size: 84px; }
+  .works .btn { top: 300px; right: 30px; }
+  .works .hl, .works__lead { padding-left: 30px; padding-right: 30px; }
+  .works__lead { padding-right: 360px; }
+  .cards { flex-wrap: wrap; padding: 50px 30px 0; gap: 24px; }
+  .card { width: calc(50% - 12px); height: 360px; }
+  .process .btn { position: static; margin: 30px 0 0 30px; }
+  .rows { padding: 50px 30px 0; }
+  .row { grid-template-columns: 280px 1fr; gap: 20px; }
+  .row__box { padding: 22px; min-height: 0; }
+  .news { padding: 100px 30px 120px; }
+  .news .btn { top: 150px; right: 30px; }
+  .topics { grid-template-columns: 1fr; margin-top: 90px; }
+  .topic { grid-template-columns: 240px 1fr; }
+  .sapporo .btn { right: 30px; }
+  .sapporo__v { left: 80px; top: 280px; gap: 36px; }
+  .ft { grid-template-columns: 1fr auto auto; gap: 0 60px; }
+}
+
+/* ===== 白い地の版（2026-12-16 ユーザー指示：白背景ベース）=====
+   作りは上の手本どおり。地と文字の明暗だけを入れ替える。 */
+:root { --ink: #1c1c1c; --sub: #6b6b6b; --line: rgba(28,28,28,.28); }
+body { background: #fff; color: var(--ink); }
+.bgfx i:nth-child(1) { background: rgba(251, 226, 20, .08); }
+.bgfx i:nth-child(2) { background: rgba(90, 170, 175, .14); }
+.hd { background: linear-gradient(to top, rgba(255,255,255,0), #fff); }
+.hd__nav small { color: var(--sub); }
+.hd__burger { border-color: var(--ink); }
+.rings circle { stroke: var(--line); }
+.sq { border-color: rgba(28,28,28,.5); }
+.btn { background: #fff; border-color: var(--ink); color: var(--ink); }
+.btn--w { border-color: #fff; }
+.btn::after { box-shadow: 0 0 0 1px var(--ink); }
+.lede { color: var(--ink); }
+.lede::before { background: var(--accent); border-color: var(--ink); }
+.hero__win::after { background: linear-gradient(180deg, rgba(255,255,255,0) 50%, rgba(255,255,255,.92)); }
+.hero__lead { color: var(--ink); }
+.hero__big { background: linear-gradient(180deg, var(--ink) 0%, var(--ink) 50%, #8a8a8a 100%); -webkit-background-clip: text; background-clip: text; }
+.hero__big em { -webkit-text-stroke: 0; }
+.hero__tag, .hero__pill { border-color: var(--ink); }
+.hero__msg { color: var(--sub); }
+.hero__line { border-color: var(--line); }
+.strip__row img { box-shadow: 0 0 0 1px rgba(28,28,28,.08); }
+.about__body { color: var(--ink); }
+.light { background: #f3f3f3; color: var(--ink); }
+.process-wrap { background: #f3f3f3; }
+.process { background: #e6e6e6; color: var(--ink); }
+.labels b { color: #9a9a9a; } .labels span { color: #9a9a9a; border-color: #bdbdbd; }
+.topic__img { background: radial-gradient(circle at 20% 80%, rgba(251,226,20,.35), transparent 60%), radial-gradient(circle at 80% 20%, rgba(90,170,175,.35), transparent 60%), #f3f3f3; }
+.topic__d { color: var(--sub); }
+.news .labels b, .news .labels span { color: var(--sub); border-color: #bdbdbd; }
+.ft { border-top: 1px solid rgba(28,28,28,.12); }
+.ft__col .big::before { background: var(--accent); border-color: var(--ink); }
+.ft__copy { color: var(--ink); }
+</style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><i></i><i></i></div>
 
-  <!-- ===== 正式ロゴからHEROへつながる読み込み演出 ===== -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-logo-stack">
-      <i class="loader-color loader-color-pink"></i>
-      <i class="loader-color loader-color-yellow"></i>
-      <i class="loader-color loader-color-blue"></i>
-      <img class="loader-logo" src="./assets/img/oneart-logo.png" alt="" />
+<header class="hd">
+  <img class="hd__logo" src="assets/img/v3/oneart-logo.png" alt="ONEART">
+  <nav class="hd__nav">
+    <a href="#about"><b>About</b><small>活動紹介</small></a>
+    <a href="#works"><b>Works</b><small>作品</small></a>
+    <a href="#process"><b>Process</b><small>作品ができるまで</small></a>
+    <span class="hd__burger" aria-label="メニュー"></span>
+  </nav>
+</header>
+
+<main>
+  <section class="sec hero">
+    <div class="hero__win"><img src="assets/img/v3/expo-1.jpg" alt="ONEART の展示会の会場"></div>
+    <svg class="rings" viewBox="0 0 1200 1200" aria-hidden="true"><circle cx="420" cy="560" r="330"/><circle cx="780" cy="560" r="330"/><circle cx="600" cy="740" r="300"/></svg>
+    <p class="hero__tag">ONEART SAPPORO 2026</p>
+    <p class="hero__lead">子どもたちが描いた絵が、アート作品になる。</p>
+    <h1 class="hero__big"><em>O</em>NE<br> ART.</h1>
+    <p class="hero__msg">Children draw freely with their hands and bodies. Artists finish each drawing into a work of art.</p>
+    <p class="hero__pill">Art Has No Barriers.</p>
+    <div class="hero__line"></div>
+  </section>
+
+  <div class="strip" aria-label="子どもたちの原画">
+    <div class="strip__row">
+      <img src="assets/img/v3/o1.jpg" alt=""><img src="assets/img/v3/o2.jpg" alt=""><img src="assets/img/v3/o3.jpg" alt=""><img src="assets/img/v3/o4.jpg" alt=""><img src="assets/img/v3/o5.jpg" alt=""><img src="assets/img/v3/o6.jpg" alt=""><img src="assets/img/v3/o1.jpg" alt="">
     </div>
   </div>
 
-  <!-- ===== 画面切り替え用の幕（メニューから移動するときに使う） ===== -->
-  <div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+  <section class="sec about" id="about">
+    <i class="sq sq--tl"></i><i class="sq sq--tr"></i><i class="sq sq--bl"></i><i class="sq sq--br"></i>
+    <svg class="rings rings--dash" viewBox="0 0 700 520" aria-hidden="true"><circle cx="260" cy="270" r="240"/><circle cx="450" cy="250" r="240"/></svg>
+    <div class="hl"><p class="hl__en">ABOUT</p><h2 class="hl__ja">活動紹介</h2></div>
+    <p class="lede">アートに障がいは存在しない</p>
+    <p class="about__body">ONEARTは、障がいのある子どもたちとアーティストが一緒に作品をつくる活動です。子どもたちが自由に描いた線や色をもとに、アーティストがその子の表現を生かした作品に仕上げます。</p>
+    <a class="btn" href="#">活動紹介</a>
+  </section>
 
-  <!-- ===== PC用の独自カーソル ===== -->
-  <div class="cursor" id="cursor" aria-hidden="true">
-    <div class="cursor-ring"><span class="cursor-label"></span></div>
-    <div class="cursor-dot"></div>
+  <section class="sec light works" id="works">
+    <p class="works__ghost" aria-hidden="true">ONEART</p>
+    <div class="hl"><p class="hl__en">WORKS</p><h2 class="hl__ja">作品</h2></div>
+    <a class="btn btn--w" href="#">作品一覧</a>
+    <p class="works__lead">子どもたちの原画をもとに、アーティストが仕上げた作品です。</p>
+    <div class="cards">
+      <a class="card" href="#"><div class="card__img"><img src="assets/img/v3/a1.jpg" alt=""></div><span class="card__tab">WORKS 01.</span><span class="card__arrow"></span>
+        <div class="card__body"><p class="card__en">KEMI AKUTAMI</p><p class="card__t">重ねた出来事が色になる</p><p class="card__box">けみ芥見さんが、子どもの原画をもとに仕上げた作品です。</p></div></a>
+      <a class="card" href="#"><div class="card__img"><img src="assets/img/v3/a2.jpg" alt=""></div><span class="card__tab">WORKS 02.</span><span class="card__arrow"></span>
+        <div class="card__body"><p class="card__en">KEMI AKUTAMI</p><p class="card__t">カラフルモンスター</p><p class="card__box">けみ芥見さんが、子どもの原画をもとに仕上げた作品です。</p></div></a>
+      <a class="card" href="#"><div class="card__img"><img src="assets/img/v3/a3.jpg" alt=""></div><span class="card__tab">WORKS 03.</span><span class="card__arrow"></span>
+        <div class="card__body"><p class="card__en">BIZEN</p><p class="card__t">悠久龍</p><p class="card__box">彫師 美漸さんが、子どもの原画をもとに仕上げた作品です。</p></div></a>
+      <a class="card" href="#"><div class="card__img"><img src="assets/img/v3/a4.jpg" alt=""></div><span class="card__tab">WORKS 04.</span><span class="card__arrow"></span>
+        <div class="card__body"><p class="card__en">ANNCO MIURA</p><p class="card__t">個性たちの交響曲</p><p class="card__box">Annco Miuraさんが、子どもの原画をもとに仕上げた作品です。</p></div></a>
+    </div>
+  </section>
+
+  <div class="process-wrap" id="process">
+    <section class="sec process">
+      <div class="process__guides" aria-hidden="true"></div>
+      <div class="hl"><p class="hl__en">PROCESS</p><h2 class="hl__ja">作品ができるまで</h2></div>
+      <a class="btn btn--w" href="#">作品ができるまで</a>
+      <div class="rows">
+        <div class="row"><div class="row__img"><img src="assets/img/v3/o1.jpg" alt="子どもが描いた原画"></div>
+          <div class="row__box"><p class="row__name"><span class="row__icon">02</span>子どもたちが絵を描く</p><p class="row__t">それぞれの身体の動きに合わせて自由に描きます。筆を持つことが難しい場合は、指や手を使います。</p><p class="labels"><b>STEP</b><span>原画</span></p></div></div>
+        <div class="row"><div class="row__img"><img src="assets/img/v3/a1.jpg" alt="アーティストが仕上げた作品"></div>
+          <div class="row__box"><p class="row__name"><span class="row__icon">03</span>アーティストが作品に仕上げる</p><p class="row__t">子どもたちの原画をもとに、アーティストが作品を制作します。</p><p class="labels"><b>STEP</b><span>作品</span></p></div></div>
+        <div class="row"><div class="row__img"><img src="assets/img/v3/expo-2.jpg" alt="展示会の様子"></div>
+          <div class="row__box"><p class="row__name"><span class="row__icon">04</span>展示会で発表する</p><p class="row__t">完成した作品を、各地のONEART展示会で発表します。</p><p class="labels"><b>STEP</b><span>展示会</span></p></div></div>
+      </div>
+    </section>
   </div>
 
-  <a class="skip-link" href="#main">本文へ移動</a>
+  <section class="sec news">
+    <i class="sq sq--tl"></i><i class="sq sq--tr"></i>
+    <div class="hl"><p class="hl__en">NEWS</p><h2 class="hl__ja">お知らせ</h2></div>
+    <a class="btn" href="#">お知らせ</a>
+    <div class="topics">
+      <a class="topic" href="#"><div class="topic__img"><img src="assets/img/v3/oneart-logo.png" alt=""></div><div><p class="topic__t">ONEART TOKYO 2026、ご来場ありがとうございました！</p><p class="topic__d">DATE＿2026.11.11</p><p class="labels"><b>CATEGORY</b><span>活動報告</span></p></div></a>
+      <a class="topic" href="#"><div class="topic__img"><img src="assets/img/v3/oneart-logo.png" alt=""></div><div><p class="topic__t">ONEART2026 東京お絵描き報告。施設4件でお絵描きを実施しました。</p><p class="topic__d">DATE＿2026.10.27</p><p class="labels"><b>CATEGORY</b><span>ブログ</span></p></div></a>
+      <a class="topic" href="#"><div class="topic__img"><img src="assets/img/v3/oneart-logo.png" alt=""></div><div><p class="topic__t">ONEART SENDAI 2026、ご来場ありがとうございました！</p><p class="topic__d">DATE＿2026.10.28</p><p class="labels"><b>CATEGORY</b><span>活動報告</span></p></div></a>
+      <a class="topic" href="#"><div class="topic__img"><img src="assets/img/v3/oneart-logo.png" alt=""></div><div><p class="topic__t">ONEART SAPPORO 2026、ご来場ありがとうございました！</p><p class="topic__d">DATE＿2026.09.15</p><p class="labels"><b>CATEGORY</b><span>活動報告</span></p></div></a>
+    </div>
+  </section>
 
-  <header class="site-header" id="siteHeader">
-    <a class="brand" href="#about" data-nav aria-label="ONEART ページの先頭へ">
-      <img class="brand-logo" src="./assets/img/oneart-logo.png" alt="ONEART" />
-    </a>
-    <p class="chapter" aria-hidden="true"><span class="chapter-num" id="chapterNum">01</span><span class="chapter-name" id="chapterName">ABOUT／活動紹介</span></p>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" data-magnetic>
-      <span class="menu-btn-label">MENU</span><span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span>
-    </button>
-  </header>
+  <section class="sec sapporo">
+    <svg class="rings rings--dash" viewBox="0 0 900 820" aria-hidden="true"><circle cx="330" cy="410" r="330"/><circle cx="560" cy="410" r="330"/><circle cx="660" cy="410" r="300"/></svg>
+    <div class="hl"><p class="hl__en">SAPPORO</p><h2 class="hl__ja">札幌展</h2></div>
+    <div class="sapporo__v">
+      <p>子どもたちが描いた原画と、</p>
+      <p>アーティストが仕上げた作品を、</p>
+      <p>札幌の二つの会場に並べます。</p>
+      <p>会場で、作品に会いに来てください。</p>
+    </div>
+    <a class="btn" href="#">札幌展の詳細</a>
+  </section>
+</main>
 
-  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
-
-  <!-- ===== 全画面メニュー（PC・スマホ共通） ===== -->
-  <div class="menu" id="menu" aria-hidden="true" inert>
-    <div class="menu-bg" aria-hidden="true"><i data-plate="pink"></i><i data-plate="yellow"></i><i data-plate="blue"></i></div>
-    <nav class="menu-nav" aria-label="ページ内メニュー">
-      <a href="#about" data-nav data-plate="pink"><span class="mn">01</span><span class="mt">活動紹介</span></a>
-      <a href="#sapporo" data-nav data-plate="yellow"><span class="mn">02</span><span class="mt">札幌展</span></a>
-      <a href="#policy" data-nav data-plate="blue"><span class="mn">03</span><span class="mt">活動方針</span></a>
-      <a href="#org-1" data-nav data-plate="pink"><span class="mn">04</span><span class="mt">運営法人</span></a>
-      <a href="#works" data-nav data-plate="yellow"><span class="mn">05</span><span class="mt">作品</span></a>
-      <a href="#future" data-nav data-plate="blue"><span class="mn">06</span><span class="mt">展開</span></a>
-      <a href="#partners" data-nav data-plate="pink"><span class="mn">07</span><span class="mt">パートナー</span></a>
-      <a href="#rental" data-nav data-plate="yellow"><span class="mn">08</span><span class="mt">レンタル</span></a>
-      <a href="#news" data-nav data-plate="blue"><span class="mn">09</span><span class="mt">お知らせ</span></a>
-    </nav>
-    <p class="menu-foot">ONEART／一般財団法人ゆめいく　<span>試作 第2案</span></p>
-  </div>
-
-  <main id="main">
-
-    <!-- ================================================================
-         01 活動紹介（ONEARTとは）— 最初の画面を兼ねる
-         ================================================================ -->
-    <section class="sec t-paper" id="about" data-theme="paper" data-chapter="01" data-chapter-name="ABOUT／活動紹介">
-
-      <div class="hero" id="hero">
-        <canvas class="hero-canvas" id="inkCanvas" aria-hidden="true"></canvas>
-        <!-- WebGLが使えない・動きを減らす設定のときの静止した代替表示 -->
-        <div class="hero-fallback" aria-hidden="true">
-          <i class="hf hf-pink"></i><i class="hf hf-yellow"></i><i class="hf hf-blue"></i>
-        </div>
-
-        <h1 class="hero-title">
-          <span class="visually-hidden">ONEART　子どもたちが描いた絵がアート作品になる</span>
-          <span class="wordmark" id="wordmark" aria-hidden="true">
-            <img class="hero-logo" src="./assets/img/oneart-logo.png" alt="" fetchpriority="high" />
-          </span>
-        </h1>
-
-        <div class="hero-bottom">
-          <p class="hero-kicker" aria-hidden="true"><span data-hero-line>子どもたちが描いた絵が</span><span data-hero-line>アート作品になる</span></p>
-          <p class="hero-scroll" aria-hidden="true"><span>SCROLL</span><i></i></p>
-        </div>
-      </div>
-
-      <!-- 理念：スクロールに合わせて1文字ずつ刷り上がる -->
-      <div class="statement">
-        <p class="eyebrow"><span class="eb-num">01</span>ABOUT ONEART</p>
-        <h2 class="statement-title" data-fill>アートに<br />障がいは<br />存在しない</h2>
-        <div class="statement-body">
-          <p data-mask>ONEARTは障がいのある子どもたちとアーティストが一緒に作品をつくる活動です。</p>
-          <p data-mask>子どもたちが自由に描いた線や色をもとに、アーティストがその子の表現を生かした作品に仕上げます。</p>
-        </div>
-        <div class="statement-blob" aria-hidden="true"><i></i><i></i><i></i></div>
-      </div>
-
-      <!-- 作品ができるまで：PCは画面に固定して横に流れる／スマホはスワイプ -->
-      <div class="process" id="process">
-        <div class="process-pin">
-          <div class="process-head">
-            <h3 class="process-title" data-chars>作品ができるまで</h3>
-            <p class="process-hint" aria-hidden="true"><span class="for-fine">SCROLL →</span><span class="for-touch">← SWIPE →</span></p>
-          </div>
-          <ol class="process-track" id="processTrack">
-            <li class="step" data-plate="pink">
-              <span class="step-num" aria-hidden="true">01</span>
-              <figure class="step-media"><img src="./assets/img/act-2.jpg" alt="子どもたちが描いた原画（ONEARTギャラリーより）" loading="lazy" /></figure>
-              <div class="step-text"><h4>施設を訪問する</h4><p>ONEARTのスタッフやアーティストが参加施設を訪問します。</p></div>
-            </li>
-            <li class="step" data-plate="yellow">
-              <span class="step-num" aria-hidden="true">02</span>
-              <figure class="step-media"><img src="./assets/img/act-1.jpg" alt="子どもたちが描いた原画（ONEARTギャラリーより）" loading="lazy" /></figure>
-              <div class="step-text"><h4>子どもたちが絵を描く</h4><p>それぞれの身体の動きに合わせて自由に描きます。筆を持つことが難しい場合は指や手を使います。</p></div>
-            </li>
-            <li class="step" data-plate="blue">
-              <span class="step-num" aria-hidden="true">03</span>
-              <figure class="step-media step-media--draw" aria-hidden="true">
-                <svg viewBox="0 0 400 300" class="draw-svg">
-                  <path class="draw-line" d="M30 220 C 80 80, 140 260, 190 140 S 300 40, 370 170" />
-                  <path class="draw-line draw-line--2" d="M50 90 C 120 130, 150 40, 230 90 S 330 230, 360 250" />
-                  <circle class="draw-dot" cx="300" cy="90" r="34" />
-                  <rect class="draw-frame" x="12" y="12" width="376" height="276" />
-                </svg>
-              </figure>
-              <div class="step-text"><h4>アーティストが作品に仕上げる</h4><p>子どもたちの原画をもとにアーティストが作品を制作します。</p></div>
-            </li>
-            <li class="step" data-plate="pink">
-              <span class="step-num" aria-hidden="true">04</span>
-              <figure class="step-media"><img src="./assets/img/expo-2.jpg" alt="ONEART SENDAI 2026の会場" loading="lazy" /></figure>
-              <div class="step-text"><h4>展示会で発表する</h4><p>完成した作品を各地のONEART展示会で発表します。</p></div>
-            </li>
-            <li class="step step--last" data-plate="yellow">
-              <span class="step-num" aria-hidden="true">05</span>
-              <figure class="step-media step-media--big" aria-hidden="true"><b class="big60">60<small>%</small></b></figure>
-              <div class="step-text"><h4>奨学金をご家族へ届ける</h4><p>売上の60％を奨学金として絵を描いた子どものご家族へ届けます。</p><p class="kari"><span class="kari-stamp">仮</span>割合の対象は確認中</p></div>
-            </li>
-          </ol>
-          <div class="process-bar" aria-hidden="true"><i id="processBar"></i></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         02 札幌展
-         ================================================================ -->
-    <section class="sec t-ink" id="sapporo" data-theme="ink" data-chapter="02" data-chapter-name="SAPPORO／札幌展">
-      <div class="marquee marquee--sapporo" data-marquee="1" aria-hidden="true">
-        <div class="marquee-track"><span>SAPPORO</span><em>札幌</em><span>SAPPORO</span><em>札幌</em></div>
-      </div>
-
-      <div class="sap-intro wrap">
-        <p class="eyebrow"><span class="eb-num">02</span>ONEART SAPPORO</p>
-        <h2 class="sap-title" data-chars>ONEART札幌</h2>
-        <p class="sap-lead" data-mask><span class="label">お絵描き活動</span>2026年6月から7月頃に参加施設を訪問しました。</p>
-      </div>
-
-      <!-- 会場の写真が窓から全画面に広がる -->
-      <div class="zoom" id="zoom">
-        <div class="zoom-pin">
-          <div class="zoom-window" id="zoomWindow">
-            
-            <img src="./assets/img/expo-1.jpg" alt="ONEART SAPPORO 2026 札幌駅前通地下歩行空間 チ・カ・ホの会場" loading="lazy" />
-          </div>
-          <p class="zoom-word" aria-hidden="true"><span class="zw-l">SAPPORO</span><span class="zw-r">2026</span></p>
-          <div class="zoom-cards">
-            <div class="venue-card">
-              <p class="vc-date"><b>8.20</b><i>—</i><b>8.22</b></p>
-              <p class="vc-name">BAR LOUNGE RUDAN</p>
-              <p class="vc-sub">2026年8月20日から22日</p>
-            </div>
-            <div class="venue-card">
-              <p class="vc-date"><b>8.24</b><i>—</i><b>8.26</b></p>
-              <p class="vc-name">札幌駅前通地下歩行空間 チ・カ・ホ</p>
-              <p class="vc-sub">2026年8月24日から26日</p>
-            </div>
-            <p class="kari kari--light"><span class="kari-stamp">仮</span>会場名の掲載可否は確認中（写真は公式サイトの札幌展の写真）</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 数字：桁ごとに回って止まる -->
-      <div class="wrap stats-wrap">
-        <p class="kari kari--light"><span class="kari-stamp">仮</span>数値は原稿案の値。対象期間・掲載許可は確認中です。</p>
-        <dl class="stats">
-          <div class="stat"><dt>開催期間</dt><dd><span class="odo" data-odo="9">9</span><small>年間</small></dd></div>
-          <div class="stat"><dt>展示作品 合計</dt><dd><span class="odo" data-odo="216">216</span><small>点</small></dd></div>
-          <div class="stat"><dt>参加施設</dt><dd><span class="odo" data-odo="8">8</span><small>施設</small></dd></div>
-          <div class="stat"><dt>2026 成約作品</dt><dd><span class="odo" data-odo="13">13</span><small>点</small></dd></div>
-        </dl>
-        <p class="stat-note">1回の展示作品 24点（仮）</p>
-      </div>
-
-      <!-- 地図（イメージ）と日程 -->
-      <div class="wrap mapgrid">
-        <figure class="map" id="map">
-          <svg viewBox="0 0 600 600" role="img" aria-labelledby="mapTitle">
-            <title id="mapTitle">札幌の会場と参加施設を示すイメージ図（実際の位置・縮尺ではありません）</title>
-            <g class="map-grid" transform="rotate(-8 300 300)">
-              <path d="M-60 60H660M-60 120H660M-60 180H660M-60 240H660M-60 300H660M-60 360H660M-60 420H660M-60 480H660M-60 540H660" />
-              <path d="M60 -60V660M120 -60V660M180 -60V660M240 -60V660M360 -60V660M420 -60V660M480 -60V660M540 -60V660" />
-              <path class="map-main" d="M300 -60V660" />
-            </g>
-            <path class="map-river" d="M640 120 C 520 200, 470 260, 430 330 S 300 520, 200 640" />
-            <path class="map-route" d="M282 160 C 240 230, 190 250, 170 330 S 250 430, 320 410" />
-            <g class="map-dots">
-              <circle cx="120" cy="140" r="7" /><circle cx="460" cy="120" r="7" /><circle cx="520" cy="250" r="7" />
-              <circle cx="90" cy="420" r="7" /><circle cx="210" cy="520" r="7" /><circle cx="470" cy="470" r="7" />
-              <circle cx="560" cy="380" r="7" /><circle cx="380" cy="560" r="7" />
-            </g>
-            <g class="map-pin" data-pin="1" transform="translate(282 160)" tabindex="0" role="button" aria-label="会場1 札幌駅前通地下歩行空間 チ・カ・ホ（仮）">
-              <g class="pin-body"><path d="M0 0 C -18 -26, -26 -40, -26 -52 A 26 26 0 1 1 26 -52 C 26 -40, 18 -26, 0 0Z" /><text x="0" y="-45">1</text></g>
-            </g>
-            <g class="map-pin" data-pin="2" transform="translate(320 410)" tabindex="0" role="button" aria-label="会場2 BAR LOUNGE RUDAN（仮）">
-              <g class="pin-body"><path d="M0 0 C -18 -26, -26 -40, -26 -52 A 26 26 0 1 1 26 -52 C 26 -40, 18 -26, 0 0Z" /><text x="0" y="-45">2</text></g>
-            </g>
-          </svg>
-          <div class="map-tip" id="mapTip" role="status" aria-live="polite"></div>
-          <figcaption>イメージ図。実際の位置・縮尺とは異なります。点は参加施設（8・名称と所在地は掲載許可の確認後に表示／仮）</figcaption>
-        </figure>
-
-        <div class="schedule">
-          <h3 class="schedule-title" data-chars>ONEART SAPPORO 2026</h3>
-          <ol class="sched">
-            <li><span class="sched-when" data-flip>6月–7月頃</span><span class="sched-what">お絵描き活動<small>参加施設を訪問</small></span></li>
-            <li><span class="sched-when" data-flip>8.20–8.22</span><span class="sched-what">展示会<small>BAR LOUNGE RUDAN（仮）</small></span></li>
-            <li><span class="sched-when" data-flip>8.24–8.26</span><span class="sched-what">展示会<small>札幌駅前通地下歩行空間 チ・カ・ホ（仮）</small></span></li>
-            <li><span class="sched-when" data-flip>結果</span><span class="sched-what">13点の作品が成約しました<small class="kari-inline">仮・掲載許可確認中</small></span></li>
-          </ol>
-        </div>
-      </div>
-
-      <!-- 展示風景 -->
-      <div class="strip" id="strip">
-        <ul class="strip-track">
-          <li data-speed="0.9"><img src="./assets/img/expo-3.jpg" alt="ONEART TOKYO 2026の会場入口" loading="lazy" /></li>
-          <li data-speed="1.15"><img src="./assets/img/expo-2.jpg" alt="ONEART SENDAI 2026の会場" loading="lazy" /></li>
-          <li data-speed="0.8"><img src="./assets/img/expo-1.jpg" alt="ONEART SAPPORO 2026の会場" loading="lazy" /></li>
-          <li data-speed="1.05"><img src="./assets/img/expo-2.jpg" alt="ONEART SENDAI 2026の会場" loading="lazy" /></li>
-        </ul>
-        <p class="strip-note">東京・札幌・仙台の会場（ゆめいく公式サイトの写真）</p>
-      </div>
-
-      <div class="wrap sap-sub">
-        <div>
-          <p class="label">ONEART2026 の参加施設（全20施設）</p>
-          <p class="label facility-city">札幌（5施設）</p>
-          <ul class="media-list facility-list">
-            <li>多機能型重症児者デイサービス かりんの華</li>
-            <li>地域共生ホーム てまりの華</li>
-            <li>てまりの華おむかいさん</li>
-            <li>多機能重症児者デイサービス 笑夢</li>
-            <li>放課後デイ ばおばぶ</li>
-          </ul>
-          <p class="label facility-city">東京（4施設）</p>
-          <ul class="media-list facility-list">
-            <li>めぐろアフタースクール</li>
-            <li>ICOPAキッズ</li>
-            <li>Ohana kids</li>
-            <li>放課後等デイサービス くまさん</li>
-          </ul>
-          <p class="label facility-city">仙台（4施設）</p>
-          <ul class="media-list facility-list">
-            <li>放課後等デイサービス kibidango</li>
-            <li>放課後等デイサービス KEY'S</li>
-            <li>多機能型ステーション 望</li>
-            <li>児童発達支援・放課後デイサービスfacil</li>
-          </ul>
-          <p class="label facility-city">名古屋（3施設）</p>
-          <ul class="media-list facility-list">
-            <li>特定非営利活動法人 にこまる</li>
-            <li>社会福祉法人 ふれ愛名古屋</li>
-            <li>特定非営利活動法人 まいゆめ</li>
-          </ul>
-          <p class="label facility-city">神戸（4施設）</p>
-          <ul class="media-list facility-list">
-            <li>HAPPINESS</li>
-            <li>ホザナ・ルーム</li>
-            <li>ぐんぐん</li>
-            <li>なないろ</li>
-          </ul>
-          <p class="strip-note">出典：ゆめいく公式サイトの活動ブログ（2026年）。メディア掲載は下の「お知らせ・活動記録」にあります。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         03 活動方針（原稿準備中）— 画面に固定して3場面を切り替え
-         ================================================================ -->
-    <section class="sec t-plate" id="policy" data-theme="yellow" data-chapter="03" data-chapter-name="POLICY／活動方針">
-      <div class="policy" id="policyScene">
-        <div class="policy-pin">
-          <div class="policy-bgs" aria-hidden="true"><i class="pbg pbg-yellow"></i><i class="pbg pbg-pink"></i><i class="pbg pbg-blue"></i></div>
-          <div class="policy-head">
-            <p class="eyebrow"><span class="eb-num">03</span>POLICY</p>
-            <h2 class="policy-title">活動方針</h2>
-            <p class="kari"><span class="kari-stamp">仮</span>原稿準備中。下の言葉はすべて仮の文です</p>
-          </div>
-          <p class="policy-bignum" aria-hidden="true"><span id="policyNum">01</span><small>/03</small></p>
-          <ol class="policy-list">
-            <li class="pol is-active"><span class="pol-label">方針 01</span><b class="pol-word">〔原稿準備中〕方針の言葉が入ります</b><p>ここに1つ目の方針の説明文が入ります（仮）。</p></li>
-            <li class="pol"><span class="pol-label">方針 02</span><b class="pol-word">〔原稿準備中〕方針の言葉が入ります</b><p>ここに2つ目の方針の説明文が入ります（仮）。</p></li>
-            <li class="pol"><span class="pol-label">方針 03</span><b class="pol-word">〔原稿準備中〕方針の言葉が入ります</b><p>ここに3つ目の方針の説明文が入ります（仮）。</p></li>
-          </ol>
-          <div class="policy-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         04 運用団体（1回目・通常版）— 静かなマスク表示
-         ================================================================ -->
-    <section class="sec t-paper" id="org-1" data-theme="paper" data-chapter="04" data-chapter-name="ORGANIZATION／運営法人">
-      <div class="wrap org">
-        <p class="eyebrow"><span class="eb-num">04</span>ORGANIZATION</p>
-        <div class="org-rule" aria-hidden="true"></div>
-        <h2 class="org-name"><span class="org-small" data-mask>運営法人</span><span class="org-big" data-track>一般財団法人ゆめいく</span></h2>
-        <div class="org-body">
-          <p data-mask>ONEARTは一般財団法人ゆめいくが運営しています。</p>
-          <p data-mask>一般財団法人ゆめいくは、家庭や社会の事情で学びや体験の機会を得にくい子どもや若者を支援する団体です。相談支援、教育支援、アート活動、農業・料理体験、イベントなどを行っています。</p>
-          <a class="btn btn-line" href="https://you-make.org/" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="link"><span class="btn-text">一般財団法人ゆめいく公式サイトを見る</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         05 作品 — ドラッグ・めくり・原画と作品の比較
-         ================================================================ -->
-    <section class="sec t-ink" id="works" data-theme="ink" data-chapter="05" data-chapter-name="WORKS／作品">
-      <div class="wrap works-head">
-        <p class="eyebrow"><span class="eb-num">05</span>WORKS</p>
-        <h2 class="works-title" aria-label="原画と完成作品"><span class="wt wt-a" data-chars>原画</span><span class="wt-arrow" aria-hidden="true">→</span><span class="wt wt-b" data-chars>作品</span></h2>
-        <p class="works-lead" data-mask>子どもたちが描いた原画をもとに、アーティストが一点の作品として仕上げています。</p>
-      </div>
-
-      <div class="wrap works-body">
-        <ul class="works-grid">
-          <li><button class="card work" type="button" data-work="1" data-title="重ねた出来事が色になる" data-artist="けみ芥見" aria-label="作品01「重ねた出来事が色になる」 原画と作品を比べる"><span class="work-art"><img src="./assets/img/works/a1.jpg" alt="" loading="lazy" /></span><span class="work-info"><span class="work-orig"><img src="./assets/img/works/o1.jpg" alt="" loading="lazy" /><small>原画</small></span><span class="work-meta"><b>重ねた出来事が色になる</b><span>けみ芥見</span></span></span></button></li>
-          <li><button class="card work" type="button" data-work="2" data-title="カラフルモンスター" data-artist="けみ芥見" aria-label="作品02「カラフルモンスター」 原画と作品を比べる"><span class="work-art"><img src="./assets/img/works/a2.jpg" alt="" loading="lazy" /></span><span class="work-info"><span class="work-orig"><img src="./assets/img/works/o2.jpg" alt="" loading="lazy" /><small>原画</small></span><span class="work-meta"><b>カラフルモンスター</b><span>けみ芥見</span></span></span></button></li>
-          <li><button class="card work" type="button" data-work="3" data-title="悠久龍" data-artist="彫師 美漸" aria-label="作品03「悠久龍」 原画と作品を比べる"><span class="work-art"><img src="./assets/img/works/a3.jpg" alt="" loading="lazy" /></span><span class="work-info"><span class="work-orig"><img src="./assets/img/works/o3.jpg" alt="" loading="lazy" /><small>原画</small></span><span class="work-meta"><b>悠久龍</b><span>彫師 美漸</span></span></span></button></li>
-          <li><button class="card work" type="button" data-work="4" data-title="個性たちの交響曲" data-artist="Annco Miura" aria-label="作品04「個性たちの交響曲」 原画と作品を比べる"><span class="work-art"><img src="./assets/img/works/a4.jpg" alt="" loading="lazy" /></span><span class="work-info"><span class="work-orig"><img src="./assets/img/works/o4.jpg" alt="" loading="lazy" /><small>原画</small></span><span class="work-meta"><b>個性たちの交響曲</b><span>Annco Miura</span></span></span></button></li>
-          <li><button class="card work" type="button" data-work="5" data-title="気まぐれダリア" data-artist="chiki" aria-label="作品05「気まぐれダリア」 原画と作品を比べる"><span class="work-art"><img src="./assets/img/works/a5.jpg" alt="" loading="lazy" /></span><span class="work-info"><span class="work-orig"><img src="./assets/img/works/o5.jpg" alt="" loading="lazy" /><small>原画</small></span><span class="work-meta"><b>気まぐれダリア</b><span>chiki</span></span></span></button></li>
-          <li><button class="card work" type="button" data-work="6" data-title="フォトン" data-artist="西田ニコラ" aria-label="作品06「フォトン」 原画と作品を比べる"><span class="work-art"><img src="./assets/img/works/a6.jpg" alt="" loading="lazy" /></span><span class="work-info"><span class="work-orig"><img src="./assets/img/works/o6.jpg" alt="" loading="lazy" /><small>原画</small></span><span class="work-meta"><b>フォトン</b><span>西田ニコラ</span></span></span></button></li>
-        </ul>
-      </div>
-
-      <div class="wrap works-foot">
-        <p class="works-hint">
-          作品を押すと、原画と並べて比べられます。
-        </p>
-        <p class="kari kari--light">作品名とアーティスト名はゆめいく公式サイトの掲載に基づきます（出典：you-make.org のONEARTギャラリー）。</p>
-        <a class="btn btn-yellow" href="https://you-make.org/gallery/" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="link"><span class="btn-text">作品をもっと見る</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
-      </div>
-
-      <dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
-        <div class="viewer-inner">
-          <div class="viewer-head">
-            <p id="viewerTitle">作品 01</p>
-            <button type="button" class="viewer-close" data-close aria-label="閉じる" data-cursor="link">×</button>
-          </div>
-          <div class="compare" id="compare" style="--x:50%">
-            <img class="compare-art" id="compareArt" src="" alt="完成作品" />
-            <img class="compare-orig" id="compareOrig" src="" alt="原画" />
-            <span class="compare-tag compare-tag--l" aria-hidden="true">原画</span>
-            <span class="compare-tag compare-tag--r" aria-hidden="true">作品</span>
-            <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="50" aria-label="原画と作品の境目を動かす" />
-            <span class="compare-handle" aria-hidden="true"><i>⇆</i></span>
-          </div>
-          <p class="viewer-note">境目を左右に動かして比べられます。<span id="viewerArtist"></span></p>
-        </div>
-      </dialog>
-    </section>
-
-    <!-- ================================================================
-         06 展開 — 輪が広がる
-         ================================================================ -->
-    <section class="sec t-blue" id="future" data-theme="blue" data-chapter="06" data-chapter-name="NEXT／展開">
-      <div class="future" id="futureScene">
-        <div class="future-pin">
-          <div class="future-head">
-            <p class="eyebrow"><span class="eb-num">06</span>NEXT STEP</p>
-            <h2 class="future-title" data-chars>今後の案</h2>
-            <p class="kari kari--light"><span class="kari-stamp">仮</span>すべて検討中。公開する項目は未定</p>
-          </div>
-          <div class="rings" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i>
-            <b class="rings-core">ONE<br />ART</b>
-          </div>
-          <ol class="future-list">
-            <li><span class="fl-num">01</span><span class="fl-text">スポーツの試合会場などでのPOPUP展示</span><span class="pill">検討中</span></li>
-            <li><span class="fl-num">02</span><span class="fl-text">オンラインでの作品閲覧、成約、決済</span><span class="pill">検討中</span></li>
-            <li><span class="fl-num">03</span><span class="fl-text">作品を使ったレプリカやグッズの販売</span><span class="pill">検討中</span></li>
-            <li><span class="fl-num">04</span><span class="fl-text">パートナー企業内への販売ブース設置</span><span class="pill">検討中</span></li>
-            <li><span class="fl-num">05</span><span class="fl-text">コラボアーティストの紹介ページ</span><span class="pill">検討中</span></li>
-          </ol>
-          <p class="future-note">上記は検討中の内容です。実施が決まった内容だけを公開します。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         07 パートナー紹介
-         ================================================================ -->
-    <section class="sec t-white" id="partners" data-theme="white" data-chapter="07" data-chapter-name="PARTNERS／パートナー">
-      <div class="marquee marquee--partners" data-marquee="1" aria-hidden="true">
-        <div class="marquee-track"><span>PARTNERS</span><em>✶</em><span class="jp">パートナー</span><em>✶</em></div>
-      </div>
-      <div class="marquee marquee--partners marquee--rev" data-marquee="-1" aria-hidden="true">
-        <div class="marquee-track"><span class="outline">WITH ONEART</span><em>✶</em><span class="outline jp">一緒につくる</span><em>✶</em></div>
-      </div>
-
-      <div class="wrap partners-head">
-        <p class="eyebrow"><span class="eb-num">07</span>PARTNERS</p>
-        <h2 class="partners-title" data-chars>パートナー紹介</h2>
-        <p class="kari"><span class="kari-stamp">仮</span>パートナー名・ロゴは掲載許可の確認後に表示。下は仮の枠です</p>
-      </div>
-      <ul class="logos wrap" aria-label="パートナーのロゴ（仮の枠）">
-        <li class="logo-real" data-plate="yellow"><img src="assets/img/partners/matsui.jpg" alt="松井ビルグループ" width="857" height="900" loading="lazy" decoding="async" /></li>
-        <li data-plate="blue"><span>LOGO</span><small>仮</small></li>
-        <li data-plate="yellow"><span>LOGO</span><small>仮</small></li>
-        <li data-plate="pink"><span>LOGO</span><small>仮</small></li>
-        <li data-plate="blue"><span>LOGO</span><small>仮</small></li>
-        <li data-plate="yellow"><span>LOGO</span><small>仮</small></li>
-      </ul>
-
-      <!-- パートナー募集：紹介と同じ枠に置くか未定のため、仮にここへ置いている -->
-      <div class="wrap recruit">
-        <div class="recruit-copy">
-          <p class="kari"><span class="kari-stamp">仮</span>扱い未定：募集をこのセクションに含めるか検討中</p>
-          <h3 class="recruit-title" data-mask>作品を紹介する機会を一緒につくる企業を募集しています</h3>
-          <p data-mask>ONEART札幌では、作品を知ってもらう機会と作品が選ばれる機会を増やすため、活動に協力してくださる企業や団体を募集します。</p>
-          <a class="btn btn-ink is-pending" href="#" data-pending data-magnetic data-cursor="link"><span class="btn-text">パートナーについて相談する</span><span class="btn-arrow" aria-hidden="true">↗</span><em class="pending-label">リンク未設定</em></a>
-        </div>
-        <ul class="recruit-list">
-          <li><span>01</span>展示会やPOPUPの開催協力</li>
-          <li><span>02</span>社内や店舗への作品展示</li>
-          <li><span>03</span>作品を紹介する場所の提供</li>
-          <li><span>04</span>社員や取引先への活動紹介</li>
-          <li><span>05</span>社内への作品販売ブース設置</li>
-          <li><span>06</span>活動の周知</li>
-          <li><span>07</span>事務局運営への協力</li>
-          <li class="recruit-note">協力内容は企業ごとに相談して決定します。</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         08 レンタル（購入の導線も外部リンクのボタンで置く）
-         ================================================================ -->
-    <section class="sec t-paper" id="rental" data-theme="paper" data-chapter="08" data-chapter-name="RENTAL／レンタル">
-      <div class="wrap rental-head">
-        <p class="eyebrow"><span class="eb-num">08</span>PURCHASE &amp; RENTAL</p>
-        <h2 class="rental-title" data-chars>作品を購入・<br />レンタルする</h2>
-        <p data-mask>ONEARTの作品は法人と個人のどちらも購入・レンタルできます。受付中の作品と条件は作品ページで確認できます。</p>
-      </div>
-
-      <ol class="stack wrap" id="stack">
-        <li class="stack-card" data-plate="pink"><span class="sc-num">STEP 01</span><p>作品ページで受付中の作品を見る</p><i class="sc-shape" aria-hidden="true"></i></li>
-        <li class="stack-card" data-plate="yellow"><span class="sc-num">STEP 02</span><p>購入またはレンタルの条件を確認する</p><i class="sc-shape" aria-hidden="true"></i></li>
-        <li class="stack-card" data-plate="blue"><span class="sc-num">STEP 03</span><p>外部ページから申し込む</p><i class="sc-shape" aria-hidden="true"></i></li>
-      </ol>
-
-      <div class="wrap cta">
-        <a class="cta-btn cta-btn--rent is-pending" href="#" data-pending data-magnetic data-cursor="link">
-          <span class="cta-fill" aria-hidden="true"></span>
-          <span class="cta-label">レンタルできる作品を見る</span><span class="cta-arrow" aria-hidden="true">↗</span>
-          <em class="pending-label">リンク未設定</em>
-        </a>
-        <a class="cta-btn cta-btn--buy is-pending" href="#" data-pending data-magnetic data-cursor="link">
-          <span class="cta-fill" aria-hidden="true"></span>
-          <span class="cta-label">購入できる作品を見る</span><span class="cta-arrow" aria-hidden="true">↗</span>
-          <em class="pending-label">リンク未設定</em>
-        </a>
-        <p class="cta-note">外部ページ（BASEまたは専用システム）のURL受領後に接続します。</p>
-      </div>
-
-      <div class="wrap rental-info">
-        <dl class="conditions">
-          <div><dt>料金</dt><dd><span class="kari-stamp">仮</span>確認中</dd></div>
-          <div><dt>レンタル期間</dt><dd><span class="kari-stamp">仮</span>確認中</dd></div>
-          <div><dt>申込方法</dt><dd><span class="kari-stamp">仮</span>確認中</dd></div>
-        </dl>
-        <div class="share" id="share">
-          <p class="label">売上の使い道 <span class="kari-inline">仮・対象と割合の確認中</span></p>
-          <p>作品の売上は60％を奨学金としてご家族へ届け、20％をアーティスト、20％を次回の展示や広報などの運営費に使用します。</p>
-          <div class="share-bars">
-            <div class="sb sb-pink" style="--w:60"><span class="sb-fill"></span><b><span data-count="60">60</span>%</b><small>奨学金</small></div>
-            <div class="sb sb-yellow" style="--w:20"><span class="sb-fill"></span><b><span data-count="20">20</span>%</b><small>アーティスト</small></div>
-            <div class="sb sb-blue" style="--w:20"><span class="sb-fill"></span><b><span data-count="20">20</span>%</b><small>運営費</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         09 お知らせ・活動記録（ゆめいく公式サイト you-make.org の更新を data/news.json 経由で表示）
-         一覧は js/news.js が描画する。JSが使えない・読み込めないときは下の公式サイトへのリンクだけが残る。
-         ================================================================ -->
-    <section class="sec t-blue" id="news" data-theme="blue" data-chapter="09" data-chapter-name="NEWS／お知らせ・活動記録">
-      <div class="wrap news-head">
-        <p class="eyebrow"><span class="eb-num">09</span>NEWS &amp; ACTIVITY</p>
-        <h2 class="news-title" data-chars>お知らせ・<br />活動記録</h2>
-        <p class="news-lead">ゆめいく公式サイトの更新を、ここにも表示しています。各項目から元の記事を開けます。</p>
-      </div>
-      <div class="wrap news-groups" id="newsGroups" aria-live="polite">
-        <p class="news-fallback" id="newsStatus">読み込み中…</p>
-        <noscript><p class="news-fallback">お知らせの表示にはJavaScriptが必要です。<a href="https://you-make.org/" target="_blank" rel="noopener noreferrer">ゆめいく公式サイト</a>でご覧ください。</p></noscript>
-      </div>
-      <div class="wrap news-foot">
-        <a class="btn btn-yellow" href="https://you-make.org/" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="link"><span class="btn-text">公式サイトで最新の更新を見る</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
-        <p class="news-updated" id="newsUpdated"></p>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         10 運用団体（2回目・短縮版）— 最後に巨大な文字が立ち上がる
-         位置を変えるときは、この section をまるごと移すだけでよい。
-         ================================================================ -->
-    <section class="sec t-ink" id="org-2" data-theme="ink" data-chapter="10" data-chapter-name="ORGANIZATION／運営法人">
-      <div class="wrap finale">
-        <p class="eyebrow"><span class="eb-num">10</span>ORGANIZATION</p>
-        <p class="finale-text" data-mask>ONEARTは一般財団法人ゆめいくが運営しています。</p>
-        <a class="btn btn-line" href="./artists.html" data-magnetic data-cursor="link"><span class="btn-text">参加アーティスト一覧を見る</span><span class="btn-arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-yellow" href="https://you-make.org/" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="link"><span class="btn-text">一般財団法人ゆめいく公式サイトを見る</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
-      </div>
-      <p class="giant" id="giant" aria-hidden="true"><span data-plate="pink">O</span><span data-plate="yellow">N</span><span data-plate="blue">E</span><span data-plate="pink">A</span><span data-plate="yellow">R</span><span data-plate="blue">T</span></p>
-      <footer class="site-footer">
-        <p>© ONEART／YUMEIKU</p>
-        <a href="#about" data-nav data-cursor="link">PAGE TOP ↑</a>
-      </footer>
-    </section>
-  </main>
-
-  <p class="draft-badge" aria-hidden="true">試作 第2案・仮の内容を含みます</p>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="stamps" id="stamps" aria-hidden="true"></div>
-
-  <script src="./vendor/gsap.min.js" defer></script>
-  <script src="./vendor/ScrollTrigger.min.js" defer></script>
-  <script src="./vendor/Draggable.min.js" defer></script>
-  <script src="./vendor/InertiaPlugin.min.js" defer></script>
-  <script src="./vendor/lenis.min.js" defer></script>
-  <script src="./js/ink.js?v=1797357428" defer></script>
-  <script src="./js/main.js?v=1797357428" defer></script>
-  <script src="./js/news.js?v=1797357428" defer></script>
+<footer class="ft">
+  <div><img class="ft__logo" src="assets/img/v3/oneart-logo.png" alt="ONEART"><p class="ft__co">ONEART</p></div>
+  <nav class="ft__col"><a class="big" href="#about">活動紹介</a><a class="big" href="#works">作品</a></nav>
+  <nav class="ft__col"><a class="big" href="#process">作品ができるまで</a><a class="big" href="#">お知らせ</a></nav>
+  <div class="ft__copy"><span>© 2026 ONEART</span><span><u>プライバシーポリシー</u>Instagram</span></div>
+</footer>
 </body>
 </html>
