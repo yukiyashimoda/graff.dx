@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
 <title>ONEART LP 試作（白い地）</title>
@@ -104,20 +104,26 @@ html.webgl .hero__fallback { display: none; }
 @media (max-width: 767px) {
   .hero { --hh: 80px; min-height: 540px; }
   .hero__title { top: auto; bottom: 39%; }
-  .hero__bottom { bottom: 22px; }
+  .hero__bottom { bottom: calc(78px + env(safe-area-inset-bottom)); }
   .hero__kicker { font-size: min(27px, 7.4vw); }
   .hero__scroll { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hero__scroll i::after { animation: none; } }
 /* 読み込み：ロゴの3色の版がずれた所から重なり、本物のロゴになって最初の画面へつながる（元の版と同じ） */
-/* 右端に固定する縦書きのタブ（2026-12-16） */
-.side { position: fixed; right: 0; top: 50%; z-index: 20; display: grid; gap: 8px; transform: translateY(-50%); transition: opacity .3s, visibility .3s; }
+/* 画面の下に固定するボタン：サポーター募集・アーティスト一覧（2026-12-16。右端の縦書きから移した） */
+.side { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 20; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(560px, calc(100% - 40px)); transform: translateX(-50%); transition: opacity .3s, visibility .3s; }
 .is-menu .side { opacity: 0; visibility: hidden; }
-.side a { display: block; padding: 20px 14px; border-radius: 12px 0 0 12px; writing-mode: vertical-rl; font-size: 16px; font-weight: 700; letter-spacing: .2em; line-height: 1; color: inherit; text-decoration: none; transform: translateX(6px); transition: transform .25s; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
-.side a:hover, .side a:focus-visible { transform: translateX(0); }
+.side a { display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 29px; font-size: 16px; font-weight: 700; letter-spacing: .1em; text-decoration: none; box-shadow: 0 10px 24px rgba(0,0,0,.16); transition: transform .25s; }
+.side a:hover, .side a:focus-visible { transform: translateY(-3px); }
 .side__sup { background: var(--accent); color: var(--ink) !important; }
 .side__art { background: var(--ink); color: #fff !important; }
-@media (max-width: 767px) { .side a { padding: 16px 10px; font-size: 14px; letter-spacing: .16em; transform: none; } }
+body { padding-bottom: 100px; }
+@media (max-width: 767px) {
+  .side { left: 0; right: 0; bottom: 0; width: auto; transform: none; gap: 0; padding-bottom: env(safe-area-inset-bottom); background: #fff; box-shadow: 0 -1px 0 var(--line); }
+  .side a { height: 56px; border-radius: 0; font-size: 15px; letter-spacing: .06em; box-shadow: none; }
+  .side a:hover, .side a:focus-visible { transform: none; }
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+}
 @media (prefers-reduced-motion: reduce) { .side, .side a { transition: none; } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .loader { display: none; }
