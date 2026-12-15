@@ -304,6 +304,10 @@ body { background: #fff; color: var(--ink); }
 .ft { border-top: 1px solid rgba(28,28,28,.12); }
 .ft__col .big::before { background: var(--accent); border-color: var(--ink); }
 .ft__copy { color: var(--ink); }
+
+/* iPhone の Safari では大きな filter: blur が描画を止めるため、ぼかしの処理を使わずグラデーションで同じ光を描く（2026-12-16） */
+.bgfx { background: radial-gradient(48vmax 48vmax at 10% 22%, rgba(251,226,20,.07), rgba(251,226,20,0) 70%), radial-gradient(55vmax 55vmax at 92% 52%, rgba(90,170,175,.12), rgba(90,170,175,0) 70%); }
+.bgfx i { display: none; }
 </style>
 </head>
 <body>
