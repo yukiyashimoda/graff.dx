@@ -248,7 +248,7 @@
 
 .in{--rib:0px}
 /* 最初の画面（壁） */
-.hero2{position:relative;height:calc(100svh - 64px - 76px);min-height:540px;overflow:hidden;background:var(--ink);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}
+.hero2{position:relative;height:calc(100svh - 64px);min-height:540px;overflow:hidden;background:var(--ink);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
 .slides img + img{clip-path:inset(0 0 0 100%)}
 .hero2 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%);opacity:0;transition:opacity .8s}
@@ -278,6 +278,7 @@
   .hero2{height:calc(100svh - 84px)}
   .ttl{bottom:44px}.ttl .co2{font-size:18px}
   .ttl h1{font-size:16.2cqw;white-space:nowrap}
+  .ttl .sp{display:none}
   .hero2 .stk{top:28px;right:40px}
   .hl2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding-top:40px}
   .track > *{width:42%}
@@ -301,12 +302,24 @@ body{margin:0;background:#fff}
   .ft{padding-bottom:120px !important}
 }
 @media (prefers-reduced-motion:reduce){.rib .t,.mq .t{animation:none}}
-@media (max-width:767px){.lf .bar{left:0;right:0}}</style>
+
+.lf .bar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;align-items:center;gap:8px;height:auto;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e3e3;transform:translateY(110%);transition:transform .55s cubic-bezier(.2,.9,.3,1)}
+.lf .bar.on{transform:none}
+.lf .bar .pill{flex:1.4;height:52px;font-size:16px}
+.lf .bar .call{flex:1;justify-content:center;height:52px;display:flex;align-items:center;padding:0 16px;border-radius:999px;border:1.5px solid #161616;font-weight:700;font-size:15px;white-space:nowrap;color:#161616}
+.lf .ft{padding-bottom:130px}
+.ttl{transition:bottom .55s cubic-bezier(.2,.9,.3,1)}
+.hero2.broken .ttl{bottom:104px}
+@container (min-width:768px){
+  .lf .bar{left:50%;right:auto;bottom:20px;width:520px;padding:10px;border:1px solid #e3e3e3;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translate(-50%,160%)}
+  .lf .bar.on{transform:translate(-50%,0)}
+  .hero2.broken .ttl{bottom:120px}
+}
+</style>
 </head>
 <body>
 <div class="lf in"><header class="hd"><a class="logo" href="#top"><span class="dg">LIFENICS</span><small>採用情報</small></a>
-<nav class="nav" aria-label="ページ内"><a href="#work">仕事</a><a href="#conditions">給与と働き方</a><a href="#sapporo">札幌で働く</a><a href="#company">会社</a><a href="#recruitment">募集要項</a></nav>
-<a class="pill red" href="#apply">応募する<i></i></a></header><main><section class="hero2" id="top" aria-label="壁を壊せ。">
+<nav class="nav" aria-label="ページ内"><a href="#work">仕事</a><a href="#conditions">給与と働き方</a><a href="#sapporo">札幌で働く</a><a href="#company">会社</a><a href="#recruitment">募集要項</a></nav></header><main><section class="hero2" id="top" aria-label="壁を壊せ。">
 <div class="slides"><img src="img/p2.jpg" alt="解体の現場で働く人（仮の写真）" style="object-position:70% 50%"><img src="img/p55.jpg" alt="作業着の2人（仮の写真）" style="object-position:55% 40%"><img src="img/p35.jpg" alt="雪の札幌で作業する人（仮の写真）" style="object-position:50% 50%"></div>
 <div class="shade"></div>
 <canvas class="wallc" aria-hidden="true"></canvas>
@@ -315,8 +328,7 @@ body{margin:0;background:#fff}
 <div class="ttl"><p class="co2">株式会社ライフニックス</p><h1 class="dg">壁を<br class="sp">壊せ。</h1></div>
 </section>
 <div class="hl hl2 rv"><div><p class="co">札幌市東区の株式会社ライフニックス</p><h2>建物の調査・改修・解体の<br><span class="nb">現場スタッフを</span><span class="nb">募集しています</span></h2></div>
-<ul class="facts"><li><b>月給25万円以上</b><span>年収例600万円（入社5年目）</span></li><li><b>8:00〜17:00</b><span>残業はありません</span></li><li><b>年間休日110日</b><span>日曜休み</span></li></ul>
-<div class="cta"><a class="pill red big" href="#apply">応募する<i></i></a></div></div><section class="wall" aria-label="学歴・経験・資格は問いません">
+<ul class="facts"><li><b>月給25万円以上</b><span>年収例600万円（入社5年目）</span></li><li><b>8:00〜17:00</b><span>残業はありません</span></li><li><b>年間休日110日</b><span>日曜休み</span></li></ul></div><section class="wall" aria-label="学歴・経験・資格は問いません">
 <div class="wt tile" aria-hidden="true"></div>
 <div class="shards"><div class="sh tile" aria-hidden="true" style="left:76.9%;top:15.7%;--s:46px;--r:-18deg;clip-path:polygon(30% 0%,100% 39%,46% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:15.3%;top:10.3%;--s:43px;--r:35deg;clip-path:polygon(45% 53%,94% 57%,6% 16%,18% 22%,44% 36%)"></div><div class="sh tile" aria-hidden="true" style="left:37.0%;top:85.1%;--s:25px;--r:-2deg;clip-path:polygon(1% 52%,11% 74%,18% 80%,22% 59%)"></div><div class="sh tile" aria-hidden="true" style="left:85.7%;top:38.6%;--s:26px;--r:31deg;clip-path:polygon(50% 97%,46% 12%,23% 87%,95% 18%,66% 26%)"></div><div class="sh tile" aria-hidden="true" style="left:38.3%;top:37.1%;--s:61px;--r:21deg;clip-path:polygon(19% 0%,100% 31%,29% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:4.6%;top:65.4%;--s:36px;--r:18deg;clip-path:polygon(62% 61%,17% 75%,14% 45%,17% 26%)"></div><div class="sh tile" aria-hidden="true" style="left:44.0%;top:56.3%;--s:14px;--r:53deg;clip-path:polygon(1% 35%,27% 49%,21% 64%,86% 55%)"></div><div class="sh tile" aria-hidden="true" style="left:70.0%;top:61.3%;--s:18px;--r:-52deg;clip-path:polygon(14% 71%,58% 33%,31% 50%,11% 72%,4% 10%)"></div><div class="sh tile" aria-hidden="true" style="left:90.2%;top:25.3%;--s:19px;--r:-40deg;clip-path:polygon(35% 0%,100% 30%,17% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:42.5%;top:84.7%;--s:19px;--r:-54deg;clip-path:polygon(13% 0%,100% 55%,52% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:5.3%;top:91.4%;--s:13px;--r:-7deg;clip-path:polygon(44% 92%,85% 81%,88% 42%,87% 74%)"></div><div class="sh tile" aria-hidden="true" style="left:5.6%;top:4.7%;--s:77px;--r:-38deg;clip-path:polygon(5% 18%,33% 23%,14% 19%,36% 16%,2% 62%)"></div><div class="sh tile" aria-hidden="true" style="left:66.2%;top:3.3%;--s:70px;--r:-49deg;clip-path:polygon(70% 34%,59% 46%,87% 93%,46% 6%)"></div><div class="sh tile" aria-hidden="true" style="left:27.9%;top:70.9%;--s:28px;--r:25deg;clip-path:polygon(30% 0%,100% 61%,4% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:6.4%;top:89.2%;--s:10px;--r:31deg;clip-path:polygon(21% 84%,37% 3%,71% 4%,52% 26%,46% 8%)"></div><div class="sh tile" aria-hidden="true" style="left:68.7%;top:10.6%;--s:33px;--r:-33deg;clip-path:polygon(22% 0%,100% 41%,39% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:86.6%;top:85.9%;--s:31px;--r:-43deg;clip-path:polygon(30% 0%,100% 36%,30% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:68.7%;top:91.7%;--s:8px;--r:-1deg;clip-path:polygon(96% 99%,37% 13%,88% 69%,80% 96%)"></div><div class="sh tile" aria-hidden="true" style="left:77.0%;top:29.1%;--s:47px;--r:6deg;clip-path:polygon(75% 2%,47% 26%,66% 41%,14% 91%)"></div><div class="sh tile" aria-hidden="true" style="left:58.7%;top:62.1%;--s:45px;--r:39deg;clip-path:polygon(30% 0%,100% 51%,1% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:14.5%;top:75.5%;--s:20px;--r:24deg;clip-path:polygon(4% 34%,77% 80%,23% 44%,77% 23%,98% 51%)"></div><div class="sh tile" aria-hidden="true" style="left:31.1%;top:71.7%;--s:23px;--r:33deg;clip-path:polygon(34% 22%,30% 87%,59% 17%,50% 58%,99% 70%)"></div><div class="sh tile" aria-hidden="true" style="left:71.3%;top:22.7%;--s:38px;--r:51deg;clip-path:polygon(32% 43%,50% 64%,78% 73%,51% 29%,71% 12%)"></div><div class="sh tile" aria-hidden="true" style="left:2.7%;top:45.3%;--s:29px;--r:-8deg;clip-path:polygon(30% 0%,100% 26%,45% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:83.2%;top:18.5%;--s:32px;--r:-41deg;clip-path:polygon(26% 0%,100% 28%,6% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:22.6%;top:34.7%;--s:24px;--r:12deg;clip-path:polygon(72% 68%,49% 30%,72% 75%,60% 62%)"></div><div class="sh tile" aria-hidden="true" style="left:43.2%;top:4.0%;--s:38px;--r:24deg;clip-path:polygon(20% 36%,3% 36%,71% 47%,21% 54%)"></div><div class="sh tile" aria-hidden="true" style="left:1.5%;top:78.0%;--s:15px;--r:-19deg;clip-path:polygon(64% 89%,4% 55%,33% 32%,85% 63%)"></div><div class="sh tile" aria-hidden="true" style="left:48.9%;top:37.1%;--s:34px;--r:-39deg;clip-path:polygon(39% 0%,100% 61%,11% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:87.4%;top:11.6%;--s:40px;--r:-40deg;clip-path:polygon(22% 0%,100% 60%,37% 100%)"></div>
 <p class="wd dg" style="left:8%;top:16%;--r:-7deg">経験がない</p>
@@ -396,20 +408,20 @@ body{margin:0;background:#fff}
 </form>
 <div class="tel"><p>電話での応募</p><a class="dg" href="tel:0115226021">011-522-6021</a><small>受付 9:00〜18:00（日曜・祝日を除く）</small></div>
 </div></section></main><footer class="ft"><p class="dg">LIFENICS</p><p class="nm">株式会社ライフニックス</p><p class="ad">〒007-0810 <span class="nb">札幌市東区東苗穂10条2丁目20-1</span><br><span class="nb">TEL 011-522-6021</span>　<span class="nb">FAX 011-522-6020</span></p></footer>
-<div class="bar"><a class="pill red" href="#apply">応募する<i></i></a><a class="call" href="tel:0115226021">電話する</a></div>
+<div class="bar"><a class="pill red" href="#apply">応募する<i></i></a><a class="call" href="#recruitment">採用条件</a></div>
 </div>
 <script src="motion/gsap.min.js"></script>
 <script src="motion/ScrollTrigger.min.js"></script>
 <script>
 (function(){
 var hero=document.querySelector('.hero2'),cv=hero.querySelector('.wallc'),ctx=cv.getContext('2d');
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=document.querySelector('.bar');var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var W,H,dpr,wall,pat,shards=[],holes=0,broken=false,raf=0;
-function tileCanvas(){var t=document.createElement('canvas');t.width=48*dpr;t.height=24*dpr;var c=t.getContext('2d');c.scale(dpr,dpr);c.fillStyle='#d10800';c.fillRect(0,0,48,24);c.fillStyle='#fff';c.fillRect(0,0,48,2);c.fillRect(0,0,2,24);return t}
+function tileCanvas(){var t=document.createElement('canvas');t.width=48*dpr;t.height=24*dpr;var c=t.getContext('2d');c.scale(dpr,dpr);c.fillStyle='#d10800';c.fillRect(0,0,48,24);return t}
 function setup(){dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
   pat=ctx.createPattern(tileCanvas(),'repeat');pat.setTransform&&pat.setTransform(new DOMMatrix().scale(1/dpr));
   wall=document.createElement('canvas');wall.width=W*dpr;wall.height=H*dpr;var w=wall.getContext('2d');w.setTransform(dpr,0,0,dpr,0,0);w.fillStyle=pat;w.fillRect(0,0,W,H);
-  w.fillStyle='rgba(0,0,0,.18)';w.fillRect(0,0,W,H);draw()}
+  draw()}
 function draw(){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(!broken||shards.length)ctx.drawImage(wall,0,0);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   for(var i=0;i<shards.length;i++){var s=shards[i];ctx.save();ctx.globalAlpha=Math.max(0,s.a);ctx.translate(s.cx+s.x,s.cy+s.y);ctx.rotate(s.r);ctx.scale(s.k,s.k);ctx.translate(-s.cx,-s.cy);
@@ -433,7 +445,7 @@ function collapse(){if(broken)return;broken=true;hero.classList.add('hit');var c
     tris.forEach(function(p){var cx=(p[0][0]+p[1][0]+p[2][0])/3,cy=(p[0][1]+p[1][1]+p[2][1])/3;
       shards.push({p:p,cx:cx,cy:cy,x:0,y:0,vx:rnd(-1.5,1.5),vy:rnd(-2,0),g:rnd(.5,.8),r:0,vr:rnd(-.06,.06),k:1,vk:0,a:1,fa:0,t0:now+(H-cy)*.35+rnd(0,140)})})}
   wall.getContext('2d').clearRect(0,0,wall.width,wall.height);
-  hero.classList.add('broken');run();startSlides()}
+  hero.classList.add('broken');bar.classList.add('on');run();startSlides()}
 function tap(e){if(broken)return;var b=hero.getBoundingClientRect(),x=(e.clientX!=null?e.clientX:W/2)-b.left,y=(e.clientY!=null?e.clientY:H/2)-b.top;hero.classList.add('hit');hole(x,y);holes++;run();if(holes>=3)setTimeout(collapse,450)}
 hero.addEventListener('pointerdown',tap);
 addEventListener('scroll',function(){if(!broken&&scrollY>30)collapse()},{passive:true});
@@ -441,7 +453,7 @@ var resizeT;addEventListener('resize',function(){if(broken)return;clearTimeout(r
 var slides=[].slice.call(hero.querySelectorAll('.slides img')),cur=0,started=false;
 function startSlides(){if(started||reduce)return;started=true;setInterval(function(){var a=slides[cur],n=(cur+1)%slides.length,b=slides[n];
   slides.forEach(function(s,i){s.style.zIndex=i===n?1:(i===cur?0:-1)});gsap.fromTo(b,{clipPath:'inset(0 0 0 100%)',scale:1.12},{clipPath:'inset(0 0 0 0%)',scale:1,duration:1.1,ease:'power3.inOut'});cur=n},4000)}
-if(reduce){broken=true;hero.classList.add('hit','broken');cv.style.display='none'}else setup();
+if(reduce){broken=true;hero.classList.add('hit','broken');bar.classList.add('on');cv.style.display='none'}else setup();
 
 /* スクロールで出る動き */
 if(reduce||!window.gsap)return;gsap.registerPlugin(ScrollTrigger);
