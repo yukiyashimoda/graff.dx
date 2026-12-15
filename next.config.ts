@@ -91,8 +91,6 @@ const nextConfig: NextConfig = {
       { source: "/hase-test/news/relocation/", destination: "/hase-test/news/relocation/index.html" },
       { source: "/lifenics-test", destination: "/lifenics-test/index.html" },
       { source: "/lifenics-test/", destination: "/lifenics-test/index.html" },
-      { source: "/lifenics-test/motion", destination: "/lifenics-test/motion/index.html" },
-      { source: "/lifenics-test/motion/", destination: "/lifenics-test/motion/index.html" },
       { source: "/cocodear-test", destination: "/cocodear-test/index.html" },
       { source: "/cocodear-test/", destination: "/cocodear-test/index.html" },
       { source: "/cocodear-test/recruit", destination: "/cocodear-test/recruit/index.html" },

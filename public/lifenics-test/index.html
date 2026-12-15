@@ -2,15 +2,14 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="format-detection" content="telephone=no,address=no,email=no">
 <base href="/lifenics-test/">
 <title>株式会社ライフニックス 採用情報（デモ）</title>
-<meta name="description" content="札幌市東区の株式会社ライフニックスで、建物の調査・改修・解体の現場スタッフを募集しています。学歴・経験・資格は問いません。月給25万円以上・8:00〜17:00 残業なし">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* ライフニックス 求人ページ デモ 2026-12-16 案4「壁を壊せ。」 design/gen4.py で作る。写真は Pexels の仮写真（design/stock/CREDITS.txt） */
+/* ライフニックス 求人ページ 動きの試作 2026-12-16 design/gen5.py で作る。写真は Pexels の仮写真（design/stock/CREDITS.txt） */
 
 .lf{--red:#d10800;--ink:#161616;--sub:#4d4d4d;--gray:#f2f2f2;container-type:inline-size;position:relative;overflow:clip;background:#fff;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-feature-settings:"palt"}
 .lf *{box-sizing:border-box}
@@ -248,6 +247,51 @@
   .lf form{padding:44px}
 }
 
+.in{--rib:0px}
+/* 最初の画面（壁） */
+.hero2{position:relative;height:calc(100svh - 64px);min-height:540px;overflow:hidden;background:var(--ink);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.slides img + img{clip-path:inset(0 0 0 100%)}
+.hero2 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%);opacity:0;transition:opacity .8s}
+.hero2.broken .shade{opacity:1}
+.wallc{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.ttl{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;z-index:3;pointer-events:none;color:#fff}
+.ttl .co2{margin:0;font-size:15px;font-weight:900;letter-spacing:.04em}
+.ttl h1{margin:8px 0 0;font-size:24.5cqw;line-height:1.02}
+.hint{position:absolute;left:50%;top:38%;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:14px;transform:translate(-50%,-50%);color:#fff;font-size:14px;font-weight:900;transition:opacity .3s}
+.hint i{position:relative;display:block;width:64px;height:64px;border-radius:50%;border:3px solid #fff}
+.hint i:before,.hint i:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #fff;animation:ring 1.6s ease-out infinite}
+.hint i:after{animation-delay:.8s}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.hint span{background:var(--ink);padding:6px 12px;border-radius:999px}
+.hero2.hit .hint{opacity:0}
+.hero2 .stk{top:16px;right:16px;transform:rotate(-10deg) scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) .3s}
+.hero2.broken .stk{transform:rotate(-10deg) scale(1)}
+.hl2{padding:30px var(--pad) 0}
+/* 働く人のカードを横に送る */
+.ppl2{margin-top:32px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scroll-padding:0 var(--pad)}
+.track::-webkit-scrollbar{display:none}
+.track > *{flex:none;width:76%;scroll-snap-align:start}
+.track .card.more{display:block}
+.track .helmet{aspect-ratio:auto;height:auto;align-self:stretch;object-fit:cover}
+@container (min-width:768px){
+  .hero2{height:calc(100svh - 84px)}
+  .ttl{bottom:44px}.ttl .co2{font-size:18px}
+  .ttl h1{font-size:16.2cqw;white-space:nowrap}
+  .ttl .sp{display:none}
+  .hero2 .stk{top:28px;right:40px}
+  .hl2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding-top:40px}
+  .track > *{width:42%}
+}
+@container (min-width:1200px){
+  .ttl{bottom:56px}.ttl .co2{font-size:20px}
+  .ttl h1{font-size:15.6cqw}
+  .hero2 .stk{top:44px;right:64px}
+  .hl2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:48px;align-items:center;padding-top:48px}
+  .track > *{width:30%}
+}
+
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff}
 .lf .rib{position:fixed}
@@ -259,18 +303,33 @@ body{margin:0;background:#fff}
   .ft{padding-bottom:120px !important}
 }
 @media (prefers-reduced-motion:reduce){.rib .t,.mq .t{animation:none}}
+
+.lf .bar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;align-items:center;gap:8px;height:auto;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e3e3;transform:translateY(110%);transition:transform .55s cubic-bezier(.2,.9,.3,1)}
+.lf .bar.on{transform:none}
+.lf .bar .pill{flex:1.4;height:52px;font-size:16px}
+.lf .bar .call{flex:1;justify-content:center;height:52px;display:flex;align-items:center;padding:0 16px;border-radius:999px;border:1.5px solid #161616;font-weight:700;font-size:15px;white-space:nowrap;color:#161616}
+.lf .ft{padding-bottom:130px}
+.ttl{transition:bottom .55s cubic-bezier(.2,.9,.3,1)}
+.hero2.broken .ttl{bottom:104px}
+@container (min-width:768px){
+  .lf .bar{left:50%;right:auto;bottom:20px;width:520px;padding:10px;border:1px solid #e3e3e3;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translate(-50%,160%)}
+  .lf .bar.on{transform:translate(-50%,0)}
+  .hero2.broken .ttl{bottom:120px}
+}
 </style>
 </head>
 <body>
-<div class="lf in"><div class="rib l" aria-hidden="true"><div class="t dg"><b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　<b>壁を壊せ。</b>　LIFENICS RECRUIT　›››　</div></div><div class="rib r" aria-hidden="true"><div class="t dg">LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　LIFENICS　›››　<b>建物の調査・改修・解体</b>　›››　</div></div><header class="hd"><a class="logo" href="#top"><span class="dg">LIFENICS</span><small>採用情報</small></a>
-<nav class="nav" aria-label="ページ内"><a href="#work">仕事</a><a href="#conditions">給与と働き方</a><a href="#sapporo">札幌で働く</a><a href="#company">会社</a><a href="#recruitment">募集要項</a></nav>
-<a class="pill red" href="#apply">応募する<i></i></a></header><main><section class="hero" id="top">
-<div class="hv"><img src="img/p2.jpg" alt="解体の現場と重機（仮の写真）"><h1 class="catch dg">壁を<br class="sp">壊せ。</h1>
-<p class="stk"><b class="dg">未経験</b><span>歓迎します</span></p></div>
-<div class="hl"><div><p class="co">札幌市東区の株式会社ライフニックス</p><h2>建物の調査・改修・解体の<br><span class="nb">現場スタッフを</span><span class="nb">募集しています</span></h2></div>
-<ul class="facts"><li><b>月給25万円以上</b><span>年収例600万円（入社5年目）</span></li><li><b>8:00〜17:00</b><span>残業はありません</span></li><li><b>年間休日110日</b><span>日曜休み</span></li></ul>
-<div class="cta"><a class="pill red big" href="#apply">応募する<i></i></a></div></div>
-</section><section class="wall" aria-label="学歴・経験・資格は問いません">
+<div class="lf in"><header class="hd"><a class="logo" href="#top"><span class="dg">LIFENICS</span><small>採用情報</small></a>
+<nav class="nav" aria-label="ページ内"><a href="#work">仕事</a><a href="#conditions">給与と働き方</a><a href="#sapporo">札幌で働く</a><a href="#company">会社</a><a href="#recruitment">募集要項</a></nav></header><main><section class="hero2" id="top" aria-label="壁を壊せ。">
+<div class="slides"><img src="img/p2.jpg" alt="解体の現場で働く人（仮の写真）" style="object-position:70% 50%"><img src="img/p55.jpg" alt="作業着の2人（仮の写真）" style="object-position:55% 40%"><img src="img/p35.jpg" alt="雪の札幌で作業する人（仮の写真）" style="object-position:50% 50%"></div>
+<div class="shade"></div>
+<canvas class="wallc" aria-hidden="true"></canvas>
+<p class="hint" aria-hidden="true"><i></i><span>タップして壁を壊す</span></p>
+<p class="stk"><b class="dg">未経験</b><span>歓迎します</span></p>
+<div class="ttl"><p class="co2">株式会社ライフニックス</p><h1 class="dg">壁を<br class="sp">壊せ。</h1></div>
+</section>
+<div class="hl hl2 rv"><div><p class="co">札幌市東区の株式会社ライフニックス</p><h2>建物の調査・改修・解体の<br><span class="nb">現場スタッフを</span><span class="nb">募集しています</span></h2></div>
+<ul class="facts"><li><b>月給25万円以上</b><span>年収例600万円（入社5年目）</span></li><li><b>8:00〜17:00</b><span>残業はありません</span></li><li><b>年間休日110日</b><span>日曜休み</span></li></ul></div><section class="wall" aria-label="学歴・経験・資格は問いません">
 <div class="wt tile" aria-hidden="true"></div>
 <div class="shards"><div class="sh tile" aria-hidden="true" style="left:76.9%;top:15.7%;--s:46px;--r:-18deg;clip-path:polygon(30% 0%,100% 39%,46% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:15.3%;top:10.3%;--s:43px;--r:35deg;clip-path:polygon(45% 53%,94% 57%,6% 16%,18% 22%,44% 36%)"></div><div class="sh tile" aria-hidden="true" style="left:37.0%;top:85.1%;--s:25px;--r:-2deg;clip-path:polygon(1% 52%,11% 74%,18% 80%,22% 59%)"></div><div class="sh tile" aria-hidden="true" style="left:85.7%;top:38.6%;--s:26px;--r:31deg;clip-path:polygon(50% 97%,46% 12%,23% 87%,95% 18%,66% 26%)"></div><div class="sh tile" aria-hidden="true" style="left:38.3%;top:37.1%;--s:61px;--r:21deg;clip-path:polygon(19% 0%,100% 31%,29% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:4.6%;top:65.4%;--s:36px;--r:18deg;clip-path:polygon(62% 61%,17% 75%,14% 45%,17% 26%)"></div><div class="sh tile" aria-hidden="true" style="left:44.0%;top:56.3%;--s:14px;--r:53deg;clip-path:polygon(1% 35%,27% 49%,21% 64%,86% 55%)"></div><div class="sh tile" aria-hidden="true" style="left:70.0%;top:61.3%;--s:18px;--r:-52deg;clip-path:polygon(14% 71%,58% 33%,31% 50%,11% 72%,4% 10%)"></div><div class="sh tile" aria-hidden="true" style="left:90.2%;top:25.3%;--s:19px;--r:-40deg;clip-path:polygon(35% 0%,100% 30%,17% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:42.5%;top:84.7%;--s:19px;--r:-54deg;clip-path:polygon(13% 0%,100% 55%,52% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:5.3%;top:91.4%;--s:13px;--r:-7deg;clip-path:polygon(44% 92%,85% 81%,88% 42%,87% 74%)"></div><div class="sh tile" aria-hidden="true" style="left:5.6%;top:4.7%;--s:77px;--r:-38deg;clip-path:polygon(5% 18%,33% 23%,14% 19%,36% 16%,2% 62%)"></div><div class="sh tile" aria-hidden="true" style="left:66.2%;top:3.3%;--s:70px;--r:-49deg;clip-path:polygon(70% 34%,59% 46%,87% 93%,46% 6%)"></div><div class="sh tile" aria-hidden="true" style="left:27.9%;top:70.9%;--s:28px;--r:25deg;clip-path:polygon(30% 0%,100% 61%,4% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:6.4%;top:89.2%;--s:10px;--r:31deg;clip-path:polygon(21% 84%,37% 3%,71% 4%,52% 26%,46% 8%)"></div><div class="sh tile" aria-hidden="true" style="left:68.7%;top:10.6%;--s:33px;--r:-33deg;clip-path:polygon(22% 0%,100% 41%,39% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:86.6%;top:85.9%;--s:31px;--r:-43deg;clip-path:polygon(30% 0%,100% 36%,30% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:68.7%;top:91.7%;--s:8px;--r:-1deg;clip-path:polygon(96% 99%,37% 13%,88% 69%,80% 96%)"></div><div class="sh tile" aria-hidden="true" style="left:77.0%;top:29.1%;--s:47px;--r:6deg;clip-path:polygon(75% 2%,47% 26%,66% 41%,14% 91%)"></div><div class="sh tile" aria-hidden="true" style="left:58.7%;top:62.1%;--s:45px;--r:39deg;clip-path:polygon(30% 0%,100% 51%,1% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:14.5%;top:75.5%;--s:20px;--r:24deg;clip-path:polygon(4% 34%,77% 80%,23% 44%,77% 23%,98% 51%)"></div><div class="sh tile" aria-hidden="true" style="left:31.1%;top:71.7%;--s:23px;--r:33deg;clip-path:polygon(34% 22%,30% 87%,59% 17%,50% 58%,99% 70%)"></div><div class="sh tile" aria-hidden="true" style="left:71.3%;top:22.7%;--s:38px;--r:51deg;clip-path:polygon(32% 43%,50% 64%,78% 73%,51% 29%,71% 12%)"></div><div class="sh tile" aria-hidden="true" style="left:2.7%;top:45.3%;--s:29px;--r:-8deg;clip-path:polygon(30% 0%,100% 26%,45% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:83.2%;top:18.5%;--s:32px;--r:-41deg;clip-path:polygon(26% 0%,100% 28%,6% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:22.6%;top:34.7%;--s:24px;--r:12deg;clip-path:polygon(72% 68%,49% 30%,72% 75%,60% 62%)"></div><div class="sh tile" aria-hidden="true" style="left:43.2%;top:4.0%;--s:38px;--r:24deg;clip-path:polygon(20% 36%,3% 36%,71% 47%,21% 54%)"></div><div class="sh tile" aria-hidden="true" style="left:1.5%;top:78.0%;--s:15px;--r:-19deg;clip-path:polygon(64% 89%,4% 55%,33% 32%,85% 63%)"></div><div class="sh tile" aria-hidden="true" style="left:48.9%;top:37.1%;--s:34px;--r:-39deg;clip-path:polygon(39% 0%,100% 61%,11% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:87.4%;top:11.6%;--s:40px;--r:-40deg;clip-path:polygon(22% 0%,100% 60%,37% 100%)"></div>
 <p class="wd dg" style="left:8%;top:16%;--r:-7deg">経験がない</p>
@@ -322,7 +381,7 @@ body{margin:0;background:#fff}
 <p class="lbl dg" style="--n:6;--mx:16cqw;">PEOPLE</p><span class="sub">働く人</span>
 <h2 class="bands r"><span>未経験から始めた</span><span>社員ばかり</span></h2>
 <p class="lead">社員の平均は40代です。</p>
-<div class="ppl"><img class="ph helmet" src="img/p31.jpg" alt="名前を書いたヘルメット（仮の写真）"><article class="card"><div class="pic">先輩の写真<br>（撮影して入れます）<span class="no dg">01</span></div><div class="b"><p>[先輩の話]（取材して入れます）</p><p>[入社した年]　[前の仕事]</p></div></article><article class="card more"><div class="pic">先輩の写真<br>（撮影して入れます）<span class="no dg">02</span></div><div class="b"><p>[先輩の話]（取材して入れます）</p><p>[入社した年]　[前の仕事]</p></div></article><article class="card more"><div class="pic">先輩の写真<br>（撮影して入れます）<span class="no dg">03</span></div><div class="b"><p>[先輩の話]（取材して入れます）</p><p>[入社した年]　[前の仕事]</p></div></article></div>
+<div class="ppl2"><div class="track"><img class="ph helmet" src="img/p31.jpg" alt="名前を書いたヘルメット（仮の写真）"><article class="card"><div class="pic">先輩の写真<br>（撮影して入れます）<span class="no dg">01</span></div><div class="b"><p>[先輩の話]（取材して入れます）</p><p>[入社した年]　[前の仕事]</p></div></article><article class="card more"><div class="pic">先輩の写真<br>（撮影して入れます）<span class="no dg">02</span></div><div class="b"><p>[先輩の話]（取材して入れます）</p><p>[入社した年]　[前の仕事]</p></div></article><article class="card more"><div class="pic">先輩の写真<br>（撮影して入れます）<span class="no dg">03</span></div><div class="b"><p>[先輩の話]（取材して入れます）</p><p>[入社した年]　[前の仕事]</p></div></article></div></div>
 </div></section><section class="sec" id="recruitment"><div class="wrap">
 <p class="lbl dg" style="--n:11;--mx:12cqw;">RECRUITMENT</p><span class="sub">募集要項</span>
 <dl class="tbl">
@@ -350,7 +409,67 @@ body{margin:0;background:#fff}
 </form>
 <div class="tel"><p>電話での応募</p><a class="dg" href="tel:0115226021">011-522-6021</a><small>受付 9:00〜18:00（日曜・祝日を除く）</small></div>
 </div></section></main><footer class="ft"><p class="dg">LIFENICS</p><p class="nm">株式会社ライフニックス</p><p class="ad">〒007-0810 <span class="nb">札幌市東区東苗穂10条2丁目20-1</span><br><span class="nb">TEL 011-522-6021</span>　<span class="nb">FAX 011-522-6020</span></p></footer>
-<div class="bar"><a class="pill red" href="#apply">応募する<i></i></a><a class="call" href="tel:0115226021">電話する</a></div>
+<div class="bar"><a class="pill red" href="#apply">応募する<i></i></a><a class="call" href="#recruitment">採用条件</a></div>
 </div>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+var hero=document.querySelector('.hero2'),cv=hero.querySelector('.wallc'),ctx=cv.getContext('2d');
+var bar=document.querySelector('.bar');var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W,H,dpr,wall,pat,shards=[],holes=0,broken=false,raf=0;
+function tileCanvas(){var t=document.createElement('canvas');t.width=48*dpr;t.height=24*dpr;var c=t.getContext('2d');c.scale(dpr,dpr);c.fillStyle='#d10800';c.fillRect(0,0,48,24);return t}
+function setup(){dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  pat=ctx.createPattern(tileCanvas(),'repeat');pat.setTransform&&pat.setTransform(new DOMMatrix().scale(1/dpr));
+  wall=document.createElement('canvas');wall.width=W*dpr;wall.height=H*dpr;var w=wall.getContext('2d');w.setTransform(dpr,0,0,dpr,0,0);w.fillStyle=pat;w.fillRect(0,0,W,H);
+  draw()}
+function draw(){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(!broken||shards.length)ctx.drawImage(wall,0,0);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  for(var i=0;i<shards.length;i++){var s=shards[i];ctx.save();ctx.globalAlpha=Math.max(0,s.a);ctx.translate(s.cx+s.x,s.cy+s.y);ctx.rotate(s.r);ctx.scale(s.k,s.k);ctx.translate(-s.cx,-s.cy);
+    ctx.beginPath();ctx.moveTo(s.p[0][0],s.p[0][1]);for(var j=1;j<s.p.length;j++)ctx.lineTo(s.p[j][0],s.p[j][1]);ctx.closePath();ctx.fillStyle=pat;ctx.fill();ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1;ctx.stroke();ctx.restore()}}
+function tick(){var now=performance.now();for(var i=shards.length-1;i>=0;i--){var s=shards[i];if(now<s.t0)continue;s.vy+=s.g;s.x+=s.vx;s.y+=s.vy;s.r+=s.vr;s.k+=s.vk;s.a-=s.fa;if(s.a<=0||s.cy+s.y>H+200)shards.splice(i,1)}
+  draw();if(shards.length)raf=requestAnimationFrame(tick);else{raf=0;if(broken)cv.style.display='none'}}
+function run(){if(!raf)raf=requestAnimationFrame(tick)}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function hole(x,y){var w=wall.getContext('2d'),R=Math.min(W,H)*rnd(.21,.27),n=13,pts=[];
+  for(var i=0;i<n;i++){var a=i/n*Math.PI*2+rnd(-.15,.15),r=R*rnd(.6,1.15);pts.push([x+Math.cos(a)*r,y+Math.sin(a)*r])}
+  w.save();w.strokeStyle='rgba(22,22,22,.85)';w.lineWidth=1.6;
+  for(var i=0;i<9;i++){var a=rnd(0,Math.PI*2),px=x+Math.cos(a)*R*.9,py=y+Math.sin(a)*R*.9;w.beginPath();w.moveTo(px,py);var L=R*rnd(.6,1.8),st=5;for(var k=1;k<=st;k++){a+=rnd(-.5,.5);px+=Math.cos(a)*L/st;py+=Math.sin(a)*L/st;w.lineTo(px,py)}w.stroke()}
+  w.globalCompositeOperation='destination-out';w.fillStyle='#000';w.beginPath();w.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<n;i++)w.lineTo(pts[i][0],pts[i][1]);w.closePath();w.fill();w.restore();
+  var now=performance.now();
+  for(var i=0;i<n;i++){var p1=pts[i],p2=pts[(i+1)%n],m=[x+rnd(-8,8),y+rnd(-8,8)],cx=(p1[0]+p2[0]+m[0])/3,cy=(p1[1]+p2[1]+m[1])/3,a=Math.atan2(cy-y,cx-x),sp=rnd(3,8);
+    shards.push({p:[p1,p2,m],cx:cx,cy:cy,x:0,y:0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-rnd(2,5),g:.55,r:0,vr:rnd(-.2,.2),k:1,vk:rnd(.004,.012),a:1,fa:.012,t0:now})}
+  if(navigator.vibrate)navigator.vibrate(18)}
+function collapse(){if(broken)return;broken=true;hero.classList.add('hit');var cell=W<700?64:92,cols=Math.ceil(W/cell)+1,rows=Math.ceil(H/cell)+1,V=[],now=performance.now();
+  for(var r=0;r<=rows;r++){V[r]=[];for(var c=0;c<=cols;c++)V[r][c]=[c*cell+(c&&c<cols?rnd(-cell*.3,cell*.3):0),r*cell+(r&&r<rows?rnd(-cell*.3,cell*.3):0)]}
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var a=V[r][c],b=V[r][c+1],d=V[r+1][c+1],e=V[r+1][c],tris=Math.random()<.5?[[a,b,d],[a,d,e]]:[[a,b,e],[b,d,e]];
+    tris.forEach(function(p){var cx=(p[0][0]+p[1][0]+p[2][0])/3,cy=(p[0][1]+p[1][1]+p[2][1])/3;
+      shards.push({p:p,cx:cx,cy:cy,x:0,y:0,vx:rnd(-1.5,1.5),vy:rnd(-2,0),g:rnd(.5,.8),r:0,vr:rnd(-.06,.06),k:1,vk:0,a:1,fa:0,t0:now+(H-cy)*.35+rnd(0,140)})})}
+  wall.getContext('2d').clearRect(0,0,wall.width,wall.height);
+  hero.classList.add('broken');bar.classList.add('on');run();startSlides()}
+function tap(e){if(broken)return;var b=hero.getBoundingClientRect(),x=(e.clientX!=null?e.clientX:W/2)-b.left,y=(e.clientY!=null?e.clientY:H/2)-b.top;hero.classList.add('hit');hole(x,y);holes++;run();if(holes>=3)setTimeout(collapse,450)}
+hero.addEventListener('pointerdown',tap);
+addEventListener('scroll',function(){if(!broken&&scrollY>30)collapse()},{passive:true});
+var resizeT;addEventListener('resize',function(){if(broken)return;clearTimeout(resizeT);resizeT=setTimeout(function(){if(Math.abs(hero.clientWidth-W)>1){holes=0;shards=[];setup()}},200)});
+var slides=[].slice.call(hero.querySelectorAll('.slides img')),cur=0,started=false;
+function startSlides(){if(started||reduce)return;started=true;setInterval(function(){var a=slides[cur],n=(cur+1)%slides.length,b=slides[n];
+  slides.forEach(function(s,i){s.style.zIndex=i===n?1:(i===cur?0:-1)});gsap.fromTo(b,{clipPath:'inset(0 0 0 100%)',scale:1.12},{clipPath:'inset(0 0 0 0%)',scale:1,duration:1.1,ease:'power3.inOut'});cur=n},4000)}
+if(reduce){broken=true;hero.classList.add('hit','broken');bar.classList.add('on');cv.style.display='none'}else setup();
+
+/* スクロールで出る動き */
+if(reduce||!window.gsap)return;gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.sh').forEach(function(t,e){gsap.set(t,{autoAlpha:0});gsap.timeline({scrollTrigger:{trigger:t,start:'top bottom-=25%',once:true}}).to(t,{autoAlpha:1,duration:.4,ease:'power3.out'}).fromTo(t,{scale:.5},{scale:1,duration:.6,ease:'elastic.out(1,.6)'},'<');
+  var n=-80,i=100*(e%8+1)*.05;if(e%2===0){n=-50;i=250*(e%8+1)*.05}gsap.fromTo(t,{y:n},{y:i,ease:'none',scrollTrigger:{trigger:t,start:'top bottom',end:'bottom top',scrub:1}})});
+gsap.utils.toArray('.wd').forEach(function(t){gsap.set(t,{autoAlpha:0});gsap.to(t,{autoAlpha:1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:t,start:'top bottom-=20%',once:true}});gsap.fromTo(t,{y:10},{y:-30,ease:'none',scrollTrigger:{trigger:t,start:'top bottom',end:'bottom top',scrub:1}})});
+gsap.utils.toArray('.bands').forEach(function(b){var s=b.querySelectorAll('span');gsap.set(s,{clipPath:'inset(0 100% 0 0)'});gsap.to(s,{clipPath:'inset(0 0% 0 0)',duration:.7,ease:'power3.out',stagger:.14,scrollTrigger:{trigger:b,start:'top bottom-=12%',once:true}})});
+gsap.utils.toArray('.lbl').forEach(function(t){gsap.from(t,{y:50,autoAlpha:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:t,start:'top bottom-=8%',once:true}})});
+var items='.rv,.job,.n,.list li,.tbl,.lead,.pt p,.track > *,.lf form,.tel,.sap-grid > .ph,.note';
+gsap.set(items,{y:40,autoAlpha:0});ScrollTrigger.batch(items,{start:'top bottom-=6%',once:true,onEnter:function(b){gsap.to(b,{y:0,autoAlpha:1,duration:.8,ease:'power3.out',stagger:.08})}});
+/* 働く人のカードを3秒ごとに送る */
+var tr=document.querySelector('.track'),hold=false;tr.addEventListener('pointerdown',function(){hold=true;setTimeout(function(){hold=false},6000)});
+setInterval(function(){if(hold)return;var b=tr.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;var w=tr.children[1].getBoundingClientRect().width+14;
+  if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)tr.scrollTo({left:0,behavior:'smooth'});else tr.scrollBy({left:w,behavior:'smooth'})},3000);
+})();
+</script>
 </body>
 </html>
