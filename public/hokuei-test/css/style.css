@@ -271,9 +271,11 @@ body.is-loaded .copy__sweep{animation:sweep 1.4s var(--ease) 1.3s forwards}
   .drawer{align-items:flex-start;overflow-y:auto;padding:90px 40px 40px;justify-content:flex-start}
   .drawer nav{grid-template-columns:1fr;gap:22px}
   .drawer a{font-size:19px}
-  .sidetab{width:42px;padding:14px 0;top:24svh}
+  .sidetab{top:auto;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:auto;height:44px;padding:0 18px;flex-direction:row;gap:0;border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.22);transform:translateY(calc(100% + 40px));transition:transform .5s var(--ease)}
   .sidetab small{display:none}
-  body.is-scrolled .sidetab{transform:translateX(100%);transition-delay:0s}.sidetab span{font-size:14px}
+  .sidetab span{writing-mode:horizontal-tb;font-size:14px;letter-spacing:.12em}
+  body.is-loaded .sidetab{transform:none}
+  body.is-foot .sidetab{transform:translateY(calc(100% + 40px));transition-delay:0s}
   .kv{height:92svh;min-height:560px}
   .kv__slide img{object-position:72% 30%}
   .pin{height:92svh;min-height:560px;margin-top:calc(-1 * max(92svh,560px))}

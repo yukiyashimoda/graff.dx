@@ -4,7 +4,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 読みこみ画面
-  function loaded() { body.classList.add('is-loaded'); body.classList.remove('is-loading'); }
+  function loaded() { body.classList.add('is-loaded'); body.classList.remove('is-loading'); if (typeof onScroll === 'function') onScroll(); }
   if (reduce) { loaded(); }
   else {
     var t0 = Date.now();
@@ -32,6 +32,7 @@
   var ticking = false;
   function onScroll() {
     ticking = false;
+    if (!kv) return;
     var kb = kv.getBoundingClientRect().bottom;
     lines.forEach(function (l) {
       var r = l.getBoundingClientRect();
@@ -49,6 +50,17 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
+  // CSS や書体の読み込みが終わってから、もう一度判定する
+  window.addEventListener('load', onScroll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(onScroll);
+
+  // フッターに来たら右下の採用ボタンを隠す（スマホ）
+  var foot = document.querySelector('.ft');
+  if (foot && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      body.classList.toggle('is-foot', es[0].isIntersecting);
+    }).observe(foot);
+  }
 
   // 画面に入ったら現れる
   var targets = document.querySelectorAll('.rv, .imgrv, .biz, .biz__map, .contact');
