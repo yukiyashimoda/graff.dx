@@ -300,7 +300,7 @@
       gl.uniform1i(dispP.u.uDye, 0);
       gl.uniform2f(dispP.u.uResolution, canvas.width, canvas.height);
       gl.uniform2f(dispP.u.uMis, mis[0], mis[1]);
-      var P = hex('#f1ece1'), PK = hex('#ff4fa3'), Y = hex('#ffe500'), B = hex('#2f52ff');
+      var P = hex('#ffffff'), PK = hex('#ff4fa3'), Y = hex('#ffe500'), B = hex('#2f52ff');
       gl.uniform3f(dispP.u.uPaper, P[0], P[1], P[2]);
       gl.uniform3f(dispP.u.uPink, PK[0], PK[1], PK[2]);
       gl.uniform3f(dispP.u.uYellow, Y[0], Y[1], Y[2]);

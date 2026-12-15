@@ -1,0 +1,14 @@
+/* 落ち着いた案（2026-12-16）：artists.css の上に重ねる。地は白、色の影をやめ、線は細く */
+:root { --paper: #ffffff; --line: #e6e8eb; --f-disp: "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; }
+body { background: #fff; }
+.ah { border-bottom: 1px solid var(--line); }
+.ah-back { border-bottom-width: 1px; }
+.ah-back:hover, .ac-links a:hover { background: none; opacity: .6; }
+.eyebrow, .ac-role { color: var(--ink); }
+h1 { font-weight: 800; }
+.grid { gap: 56px 40px; padding-bottom: 120px; }
+.ac { border: 0; box-shadow: none !important; padding: 0; }
+.ac-photo { border: 0; background: #f4f5f6; }
+.ac-name::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--plate); margin-right: 10px; vertical-align: middle; }
+.ac-links a { border-bottom-width: 1px; }
+.af { background: #fff; color: var(--ink); border-top: 1px solid var(--line); }

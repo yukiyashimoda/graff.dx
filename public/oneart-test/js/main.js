@@ -14,6 +14,7 @@
   var FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
   var MOTION = HAS_GSAP && !REDUCED;
+  var CALM = html.classList.contains('calm'); /* 落ち着いた案：固定・横スクロール・文字の回転などを使わない */
   if (!MOTION) html.classList.remove('motion');
   var params = new URLSearchParams(location.search);
 
@@ -259,6 +260,14 @@
     // 理念の背景の3色の円：別々の速さで動く
     $$('.statement-blob i').forEach(function (b, i) {
       gsap.fromTo(b, { y: 160 * (i + 1) * 0.6, x: (i - 1) * 60 }, { y: -120 * (i + 1) * 0.5, x: (1 - i) * 40, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  }
+
+  /* ---------------- 落ち着いた案：見出し・文・作品が下から静かに浮かぶ ---------------- */
+  function setupCalmReveals() {
+    if (html.classList.contains('board')) return; // 案の板では最初から全部見せる
+    $$('[data-chars], [data-mask], [data-fill], [data-track], .works-grid li, .step, .sec .eyebrow').forEach(function (el) {
+      gsap.from(el, { y: 24, opacity: 0, duration: 0.9, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
     });
   }
 
@@ -591,7 +600,7 @@
       card.addEventListener('click', function (e) {
         if (dragged) { dragged = false; e.preventDefault(); return; }
         var keyboard = e.detail === 0;
-        if (!FINE && !keyboard && !card.classList.contains('is-flipped')) {
+        if (!CALM && !FINE && !keyboard && !card.classList.contains('is-flipped')) {
           // スマホ：1回目のタップは原画をめくって作品を見せる
           card.classList.add('is-flipped');
           clearTimeout(card._ft); card._ft = setTimeout(function () { card.classList.remove('is-flipped'); }, 4500);
@@ -679,8 +688,9 @@
 
   /* ---------------- 背景色の切り替え・章の表示・進み具合 ---------------- */
   function setupThemes() {
-    var map = { paper: COLORS.paper, ink: COLORS.ink, blue: COLORS.blue, yellow: COLORS.yellow, white: '#ffffff' };
-    var txt = { paper: COLORS.ink, ink: COLORS.paper, blue: COLORS.paper, yellow: COLORS.ink, white: COLORS.ink };
+    /* 落ち着いた案：地はどの章も白、文字は墨（章ごとに地の色を変えない） */
+    var map = { paper: '#ffffff', ink: '#ffffff', blue: '#ffffff', yellow: '#ffffff', white: '#ffffff' };
+    var txt = { paper: COLORS.ink, ink: COLORS.ink, blue: COLORS.ink, yellow: COLORS.ink, white: COLORS.ink };
     var meta = $('meta[name="theme-color"]');
     var numEl = $('#chapterNum'), nameEl = $('#chapterName');
     html.classList.add('theme-js');
@@ -864,7 +874,7 @@
     safe('logos', setupLogos);
     safe('ctaFill', setupCtaFill);
     safe('giant', setupGiant);
-    if (HAS_GSAP) safe('gallery', setupGallery);
+    if (HAS_GSAP && !CALM) safe('gallery', setupGallery);
     safe('viewer', setupViewer);
 
     // 網点（静止画なので動きなしでも描く）
@@ -876,6 +886,18 @@
     });
 
     if (!MOTION) { html.setAttribute('data-ready', '1'); return; }
+
+    if (CALM) {
+      // 落ち着いた案：章の固定や横スクロールの配置を使わず、静かに浮かぶ動きだけ
+      html.classList.remove('motion');
+      safe('themes', setupThemes);
+      safe('progress', setupProgress);
+      safe('calmReveals', setupCalmReveals);
+      Promise.all([ht, document.fonts ? document.fonts.ready : null]).then(function () { ScrollTrigger.refresh(); });
+      window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+      runLoader(function () { safe('heroIntro', heroIntro); html.setAttribute('data-ready', '1'); });
+      return;
+    }
 
     var mm = gsap.matchMedia();
     safe('themes', setupThemes);
