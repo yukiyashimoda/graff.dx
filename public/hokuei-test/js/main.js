@@ -51,7 +51,7 @@
   onScroll();
 
   // 画面に入ったら現れる
-  var targets = document.querySelectorAll('.rv, .imgrv, .bars, .tri--intro, .dline, .biz, .biz__map, .news, .contact');
+  var targets = document.querySelectorAll('.rv, .imgrv, .biz, .biz__map, .contact');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
