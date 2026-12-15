@@ -36,7 +36,8 @@ main { position: relative; overflow-x: clip; }
 
 /* ヘッダー */
 .hd { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 92px; padding: 25px 50px; display: flex; justify-content: space-between; align-items: flex-start; background: #fff; }
-.hd__logo { margin-top: 6px; height: 28px; width: auto; }
+.hd > a:first-child { align-self: center; }
+.hd__logo { display: block; height: 40px; width: auto; }
 .hd__nav { display: flex; gap: 40px; align-items: flex-start; }
 .hd__nav a { display: grid; gap: 2px; }
 .hd__nav b { font-family: var(--en); font-weight: 700; font-size: 16px; letter-spacing: .1em; line-height: 23px; }
@@ -421,7 +422,7 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   :root { --side: 16px; }
   html { scroll-padding-top: 70px; }
   .hd { height: 80px; padding: 18px 16px; }
-  .hd__logo { height: 20px; margin-top: 4px; }
+  .hd__logo { height: 28px; }
   .hd__nav a { display: none; }
   .burger { margin-top: -2px; }
   .menu { padding: 90px 16px 40px; }
