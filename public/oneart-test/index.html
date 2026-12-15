@@ -310,9 +310,10 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 .rental .lede { margin-top: 40px; }
 .rental__lead { margin-top: 24px; width: min(720px, 100%); }
 .steps { margin-top: 60px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 40); }
-.step { position: relative; background: var(--ink); color: #fff; border-radius: 10px; padding: 30px 28px 34px; min-height: 200px; }
-.step b { font-family: var(--en); font-weight: 700; font-size: 13px; letter-spacing: .14em; color: #bdbdbd; }
-.step p { margin-top: 50px; font-size: 20px; font-weight: 700; letter-spacing: .08em; line-height: 1.6; color: var(--accent); }
+.step { position: relative; }
+.step i { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; font-family: var(--en); font-style: normal; font-weight: 700; font-size: 13px; }
+.step:not(:last-child)::after { content: ""; position: absolute; left: 40px; right: calc(var(--u) * -40); top: 20px; height: 1px; background: var(--ink); }
+.step p { margin-top: 20px; font-size: 20px; font-weight: 700; letter-spacing: .06em; line-height: 1.6; }
 .cta { margin-top: 50px; display: flex; flex-wrap: wrap; gap: 40px 24px; }
 .cta + p { margin-top: 34px; font-size: 12px; color: var(--sub); }
 .terms { margin-top: 70px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
@@ -404,8 +405,10 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   .org__grid { grid-template-columns: 1fr; gap: 40px; }
   .works__head .btn { position: static; margin: 30px 0 0 30px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 50px 30px 0; gap: 40px 24px; }
-  .steps { grid-template-columns: 1fr; gap: 16px; }
-  .step { min-height: 0; } .step p { margin-top: 20px; }
+  .steps { grid-template-columns: 1fr; gap: 0; }
+  .step { display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: center; padding-bottom: 28px; }
+  .step p { margin-top: 0; }
+  .step:not(:last-child)::after { left: 20px; right: auto; top: 40px; bottom: 0; width: 1px; height: auto; }
   .share { grid-template-columns: 1fr; gap: 20px; }
   .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -505,9 +508,11 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   .tier ul { columns: 1; }
   .tier { padding: 8px 20px; }
   .rental .lede { margin-top: 30px; }
-  .steps { margin-top: 40px; grid-template-columns: 1fr; gap: 12px; }
-  .step { min-height: 0; padding: 22px 20px; }
-  .step p { margin-top: 14px; font-size: 17px; }
+  .steps { margin-top: 40px; grid-template-columns: 1fr; gap: 0; }
+  .step { display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: center; padding-bottom: 28px; }
+  .step p { margin-top: 0; }
+  .step:not(:last-child)::after { left: 20px; right: auto; top: 40px; bottom: 0; width: 1px; height: auto; }
+  .step p { font-size: 17px; }
   .cta { flex-direction: column; gap: 40px; }
   .terms { margin-top: 50px; grid-template-columns: 1fr; }
   .terms div { border-left: 0; padding: 18px 0; border-top: 1px dashed var(--line); }
@@ -780,9 +785,9 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
       <p class="lede"><span>法人と個人のどちらも、<wbr><span style="white-space:nowrap">購入・レンタル</span>できます</span></p>
       <p class="body rental__lead">受付中の作品と条件は、作品ページで確認できます。</p>
       <ol class="steps">
-        <li class="step"><b>STEP 01</b><p>作品ページで受付中の作品を見る</p></li>
-        <li class="step"><b>STEP 02</b><p>購入またはレンタルの条件を確認する</p></li>
-        <li class="step"><b>STEP 03</b><p>外部ページから申し込む</p></li>
+        <li class="step"><i aria-hidden="true">01</i><span class="visually-hidden">手順01</span><p>作品ページで受付中の作品を見る</p></li>
+        <li class="step"><i aria-hidden="true">02</i><span class="visually-hidden">手順02</span><p>購入またはレンタルの条件を確認する</p></li>
+        <li class="step"><i aria-hidden="true">03</i><span class="visually-hidden">手順03</span><p>外部ページから申し込む</p></li>
       </ol>
       <div class="cta">
         <a class="btn" href="#" aria-disabled="true">レンタルできる作品を見る<em>リンク未設定</em></a>
