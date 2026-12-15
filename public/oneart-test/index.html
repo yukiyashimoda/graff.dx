@@ -117,9 +117,6 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 .loader__logo { position: relative; display: block; width: 100%; height: auto; opacity: 0; }
 .loader__color { position: absolute; inset: 0; opacity: 0; mix-blend-mode: multiply; -webkit-mask: url('/oneart-test/assets/img/oneart-logo.png') center / 100% 100% no-repeat; mask: url('/oneart-test/assets/img/oneart-logo.png') center / 100% 100% no-repeat; will-change: transform, opacity; }
 .loader__color:nth-child(1) { background: #ff4fa3; } .loader__color:nth-child(2) { background: #ffe500; } .loader__color:nth-child(3) { background: #2f52ff; }
-.strip { position: relative; z-index: 2; height: 280px; display: flex; align-items: center; overflow: hidden; }
-.strip__row { display: flex; gap: 40px; padding-left: 40px; }
-.strip__row img { width: 180px; height: 130px; object-fit: cover; border-radius: 6px; flex: none; box-shadow: 0 0 0 1px rgba(28,28,28,.08); }
 
 /* 01 ABOUT */
 .about { height: 1016px; margin-top: -260px; }
@@ -186,15 +183,22 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 .photos + p { margin-top: 12px; font-size: 12px; color: var(--sub); }
 .fac { margin-top: 110px; }
 .fac h3 { font-size: 24px; font-weight: 700; letter-spacing: .15em; }
-.fac__grid { margin-top: 36px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
-.city { background: var(--light); border-radius: 10px; padding: 24px 22px 26px; }
-.city b { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 18px; font-weight: 700; letter-spacing: .12em; padding-bottom: 14px; border-bottom: 1px dashed var(--line); }
-.city b small { font-family: var(--en); font-size: 13px; color: var(--sub); letter-spacing: .06em; }
-.city li { word-break: keep-all; overflow-wrap: anywhere; padding: 11px 0 0; font-size: 13px; font-weight: 700; line-height: 1.6; letter-spacing: .03em; }
+.fac__list { margin-top: 36px; border-top: 1px solid var(--line); }
+.city { border-bottom: 1px solid var(--line); }
+.city summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 22px 4px; }
+.city summary::-webkit-details-marker { display: none; }
+.city summary b { font-size: 20px; font-weight: 700; letter-spacing: .12em; }
+.city summary small { font-size: 13px; font-weight: 700; color: var(--sub); letter-spacing: .06em; }
+.city summary i { position: relative; margin-left: auto; width: 16px; height: 16px; flex: none; }
+.city summary i::before, .city summary i::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--ink); transition: transform .3s; }
+.city summary i::after { transform: rotate(90deg); }
+.city[open] summary i::after { transform: rotate(0); }
+.city ul { margin: 0; padding: 0 4px 24px; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 30px; }
+.city li { word-break: keep-all; overflow-wrap: anywhere; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: .03em; }
+@media (max-width: 767px) { .city summary { padding: 18px 2px; } .city summary b { font-size: 17px; } .city ul { grid-template-columns: 1fr; padding-bottom: 20px; } .city li { font-size: 13px; } }
 .fac__note { margin-top: 18px; font-size: 12px; color: var(--sub); }
 
 /* 04 POLICY（手本の PHILOSOPHY の面） */
-.policy .panel { padding-bottom: 100px; }
 .vals { position: relative; margin: 60px calc(var(--u) * 30) 0; background: #fff; border-radius: 20px; padding: 10px 50px; }
 .val { display: grid; grid-template-columns: 200px 1fr; gap: 30px; padding: 40px 0; border-bottom: 1px dashed var(--line); }
 .val:last-child { border-bottom: 0; }
@@ -202,7 +206,6 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 .val b { display: flex; gap: 14px; font-size: 26px; font-weight: 700; letter-spacing: .12em; line-height: 1.45; }
 .val b::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: .6em; background: var(--accent); border: 1.5px solid var(--ink); border-radius: 2px; }
 .val p { margin-top: 12px; font-size: 14px; line-height: 2; letter-spacing: .06em; }
-.policy .kari { margin: 24px calc(var(--u) * 30) 0; }
 
 /* 05 ORGANIZATION（手本の COMPANY） */
 .org { padding: 140px 0 160px; }
@@ -270,7 +273,12 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 .partners .panel > .kari { margin: 20px calc(var(--u) * 30) 0; }
 .recruit { position: relative; margin: 60px calc(var(--u) * 30) 0; background: #fff; border-radius: 20px; padding: 50px; display: grid; grid-template-columns: 1fr; gap: 36px; }
 .recruit__en { font-family: var(--en); font-weight: 700; font-size: 14px; letter-spacing: .15em; color: var(--sub); }
-.tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.tiers__tabs { display: inline-flex; padding: 4px; border-radius: 30px; background: var(--light); }
+.tiers__tabs button { appearance: none; border: 0; background: none; height: 48px; padding: 0 30px; border-radius: 24px; font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .08em; color: var(--sub); cursor: pointer; transition: background .25s, color .25s; }
+.tiers__tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.tiers .tier { margin-top: 20px; max-width: 760px; }
+.tier ul { columns: 2; column-gap: 40px; }
+.tier li { break-inside: avoid; }
 .tier { border: 1px solid var(--line); border-radius: 14px; padding: 28px 28px 20px; }
 .tier__price { font-family: var(--en); font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: .02em; }
 .tier__price span { margin-left: 6px; font-family: var(--ja); font-size: 18px; letter-spacing: .08em; }
@@ -361,7 +369,6 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   .hd { padding: 22px 30px; }
   .hd__nav a { display: none; }
   .hl__en { font-size: 84px; }
-  .strip { height: 200px; margin-top: 20px; }
   .about { height: 860px; margin-top: -160px; }
   .about .hl { top: 170px; }
   .about .lede { top: 340px; font-size: 24px; }
@@ -379,8 +386,7 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   .stat:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px dashed var(--line); }
   .stat:nth-child(4) { border-top: 1px dashed var(--line); }
   .sched { grid-template-columns: 1fr; }
-  .fac__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vals, .logos, .recruit, .policy .kari, .partners .panel > .kari { margin-left: 30px; margin-right: 30px; }
+  .vals, .logos, .recruit, .partners .panel > .kari { margin-left: 30px; margin-right: 30px; }
   .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .recruit { grid-template-columns: 1fr; gap: 40px; padding: 40px; }
   .org__grid { grid-template-columns: 1fr; gap: 40px; }
@@ -414,9 +420,6 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   .btn { width: 100%; max-width: 340px; height: 56px; }
   .lede { font-size: 16.64px; }
   .body { font-size: 14.56px; line-height: 36.4px; letter-spacing: .05em; }
-  .strip { height: 170px; }
-  .strip__row { gap: 20px; padding-left: 20px; }
-  .strip__row img { width: 120px; height: 86px; }
   .about { height: auto; margin-top: 0; padding: 60px 16px 100px; }
   .about .hl, .about .lede, .about .body, .about .btn { position: static; }
   .about .lede { margin-top: 30px; }
@@ -460,12 +463,10 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   .photos img:first-child { grid-column: 1 / -1; }
   .fac { margin-top: 70px; }
   .fac h3 { font-size: 18px; }
-  .fac__grid { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
   .vals { margin: 40px 12px 0; padding: 0 20px; }
   .val { grid-template-columns: 1fr; gap: 10px; padding: 28px 0; }
   .val > span { font-size: 18px; }
   .val b { font-size: 18px; }
-  .policy .kari, .partners .panel > .kari { margin: 20px 16px 0; }
   .org__grid { grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
   .org__body .btn { width: 100%; }
   .works { padding: 72.8px 0 80px; }
@@ -488,7 +489,8 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   .recruit { margin: 40px 12px 0; grid-template-columns: 1fr; gap: 36px; padding: 30px 20px; }
   .recruit h3 { font-size: 19px; }
   .recruit__copy .btn { width: 100%; padding: 0 22px; font-size: 15px; letter-spacing: .04em; white-space: nowrap; }
-  .tiers { grid-template-columns: 1fr; gap: 16px; }
+  .tiers__tabs { display: flex; } .tiers__tabs button { flex: 1; padding: 0 10px; }
+  .tier ul { columns: 1; }
   .tier { padding: 22px 20px 14px; }
   .tier__price { font-size: 52px; }
   .rental .lede { margin-top: 30px; }
@@ -501,10 +503,12 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   .terms div:first-child { border-top: 0; }
   .share { margin-top: 60px; grid-template-columns: 1fr; gap: 16px; }
   .share h3 { font-size: 18px; }
-  .bar { height: 100px; }
-  .bar div { padding: 12px 10px; }
+  .bar { height: auto; display: grid; gap: 14px; border-radius: 0; overflow: visible; }
+  .bar div { display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; padding: 0; background: none !important; color: var(--ink) !important; }
+  .bar div::before { content: ""; flex: none; height: 36px; border-radius: 6px; width: calc((100% - 150px) * var(--r)); background: var(--c); }
+  .bar div:nth-child(1) { --r: 1; --c: var(--accent); } .bar div:nth-child(2) { --r: .3333; --c: var(--ink); } .bar div:nth-child(3) { --r: .3333; --c: var(--panel); }
   .bar b { font-size: 26px; } .bar b small { font-size: 13px; }
-  .bar span { font-size: 11px; letter-spacing: .04em; }
+  .bar span { margin: 0; font-size: 13px; letter-spacing: .04em; }
   .news { padding: 83.2px 16px 80px; }
   .group { margin-top: 50px; }
   .group__h b { font-size: 18px; }
@@ -543,7 +547,6 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
       <li><a href="#about"><b>ABOUT</b><small>活動紹介</small></a></li>
       <li><a href="#process"><b>PROCESS</b><small>作品ができるまで</small></a></li>
       <li><a href="#sapporo"><b>SAPPORO</b><small>札幌展</small></a></li>
-      <li><a href="#policy"><b>POLICY</b><small>活動方針</small></a></li>
       <li><a href="#org"><b>ORGANIZATION</b><small>運営法人</small></a></li>
       <li><a href="#works"><b>WORKS</b><small>作品</small></a></li>
       <li><a href="#next"><b>NEXT STEP</b><small>今後の案</small></a></li>
@@ -572,11 +575,6 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
     </div>
   </section>
 
-  <div class="strip" aria-label="子どもたちの原画">
-    <div class="strip__row">
-      <img src="/oneart-test/assets/img/works/o1.jpg" alt=""><img src="/oneart-test/assets/img/works/o2.jpg" alt=""><img src="/oneart-test/assets/img/works/o3.jpg" alt=""><img src="/oneart-test/assets/img/works/o4.jpg" alt=""><img src="/oneart-test/assets/img/works/o5.jpg" alt=""><img src="/oneart-test/assets/img/works/o6.jpg" alt=""><img src="/oneart-test/assets/img/works/o1.jpg" alt="">
-    </div>
-  </div>
 
   <!-- 01 活動紹介 -->
   <section class="sec about" id="about">
@@ -585,7 +583,6 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
     <div class="hl"><p class="hl__en">ABOUT</p><h2 class="hl__ja">活動紹介</h2></div>
     <p class="lede">アートに障がいは存在しない</p>
     <p class="body">ONEARTは、障がいのある子どもたちとアーティストが一緒に作品をつくる活動です。子どもたちが自由に描いた線や色をもとに、アーティストがその子の表現を生かした作品に仕上げます。</p>
-    <a class="btn" href="#process">作品ができるまで</a>
   </section>
 
   <!-- 作品ができるまで -->
@@ -654,33 +651,18 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 
       <div class="fac">
         <h3>ONEART2026 の参加施設（全20施設）</h3>
-        <div class="fac__grid">
-          <div class="city"><b>札幌<small>5</small></b><ul><li>多機能型重症児者デイサービス かりんの華</li><li>地域共生ホーム てまりの華</li><li>てまりの華おむかいさん</li><li>多機能重症児者デイサービス 笑夢</li><li>放課後デイ ばおばぶ</li></ul></div>
-          <div class="city"><b>東京<small>4</small></b><ul><li>めぐろアフタースクール</li><li>ICOPAキッズ</li><li>Ohana kids</li><li>放課後等デイサービス くまさん</li></ul></div>
-          <div class="city"><b>仙台<small>4</small></b><ul><li>放課後等デイサービス kibidango</li><li>放課後等デイサービス KEY'S</li><li>多機能型ステーション 望</li><li>児童発達支援・放課後デイサービスfacil</li></ul></div>
-          <div class="city"><b>名古屋<small>3</small></b><ul><li>特定非営利活動法人 にこまる</li><li>社会福祉法人 ふれ愛名古屋</li><li>特定非営利活動法人 まいゆめ</li></ul></div>
-          <div class="city"><b>神戸<small>4</small></b><ul><li>HAPPINESS</li><li>ホザナ・ルーム</li><li>ぐんぐん</li><li>なないろ</li></ul></div>
+        <div class="fac__list">
+          <details class="city"><summary><b>札幌</b><small>5施設</small><i aria-hidden="true"></i></summary><ul><li>多機能型重症児者デイサービス かりんの華</li><li>地域共生ホーム てまりの華</li><li>てまりの華おむかいさん</li><li>多機能重症児者デイサービス 笑夢</li><li>放課後デイ ばおばぶ</li></ul></details>
+          <details class="city"><summary><b>東京</b><small>4施設</small><i aria-hidden="true"></i></summary><ul><li>めぐろアフタースクール</li><li>ICOPAキッズ</li><li>Ohana kids</li><li>放課後等デイサービス くまさん</li></ul></details>
+          <details class="city"><summary><b>仙台</b><small>4施設</small><i aria-hidden="true"></i></summary><ul><li>放課後等デイサービス kibidango</li><li>放課後等デイサービス KEY'S</li><li>多機能型ステーション 望</li><li>児童発達支援・放課後デイサービスfacil</li></ul></details>
+          <details class="city"><summary><b>名古屋</b><small>3施設</small><i aria-hidden="true"></i></summary><ul><li>特定非営利活動法人 にこまる</li><li>社会福祉法人 ふれ愛名古屋</li><li>特定非営利活動法人 まいゆめ</li></ul></details>
+          <details class="city"><summary><b>神戸</b><small>4施設</small><i aria-hidden="true"></i></summary><ul><li>HAPPINESS</li><li>ホザナ・ルーム</li><li>ぐんぐん</li><li>なないろ</li></ul></details>
         </div>
         <p class="fac__note">出典：ゆめいく公式サイトの活動ブログ（2026年）。メディア掲載は下の「お知らせ・活動記録」にあります。</p>
       </div>
     </div>
   </section>
 
-  <!-- 03 活動方針 -->
-  <div class="panel-wrap policy" id="policy">
-    <section class="sec panel">
-      <div class="panel__guides" aria-hidden="true"></div>
-      <div class="hl"><p class="hl__en">POLICY</p><h2 class="hl__ja">活動方針</h2></div>
-      <p class="kari">原稿準備中。下の言葉はすべて仮の文です</p>
-      <ol class="vals">
-        <li class="val"><span>POLICY 01</span><div><b>〔原稿準備中〕方針の言葉が入ります</b><p>ここに1つ目の方針の説明文が入ります（仮）。</p></div></li>
-        <li class="val"><span>POLICY 02</span><div><b>〔原稿準備中〕方針の言葉が入ります</b><p>ここに2つ目の方針の説明文が入ります（仮）。</p></div></li>
-        <li class="val"><span>POLICY 03</span><div><b>〔原稿準備中〕方針の言葉が入ります</b><p>ここに3つ目の方針の説明文が入ります（仮）。</p></div></li>
-      </ol>
-    </section>
-  </div>
-
-  <!-- 04 運営法人 -->
   <section class="sec org" id="org">
     <i class="sq sq--tl"></i><i class="sq sq--tr"></i><i class="sq sq--bl"></i><i class="sq sq--br"></i>
     <div class="inner">
@@ -762,9 +744,13 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
           <p>費用／特典（1年間）</p>
           <a class="btn" href="#" aria-disabled="true">サポーターについて相談する<em>リンク未設定</em></a>
         </div>
-        <div class="tiers">
-          <section class="tier"><p class="tier__price">30<span>万円</span></p><ul><li><b>コラボレプリカ作品の進呈</b><small>子供達＆けみ芥見</small></li><li><b>ポスター＆パンフレットの進呈</b><small>社名ロゴ入り</small></li><li><b>スポンサーボードへの社名ロゴ掲載</b><small>札幌展・POPUP などに使用</small></li><li><b>名刺や HP にロゴ使用権</b><small>「ONEART札幌を応援しています」など</small></li><li><b>オフィスにグッズ販売ブース設置</b><small>一部作品を進展・設置依頼</small></li><li><b>展示会のスタッフ参加権</b><small>札幌展・POPUP など</small></li><li><b>サポーター同士の交流会</b><small>年1度開催予定</small></li><li><b>定期ランチMTG参加権</b><small>事務局：松井ビルグループ様</small></li></ul></section>
-          <section class="tier"><p class="tier__price">10<span>万円</span></p><ul><li><b>コラボレプリカ作品の進呈</b><small>子供達＆けみ芥見</small></li><li><b>ポスター＆パンフレットの進呈</b><small>社名ロゴ入り</small></li><li><b>名刺や HP にロゴ使用権</b><small>「ONEART札幌を応援しています」など</small></li><li><b>オフィスにグッズ販売ブース設置</b><small>設置依頼</small></li><li><b>サポーター同士の交流会</b><small>年1度開催予定</small></li></ul></section>
+        <div class="tiers" id="tiers">
+          <div class="tiers__tabs" role="tablist" aria-label="サポーターの金額">
+            <button type="button" role="tab" id="tab30" aria-controls="tier30" aria-selected="true">30万円</button>
+            <button type="button" role="tab" id="tab10" aria-controls="tier10" aria-selected="false" tabindex="-1">10万円</button>
+          </div>
+          <section class="tier" id="tier30" role="tabpanel" aria-labelledby="tab30"><p class="tier__price">30<span>万円</span></p><ul><li><b>コラボレプリカ作品の進呈</b><small>子供達＆けみ芥見</small></li><li><b>ポスター＆パンフレットの進呈</b><small>社名ロゴ入り</small></li><li><b>スポンサーボードへの社名ロゴ掲載</b><small>札幌展・POPUP などに使用</small></li><li><b>名刺や HP にロゴ使用権</b><small>「ONEART札幌を応援しています」など</small></li><li><b>オフィスにグッズ販売ブース設置</b><small>一部作品を進展・設置依頼</small></li><li><b>展示会のスタッフ参加権</b><small>札幌展・POPUP など</small></li><li><b>サポーター同士の交流会</b><small>年1度開催予定</small></li><li><b>定期ランチMTG参加権</b><small>事務局：松井ビルグループ様</small></li></ul></section>
+          <section class="tier" id="tier10" role="tabpanel" aria-labelledby="tab10" hidden><p class="tier__price">10<span>万円</span></p><ul><li><b>コラボレプリカ作品の進呈</b><small>子供達＆けみ芥見</small></li><li><b>ポスター＆パンフレットの進呈</b><small>社名ロゴ入り</small></li><li><b>名刺や HP にロゴ使用権</b><small>「ONEART札幌を応援しています」など</small></li><li><b>オフィスにグッズ販売ブース設置</b><small>設置依頼</small></li><li><b>サポーター同士の交流会</b><small>年1度開催予定</small></li></ul></section>
         </div>
       </div>
     </section>
@@ -828,7 +814,7 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 
 <footer class="ft">
   <div><img class="ft__logo" src="/oneart-test/assets/img/oneart-logo.png" alt="ONEART"><p class="ft__co">運営：一般財団法人ゆめいく</p></div>
-  <nav class="ft__col" aria-label="フッターのメニュー1"><a href="#about">活動紹介</a><a href="#sapporo">札幌展</a><a href="#policy">活動方針</a><a href="#org">運営法人</a><a href="#works">作品</a></nav>
+  <nav class="ft__col" aria-label="フッターのメニュー1"><a href="#about">活動紹介</a><a href="#sapporo">札幌展</a><a href="#org">運営法人</a><a href="#works">作品</a></nav>
   <nav class="ft__col" aria-label="フッターのメニュー2"><a href="#next">今後の案</a><a href="#partners">パートナー</a><a href="#rental">購入・レンタル</a><a href="#news">お知らせ</a><a href="/oneart-test/artists.html">参加アーティスト</a></nav>
   <div class="ft__copy"><span>© ONEART／YUMEIKU</span><span>試作・仮の内容を含みます</span></div>
 </footer>
@@ -961,6 +947,50 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   L.addEventListener('click', finish, { once: true });
   window.addEventListener('resize', finish, { once: true });
   Promise.all([logo.decode(), heroLogo.decode()]).then(begin, finish);
+})();
+</script>
+<script>
+// サポーター特典：30万／10万をタブで切り替える（2026-12-16）
+(function () {
+  var tabs = document.querySelectorAll('#tiers [role="tab"]');
+  function select(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, panel = document.getElementById(b.getAttribute('aria-controls'));
+      b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; panel.hidden = !on;
+      if (on && window.gsap && document.documentElement.classList.contains('motion')) gsap.fromTo(panel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .45, ease: 'power2.out' });
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { select(b); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault(); select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+    });
+  });
+})();
+// 各章：画面に入るときに下からふわっと出す（元の版より控えめ。動きを減らす設定では出さない）
+(function () {
+  if (!window.gsap || !document.documentElement.classList.contains('motion')) return;
+  var items = document.querySelectorAll('main .hl, main .lede, main .body, main .row, main .stat, main .venue, main .fac h3, main .city, main .vals, main .org .inner > *, main .card, main .step, main .logos li, main .recruit__copy, main .tiers, main .terms, main .share, main .news__lead, main .finale__text, main .finale__btns, main .finale__logo');
+  gsap.set(items, { opacity: 0, y: 32 });
+  // スクロールのたびに、まだ出していないもののうち画面の下端より上に来たものを出す
+  // （速いスクロールやメニューで飛んだときも取りこぼさない。画像の読み込みで位置が変わっても毎回測り直す）
+  var rest = Array.prototype.slice.call(items), ticking = false;
+  function check() {
+    ticking = false;
+    var line = window.innerHeight * 0.92, show = [];
+    rest = rest.filter(function (el) { if (el.getBoundingClientRect().top < line) { show.push(el); return false; } return true; });
+    if (show.length) gsap.to(show, { opacity: 1, y: 0, duration: .8, ease: 'power2.out', stagger: .08, overwrite: true });
+    if (!rest.length) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); clearInterval(poll); }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', onScroll);
+  // 画像の読み込みなどスクロールなしで位置が変わる場合に備えて、間をおいても確かめる
+  var poll = setInterval(onScroll, 500);
+  check();
 })();
 </script>
 </body>
