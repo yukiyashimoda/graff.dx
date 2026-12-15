@@ -110,6 +110,15 @@ html.webgl .hero__fallback { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hero__scroll i::after { animation: none; } }
 /* 読み込み：ロゴの3色の版がずれた所から重なり、本物のロゴになって最初の画面へつながる（元の版と同じ） */
+/* 右端に固定する縦書きのタブ（2026-12-16） */
+.side { position: fixed; right: 0; top: 50%; z-index: 20; display: grid; gap: 8px; transform: translateY(-50%); transition: opacity .3s, visibility .3s; }
+.is-menu .side { opacity: 0; visibility: hidden; }
+.side a { display: block; padding: 20px 14px; border-radius: 12px 0 0 12px; writing-mode: vertical-rl; font-size: 16px; font-weight: 700; letter-spacing: .2em; line-height: 1; color: inherit; text-decoration: none; transform: translateX(6px); transition: transform .25s; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.side a:hover, .side a:focus-visible { transform: translateX(0); }
+.side__sup { background: var(--accent); color: var(--ink) !important; }
+.side__art { background: var(--ink); color: #fff !important; }
+@media (max-width: 767px) { .side a { padding: 16px 10px; font-size: 14px; letter-spacing: .16em; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .side, .side a { transition: none; } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .loader { display: none; }
 html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000; background: #fff; overflow: hidden; }
@@ -561,6 +570,11 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   </nav>
 </div>
 
+<nav class="side" aria-label="サポーター募集とアーティスト一覧">
+  <a class="side__sup" href="#supporter">サポーター募集</a>
+  <a class="side__art" href="/oneart-test/artists.html">アーティスト一覧</a>
+</nav>
+
 <main>
   <section class="sec hero" id="hero">
     <canvas class="hero__canvas" id="inkCanvas" aria-hidden="true"></canvas>
@@ -737,7 +751,7 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
         <li><span>LOGO<small>仮</small></span></li>
       </ul>
       <p class="kari">パートナー名・ロゴは掲載許可の確認後に表示。上は仮の枠です</p>
-      <div class="recruit">
+      <div class="recruit" id="supporter">
         <div class="recruit__copy">
           <p class="recruit__en">SUPPORTER</p>
           <h3>サポーター企業／個人<wbr>募集内容</h3>
