@@ -1,7 +1,7 @@
 /* 北英電工 デザイン試作（手本：ALSOK宮城の構成）2026-12-16 */
 :root{
   --main:#D42A20; --main-d:#A91F17; --yel:#FFD23F; --ink:#333; --gray:#EEF0F3; --line:#DDE0E5;
-  --pad:120px;
+  --rail:60px; --pad:120px;
   --ease:cubic-bezier(.22,1,.36,1);
   --ak:"Akshar",sans-serif;
 }
@@ -41,12 +41,13 @@ p,h1,h2,li,dd{word-break:auto-phrase}
 @keyframes ldIn{to{opacity:1;transform:none}}
 body.is-loaded .loader{opacity:0;visibility:hidden}
 
-/* scroll */
-.scrollbar{position:absolute;right:var(--pad);top:calc(100svh - 120px);z-index:5;display:flex;align-items:center;gap:14px;color:#fff;transition:opacity .4s}
-.scrollbar span{font-family:var(--ak);font-weight:600;font-size:12px;letter-spacing:.16em}
-.scrollbar i{position:relative;width:64px;height:1px;background:rgba(255,255,255,.45);overflow:hidden}
-.scrollbar b{position:absolute;left:0;top:0;width:100%;height:1px;background:#fff;animation:scrollDot 2.4s var(--ease) infinite}
-@keyframes scrollDot{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+/* rail & scroll */
+.rail{position:absolute;left:0;top:0;z-index:5;width:var(--rail);height:330px;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,0 290px)}
+.scrollbar{position:fixed;left:0;top:min(76svh,540px);z-index:5;width:var(--rail);display:flex;flex-direction:column;align-items:center;gap:16px;transition:opacity .4s}
+.scrollbar span{writing-mode:vertical-rl;font-family:var(--ak);font-weight:700;font-size:14px;letter-spacing:.12em;color:var(--main)}
+.scrollbar i{position:relative;width:1.5px;height:min(22svh,300px);background:var(--main)}
+.scrollbar b{position:absolute;left:-4px;top:0;width:9px;height:9px;border-radius:50%;background:var(--main);animation:scrollDot 2.4s var(--ease) infinite}
+@keyframes scrollDot{0%{top:0;opacity:0}15%{opacity:1}80%{opacity:1}100%{top:calc(100% - 9px);opacity:0}}
 body.is-scrolled .scrollbar{opacity:0;pointer-events:none}
 
 /* header */
@@ -80,7 +81,7 @@ body.is-loaded .sidetab{transform:none;transition-delay:1s}
 
 /* main visual + pinned copy */
 .mv{position:relative}
-.kv{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#222}
+.kv{position:relative;margin-left:var(--rail);height:100svh;min-height:640px;overflow:hidden;background:#222}
 .kv__slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .kv__slide.is-on{opacity:1}
 .kv__slide img{width:100%;height:100%;object-fit:cover;object-position:68% 35%;filter:grayscale(.15) contrast(1.05);transform:scale(1.08);transition:transform 7s linear}
@@ -88,7 +89,7 @@ body.is-loaded .sidetab{transform:none;transition-delay:1s}
 .kv__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,20,26,.15) 30%,rgba(18,20,26,.7))}
 
 .pin{position:sticky;top:0;height:100svh;min-height:640px;margin-top:calc(-1 * max(100svh,640px));z-index:4;pointer-events:none}
-.copy{position:absolute;left:var(--pad);bottom:10svh;color:#fff;font-weight:700}
+.copy{position:absolute;left:calc(var(--rail) + 60px);bottom:10svh;color:#fff;font-weight:700}
 .copy__line{display:block;overflow:hidden;font-family:var(--ak);font-size:clamp(54px,8.2vw,118px);line-height:1.04;letter-spacing:.03em}
 .copy__line>span,.copy__sub>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease),color .5s}
 .copy__line em{font-style:normal;color:var(--yel);transition:color .5s}
@@ -261,11 +262,12 @@ body.is-loaded .copy__sweep{animation:sweep 1.4s var(--ease) 1.3s forwards}
 
 /* smartphone */
 @media (max-width:767px){
-  :root{--pad:20px}
+  :root{--rail:26px;--pad:20px}
   .sp{display:inline}
   .hd{left:0;right:0;top:0;height:58px;border-radius:0;padding:0 12px 0 16px}
   .hd__logo img{width:30px}.hd__logo span{font-size:15px}
-  .scrollbar{top:calc(92svh - 40px);gap:10px}.scrollbar span{font-size:11px}.scrollbar i{width:40px}
+  .rail{height:200px;clip-path:polygon(0 0,100% 0,100% 100%,0 170px)}
+  .scrollbar{top:62svh;gap:12px}.scrollbar span{font-size:11px}.scrollbar i{height:180px}
   .drawer{align-items:flex-start;overflow-y:auto;padding:90px 40px 40px;justify-content:flex-start}
   .drawer nav{grid-template-columns:1fr;gap:22px}
   .drawer a{font-size:19px}
@@ -275,7 +277,7 @@ body.is-loaded .copy__sweep{animation:sweep 1.4s var(--ease) 1.3s forwards}
   .kv{height:92svh;min-height:560px}
   .kv__slide img{object-position:72% 30%}
   .pin{height:92svh;min-height:560px;margin-top:calc(-1 * max(92svh,560px))}
-  .copy{left:20px;right:16px;bottom:11svh}
+  .copy{left:calc(var(--rail) + 16px);right:16px;bottom:7svh}
   .copy__line{font-size:min(15vw,60px)}
   .copy__sub{margin-top:14px;letter-spacing:.2em;white-space:nowrap}
   @media (max-width:374px){.copy__sub{font-size:13px;letter-spacing:.1em}}
