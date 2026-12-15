@@ -23,7 +23,7 @@
   --side: calc(var(--u) * 67);
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ja); -webkit-font-smoothing: antialiased; overflow-x: hidden; font-feature-settings: "palt"; word-break: auto-phrase; text-wrap: pretty; }
 body.is-menu { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
@@ -35,14 +35,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 main { position: relative; overflow-x: clip; }
 
 /* ヘッダー */
-.hd { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 92px; padding: 25px 50px; display: flex; justify-content: space-between; align-items: flex-start; background: #fff; }
+/* ヘッダー：ヒーローの上では透明、過ぎたら白の半透明（2026-12-16） */
+.hd { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 72px; padding: 0 50px; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0); transition: background-color .3s; }
+.hd.is-solid { background: rgba(255,255,255,.86); }
 .hd > a:first-child { align-self: center; }
 .hd__logo { display: block; height: 40px; width: auto; }
-.hd__nav { display: flex; gap: 40px; align-items: flex-start; }
+.hd__nav { display: flex; gap: 40px; align-items: center; }
 .hd__nav a { display: grid; gap: 2px; }
 .hd__nav b { font-family: var(--en); font-weight: 700; font-size: 16px; letter-spacing: .1em; line-height: 23px; }
 .hd__nav small { font-size: 12px; font-weight: 700; color: var(--sub); line-height: 17px; }
-.burger { position: relative; width: 48px; height: 40px; margin: 6px -4px 0 12px; }
+.burger { position: relative; width: 48px; height: 40px; margin: 0 -4px 0 12px; }
 .burger i { position: absolute; left: 4px; right: 4px; height: 1.5px; background: var(--ink); transition: transform .3s, top .3s; }
 .burger i:nth-child(1) { top: 14px; } .burger i:nth-child(2) { top: 25px; }
 .is-menu .burger i:nth-child(1) { top: 19.5px; transform: rotate(20deg); }
@@ -380,7 +382,7 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 /* タブレット（768〜1099） */
 @media (min-width: 768px) and (max-width: 1099px) {
   :root { --side: 30px; }
-  .hd { padding: 22px 30px; }
+  .hd { padding: 0 30px; }
   .hd__nav a { display: none; }
   .hl__en { font-size: 84px; }
   .about { height: 860px; margin-top: -160px; }
@@ -420,8 +422,8 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 /* スマホ（手本の 390 幅の数値） */
 @media (max-width: 767px) {
   :root { --side: 16px; }
-  html { scroll-padding-top: 70px; }
-  .hd { height: 80px; padding: 18px 16px; }
+  html { scroll-padding-top: 64px; }
+  .hd { height: 64px; padding: 0 16px; }
   .hd__logo { height: 28px; }
   .hd__nav a { display: none; }
   .burger { margin-top: -2px; }
@@ -852,6 +854,10 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
     menu.setAttribute('aria-hidden', open ? 'false' : 'true');
   }
   btn.addEventListener('click', function () { setMenu(!body.classList.contains('is-menu')); });
+  // ヒーローを過ぎたらヘッダーを白の半透明にする
+  var hd = document.querySelector('.hd'), heroEl = document.getElementById('hero');
+  function hdState() { hd.classList.toggle('is-solid', !heroEl || window.scrollY > heroEl.offsetHeight - hd.offsetHeight); }
+  hdState(); window.addEventListener('scroll', hdState, { passive: true }); window.addEventListener('resize', hdState);
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 

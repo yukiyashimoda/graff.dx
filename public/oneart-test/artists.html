@@ -14,7 +14,7 @@
 /* 参加アーティスト一覧（2026-12-16）
    ふだんは「リボルバー」：選んだ1人だけ大きな写真と紹介文、前後の人は丸い写真だけ。縦に回して選ぶ。
    右端の SEARCH で全員の一覧に切り替える。データは下の #list（40人）から読む。 */
-:root { --ink: #1c1c1c; --sub: #6b6b6b; --line: #e6e6e6; --accent: #fbe214; --en: "Chillax", sans-serif; --ja: "Noto Sans JP", "Hiragino Sans", sans-serif; --hh: 92px; }
+:root { --ink: #1c1c1c; --sub: #6b6b6b; --line: #e6e6e6; --accent: #fbe214; --en: "Chillax", sans-serif; --ja: "Noto Sans JP", "Hiragino Sans", sans-serif; --hh: 72px; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font-family: var(--ja); -webkit-font-smoothing: antialiased; font-feature-settings: "palt"; }
@@ -22,7 +22,7 @@ a { color: inherit; }
 p, h1, h2, ul { margin: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.ah { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: var(--hh); padding: 0 50px; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+.ah { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: var(--hh); padding: 0 50px; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,.86); }
 .ah-brand img { display: block; height: 40px; width: auto; }
 .ah-back { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
 
@@ -70,7 +70,7 @@ p, h1, h2, ul { margin: 0; }
 .credit { margin-top: 40px; font-size: 12px; color: var(--sub); line-height: 1.8; }
 
 @media (max-width: 767px) {
-  :root { --hh: 80px; }
+  :root { --hh: 64px; }
   .ah { padding: 0 16px; } .ah-brand img { height: 28px; } .ah-back { font-size: 13px; }
   .wheel__label { left: 14px; top: calc(var(--hh) + 20px); font-size: 34px; }
   .info { width: calc(100vw - 120px); }
