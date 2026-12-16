@@ -138,12 +138,10 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 
 /* 01 ABOUT */
 .about { height: 1016px; margin-top: -260px; }
-.about .sq--tl { left: 51px; top: 224px; } .about .sq--tr { right: 51px; top: 224px; } .about .sq--bl { left: 51px; top: 902px; } .about .sq--br { right: 51px; top: 902px; }
 .about .hl { position: absolute; left: var(--side); top: 300px; }
 .about .lede { position: absolute; left: var(--side); top: 498px; }
 .about .body { position: absolute; left: var(--side); top: 641px; width: 540px; }
 .about .btn { position: absolute; right: var(--side); top: 756px; }
-.about .rings { left: 50%; top: 380px; width: 700px; height: 520px; }
 
 /* 02 PROCESS（手本の INTERVIEW の面） */
 .panel-wrap { padding: 0 calc(var(--u) * 37) 100px; }
@@ -151,18 +149,6 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 .panel > .hl { padding: 0 calc(var(--u) * 30); display: block; }
 .panel > .hl .hl__ja { padding: 0; }
 .panel__guides { position: absolute; inset: 0; pointer-events: none; background-image: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(255,255,255,.8) calc(25% - 1px) 25%); -webkit-mask: repeating-linear-gradient(180deg, #000 0 4px, transparent 4px 9px); mask: repeating-linear-gradient(180deg, #000 0 4px, transparent 4px 9px); }
-.rows { position: relative; display: grid; gap: 50px; padding: 60px calc(var(--u) * 30) 0 calc(var(--u) * 163); }
-.row { display: grid; grid-template-columns: calc(var(--u) * 400) 1fr; gap: calc(var(--u) * 35); align-items: start; }
-.row__img { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 400 / 250; background: #fff; }
-.row__img img { width: 100%; height: 100%; object-fit: cover; }
-.row__img--num { display: grid; place-items: center; background: var(--ink); color: #fff; }
-.row__img--num b { font-family: var(--en); font-weight: 700; font-size: 96px; line-height: 1; color: var(--accent); }
-.row__img--num b small { font-size: 40px; }
-.row__box { background: #fff; border-radius: 10px; padding: 30px; min-height: 210px; }
-.row__name { display: flex; align-items: center; gap: 12px; font-size: 18.72px; font-weight: 700; line-height: 1.45; }
-.row__icon { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; font-family: var(--en); font-weight: 700; font-size: 13px; }
-.row__t { margin-top: 16px; font-size: 20px; line-height: 30px; font-weight: 700; letter-spacing: .05em; }
-.row .kari { margin-top: 16px; }
 
 /* 03 SAPPORO */
 .sap { padding: 140px 0 140px; }
@@ -239,7 +225,6 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 .works__head { position: relative; }
 .works__head .btn { position: absolute; right: var(--side); top: 62px; }
 .works__lead { padding-top: 30px; font-size: 14px; letter-spacing: .05em; line-height: 2; }
-.works__ghost { position: absolute; left: -2%; bottom: 30px; font-family: var(--en); font-weight: 700; font-style: italic; font-size: calc(var(--u) * 230); letter-spacing: .05em; color: #fff; line-height: 1; white-space: nowrap; pointer-events: none; }
 .cards { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 50px calc(var(--u) * 40); padding: 60px var(--side) 0; }
 .card { position: relative; display: block; width: 100%; aspect-ratio: 280 / 330; text-align: left; color: #fff; }
 .card__img { position: absolute; inset: 0; right: 26px; border-radius: 10px 0 10px 10px; overflow: hidden; background: #111; }
@@ -390,12 +375,8 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   .about .lede { top: 340px; font-size: 24px; }
   .about .body { top: 430px; width: 480px; }
   .about .btn { top: 690px; }
-  .about .sq--tl, .about .sq--tr { top: 120px; } .about .sq--bl, .about .sq--br { top: 790px; }
-  .about .sq--tl, .about .sq--bl { left: 30px; } .about .sq--tr, .about .sq--br { right: 30px; }
   .panel-wrap { padding: 0 16px 80px; }
-  .panel > .hl, .rows { padding-left: 30px; padding-right: 30px; }
-  .row { grid-template-columns: 280px 1fr; gap: 20px; }
-  .row__box { padding: 22px; min-height: 0; }
+  .panel > .hl { padding-left: 30px; padding-right: 30px; }
   .sap__head, .news__head { grid-template-columns: 1fr; }
   .sap__win { margin: 50px 30px 0; aspect-ratio: 4 / 3; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -443,20 +424,10 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   .about .lede { margin-top: 30px; }
   .about .body { width: auto; margin-top: 30px; }
   .about .btn { margin-top: 40px; }
-  .about .sq--tl, .about .sq--tr { top: 20px; } .about .sq--bl, .about .sq--br { top: auto; bottom: 40px; }
-  .about .sq--tl, .about .sq--bl { left: 16px; } .about .sq--tr, .about .sq--br { right: 16px; }
-  .about .rings { left: 30%; top: 0; width: 420px; height: 520px; }
   .panel-wrap { padding: 0 0 60px; }
   .panel { padding: 72.8px 0 60px; }
   .panel > .hl { padding: 0 16px; }
   .panel__guides { display: none; }
-  .rows { padding: 40px 12px 0; gap: 30px; }
-  .row { grid-template-columns: 1fr; gap: 0; }
-  .row__img { border-radius: 10px 10px 0 0; }
-  .row__img--num b { font-size: 72px; }
-  .row__box { border-radius: 0 0 10px 10px; padding: 20px 16px; min-height: 0; }
-  .row__name { font-size: 16px; }
-  .row__t { font-size: 15px; line-height: 1.8; margin-top: 12px; }
   .sap, .org, .next, .rental { padding: 90px 0 90px; }
   .sap .sq, .org .sq, .rental .sq, .news .sq { display: none; }
   .sap__head, .news__head { grid-template-columns: 1fr; gap: 30px; }
@@ -491,7 +462,6 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   .works__head .btn { position: static; margin-top: 30px; }
   .cards { grid-template-columns: 1fr; padding: 40px 16px 0; gap: 30px; }
   .card { aspect-ratio: 300 / 330; }
-  .works__ghost { font-size: 110px; bottom: 150px; }
   .works__more { margin-top: 40px; justify-content: flex-start; }
   .viewer { padding: 24px 16px; }
   .viewer__head h3 { font-size: 20px; }
@@ -565,8 +535,6 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
 .about .hl, .about .lede, .about .body { position: relative; left: auto; top: auto; }
 .about .lede { margin-top: 64px; }
 .about .body { margin-top: 24px; width: min(640px, 100%); }
-.about .sq--tl, .about .sq--tr { top: 64px; } .about .sq--bl, .about .sq--br { top: auto; bottom: 64px; }
-.about .rings { top: 50%; transform: translateY(-50%); }
 
 /* 章の上下 */
 .panel-wrap { padding: 0 calc(var(--u) * 37) var(--sec); }
@@ -580,8 +548,8 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
 .sap__lead, .rental .lede { margin-top: 64px; }
 .rental__lead, .news__lead, .works__lead { margin-top: 24px; }
 .works__lead { padding-top: 0; }
-.sap__win, .org__grid, .next__list, .cards, .rows, .vals, .logos, .recruit { margin-top: 64px; }
-.cards { padding-top: 0; } .rows { padding-top: 0; }
+.sap__win, .org__grid, .next__list, .cards, .vals, .logos, .recruit { margin-top: 64px; }
+.cards { padding-top: 0; }
 .stats, .sched, .photos, .fac, .share, .group, .terms { margin-top: var(--blk); }
 .steps, .cta { margin-top: 64px; }
 .org__body .btn, .recruit__copy .btn, .finale__btns { margin-top: 40px; }
@@ -590,9 +558,6 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
 
 /* 本文にあたる文：太字をやめる */
 .works__lead, .news__lead, .share__text, .recruit__copy > p:not(.kari), .val p { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 450; }
-.row__t { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 450; }
-.row__name { font-size: 20px; font-weight: 600; letter-spacing: .05em; }
-.row__box { padding: 32px; }
 .city li, .card__box, .gal p { font-weight: 450; letter-spacing: .05em; }
 .city li { font-size: 15px; line-height: 1.7; }
 .sched li small, .venue small, .tier li small { letter-spacing: .05em; }
@@ -611,7 +576,7 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
 /* タブレット */
 @media (min-width: 768px) and (max-width: 1099px) {
   :root { --side: 48px; --sec: 150px; --blk: 96px; }
-  .panel > .hl, .rows { padding-left: 32px; padding-right: 32px; }
+  .panel > .hl { padding-left: 32px; padding-right: 32px; }
   .vals, .logos, .recruit, .partners .panel > .kari { margin-left: 32px; margin-right: 32px; }
   .cards { padding: 0 var(--side); }
   .sap__win { margin-left: var(--side); margin-right: var(--side); }
@@ -628,16 +593,9 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
   .body { font-size: 15px; line-height: 1.8; }
   .about { padding: var(--sec) var(--side); }
   .about .lede { margin-top: 40px; }
-  .about .sq--tl, .about .sq--bl { left: var(--side); } .about .sq--tr, .about .sq--br { right: var(--side); }
-  .about .sq--tl, .about .sq--tr { top: 40px; } .about .sq--bl, .about .sq--br { bottom: 40px; }
-  .about .rings { left: 30%; }
   .panel-wrap { padding: 0 0 var(--sec); }
   .panel { padding: 80px 0 64px; }
   .panel > .hl { padding: 0 var(--side); }
-  .rows { padding: 0 16px; margin-top: 40px; gap: 24px; }
-  .row__box { padding: 24px; }
-  .row__name { font-size: 17px; }
-  .row__t { font-size: 15px; }
   .sap__lead, .rental .lede { margin-top: 40px; }
   .sap__win, .org__grid, .next__list, .cards, .vals, .logos, .recruit, .steps, .cta { margin-top: 40px; }
   .sap__venues { padding: 16px var(--side) 0; }
@@ -658,6 +616,7 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
 .is-phrased { word-break: keep-all; overflow-wrap: anywhere; }
 </style>
 <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+<link rel="stylesheet" href="/oneart-test/css/exhibition.css">
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div class="loader__stack" id="loaderStack"><i class="loader__color"></i><i class="loader__color"></i><i class="loader__color"></i><img class="loader__logo" id="loaderLogo" src="/oneart-test/assets/img/oneart-logo.png" alt=""></div></div>
@@ -715,32 +674,41 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
 
   <!-- 01 活動紹介 -->
   <section class="sec about" id="about">
-    <i class="sq sq--tl"></i><i class="sq sq--tr"></i><i class="sq sq--bl"></i><i class="sq sq--br"></i>
-    <svg class="rings rings--dash" viewBox="0 0 700 520" aria-hidden="true"><circle cx="260" cy="270" r="240"/><circle cx="450" cy="250" r="240"/></svg>
-    <div class="hl"><p class="hl__en">ABOUT</p><h2 class="hl__ja">活動紹介</h2></div>
-    <p class="lede">アートに障がいは存在しない</p>
-    <p class="body">ONEARTは、障がいのある子どもたちとアーティストが一緒に作品をつくる活動です。子どもたちが自由に描いた線や色をもとに、アーティストがその子の表現を生かした作品に仕上げます。</p>
+    <div>
+      <div class="hl"><p class="hl__en">ABOUT</p><h2 class="hl__ja">活動紹介</h2></div>
+      <p class="lede">アートに障がいは<br>存在しない</p>
+      <p class="body">ONEARTは、障がいのある子どもたちとアーティストが一緒に作品をつくる活動です。子どもたちが自由に描いた線や色をもとに、アーティストがその子の表現を生かした作品に仕上げます。</p>
+    </div>
+    <figure class="compare">
+      <div class="compare__stage">
+        <img src="/oneart-test/assets/img/works/o2.jpg" alt="茶色と赤の線が重なる子どもの原画">
+        <img class="compare__art" src="/oneart-test/assets/img/works/a2.jpg" alt="原画の線に目と口を描き加えたカラフルモンスター">
+        <span class="compare__line" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="36" aria-label="原画と完成作品を見比べる">
+      </div>
+      <figcaption><b>カラフルモンスター ／ けみ芥見</b><span>左右に動かして見比べる</span></figcaption>
+    </figure>
   </section>
 
-  <!-- 作品ができるまで -->
-  <div class="panel-wrap" id="process">
-    <section class="sec panel">
-      <div class="panel__guides" aria-hidden="true"></div>
-      <div class="hl"><p class="hl__en">PROCESS</p><h2 class="hl__ja">作品ができるまで</h2></div>
-      <ol class="rows">
-        <li class="row"><div class="row__img"><img src="/oneart-test/assets/img/act-1.jpg" alt="参加施設でのお絵描きの様子" loading="lazy"></div>
-          <div class="row__box"><p class="row__name"><span class="row__icon">01</span>施設を訪問する</p><p class="row__t">ONEARTのスタッフやアーティストが参加施設を訪問します。</p></div></li>
-        <li class="row"><div class="row__img"><img src="/oneart-test/assets/img/act-2.jpg" alt="子どもが絵を描く様子" loading="lazy"></div>
-          <div class="row__box"><p class="row__name"><span class="row__icon">02</span>子どもたちが絵を描く</p><p class="row__t">それぞれの身体の動きに合わせて自由に描きます。筆を持つことが難しい場合は、指や手を使います。</p></div></li>
-        <li class="row"><div class="row__img"><img src="/oneart-test/assets/img/works/a1.jpg" alt="アーティストが仕上げた作品" loading="lazy"></div>
-          <div class="row__box"><p class="row__name"><span class="row__icon">03</span>アーティストが作品に仕上げる</p><p class="row__t">子どもたちの原画をもとに、アーティストが作品を制作します。</p></div></li>
-        <li class="row"><div class="row__img"><img src="/oneart-test/assets/img/expo-2.jpg" alt="展示会の会場" loading="lazy"></div>
-          <div class="row__box"><p class="row__name"><span class="row__icon">04</span>展示会で発表する</p><p class="row__t">完成した作品を、各地のONEART展示会で発表します。</p></div></li>
-        <li class="row"><div class="row__img row__img--num" aria-hidden="true"><b>60<small>%</small></b></div>
-          <div class="row__box"><p class="row__name"><span class="row__icon">05</span>奨学金をご家族へ届ける</p><p class="row__t">売上の60％を奨学金として、絵を描いた子どものご家族へ届けます。</p><p class="kari">割合の対象は確認中</p></div></li>
-      </ol>
-    </section>
-  </div>
+  <section class="sec making" id="process">
+    <div class="hl"><p class="hl__en">PROCESS</p><h2 class="hl__ja">作品ができるまで</h2></div>
+    <ol>
+      <li><h3><span>01</span>施設を訪問する</h3>
+        <p>ONEARTのスタッフやアーティストが参加施設を訪問します。</p></li>
+      <li><img src="/oneart-test/assets/img/works/o1.jpg" alt="「重ねた出来事が色になる」の原画" loading="lazy">
+        <h3><span>02</span>子どもたちが絵を描く</h3>
+        <p>それぞれの身体の動きに合わせて自由に描きます。筆を持つことが難しい場合は、指や手を使います。</p></li>
+      <li><img src="/oneart-test/assets/img/works/a1.jpg" alt="けみ芥見による完成作品「重ねた出来事が色になる」" loading="lazy">
+        <h3><span>03</span>アーティストが作品に仕上げる</h3>
+        <p>子どもたちの原画をもとに、アーティストが作品を制作します。</p></li>
+      <li><img src="/oneart-test/assets/img/expo-2.jpg" alt="展示会の会場" loading="lazy">
+        <h3><span>04</span>展示会で発表する</h3>
+        <p>完成した作品を、各地のONEART展示会で発表します。</p></li>
+      <li><div class="making__share" aria-hidden="true">60<small>%</small></div>
+        <h3><span>05</span>奨学金をご家族へ届ける</h3>
+        <p>売上の60％を奨学金として、絵を描いた子どものご家族へ届けます。</p><p class="kari">割合の対象は確認中</p></li>
+    </ol>
+  </section>
 
   <!-- 02 札幌展 -->
   <section class="sec sap" id="sapporo">
@@ -753,7 +721,7 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
       </div>
     </div>
     <div class="sap__win">
-      <img src="/oneart-test/assets/img/expo-1.jpg" alt="ONEART SAPPORO 2026 の会場" loading="lazy">
+      <div class="sap__photo"><img src="/oneart-test/assets/img/expo-1.jpg" alt="ONEART SAPPORO 2026 の会場" loading="lazy"></div>
       <div class="sap__venues">
         <div class="venue"><b>8.20—8.22</b><span>BAR LOUNGE RUDAN</span><small>2026年8月20日から22日</small></div>
         <div class="venue"><b>8.24—8.26</b><span>札幌駅前通地下歩行空間 チ・カ・ホ</span><small>2026年8月24日から26日</small></div>
@@ -816,7 +784,6 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
 
   <!-- 05 作品 -->
   <section class="sec light works" id="works">
-    <p class="works__ghost" aria-hidden="true">ONEART</p>
     <div class="works__head inner">
       <div class="hl"><p class="hl__en">WORKS</p><h2 class="hl__ja">原画と作品</h2></div>
       <p class="works__lead">子どもたちが描いた原画をもとに、アーティストが一点の作品として仕上げています。作品を押すと、原画と作品を並べて見られます。</p>
@@ -1095,6 +1062,10 @@ window.oneartPhrase = function (root) {
     gsap.from('[data-hero-line]', { opacity: 0, y: 20, stagger: 0.12, duration: 0.8 });
     if (window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
+      gsap.fromTo('.sap__win img', {scale:1.055}, {
+        scale:1, ease:'none',
+        scrollTrigger:{trigger:'.sap__win', start:'top bottom', end:'bottom top', scrub:true}
+      });
       gsap.to('.hero__title', { yPercent: -35, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.hero__bottom', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: hero, start: '20% top', end: '70% top', scrub: true } });
     }
@@ -1154,15 +1125,29 @@ window.oneartPhrase = function (root) {
 // 各章：画面に入るときに下からふわっと出す（元の版より控えめ。動きを減らす設定では出さない）
 (function () {
   if (!window.gsap || !document.documentElement.classList.contains('motion')) return;
-  var items = document.querySelectorAll('main .hl, main .lede, main .body, main .row, main .stat, main .venue, main .fac h3, main .city, main .vals, main .org .inner > *, main .card, main .step, main .logos li, main .recruit__copy, main .tiers, main .terms, main .share, main .news__lead, main .finale__text, main .finale__btns, main .finale__logo');
-  gsap.set(items, { opacity: 0, y: 32 });
+  var items = document.querySelectorAll('main .hl, main .lede, main .body, main .making li, main .stat, main .venue, main .fac h3, main .city, main .vals, main .org .inner > *, main .card, main .step, main .logos li, main .recruit__copy, main .tiers, main .terms, main .share, main .news__lead, main .finale__text, main .finale__btns, main .finale__logo');
+  gsap.set(items, { opacity: 0, y: 16 });
   // スクロールのたびに、まだ出していないもののうち画面の下端より上に来たものを出す
   // （速いスクロールやメニューで飛んだときも取りこぼさない。画像の読み込みで位置が変わっても毎回測り直す）
   var rest = Array.prototype.slice.call(items), ticking = false;
   function check() {
     ticking = false;
     var line = window.innerHeight * 0.92, show = [];
-    rest = rest.filter(function (el) { if (el.getBoundingClientRect().top < line) { show.push(el); return false; } return true; });
+    rest = rest.filter(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top >= line) return true;
+      if (rect.bottom < 0) {
+        gsap.set(el, {opacity:1, y:0});
+      } else if (el.matches('.hl:not(.about .hl)')) {
+        gsap.fromTo(el, {clipPath:'inset(0 0 100% 0)'}, {
+          clipPath:'inset(0 0 0% 0)', opacity:1, y:0, duration:.7,
+          ease:'power3.out', clearProps:'clipPath'
+        });
+      } else {
+        show.push(el);
+      }
+      return false;
+    });
     if (show.length) gsap.to(show, { opacity: 1, y: 0, duration: .8, ease: 'power2.out', stagger: .08, overwrite: true });
     if (!rest.length) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); clearInterval(poll); }
   }
@@ -1175,5 +1160,6 @@ window.oneartPhrase = function (root) {
   check();
 })();
 </script>
+<script src="/oneart-test/js/compare.js"></script>
 </body>
 </html>
