@@ -72,3 +72,10 @@
 }
 .sap__photo { overflow:hidden; height:100%; }
 @media (max-width:767px) { .sap__photo { height:auto; } }
+
+.about .lede span { display:block; }
+.finale__ink { position:absolute; bottom:0; left:0; width:100%; height:60%; pointer-events:none; opacity:.62; }
+@media (min-width:768px) {
+  .works .cards { padding-bottom:clamp(60px,7vw,140px); }
+  .works .cards li:nth-child(even) { position:relative; top:clamp(60px,7vw,140px); }
+}

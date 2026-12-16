@@ -676,7 +676,7 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
   <section class="sec about" id="about">
     <div>
       <div class="hl"><p class="hl__en">ABOUT</p><h2 class="hl__ja">活動紹介</h2></div>
-      <p class="lede">アートに障がいは<br>存在しない</p>
+      <p class="lede"><span>アートに障がいは</span><span>存在しない</span></p>
       <p class="body">ONEARTは、障がいのある子どもたちとアーティストが一緒に作品をつくる活動です。子どもたちが自由に描いた線や色をもとに、アーティストがその子の表現を生かした作品に仕上げます。</p>
     </div>
     <figure class="compare">
@@ -1066,7 +1066,7 @@ window.oneartPhrase = function (root) {
         scale:1, ease:'none',
         scrollTrigger:{trigger:'.sap__win', start:'top bottom', end:'bottom top', scrub:true}
       });
-      gsap.to('.hero__title', { yPercent: -35, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.to('.hero__title', { yPercent: -18, scale:.86, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.hero__bottom', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: hero, start: '20% top', end: '70% top', scrub: true } });
     }
   }
@@ -1122,44 +1122,8 @@ window.oneartPhrase = function (root) {
     });
   });
 })();
-// 各章：画面に入るときに下からふわっと出す（元の版より控えめ。動きを減らす設定では出さない）
-(function () {
-  if (!window.gsap || !document.documentElement.classList.contains('motion')) return;
-  var items = document.querySelectorAll('main .hl, main .lede, main .body, main .making li, main .stat, main .venue, main .fac h3, main .city, main .vals, main .org .inner > *, main .card, main .step, main .logos li, main .recruit__copy, main .tiers, main .terms, main .share, main .news__lead, main .finale__text, main .finale__btns, main .finale__logo');
-  gsap.set(items, { opacity: 0, y: 16 });
-  // スクロールのたびに、まだ出していないもののうち画面の下端より上に来たものを出す
-  // （速いスクロールやメニューで飛んだときも取りこぼさない。画像の読み込みで位置が変わっても毎回測り直す）
-  var rest = Array.prototype.slice.call(items), ticking = false;
-  function check() {
-    ticking = false;
-    var line = window.innerHeight * 0.92, show = [];
-    rest = rest.filter(function (el) {
-      var rect = el.getBoundingClientRect();
-      if (rect.top >= line) return true;
-      if (rect.bottom < 0) {
-        gsap.set(el, {opacity:1, y:0});
-      } else if (el.matches('.hl:not(.about .hl)')) {
-        gsap.fromTo(el, {clipPath:'inset(0 0 100% 0)'}, {
-          clipPath:'inset(0 0 0% 0)', opacity:1, y:0, duration:.7,
-          ease:'power3.out', clearProps:'clipPath'
-        });
-      } else {
-        show.push(el);
-      }
-      return false;
-    });
-    if (show.length) gsap.to(show, { opacity: 1, y: 0, duration: .8, ease: 'power2.out', stagger: .08, overwrite: true });
-    if (!rest.length) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); clearInterval(poll); }
-  }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  window.addEventListener('load', onScroll);
-  // 画像の読み込みなどスクロールなしで位置が変わる場合に備えて、間をおいても確かめる
-  var poll = setInterval(onScroll, 500);
-  check();
-})();
 </script>
+<script src="/oneart-test/js/chapters.js"></script>
 <script src="/oneart-test/js/compare.js"></script>
 </body>
 </html>

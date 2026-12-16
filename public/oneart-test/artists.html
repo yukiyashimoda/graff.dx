@@ -11,9 +11,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&display=swap">
 <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <style>
-/* 参加アーティスト一覧（2026-12-16）
-   ふだんは「リボルバー」：選んだ1人だけ大きな写真と紹介文、前後の人は丸い写真だけ。縦に回して選ぶ。
-   右端の SEARCH で全員の一覧に切り替える。データは下の #list（40人）から読む。 */
 :root { --ink: #1c1c1c; --sub: #6b6b6b; --line: #e6e6e6; --accent: #fbe214; --en: "Chillax", sans-serif; --ja: "Noto Sans JP", "Hiragino Sans", sans-serif; --hh: 72px; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -26,105 +23,35 @@ p, h1, h2, ul { margin: 0; }
 .ah-brand img { display: block; height: 40px; width: auto; }
 .ah-back { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
 
-/* リボルバー */
-.wheel { position: relative; height: 100vh; height: 100svh; padding-top: var(--hh); overflow: hidden; }
-.is-list .wheel { display: none; }
-.wheel__label { position: absolute; left: 34px; top: calc(var(--hh) + 30px); writing-mode: vertical-rl; font-family: var(--en); font-weight: 700; font-size: 44px; letter-spacing: .02em; line-height: 1; }
-.wheel__label b { margin-top: 26px; display: inline-block; }
-.stage { position: absolute; left: 0; right: 0; top: var(--hh); bottom: 0; touch-action: none; }
-.av { position: absolute; left: 50%; top: 0; width: 100px; height: 100px; margin: 0; padding: 0; border: 0; background: #f2f2f2; overflow: hidden; cursor: pointer; box-shadow: 0 14px 30px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06); will-change: transform; }
-.av img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.info { position: absolute; left: 50%; width: min(560px, calc(100vw - 120px)); transform: translateX(-50%); text-align: center; overflow-y: auto; overscroll-behavior: contain; }
-.info__no { font-family: var(--en); font-weight: 700; font-size: 13px; letter-spacing: .18em; color: var(--sub); }
-.info__name { margin-top: 6px; font-size: 26px; font-weight: 700; letter-spacing: .06em; line-height: 1.35; }
-.info__role { margin-top: 4px; font-family: var(--en); font-size: 14px; letter-spacing: .06em; color: var(--sub); }
-.info__bio { margin-top: 14px; font-size: 14px; line-height: 1.95; letter-spacing: .04em; text-align: left; }
-.info__links { margin-top: 12px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; font-family: var(--en); font-weight: 700; font-size: 13px; letter-spacing: .08em; }
-.info__links a { text-decoration: none; border-bottom: 1px solid var(--ink); }
-.info.is-side { text-align: left; } .info.is-side .info__links { justify-content: flex-start; } .info.is-side .info__name { font-size: 32px; }
-.nav { position: absolute; bottom: 28px; width: 52px; height: 52px; border: 0; border-radius: 0; background: var(--ink); color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
-.nav--prev { left: 34px; } .nav--next { right: 34px; }
-.nav i { width: 11px; height: 11px; border-left: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); margin-top: 5px; }
-.nav--next i { transform: rotate(225deg); margin: 0 0 5px; }
-
-/* 右端の SEARCH（全員の一覧に切り替える） */
-.search { position: fixed; right: 0; top: 58%; z-index: 25; width: 66px; height: 230px; border: 0; border-radius: 34px 0 0 34px; background: var(--ink); color: #fff; cursor: pointer; transform: translateY(-50%); }
-.search span { display: inline-block; writing-mode: vertical-rl; font-family: var(--en); font-size: 15px; letter-spacing: .3em; }
-
-/* 一覧 */
-.listview { display: none; padding: calc(var(--hh) + 50px) 50px 80px; max-width: 980px; }
-.is-list .listview { display: block; }
-.listview__head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 22px; border-bottom: 2px solid var(--ink); }
-.listview__head h1 { font-family: var(--en); font-size: 30px; font-weight: 700; letter-spacing: .02em; }
-.listview__head span { font-family: var(--en); font-size: 18px; }
-.list { padding: 0; list-style: none; }
-.ac { display: grid; grid-template-columns: 96px 1fr; gap: 6px 28px; padding: 32px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
-.ac-photo { grid-row: 1 / span 5; width: 96px; height: 96px; border-radius: 50%; overflow: hidden; background: #f2f2f2; box-shadow: 0 10px 24px rgba(0,0,0,.1); }
-.ac-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ac::before { content: attr(data-no); grid-column: 2; font-family: var(--en); font-weight: 700; font-size: 12px; letter-spacing: .18em; color: var(--sub); }
-.ac-name { font-size: 20px; font-weight: 700; letter-spacing: .05em; line-height: 1.4; }
-.ac-role { font-family: var(--en); font-size: 13px; color: var(--sub); letter-spacing: .06em; }
-.ac-bio { margin-top: 8px; font-size: 14px; line-height: 1.9; letter-spacing: .04em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ac-links { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--en); font-weight: 700; font-size: 12px; letter-spacing: .08em; }
-.ac-links a { text-decoration: none; border-bottom: 1px solid var(--ink); }
-.credit { margin-top: 40px; font-size: 12px; color: var(--sub); line-height: 1.8; }
-
-@media (max-width: 767px) {
-  :root { --hh: 64px; }
-  .ah { padding: 0 16px; } .ah-brand img { height: 28px; } .ah-back { font-size: 13px; }
-  .wheel__label { left: 14px; top: calc(var(--hh) + 20px); font-size: 34px; }
-  .info { width: calc(100vw - 120px); }
-  .info__name { font-size: 21px; } .info__bio { font-size: 13px; }
-  .nav { bottom: 22px; width: 46px; height: 46px; } .nav--prev { left: 16px; } .nav--next { right: 16px; }
-  .search { width: 54px; height: 200px; border-radius: 28px 0 0 28px; }
-  .listview { padding: calc(var(--hh) + 30px) 16px 60px; }
-  .listview__head { margin-right: 44px; }
-  .ac { grid-template-columns: 64px 1fr; gap: 4px 18px; padding: 24px 50px 24px 0; }
-  .ac-photo { width: 64px; height: 64px; }
-  .ac-name { font-size: 17px; } .ac-bio { font-size: 13px; }
-}
-
-/* 文字と余白の決まり（2026-12-16。トップページと同じ：本文 太さ450・行間1.8・文字間0.05em、見出し 太さ600。左右の余白 パソコン8vw・スマホ24px） */
-body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 450; line-break: strict; }
-.info__name, .ac-name { font-weight: 600; letter-spacing: .05em; }
-.info__bio { font-size: 15px; line-height: 1.8; letter-spacing: .05em; font-weight: 450; }
-.info__role, .ac-role { letter-spacing: .04em; }
-.ac-bio { font-size: 15px; line-height: 1.8; letter-spacing: .05em; font-weight: 450; }
-.listview { padding: calc(var(--hh) + 64px) max(8vw, 110px) 120px 8vw; max-width: none; }
-.ac-bio { max-width: 720px; }
-.listview__head h1 { letter-spacing: -.01em; }
-.ac { gap: 8px 32px; padding: 40px 0; }
-.credit { margin-top: 64px; letter-spacing: .05em; }
-@media (max-width: 767px) {
-  body { font-size: 15px; }
-  .ah { padding: 0 24px; }
-  .info__bio, .ac-bio { font-size: 14px; }
-  .listview { padding: calc(var(--hh) + 40px) 24px 100px; }
-  .ac { gap: 4px 20px; padding: 28px 52px 28px 0; }
-}
-
-/* Safari などで言葉の途中で割らない（上の oneartPhrase が区切りを入れた所だけで改行） */
-.is-phrased { word-break: keep-all; overflow-wrap: anywhere; }
 </style>
+<link rel="stylesheet" href="/oneart-test/css/directory.css">
 </head>
 <body>
 <header class="ah">
   <a class="ah-brand" href="/oneart-test/" aria-label="ONEART トップへ"><img src="/oneart-test/assets/img/oneart-logo.png" alt="ONEART"></a>
   <a class="ah-back" href="/oneart-test/">トップへ戻る</a>
+  <button id="search" aria-controls="listview" aria-expanded="false"><span aria-hidden="true"></span><b>一覧</b></button>
 </header>
 
 <main>
   <section class="wheel" id="wheel" aria-roledescription="カルーセル" aria-label="参加アーティスト">
     <h1 class="visually-hidden">参加アーティスト一覧</h1>
-    <p class="wheel__label" aria-hidden="true">Artists<b id="count">40</b></p>
-    <div class="stage" id="stage"></div>
-    <div class="info" id="info" aria-live="polite"></div>
-    <button class="nav nav--prev" id="prev" type="button" aria-label="前のアーティスト"><i></i></button>
-    <button class="nav nav--next" id="next" type="button" aria-label="次のアーティスト"><i></i></button>
+    <div class="portrait">
+      <div class="stage" id="stage"></div>
+    </div>
+    <div class="pager">
+      <button id="prev" aria-label="前のアーティスト">←</button>
+      <span id="current"></span><progress id="progress" aria-label="表示位置"></progress><span id="count"></span>
+      <button id="next" aria-label="次のアーティスト">→</button>
+    </div>
+    <div class="info" id="info" aria-live="polite" aria-atomic="true"></div>
   </section>
 
   <section class="listview" id="listview" aria-label="参加アーティストの一覧">
-    <div class="listview__head"><h1>Artists</h1><span id="count2">40</span></div>
+    <div class="listview__head"><h1>Artists</h1><span id="count2" role="status"></span></div>
+    <input type="search" id="filter" aria-label="名前・ジャンルで検索" placeholder="名前・ジャンルで検索">
+    <p id="empty" hidden>該当するアーティストがいません。</p>
+
     <ul class="list" id="list">
       <li class="ac" data-plate="pink">
         <div class="ac-photo"><img src="/oneart-test/assets/img/artists/junpei.jpg" alt="Junpei Hagihara" width="240" height="240" loading="lazy" /></div>
@@ -411,8 +338,6 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
   </section>
 </main>
 
-<button class="search" id="search" type="button" aria-pressed="false"><span id="searchLabel">SEARCH</span></button>
-
 <script>
 // 言葉の途中で改行しない（2026-12-16）。Chrome は word-break: auto-phrase で済むので、効かないブラウザー（Safari など）だけ、
 // 日本語の単語の区切りで改行してよい位置を入れる。ひらがな・句読点の前では切らず、漢字・カタカナ・英数字が始まる所だけで切る。
@@ -438,139 +363,6 @@ window.oneartPhrase = function (root) {
   root.classList.add('is-phrased');
 };
 </script>
-<script>window.oneartPhrase(document.getElementById('listview'));</script>
-<script src="/oneart-test/vendor/gsap.min.js"></script>
-<script>
-(function () {
-  var body = document.body, stage = document.getElementById('stage'), info = document.getElementById('info');
-  var MOTION = !!window.gsap && document.documentElement.classList.contains('motion');
-  // データ：一覧の li から読む
-  var lis = Array.prototype.slice.call(document.querySelectorAll('#list .ac'));
-  var A = lis.map(function (li, i) {
-    var no = '#' + String(i + 1).padStart(3, '0');
-    li.setAttribute('data-no', no);
-    var img = li.querySelector('img');
-    return { no: no, src: img.getAttribute('src'), name: li.querySelector('.ac-name').textContent, role: (li.querySelector('.ac-role') || {}).textContent || '', bio: (li.querySelector('.ac-bio') || {}).textContent || '', links: (li.querySelector('.ac-links') || {}).innerHTML || '' };
-  });
-  var N = A.length;
-  document.getElementById('count').textContent = N; document.getElementById('count2').textContent = N;
-
-  // 丸い写真を並べる（選んだ人だけ大きな角丸の四角になる）
-  var els = A.map(function (a, i) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'av'; b.setAttribute('aria-label', a.name);
-    b.innerHTML = '<img src="' + a.src + '" alt="" loading="' + (i < 3 || i > N - 3 ? 'eager' : 'lazy') + '">';
-    b.addEventListener('click', function () { if (!dragged) go(i); });
-    stage.appendChild(b); return b;
-  });
-
-  var state = { pos: 0 }, cur = 0, shown = -1, G = {};
-  function geom() {
-    var w = window.innerWidth, h = stage.clientHeight, m = w < 768, side = w >= 1024;
-    if (side) {
-      // パソコン：写真の列を左寄りに、紹介文を写真の右に置く
-      var S = Math.min(300, h * 0.42), s = 116, gap = 28, col = Math.round(w * 0.36), C = h / 2;
-      G = { S: S, s: s, C: C, x: col, up: S / 2 + gap + s / 2, down: S / 2 + gap + s / 2, far: s + gap };
-      info.style.left = (col + S / 2 + 60) + 'px'; info.style.width = Math.min(520, w - col - S / 2 - 160) + 'px';
-      info.style.top = (stage.offsetTop + C) + 'px'; info.style.maxHeight = (h - 80) + 'px';
-      info.style.transform = 'translateY(-50%)'; info.classList.add('is-side');
-      return;
-    }
-    info.style.left = ''; info.style.width = ''; info.style.transform = ''; info.classList.remove('is-side');
-    var short = h < 760;
-    var s = m ? (short ? 64 : 92) : 116, gap = short ? 14 : (m ? 20 : 28);
-    var S = m ? Math.min(210, w * 0.54, short ? h * 0.3 : 999) : 260;
-    var topPad = short ? -s * 0.35 : (m ? 18 : 26);                 // 背の低い画面では前の人は上の端からのぞく
-    var C = s / 2 + topPad + S / 2 + gap + s / 2;                    // 選んだ人の中心
-    var bottom = short ? h - s * 0.15 : h - s / 2 - (m ? 84 : 96);  // 次の人の中心
-    G = { S: S, s: s, C: C, x: w / 2, up: S / 2 + gap + s / 2, down: bottom - C, far: s + gap };
-    info.style.top = (stage.offsetTop + C + S / 2 + 14) + 'px';
-    var infoBottom = Math.min(bottom - s / 2 - gap, h - (m ? 80 : 92));   // 下の送りボタンより上で止める
-    info.style.maxHeight = Math.max(80, infoBottom - (C + S / 2 + 14)) + 'px';
-  }
-  function wrapD(d) { d = ((d % N) + N) % N; return d > N / 2 ? d - N : d; }
-  function render() {
-    var p = state.pos;
-    els.forEach(function (el, i) {
-      var d = wrapD(i - p), ad = Math.abs(d), k = Math.min(ad, 1);
-      var size = G.S - (G.S - G.s) * k, r = 22 + 28 * k;            // 角丸 22% → 50%（丸）
-      var y = d < 0 ? -(G.up * k + G.far * Math.max(0, ad - 1)) : (G.down * k + G.far * Math.max(0, ad - 1));
-      var op = ad <= 1 ? 1 : Math.max(0, 2 - ad);
-      el.style.width = el.style.height = size + 'px';
-      el.style.borderRadius = r + '%';
-      el.style.left = G.x + 'px';
-      el.style.transform = 'translate(-50%,-50%) translateY(' + (G.C + y) + 'px)';
-      el.style.opacity = op; el.style.zIndex = String(100 - Math.round(ad * 10));
-      el.style.visibility = op > 0 ? 'visible' : 'hidden';
-      el.tabIndex = ad < 0.5 ? -1 : (ad <= 1.01 ? 0 : -1);
-    });
-    var near = ((Math.round(p) % N) + N) % N, f = Math.abs(p - Math.round(p));
-    if (near !== shown) { shown = near; fill(near); }
-    info.style.opacity = String(Math.max(0, 1 - f * 4));
-  }
-  function fill(i) {
-    var a = A[i];
-    info.innerHTML = '<p class="info__no">' + a.no + '</p><h2 class="info__name">' + a.name + '</h2>' + (a.role ? '<p class="info__role">' + a.role + '</p>' : '') + '<p class="info__bio">' + a.bio + '</p>' + (a.links ? '<p class="info__links">' + a.links + '</p>' : '');
-    info.scrollTop = 0;
-    window.oneartPhrase(info);
-  }
-  function go(i) {
-    var target = state.pos + wrapD(i - state.pos);
-    target = Math.round(target); cur = ((target % N) + N) % N;
-    if (MOTION) gsap.to(state, { pos: target, duration: 0.7, ease: 'power3.out', overwrite: true, onUpdate: render });
-    else { state.pos = target; render(); }
-  }
-  function step(n) { go(Math.round(state.pos) + n); }
-  document.getElementById('prev').addEventListener('click', function () { step(-1); });
-  document.getElementById('next').addEventListener('click', function () { step(1); });
-  document.addEventListener('keydown', function (e) {
-    if (body.classList.contains('is-list')) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-  });
-  // ホイール：一定量ごとに1人ずつ
-  var acc = 0, lock = 0;
-  document.getElementById('wheel').addEventListener('wheel', function (e) {
-    if (e.target.closest('.info') && info.scrollHeight > info.clientHeight) return;
-    e.preventDefault(); acc += e.deltaY;
-    var now = Date.now(); if (now < lock) return;
-    if (Math.abs(acc) > 40) { step(acc > 0 ? 1 : -1); acc = 0; lock = now + 380; }
-  }, { passive: false });
-  // 指で上下に送る（離したら近い人に止まる）
-  var dragged = false, sy = 0, sp = 0, lastY = 0, lastT = 0, vel = 0, down = false;
-  stage.addEventListener('pointerdown', function (e) { down = true; dragged = false; sy = lastY = e.clientY; lastT = Date.now(); sp = state.pos; vel = 0; if (window.gsap) gsap.killTweensOf(state); });
-  window.addEventListener('pointermove', function (e) {
-    if (!down) return;
-    var dy = e.clientY - sy; if (Math.abs(dy) > 6) dragged = true;
-    var now = Date.now(); vel = (e.clientY - lastY) / Math.max(1, now - lastT); lastY = e.clientY; lastT = now;
-    state.pos = sp - dy / (G.up * 0.9); render();
-  });
-  window.addEventListener('pointerup', function () {
-    if (!down) return; down = false;
-    if (!dragged) return;
-    var t = Math.round(state.pos - vel * 2.2);
-    go(t); setTimeout(function () { dragged = false; }, 0);
-  });
-
-  // SEARCH：全員の一覧に切り替える。一覧で人を押すと、その人を選んでリボルバーに戻る
-  var search = document.getElementById('search'), label = document.getElementById('searchLabel');
-  function setList(on) {
-    body.classList.toggle('is-list', on);
-    search.setAttribute('aria-pressed', on ? 'true' : 'false');
-    label.textContent = on ? 'CLOSE' : 'SEARCH';
-    window.scrollTo(0, 0);
-    if (!on) { geom(); render(); }
-    if (on && MOTION) gsap.from('#listview .ac', { opacity: 0, y: 24, duration: 0.6, stagger: 0.03, ease: 'power2.out', clearProps: 'all' });
-  }
-  search.addEventListener('click', function () { setList(!body.classList.contains('is-list')); });
-  lis.forEach(function (li, i) {
-    li.addEventListener('click', function (e) { if (e.target.closest('a')) return; setList(false); state.pos = i; cur = i; render(); });
-  });
-
-  geom(); render();
-  window.addEventListener('resize', function () { geom(); render(); });
-  if (MOTION) gsap.from(els.filter(function (el, i) { return Math.abs(wrapD(i)) <= 1; }).concat([info]), { opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power2.out' });
-})();
-</script>
+<script src="/oneart-test/js/directory.js"></script>
 </body>
 </html>

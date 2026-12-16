@@ -204,8 +204,8 @@
     ];
     function brushPos(b, t) {
       return {
-        x: 0.5 + 0.36 * Math.sin(t * b.a + b.ph) + 0.1 * Math.sin(t * b.b * 2.3 + b.ph * 1.7),
-        y: 0.52 + 0.3 * Math.cos(t * b.b + b.ph * 0.7) + 0.08 * Math.sin(t * b.a * 3.1)
+        x: 0.5 + 0.025 * Math.sin(t * 0.54 + b.ph) + 0.36 * Math.sin(t * b.a + b.ph) + 0.1 * Math.sin(t * b.b * 2.3 + b.ph * 1.7),
+        y: 0.52 + 0.028 * Math.sin(t * 0.77) + 0.3 * Math.cos(t * b.b + b.ph * 0.7) + 0.08 * Math.sin(t * b.a * 3.1)
       };
     }
 
