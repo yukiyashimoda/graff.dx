@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171310">
+<title>友　内田ただよし ｜ 記念アルバム</title>
+<link rel="stylesheet" href="/uchida-album/album.css">
+</head>
+<body>
+<main>
+<div class="book">
+<button class="leaf cover" id="cover" aria-label="内田ただよし『友』の表紙を開く">
+<span class="border">
+<span class="kicker gild">TADAYOSHI　UCHIDA</span>
+<span class="mark"></span>
+<span class="name gild">内田ただよし</span>
+<span class="ornament">◆</span>
+<span class="year gild">2 0 2 6</span>
+</span>
+</button>
+<section class="leaf friends" id="friends" hidden>
+<p class="rubric">一　　友</p>
+<figure><img src="/uchida-test/img/friends.jpg" alt="内田さんと仲間たちの集合写真"></figure>
+<h1>仲間とともに。</h1>
+<p>八人が肩を寄せた、一枚の写真。<br>内田ただよしの新曲『友』は、<br>この笑顔をジャケットに。</p>
+</section>
+<section class="leaf profile" id="profile" hidden>
+<img src="/uchida-test/img/portrait.jpg" alt="内田ただよし">
+<div><p class="rubric">二　　横顔</p>
+<h2>内田ただよし</h2>
+<p>昭和43年、北海道苫小牧工業高校電気科を卒業。北英電工の会長を務め、母校の同窓会では本部副会長、札幌支部長として活動。</p></div>
+</section>
+<section class="leaf" id="works" hidden>
+<p class="rubric">三　　歌の歩み</p>
+<h2>ウーロン茶と、マイク。</h2>
+<p>宴席ではいつもウーロン茶。マイクを手にすると、同級生が「セミプロ級」と評する歌声を聞かせます。</p>
+<p>2018年、初めてのCDを発表。<br>第2弾は『すすきの情話』と『北情歌』。</p>
+<div class="listen">
+<a href="https://www.youtube.com/watch?v=Xjte_GOA360" target="_blank" rel="noopener">すすきの情話 <small>▶　YouTube</small></a>
+<a href="https://www.youtube.com/watch?v=I97h1UzpV4I" target="_blank" rel="noopener">北情歌 <small>▶　YouTube</small></a>
+</div>
+</section>
+<section class="leaf" id="tracks" hidden>
+<p class="rubric">四　　収録曲</p>
+<h2>友　<small>内田ただよし</small></h2>
+<ol><li>友</li><li>幸せのメロディ</li><li>月が綺麗だね</li><li>友 <small>カラオケ</small></li><li>幸せのメロディ <small>カラオケ</small></li><li>月が綺麗だね <small>カラオケ</small></li></ol>
+<p class="note">2026年　／　GES-16193<br>『友』の試聴音源は準備中です。</p>
+</section>
+<section class="leaf last" id="buy" hidden>
+<p class="rubric">五　　お求め</p>
+<span class="mark"></span>
+<h2>『友』 1,500円<small>（税込）</small></h2>
+<p>販売方法は確認中です。<br>お問い合わせは下記まで。</p>
+<a class="tel" href="tel:0113764310">011-376-4310</a>
+<p class="note">HOKUEIホールディングス株式会社<br>北海道北広島市輪厚工業団地1丁目2番地3</p>
+</section>
+</div>
+<nav aria-label="アルバムをめくる">
+<button id="back" aria-label="前のページ">←</button>
+<button id="next">表紙を開く　→</button>
+<button id="forward" aria-label="次のページ">→</button>
+</nav>
+<div class="contents"><a href="#cover">表紙</a><a href="#profile">横顔</a><a href="#works">作品</a><a href="#tracks">収録曲</a><a href="#buy">お求め</a></div>
+</main>
+<script>
+const leaves=[...document.querySelectorAll('.leaf')]
+const byId=id=>document.getElementById(id)
+const book=document.querySelector('.book')
+const last=leaves.length-1
+let current=0, anim
+function show(n){
+ if(n<0||n>last)return
+ if(anim){
+   anim.onfinish=null
+   anim.cancel()
+   anim=null
+   leaves.forEach((l,i)=>{l.hidden=i!==current;l.style.zIndex=''})
+ }
+ const old=leaves[current],page=leaves[n],turn=n>current?old:page
+ page.hidden=false
+ if(n!==current&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   turn.style.zIndex=3
+   anim=turn.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-100deg)'}],{duration:530,easing:'ease-in-out',direction:n>current?'normal':'reverse'})
+   anim.onfinish=()=>{turn.style.zIndex='';old.hidden=old!==leaves[current];anim=null}
+ }else if(n!==current)old.hidden=true
+ current=n
+ byId('back').disabled=n===0
+ byId('forward').disabled=n===0||n===last
+ byId('next').textContent=n===0?'表紙を開く　→':n===last?'表紙へ戻る':n+'　/　'+last+'　 次へ'
+ document.querySelectorAll('.contents a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+page.id?'page':'false'))
+}
+function go(n){if(n>=0&&n<=last){history.replaceState(null,'','#'+leaves[n].id);show(n)}}
+function route(){show(Math.max(0,leaves.findIndex(l=>'#'+l.id===location.hash)))}
+document.querySelectorAll('.contents a').forEach(a=>a.onclick=e=>{e.preventDefault();go(leaves.indexOf(byId(a.hash.slice(1))))})
+byId('cover').onclick=()=>go(1)
+byId('back').onclick=()=>go(current-1)
+byId('next').onclick=byId('forward').onclick=()=>go((current+1)%leaves.length)
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1)})
+let start
+book.addEventListener('touchstart',e=>start=e.touches[0],{passive:true})
+book.addEventListener('touchend',e=>{
+ if(!start)return
+ const t=e.changedTouches[0],dx=t.clientX-start.clientX
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(t.clientY-start.clientY)*1.5)go(current-Math.sign(dx))
+ start=null
+},{passive:true})
+addEventListener('hashchange',route)
+route()
+</script></body></html>

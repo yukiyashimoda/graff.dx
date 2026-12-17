@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0d0c0c">
 <title>友 ｜ 内田ただよし</title>
-<link rel="stylesheet" href="/uchida-jewel/studio.css">
+<link rel="stylesheet" href="/uchida-jewel/studio.css?v=2">
 </head>
 <body id="top">
 <header>
@@ -98,15 +98,6 @@ function display(on){
 }
 function toggle(){display(box.getAttribute('aria-expanded')!=='true')}
 action.onclick=box.onclick=toggle
-let past=false
-function scrollCase(){
-  const next=window.scrollY>select('.intro').offsetHeight*.39
-  studio.classList.toggle('reading',next)
-  studio.classList.toggle('scrolled',window.scrollY>select('.intro').offsetHeight*.09)
-  if(next!==past){past=next;display(next)}
-}
-window.addEventListener('scroll',scrollCase,{passive:true})
-scrollCase()
 function nav(on){menu.setAttribute('aria-expanded',on); select('nav').classList.toggle('show',on)}
 menu.onclick=()=>nav(menu.getAttribute('aria-expanded')!=='true')
 document.addEventListener('click',e=>{if(!menu.contains(e.target))nav(false)})
