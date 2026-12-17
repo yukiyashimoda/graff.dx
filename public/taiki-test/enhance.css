@@ -23,3 +23,6 @@ html.js .flow-steps li.on .fdot::after{animation:ping .9s ease-out 1}
 @keyframes ping{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(2.8)}}
 @media (min-width:900px){html.js .flow-left{position:sticky;top:110px;align-self:flex-start}}
 @media (prefers-reduced-motion: reduce){.bgstage,.bgstage .ph,html.js section.tsec > *,html.js .flow-steps li > div,html.js .flow-steps li .num{transition:none}html.js .flow-steps li.on .fdot::after{animation:none}}
+/* 停電の数字・点・メーター：区切りが画面に入ったときに1回だけ動かす（2026-12-18） */
+html.js .dot,html.js .count,html.js .blk-label,html.js .needle,html.js .pct{animation-play-state:paused}
+html.js .run .dot,html.js .run .count,html.js .run .blk-label,html.js .run .needle,html.js .run .pct{animation-play-state:running}

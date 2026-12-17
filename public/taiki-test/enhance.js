@@ -71,4 +71,15 @@
   window.addEventListener('resize', onScroll);
   window.addEventListener('load', update);
   update();
+
+  // 停電の数字・点・メーター：区切りが画面に入ったら1回だけ動かす。一度動いたら外さない（2026-12-18）
+  (function () {
+    var targets = [].slice.call(document.querySelectorAll('.count, .needle')).map(function (el) { return el.closest('section'); })
+      .filter(function (s, i, a) { return s && a.indexOf(s) === i; });
+    if (!('IntersectionObserver' in window)) { targets.forEach(function (s) { s.classList.add('run'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('run'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -40% 0px' });
+    targets.forEach(function (s) { io.observe(s); });
+  })();
 })();

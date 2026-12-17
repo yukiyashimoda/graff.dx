@@ -37,14 +37,14 @@ a{color:#1a3458}a:hover{color:#041a3b}
 @keyframes pulse{from{stroke-dashoffset:2560}to{stroke-dashoffset:0}}
 
 /* 295 dots */
-.dot{width:100%;aspect-ratio:1/1;border-radius:50%;background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.8);animation:dotOff 9s infinite}
-@keyframes dotOff{0%,20%{background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.8)}27%,88%{background:#16345e;box-shadow:none}96%,100%{background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.8)}}
+.dot{width:100%;aspect-ratio:1/1;border-radius:50%;background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.8);animation:dotOff 4.5s ease-out 1 both}
+@keyframes dotOff{0%,20%{background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.8)}35%,100%{background:#16345e;box-shadow:none}}
 @property --n{syntax:'<integer>';inherits:false;initial-value:295}
-.count{--n:295;counter-reset:n var(--n);animation:countUp 9s infinite}
+.count{--n:295;counter-reset:n var(--n);animation:countUp 4.5s 1 both}
 .count::after{content:counter(n)}
-@keyframes countUp{0%,20%{--n:0}50%,88%{--n:295}96%,100%{--n:0}}
-.blk-label{animation:blkLabel 9s infinite}
-@keyframes blkLabel{0%,22%{opacity:.25}30%,88%{opacity:1}96%,100%{opacity:.25}}
+@keyframes countUp{0%,20%{--n:0}75%,100%{--n:295}}
+.blk-label{animation:blkLabel 4.5s 1 both}
+@keyframes blkLabel{0%,22%{opacity:.25}40%,100%{opacity:1}}
 
 /* compare diagram */
 .win{border-radius:2px;background:#8fe0ff;box-shadow:0 0 6px rgba(143,224,255,.7)}
@@ -66,12 +66,12 @@ a{color:#1a3458}a:hover{color:#041a3b}
 @keyframes bar{from{height:18%}to{height:82%}}
 
 /* gauge */
-.needle{transform:rotate(-9deg);animation:needle 6s cubic-bezier(.3,.7,.2,1) infinite}
-@keyframes needle{0%,6%{transform:rotate(-90deg)}38%{transform:rotate(4deg)}48%,86%{transform:rotate(-9deg)}94%,100%{transform:rotate(-90deg)}}
+.needle{transform:rotate(-9deg);animation:needle 3s cubic-bezier(.3,.7,.2,1) 1 both}
+@keyframes needle{0%,10%{transform:rotate(-90deg)}62%{transform:rotate(4deg)}80%,100%{transform:rotate(-9deg)}}
 @property --p{syntax:'<integer>';inherits:false;initial-value:45}
-.pct{--p:45;counter-reset:p var(--p);animation:pct 6s cubic-bezier(.3,.7,.2,1) infinite}
+.pct{--p:45;counter-reset:p var(--p);animation:pct 3s cubic-bezier(.3,.7,.2,1) 1 both}
 .pct::after{content:counter(p) "%"}
-@keyframes pct{0%,6%{--p:0}38%{--p:52}48%,86%{--p:45}94%,100%{--p:0}}
+@keyframes pct{0%,10%{--p:0}62%{--p:52}80%,100%{--p:45}}
 
 /* calendar */
 .yr{animation:yrOn 7s infinite both}
@@ -98,7 +98,7 @@ a{color:#1a3458}a:hover{color:#041a3b}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 }
 @container (max-width: 700px){.navlink{display:none !important}.navcta{padding:0 16px !important;font-size:12px;min-height:40px !important;white-space:nowrap}.hero-ring{display:none}.hero-side{top:108px !important}}
-@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}.dot{background:#16345e;box-shadow:none}}
 </style>
 <style>html{scroll-behavior:smooth}</style>
 <link rel="stylesheet" href="/taiki-test/enhance.css">
