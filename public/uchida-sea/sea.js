@@ -110,11 +110,11 @@ if(enhanced){
  media.add('(prefers-reduced-motion: no-preference) and (min-height:600px)',()=>{
   document.documentElement.classList.add('motion')
   // A tall sheet moves normally until the last line clears the viewport.
-  const sheets=document.querySelectorAll('.sheet')
+  const tracks=document.querySelector('.tracks')
   const observer=new ResizeObserver(entries=>{
    for(const {target} of entries)target.style.setProperty('--height',target.offsetHeight+'px')
   })
-  sheets.forEach(sheet=>observer.observe(sheet))
+  observer.observe(tracks)
   const timeline=gsap.timeline({scrollTrigger:{trigger:scene,start:'top top',end:()=>'+='+(scene.offsetHeight-2*scene.querySelector('.stage').offsetHeight),scrub:.23,invalidateOnRefresh:true}})
   timeline.to(state,{frame:end,duration:1,ease:'sine.inOut',onUpdate:draw, startAt:{frame:0}},0)
           .to('.harbour',{scale:1.10,yPercent:-3,duration:1,ease:'none'},0)

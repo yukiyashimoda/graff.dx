@@ -14,7 +14,7 @@ nav{gap:3vw;font-size:14px}
 #menu{display:none}
 #top{position:relative;isolation:isolate;height:100svh;min-height:710px;overflow:hidden;background:radial-gradient(ellipse at 20% 58%,#49212788,transparent 53%),#101012}
 .portrait{position:absolute;inset:0 0 0 auto;width:min(65%,96svh);min-width:min(65%,650px);background:url(/uchida-test/img/portrait.jpg) center 2% /cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 27%,#000 77%,transparent);z-index:-2}
-#top:after{content:"";position:absolute;inset:0;background:linear-gradient(#0c090ccb,transparent 22%,transparent 65%,#100f11 100%);z-index:-1}
+#top:after{content:"";position:absolute;inset:0;background:linear-gradient(#0c090ccb,transparent 22%,transparent 65%,#110e11 100%);z-index:-1}
 .cover{position:absolute;top:53%;left:27%;transform:translate(-50%,-50%);text-align:center;width:min(40vw,59svh)}
 .label,.edge,.footline,figcaption,.serial{font:12px/1.6 Georgia,serif;letter-spacing:.22em;color:var(--gold)}
 .label{justify-content:flex-start;gap:17px}
@@ -31,8 +31,8 @@ i{display:block;width:50px;height:1px;background:currentColor;opacity:.6}
 .footline i{flex:1;opacity:.25}
 .footline a{font:13px "Yu Mincho",serif}
 .layout{width:min(86%,1060px);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding:clamp(80px,10vw,155px) 0}
-.spread,.works{background:#fff;color:#191d26}
-.spread .label,.works .label,.spread a:hover,.works a:hover,.spread button:hover{color:var(--red)}
+.spread{background:#fff;color:#191d26}
+.spread .label,.spread a:hover,.spread button:hover{color:var(--red)}
 .under{margin-top:28px;display:inline-block;font-size:15px;border-bottom:1px solid;padding:6px 0}
 h2{font-size:clamp(32px,3.3vw,50px);line-height:1.5;letter-spacing:.12em;margin:26px 0}
 .songs h2{font-size:62px;margin:18px 0 0}
@@ -41,7 +41,6 @@ li,.list a{border-bottom:1px solid #39231f35;padding:12px 0;font-size:18px}
 li:before{counter-increment:track;content:counter(track,decimal-leading-zero);color:#774442;font:13px Georgia;margin-right:24px}
 small,.note,.real,.list p,address,footer{font:13px/2 "Hiragino Sans",sans-serif;letter-spacing:.04em}
 small{opacity:.8;margin-left:8px}
-.profile{background:#101720}
 figure img{box-shadow:0 13px 36px #0004}
 figcaption{margin-top:18px;font-size:10px}
 article p:not(.label,.real){margin-top:26px;line-height:2.2}
@@ -49,7 +48,7 @@ article p:not(.label,.real){margin-top:26px;line-height:2.2}
 .works .layout{align-items:start}
 h3{margin:32px 0 6px;font-size:26px}
 .list p{margin-bottom:20px}
-#buy{text-align:center;background:#111b27;padding:100px 6%}
+#buy{text-align:center;padding:100px 6%}
 #buy .note{margin:20px 0}
 .tel{font:clamp(30px,4vw,45px) Georgia;display:inline-block;padding:12px;border-bottom:1px solid #fff6;margin-bottom:25px}
 footer{padding:32px 5%;font-size:11px;color:#d3c9bd}
@@ -99,7 +98,6 @@ img{height:auto}
 .skip{margin-top:2svh;font-size:14px;letter-spacing:.12em;padding:5px}
 .friends figcaption{color:#595553;font-size:13px;letter-spacing:.12em}
 .friends img{box-shadow:none}
-.profile{background:#0c141e}
 .shore{position:relative;height:clamp(265px,42vw,540px);overflow:hidden}
 .shore img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;object-position:50% 60%}
 footer{background:#060f19}
@@ -111,16 +109,11 @@ footer{background:#060f19}
 }
 @media(max-height:599px){.stage{height:auto;padding:38px 0}#case{width:min(88vw,80svh)}}
 @media(max-width:760px) and (max-height:699px){.cover{bottom:9%;width:35svh}.portrait{height:69%}.enter{margin-top:1.4vh}}
-
-/* The zero-height section links stay in normal flow while the paper sticks. */
+/* Only the track sheet sticks. */
 #open{z-index:1}
-.sheet,#buy{position:relative;box-shadow:0 -15px 38px #02081720}
-.motion .sheet{position:sticky;top:min(0px,100svh - var(--height,100svh));min-height:100svh}
-.tracks{z-index:2}
-.profile{z-index:3}
-.works{z-index:4;display:grid;align-items:center}
-#buy{z-index:5}
-.spread:before,.works:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(/uchida-jewel/grain.svg);opacity:.037}
+.motion .tracks{position:sticky;top:min(0px,100svh - var(--height,100svh));min-height:100svh}
+.tracks{position:relative;z-index:2}
+.spread:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(/uchida-jewel/grain.svg);opacity:.037}
 .sheet{line-break:strict;letter-spacing:.04em;font-kerning:normal}
 .sheet .label,#buy .label{font:11px/1.6 Georgia,serif;letter-spacing:.16em;gap:14px}
 .sheet i,#buy i{width:34px}
@@ -138,11 +131,11 @@ li{display:grid;grid-template-columns:2.6em 1fr auto;align-items:baseline;letter
 li:before{margin:0;font:13px "Times New Roman",serif;letter-spacing:.03em;color:var(--red);font-variant-numeric:tabular-nums}
 li small,.list small{color:#515a67;font-size:11px;letter-spacing:.05em;opacity:1}
 .note,.list p{font-size:12px}
-.songs .note,.list p{color:#555b67}
-.list time{margin-right:18px;color:var(--red)}
+.songs .note{color:#555b67}
+.list time{margin-right:18px;color:var(--gold)}
 .list h3{margin:18px 0 10px;font-size:clamp(23px,2vw,32px);letter-spacing:.06em}
 .list p span{display:inline-block;margin-right:1.3em}
-.list p{margin-bottom:28px}
+.list p{margin-bottom:28px;color:#c5ced9}
 .list h3 small{white-space:nowrap;font-size:13px}
 article p:not(.label,.real){text-align:justify}
 @media(max-width:760px){
@@ -152,3 +145,14 @@ article p:not(.label,.real){text-align:justify}
  .shore{height:62vw}
  .sheet h2:not(.release h2){margin-top:16px}
 }
+/* Match the two edges independently of the animated stage lighting. */
+.stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#110e11,transparent 19%)}
+.edition{z-index:2}
+.tracks:after{content:"";position:absolute;inset:auto 0 100%;height:clamp(54px,11svh,124px);pointer-events:none;background:linear-gradient(#ffffff00,#ffffff18 22%,#ffffffd9 80%,#fff)}
+.story{position:relative;z-index:3;background:#0c141e}
+.works{background:linear-gradient(#0c141e,#112030 55%,#0b1622)}
+.shore:after{content:"";position:absolute;inset:0;background:linear-gradient(#fff,#ffffff00 23%,#0c141e08 43%,#0c141e80 70%,#0c141e 100%)}
+address span{display:inline-block}
+.works .list a{border-color:#dce6f045}
+.works .list small{color:#c5ced9}
+#buy{background:linear-gradient(#0b1622,#08152599 26%,#061321b0 59%,#060f19 100%),url(sea1.webp) center 35%/cover;text-shadow:0 1px 6px #05111f88}
