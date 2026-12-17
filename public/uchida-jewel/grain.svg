@@ -1,0 +1,4 @@
+<svg viewBox="0 0 180 180" width="180" height="180" xmlns="http://www.w3.org/2000/svg">
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="2" intercept="-.5"/><feFuncG type="linear" slope="2" intercept="-.5"/><feFuncB type="linear" slope="2" intercept="-.5"/></feComponentTransfer></filter>
+<path fill="white" filter="url(#n)" d="M0 0h180v180H0z"/>
+</svg>
