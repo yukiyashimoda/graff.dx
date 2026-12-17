@@ -148,10 +148,9 @@ article p:not(.label,.real){text-align:justify}
 /* Match the two edges independently of the animated stage lighting. */
 .stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#110e11,transparent 19%)}
 .edition{z-index:2}
-.tracks:after{content:"";position:absolute;inset:auto 0 100%;height:clamp(54px,11svh,124px);pointer-events:none;background:linear-gradient(#ffffff00,#ffffff18 22%,#ffffffd9 80%,#fff)}
 .story{position:relative;z-index:3;background:#0c141e}
 .works{background:linear-gradient(#0c141e,#112030 55%,#0b1622)}
-.shore:after{content:"";position:absolute;inset:0;background:linear-gradient(#fff,#ffffff00 23%,#0c141e08 43%,#0c141e80 70%,#0c141e 100%)}
+.shore:after{content:"";position:absolute;inset:0;background:linear-gradient(#0c141e00 23%,#0c141e08 43%,#0c141e80 70%,#0c141e 100%)}
 address span{display:inline-block}
 .works .list a{border-color:#dce6f045}
 .works .list small{color:#c5ced9}
