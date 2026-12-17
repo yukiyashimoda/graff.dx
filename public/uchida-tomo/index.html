@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>内田ただよし ｜ 友</title>
+<link rel="stylesheet" href="/uchida-tomo/tomo.css">
+<body>
+<header><a class="logo" href="#top">内田ただよし</a>
+<nav id="links"><a href="#open">新曲「友」</a><a href="#profile">プロフィール</a><a href="#works">作品・映像</a><a href="#buy">CDのお求め</a></nav>
+<button id="menu" aria-expanded="false" aria-controls="links" aria-label="メニュー"></button></header>
+<main>
+<section id="top">
+<div class="portrait"></div>
+<div class="cover">
+<p class="label">2026　新曲</p>
+<h1 class="gold"><img src="/uchida-test/img/tomo-white.png" alt="友"></h1>
+<p class="artist">内田ただよし</p>
+<a class="enter" href="#open">収録曲を見る　↓</a>
+</div>
+</section>
+<section class="story">
+<div><h2>友</h2><p>内田ただよし　　2026年</p></div>
+<figure><img width="760" height="528" src="/uchida-test/img/friends.jpg" alt="内田さんと仲間たち、八人の集合写真"><figcaption>『友』のジャケットから</figcaption></figure>
+</section>
+<section id="open" class="layout">
+<div class="display">
+<button id="product" aria-label="ジャケットと盤面を切り替える"><img src="/uchida-tomo/jacket.webp" alt="友のジャケット" width="1450" height="1450"><img src="/uchida-tomo/inside.webp" alt="友の盤面" width="1450" height="1450"></button>
+<div class="options"><button aria-pressed="true">ジャケット</button><button aria-pressed="false">盤面</button></div>
+</div>
+<div class="songs"><p class="label">SINGLE　 /　 GES-16193</p><h2>収録曲</h2>
+<ol><li>友</li><li>幸せのメロディ</li><li>月が綺麗だね</li><li>友 <small>カラオケ</small></li><li>幸せのメロディ <small>カラオケ</small></li><li>月が綺麗だね <small>カラオケ</small></li></ol>
+<p class="note">『友』の試聴音源は準備中です。</p>
+<a class="under" href="#works">過去の作品を聴く　↓</a>
+</div></section>
+<section id="profile"><article>
+<p class="label">PROFILE</p>
+<h2>内田ただよし</h2>
+<p>昭和43年、北海道苫小牧工業高校の電気科を卒業。北英電工の会長を務め、母校の苫工同窓会では本部副会長、札幌支部長として活動。</p>
+<p>宴席では、いつもウーロン茶。マイクを持てば、同級生が「セミプロ級」と評する歌声を聞かせる。2018年、初めてのCDを発表。2026年、仲間たちと写った一枚をジャケットに、新曲『友』を発表した。</p>
+</article></section>
+<section id="works">
+<div class="layout">
+<div><p class="label">DISCOGRAPHY</p><h2>これまでの作品</h2></div>
+<div class="list">
+<p>2018　初のCDを発表</p>
+<h3>すすきの情話 <small>c/w 北情歌</small></h3>
+<p>作詞・作曲　幸斉たけし　／　編曲　石倉重信</p>
+<a href="https://www.youtube.com/watch?v=Xjte_GOA360" target="_blank" rel="noopener">すすきの情話 <small>▶　YouTube　↗</small></a>
+<a href="https://www.youtube.com/watch?v=I97h1UzpV4I" target="_blank" rel="noopener">北情歌 <small>▶　YouTube　↗</small></a>
+<a href="#open">友 <small>2026　収録曲　↑</small></a></div></div>
+</section>
+<section id="buy">
+<p class="label">CONTACT</p><h2>CDのお求め</h2>
+<p>『友』　1,500円（税込）　GES-16193</p>
+<p class="note">販売方法は確認中です。お問い合わせは下記まで。</p>
+<a class="tel" href="tel:0113764310">011-376-4310</a>
+<p>HOKUEIホールディングス株式会社</p>
+<address>〒061-1281　北海道北広島市輪厚工業団地1丁目2番地3</address>
+</section></main>
+<footer><span>北英電工株式会社　／　EITEC株式会社　／　HOKUEI株式会社</span><a href="#top">© 2026 内田ただよし　↑</a></footer>
+<script>
+const menu=document.querySelector('#menu')
+function setMenu(on){menu.setAttribute('aria-expanded',on);document.querySelector('nav').classList.toggle('show',on)}
+menu.onclick=()=>setMenu(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',e=>{if(!menu.contains(e.target))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus()}});
+
+const product=document.querySelector('#product')
+const choices=document.querySelectorAll('.options button')
+function selectView(i){
+ product.classList.toggle('inside',i===1)
+ choices.forEach((button,j)=>button.setAttribute('aria-pressed',j===i))
+}
+choices.forEach((button,i)=>button.onclick=()=>selectView(i))
+product.onclick=()=>selectView(product.classList.contains('inside')?0:1)
+</script></body></html>

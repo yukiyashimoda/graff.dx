@@ -1,0 +1,98 @@
+*{box-sizing:border-box}
+:root{--ink:#131315;--paper:#f4efe6;--gold:#d4b783;--red:#672634;scroll-behavior:smooth}
+body,h1,h2,h3,p,figure,ol{margin:0;font-weight:400}
+body{background:var(--ink);color:var(--paper);font:16px/2 "Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP",serif;letter-spacing:.06em}
+a,button{color:inherit;text-decoration:none;transition:color .25s}
+button{font:inherit;cursor:pointer;background:none;border:none;padding:0}
+a:hover,button:hover{color:var(--gold)}
+img,svg{display:block;width:100%}
+header,.footline,nav,footer,.label,.enter,.list a{display:flex;align-items:center;justify-content:space-between}
+header,.footline{position:absolute;left:5%;width:90%;z-index:3}
+header{height:100px;top:0;border-bottom:1px solid #fff2}
+.logo{font-size:23px;letter-spacing:.18em}
+nav{gap:3vw;font-size:14px}
+#menu{display:none}
+#top{position:relative;isolation:isolate;height:100svh;min-height:710px;overflow:hidden;background:radial-gradient(ellipse at 20% 58%,#49212788,transparent 53%),#101012}
+.portrait{position:absolute;inset:0 0 0 auto;width:min(65%,96svh);min-width:min(65%,650px);background:url(/uchida-test/img/portrait.jpg) center 2% /cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 27%,#000 77%,transparent);z-index:-2}
+#top:after{content:"";position:absolute;inset:0;background:linear-gradient(#0c090ccb,transparent 22%,transparent 65%,#100f11 100%);z-index:-1}
+.cover{position:absolute;top:53%;left:27%;transform:translate(-50%,-50%);text-align:center;width:min(40vw,59svh)}
+.label,.edge,.footline,figcaption,.serial{font:12px/1.6 Georgia,serif;letter-spacing:.22em;color:var(--gold)}
+.label{justify-content:flex-start;gap:17px}
+i{display:block;width:50px;height:1px;background:currentColor;opacity:.6}
+.cover .label,#buy .label{justify-content:center}
+.gold{display:block;position:relative;margin:3vh auto 1vh}
+.gold img{opacity:0}
+.gold:after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,#865827 10%,#dcb672 29%,#fff1bf 47%,#bf8a40 64%,#f6d995 80%);mask:url(/uchida-test/img/tomo-white.png) center/contain no-repeat}
+.artist{font-size:clamp(28px,3vw,54px);letter-spacing:.32em;text-indent:.32em}
+.enter{margin:5vh auto 0;width:248px;font-size:15px;letter-spacing:.14em;border-block:1px solid #dec08e66;padding:11px 8px}
+.layout{width:min(86%,1060px);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:center;padding:clamp(80px,10vw,155px) 0}
+.toggle,.under{margin-top:28px;display:inline-block;font-size:15px;border-bottom:1px solid;padding:6px 0}
+h2{font-size:clamp(32px,3.3vw,50px);line-height:1.5;letter-spacing:.12em;margin:26px 0}
+ol{padding:0;list-style:none;counter-reset:track;margin:30px 0}
+li,.list a{border-bottom:1px solid #39231f35;padding:12px 0;font-size:18px}
+li:before{counter-increment:track;content:counter(track,decimal-leading-zero);color:#774442;font:13px Georgia;margin-right:24px}
+small,.note,.real,.list p,address,footer{font:13px/2 "Hiragino Sans",sans-serif;letter-spacing:.04em}
+figcaption{margin-top:18px;font-size:10px}
+article p:not(.label,.real){margin-top:26px;line-height:2.2}
+.real{color:#c8baac}
+#works .layout{align-items:start}
+h3{margin:32px 0 6px;font-size:26px}
+.list p{margin-bottom:20px}
+#buy{text-align:center;background:linear-gradient(125deg,#311118,#61212c);padding:100px 6%}
+#buy .note{margin:20px 0}
+.tel{font:clamp(30px,4vw,45px) Georgia;display:inline-block;padding:12px;border-bottom:1px solid #fff6;margin-bottom:25px}
+footer{padding:32px 5%;font-size:11px;color:#d3c9bd}
+@media(max-width:760px){
+header{height:70px;left:6%;width:88%}
+.logo{font-size:19px}
+#menu{display:grid;gap:7px;padding:15px 0 15px 15px}
+#menu:after,#menu:before{content:"";height:1px;width:28px;background:currentColor}
+#menu[aria-expanded=true]:before{transform:translateY(4px) rotate(45deg)}
+#menu[aria-expanded=true]:after{transform:translateY(-4px) rotate(-45deg)}
+nav{display:none;position:absolute;top:100%;right:0;background:#161215fa;padding:16px 32px;box-shadow:0 15px 35px #0006}
+nav.show{display:grid;gap:0}
+nav a{padding:10px 0}
+#top{min-height:610px}
+.portrait{width:min(126vw,72svh);height:74%;top:5%;right:50%;transform:translateX(54%);background-position:center top;mask-image:linear-gradient(transparent,#000 10%,#000 60%,transparent)}
+#top:after{background:linear-gradient(#10101288,transparent 24%,transparent 40%,#210e15c9 68%,#110e11)}
+.cover{top:auto;bottom:10%;left:50%;width:min(84vw,43svh);transform:translateX(-50%)}
+.cover .label{font-size:10px;text-shadow:0 1px 5px black}
+.gold{margin:1vh auto 0}
+.artist{font-size:clamp(24px,3.4svh,36px)}
+.enter{margin:2.5vh auto 0;font-size:14px;width:220px;padding:7px}
+.layout{display:block;padding:70px 0}
+.list a,li{font-size:16px}
+small{font-size:12px}
+article p:not(.label,.real){line-height:2}
+#buy{padding:70px 6%;font-size:14px}
+footer{display:grid;gap:15px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+:root{--gold:#ddd8d0}
+img{height:auto}
+body{background:#faf9f6;color:#221e1d}
+header,#top,#profile,#buy,footer{color:#fffdf8}
+header{border:0}
+#top{background:#101012}
+.enter{display:inline-block;border:0;border-bottom:1px solid #ffffff69;width:auto;padding:5px 0}
+.story{padding:clamp(70px,10vw,150px) 0 0;margin:auto;width:min(90%,950px)}
+.story>div{display:flex;justify-content:space-between;align-items:baseline}
+.story p,figcaption{font-size:13px;color:#4a4542}
+figcaption{text-align:right;margin-top:12px}
+#open{grid-template-columns:1.2fr 1fr}
+#open .label,#works .label{color:#7c3438}
+#product{width:100%;display:grid;position:relative}
+#product img{grid-area:1/1;transition:opacity .5s;filter:drop-shadow(0 10px 10px #30251733)}
+#product img+img,#product.inside img:first-child{opacity:0}
+#product.inside img+img{opacity:1}
+.options{display:flex;justify-content:center;gap:32px}
+.options button{font-size:15px;letter-spacing:.12em;color:#635953;padding:8px 0;border-bottom:1px solid transparent}
+.options [aria-pressed=true]{border-color:currentColor;color:#231b17}
+#profile{background:#171718;padding:clamp(70px,10vw,150px) 8%}
+article{max-width:620px;margin:auto}
+footer{background:#151514}
+@media(max-width:760px){.display{margin-bottom:48px}.cover{bottom:8%}.portrait{transform:translateX(50%)}.story p,figcaption{font-size:12px}.story h2{margin:15px 0}}
+@media(prefers-reduced-motion:reduce){#product img{transition:none}}
+#open a:hover,#works a:hover{color:#752537}
+@media(max-width:760px){.cover .label{font-size:12px}.gold{width:94%}}
+@media(max-height:680px) and (max-width:760px){.portrait{height:68%}.cover{bottom:5%}.gold{width:82%}}
