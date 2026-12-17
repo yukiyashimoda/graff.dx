@@ -13,7 +13,7 @@ header{height:100px;top:0;border-bottom:1px solid #fff1}
 nav{gap:3vw;font-size:14px}
 #menu{display:none}
 #top{position:relative;isolation:isolate;height:100svh;min-height:710px;overflow:hidden;background:radial-gradient(ellipse at 20% 58%,#49212788,transparent 53%),#101012}
-.portrait{position:absolute;inset:0 0 0 auto;width:min(65%,96svh);min-width:min(65%,650px);background:url(/uchida-test/img/portrait.jpg) center 2% /cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 27%,#000 77%,transparent);z-index:-2}
+.portrait{position:absolute;inset:0 0 0 auto;width:min(65%,96svh);min-width:min(65%,650px);background:url(/uchida-sea/portrait.jpg) center 2% /cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 27%,#000 77%,transparent);z-index:-2}
 #top:after{content:"";position:absolute;inset:0;background:linear-gradient(#0c090ccb,transparent 22%,transparent 65%,#110e11 100%);z-index:-1}
 .cover{position:absolute;top:53%;left:27%;transform:translate(-50%,-50%);text-align:center;width:min(40vw,59svh)}
 .label,.edge,.footline,figcaption,.serial{font:12px/1.6 Georgia,serif;letter-spacing:.22em;color:var(--gold)}
@@ -22,7 +22,7 @@ i{display:block;width:50px;height:1px;background:currentColor;opacity:.6}
 .cover .label,#buy .label{justify-content:center}
 .gold{display:block;position:relative;margin:3vh auto 1vh}
 .gold img{opacity:0}
-.gold:after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,#865827 10%,#dcb672 29%,#fff1bf 47%,#bf8a40 64%,#f6d995 80%);mask:url(/uchida-test/img/tomo-white.png) center/contain no-repeat}
+.gold:after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,#865827 10%,#dcb672 29%,#fff1bf 47%,#bf8a40 64%,#f6d995 80%);mask:url(/uchida-sea/tomo-white.png) center/contain no-repeat}
 .artist{font-size:clamp(28px,3vw,54px);letter-spacing:.32em;text-indent:.32em}
 .enter{margin:5vh auto 0;width:248px;font-size:15px;letter-spacing:.14em;border-block:1px solid #dec08e66;padding:11px 8px}
 .enter span,.enter b{font:24px Georgia;color:var(--gold)}
@@ -113,7 +113,7 @@ footer{background:#060f19}
 #open{z-index:1}
 .motion .tracks{position:sticky;top:min(0px,100svh - var(--height,100svh));min-height:100svh}
 .tracks{position:relative;z-index:2}
-.spread:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(/uchida-jewel/grain.svg);opacity:.037}
+.spread:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(/uchida-sea/grain.svg);opacity:.037}
 .sheet{line-break:strict;letter-spacing:.04em;font-kerning:normal}
 .sheet .label,#buy .label{font:11px/1.6 Georgia,serif;letter-spacing:.16em;gap:14px}
 .sheet i,#buy i{width:34px}
