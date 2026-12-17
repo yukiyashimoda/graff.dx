@@ -11,7 +11,7 @@ const ctx=canvas.getContext('2d')
 const still=jacket.querySelector('img')
 const mobile=matchMedia('(max-width: 700px)').matches
 const folder=mobile?'small':'frames'
-const src=i=>'/uchida-sea/'+folder+'/'+String(i).padStart(2,'0')+'.webp'
+const src=i=>'/uchida-sea/'+folder+'/'+String(i).padStart(2,'0')+'.webp?v=2'
 const end=48
 const frames=[]
 let goal=0, painted=-1, expanded=false, started=false
@@ -55,7 +55,7 @@ async function loadFrames(){
    const img=new Image()
    img.src=src(i)
    try{await img.decode();frames[i]=img;paint()}catch{
-    if(i===0||i===end){img.onload=()=>{frames[i]=img;paint()};img.src='/uchida-sea/frames/'+String(i).padStart(2,'0')+'.webp'}
+    if(i===0||i===end){img.onload=()=>{frames[i]=img;paint()};img.src='/uchida-sea/frames/'+String(i).padStart(2,'0')+'.webp?v=2'}
    }
   }
  }
@@ -69,7 +69,7 @@ function flip(force){
  if(!enhanced||reduce.matches){
   jacket.classList.remove('painted')
   painted=-1
-  still.src='/uchida-sea/frames/'+(open?'48':'00')+'.webp'
+  still.src='/uchida-sea/frames/'+(open?'48':'00')+'.webp?v=2'
   state.frame=open?end:0
   goal=state.frame
   setOpen(open)
@@ -101,21 +101,26 @@ if(enhanced){
  media.add('(prefers-reduced-motion: no-preference)',()=>{
   loadFrames()
   gsap.from('.cover .gold',{opacity:0,y:14,duration:1.1,ease:'power2.out',clearProps:'opacity,transform'})
-  gsap.to('.water',{yPercent:-6,scale:1.055,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}})
   gsap.to('.shore img',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.shore',start:'top bottom',end:'bottom top',scrub:true}})
-  for(const el of document.querySelectorAll('.friends,.songs,article,#works .layout,#buy h2')){
+  for(const el of document.querySelectorAll('.friends,.songs,article,.works .layout,#buy h2')){
    gsap.from(el,{opacity:0,y:22,duration:.85,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:el,start:'top 94%',once:true}})
   }
   return ()=>{cancelScroll();localTween?.kill()}
  })
  media.add('(prefers-reduced-motion: no-preference) and (min-height:600px)',()=>{
   document.documentElement.classList.add('motion')
-  const timeline=gsap.timeline({scrollTrigger:{trigger:scene,start:'top top',end:()=>'+='+(scene.offsetHeight-scene.querySelector('.stage').offsetHeight),scrub:.23,invalidateOnRefresh:true}})
+  // A tall sheet moves normally until the last line clears the viewport.
+  const sheets=document.querySelectorAll('.sheet')
+  const observer=new ResizeObserver(entries=>{
+   for(const {target} of entries)target.style.setProperty('--height',target.offsetHeight+'px')
+  })
+  sheets.forEach(sheet=>observer.observe(sheet))
+  const timeline=gsap.timeline({scrollTrigger:{trigger:scene,start:'top top',end:()=>'+='+(scene.offsetHeight-2*scene.querySelector('.stage').offsetHeight),scrub:.23,invalidateOnRefresh:true}})
   timeline.to(state,{frame:end,duration:1,ease:'sine.inOut',onUpdate:draw, startAt:{frame:0}},0)
           .to('.harbour',{scale:1.10,yPercent:-3,duration:1,ease:'none'},0)
   trigger=timeline.scrollTrigger
   ScrollTrigger.refresh()
-  return ()=>{cancelScroll();trigger=null;document.documentElement.classList.remove('motion')}
+  return ()=>{observer.disconnect();cancelScroll();trigger=null;document.documentElement.classList.remove('motion')}
  })
  window.addEventListener('load',()=>ScrollTrigger.refresh())
 }
