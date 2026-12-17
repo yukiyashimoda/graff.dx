@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" role="img" aria-label="HOKUEIホールディングス">
+  <!-- 仮：名刺の写真から形をなぞったもの。本物のデータが届いたら差しかえる -->
+  <defs>
+    <clipPath id="l"><rect x="0" y="0" width="125" height="380"/></clipPath>
+    <clipPath id="r"><rect x="295" y="0" width="125" height="380"/></clipPath>
+  </defs>
+  <g fill="#5C9B6B" fill-rule="evenodd">
+    <path clip-path="url(#l)" d="M20 183a190 182 0 1 0 380 0a190 182 0 1 0 -380 0ZM80 183a130 143 0 1 0 260 0a130 143 0 1 0 -260 0Z"/>
+    <path clip-path="url(#r)" d="M20 183a190 182 0 1 0 380 0a190 182 0 1 0 -380 0ZM80 183a130 143 0 1 0 260 0a130 143 0 1 0 -260 0Z"/>
+    <rect x="80" y="165" width="260" height="40"/>
+  </g>
+  <path fill="#E83A35" d="M145 95H270V140H190V165H265V205H190V240H270V280H145Z"/>
+  <text x="210" y="470" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN',sans-serif" font-weight="700" font-size="34" fill="#1A1A1A">HOKUEI<tspan font-size="28">ホールディングス</tspan></text>
+</svg>
