@@ -1,10 +1,3 @@
-/* HERO の中心とローダーの測定位置を一致させる */
-@media (min-width:768px) {
-  .hero__title { left:50%; translate:-50% 0; top:clamp(85px,17vh,240px); }
-  .hero__logo { width:min(79vw,148vh); max-width:none; }
-  .hero__bottom { left:var(--side); right:var(--side); bottom:max(96px,10vh); }
-}
-
 /* 活動紹介 */
 .about { display:grid; grid-template-columns: 4fr 6fr; align-items:center; gap:5vw; }
 .about .hl, .making .hl { align-items:center; gap:16px; display:flex; flex-wrap:wrap; }
@@ -78,4 +71,108 @@
 @media (min-width:768px) {
   .works .cards { padding-bottom:clamp(60px,7vw,140px); }
   .works .cards li:nth-child(even) { position:relative; top:clamp(60px,7vw,140px); }
+}
+
+/* 展示の幅を揃える。背景と水彩だけは画面の端まで広げる */
+@media (min-width:768px) {
+  :root {
+    --side:max(6.5vw, (100% - 1320px) / 2);
+    --sec:clamp(96px,9vw,148px);
+    --blk:clamp(64px,6.4vw,100px);
+    --gutter:clamp(28px,4vw,68px);
+  }
+  .hd,.ft,.menu {padding-inline:var(--side)}
+  .ft {padding-bottom:52px;column-gap:clamp(36px,7vw,120px)}
+  .menu__list {margin-inline:auto}
+  .menu__list b {font-size:clamp(21px,2.2vw,32px);letter-spacing:.04em}
+  /* GSAP が transform を制御するため、画像の透明余白を含む位置は left で決める */
+  .hero__title {
+    --logo-width:min(81vw,130svh,1350px);
+    left:calc(50% - var(--logo-width) * .476);
+    top:max(84px,calc(42svh - var(--logo-width) * .169));
+    width:var(--logo-width);
+  }
+  .hero__logo {width:100%}
+  .hero__bottom {left:var(--side);right:var(--side);bottom:clamp(48px,9svh,146px)}
+  .hero__kicker {font-size:clamp(26px,min(3.1vw,4.8svh),48px)}
+  /* ヘッダーのメニュー手前に、常設リンク2本の幅を確保 */
+  :root {--actions:clamp(308px,25vw,362px);--nav-gap:clamp(20px,2.1vw,36px)}
+  .hd.is-solid {background:white}
+  .hd__nav {gap:var(--nav-gap)}
+  .hd__nav b {font-size:15px;letter-spacing:.04em}
+  .hd__nav .burger {margin-left:calc(var(--actions) + var(--nav-gap))}
+  .side {z-index:31;inset:15px calc(var(--side) + 44px + var(--nav-gap)) auto auto;width:var(--actions);transform:none}
+  .side a {height:42px;font-size:14px;letter-spacing:.035em;box-shadow:none}
+  .hl {align-items:baseline;gap:12px clamp(20px,2.6vw,44px)}
+  .hl__en,.making .hl__en {font-size:clamp(48px,6.5vw,96px);letter-spacing:-.035em}
+  .hl__ja,.making .hl__ja {font-size:clamp(16px,1.42vw,21px);padding:0;white-space:nowrap}
+  .making .hl,.panel > .hl {display:flex;align-items:baseline;gap:12px clamp(20px,2.6vw,44px)}
+  .about {gap:var(--gutter)}
+  .about .lede {font-size:min(3.75vw,56px);margin-top:28px;letter-spacing:.015em}
+  .about .body,.org__body .body,.news__lead,.works__lead,.share__text {text-wrap:pretty;max-width:38em}
+  .compare figcaption {flex-wrap:wrap;gap:6px 16px}
+  .making ol,.works .cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,5vw,80px) var(--gutter)}
+  .making {margin-bottom:0}
+  .making li:first-child {display:flex;align-items:baseline;gap:var(--gutter)}
+  .making li:first-child h3 {flex:none}
+  .making li:first-child p {margin:0}
+  .making h3 {font-size:clamp(17px,1.6vw,25px);gap:12px}
+  .making__share {font-size:min(15vw,228px)}
+  .sap__head,.news__head {grid-template-columns:minmax(0,1fr)}
+  .sap__win {margin-inline:var(--side);aspect-ratio:2.1}
+  .sap__venues {inset:auto 4% 8%;gap:3%}
+  .venue b {font-size:clamp(26px,2.6vw,40px)}
+  .stat dd {font-size:min(5.6vw,86px);white-space:nowrap}
+  .sched,.share {grid-template-columns:min(26%,300px) minmax(0,1fr);gap:var(--gutter)}
+  .org,.works,.next,.rental {padding-top:var(--sec);padding-bottom:0}
+  .org__grid {grid-template-columns:2fr 3fr;gap:var(--gutter)}
+  .org__name b {font-size:min(3vw,42px)}
+  .works__head {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--gutter);align-items:center}
+  .works__head .btn {position:static;grid-area:1/2;margin:0}
+  .works__lead {grid-column:1/-1;max-width:45em;text-wrap:balance}
+  .works .cards {padding-inline:var(--side)}
+  .works .cards li:nth-child(even) {top:min(6vw,92px)}
+  .works .cards {padding-bottom:min(6vw,92px)}
+  .works .card__t {font-size:clamp(17px,1.45vw,23px)}
+  .next,.rental {padding-bottom:var(--sec)}
+  .panel-wrap {padding:0 max(2.5vw,(100% - 1460px)/2)}
+  .partners .panel {padding:clamp(64px,6vw,96px) clamp(32px,4vw,70px)}
+  .panel > .hl {padding:0}
+  .logos,.recruit,.partners .panel > .kari {margin-inline:0}
+  .recruit {padding:clamp(28px,3vw,48px)}
+  .recruit h3 {font-size:clamp(22px,1.8vw,27px)}
+  .step p {font-size:clamp(16px,1.35vw,20px);text-wrap:balance}
+  .finale__btns .btn {width:min(380px,calc(50% - 12px))}
+  .about,.org,.works,.next,.rental,.news,.finale,.sap {scroll-margin-top:-72px}
+  #supporter,#process {scroll-margin-top:24px}
+}
+@media (min-width:768px) and (max-aspect-ratio:1/1) {
+  .hero__title {--logo-width:90vw;top:calc(40svh - 15vw)}
+  .hero__bottom {bottom:18svh}
+  .hero__kicker {font-size:4.2vw}
+}
+@media (min-width:768px) and (max-width:1099px) {
+  .making img,.making__share {margin-bottom:20px}
+  .making li p {font-size:15px}
+  .sap__win {aspect-ratio:1.65}
+  .sap__venues {inset:auto 20px 20px;gap:14px}
+  .venue {padding:18px}
+  .venue span {font-size:14px}
+  .sched,.share {grid-template-columns:1fr;gap:28px}
+  .works__head .btn {width:230px;padding-inline:22px}
+  .logos {gap:16px}
+  .logos li {aspect-ratio:1.55}
+  .sap__lead,.rental .lede,.org__grid,.logos,.recruit,.cards,.next__list {margin-top:40px}
+}
+@media (min-width:768px) and (max-width:900px) {
+  .about > div {display:grid;grid-template-columns:1fr 1.1fr;column-gap:28px}
+  .about .body {grid-area:1/2/3;align-self:center;margin:0}
+  .about .lede {font-size:4.3vw;margin-top:12px}
+  .making h3 {font-size:16px;gap:8px}
+  .org__grid {grid-template-columns:1fr;gap:16px}
+  .org__name b {font-size:28px}
+}
+@media (min-width:1100px) {
+  .recruit {grid-template-columns:minmax(340px,2fr) minmax(0,3fr);gap:var(--gutter)}
+  .tier ul {column-gap:24px}
 }

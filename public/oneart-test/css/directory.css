@@ -65,3 +65,22 @@ progress::-webkit-progress-value {background:var(--ink)}
 .info__bio {word-break:auto-phrase}
 .is-phrased .info__bio {word-break:keep-all;overflow-wrap:anywhere}
 .av:focus-visible {outline:5px solid var(--ink);outline-offset:4px}
+
+/* 作品ページと同じ左右の基準線。作家の長い略歴には行幅を設ける */
+@media (min-width:768px) {
+  .ah,.listview {padding-inline:max(6.5vw,(100% - 1320px)/2)}
+  .list {column-gap:clamp(20px,2vw,34px)}
+  .ac-name {font-size:clamp(16px,1.35vw,20px)}
+  .info__bio {font-size:16px;line-height:1.9}
+}
+@media (min-width:768px) and (max-width:1023px) {
+  .wheel {--size:min(39vw,34svh,340px);--distance:calc(var(--size)*.82)}
+  .info {max-width:660px}
+  .info h2 {font-size:32px}
+  .pager {margin-block:22px 36px}
+}
+@media (min-width:1024px) {
+  .wheel {max-width:1480px;margin-inline:auto;padding-inline:min(5vw,74px) min(7vw,104px);column-gap:min(5vw,80px);grid-template-columns:46% minmax(0,1fr)}
+  .info {width:100%;max-width:36em;justify-self:start}
+  .info h2 {font-size:clamp(30px,2.7vw,42px)}
+}
