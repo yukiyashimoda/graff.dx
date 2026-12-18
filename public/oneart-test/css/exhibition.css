@@ -68,19 +68,21 @@
 
 .about .lede span { display:block; }
 .finale__ink { position:absolute; bottom:0; left:0; width:100%; height:60%; pointer-events:none; opacity:.62; }
-@media (min-width:768px) {
-  .works .cards { padding-bottom:clamp(60px,7vw,140px); }
-  .works .cards li:nth-child(even) { position:relative; top:clamp(60px,7vw,140px); }
+@media (min-width:1024px) {
+  .works .cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 
 /* 展示の幅を揃える。背景と水彩だけは画面の端まで広げる */
 @media (min-width:768px) {
   :root {
     --side:max(6.5vw, (100% - 1320px) / 2);
-    --sec:clamp(96px,9vw,148px);
-    --blk:clamp(64px,6.4vw,100px);
-    --gutter:clamp(28px,4vw,68px);
+    --sec:clamp(80px,7.4vw,120px);
+    --blk:clamp(48px,4.6vw,72px);
+    --gutter:clamp(28px,3.6vw,52px);
   }
+  /* ヒーローの画角は保ち、本文と展示はひと回り内側に揃える */
+  .sec:not(.hero),.ft {--side:max(7vw,(100% - 1120px)/2)}
+  .sec:not(.hero) {--space:clamp(32px,3.2vw,48px)}
   .hd,.ft,.menu {padding-inline:var(--side)}
   .ft {padding-bottom:52px;column-gap:clamp(36px,7vw,120px)}
   .menu__list {margin-inline:auto}
@@ -103,48 +105,75 @@
   .hd__nav .burger {margin-left:calc(var(--actions) + var(--nav-gap))}
   .side {z-index:31;inset:15px calc(var(--side) + 44px + var(--nav-gap)) auto auto;width:var(--actions);transform:none}
   .side a {height:42px;font-size:14px;letter-spacing:.035em;box-shadow:none}
-  .hl {align-items:baseline;gap:12px clamp(20px,2.6vw,44px)}
-  .hl__en,.making .hl__en {font-size:clamp(48px,6.5vw,96px);letter-spacing:-.035em}
-  .hl__ja,.making .hl__ja {font-size:clamp(16px,1.42vw,21px);padding:0;white-space:nowrap}
-  .making .hl,.panel > .hl {display:flex;align-items:baseline;gap:12px clamp(20px,2.6vw,44px)}
-  .about {gap:var(--gutter)}
-  .about .lede {font-size:min(3.75vw,56px);margin-top:28px;letter-spacing:.015em}
-  .about .body,.org__body .body,.news__lead,.works__lead,.share__text {text-wrap:pretty;max-width:38em}
+  .hl {align-items:baseline;gap:12px clamp(18px,2vw,30px)}
+  .hl__en,.making .hl__en {font-size:clamp(44px,5vw,68px);letter-spacing:-.035em}
+  .hl__ja,.making .hl__ja {font-size:clamp(16px,1.28vw,18px);padding:0;white-space:nowrap}
+  .making .hl,.panel > .hl {display:flex;align-items:baseline;gap:12px clamp(18px,2vw,30px)}
+  .lede,.finale__text {font-size:clamp(18px,1.8vw,25px)}
+  .sap__lead,.rental .lede,.org__grid,.logos,.recruit,.cards,.next__list,
+  .steps,.cta,.works__more,.news__foot {margin-top:var(--space)}
+  .sec .btn {height:50px;font-size:15px;padding-inline:24px}
+  .org__body .btn,.finale__btns .btn {max-width:320px}
+  .about {gap:var(--gutter);padding-block:var(--sec)}
+  .about .body {max-width:26em}
+  .about .compare {width:100%;max-width:560px;justify-self:end}
+  .about .lede {font-size:min(3.25vw,42px);margin-top:28px;letter-spacing:.015em}
+  .org__body .body,.news__lead,.works__lead,.share__text {text-wrap:pretty;max-width:38em}
   .compare figcaption {flex-wrap:wrap;gap:6px 16px}
-  .making ol,.works .cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,5vw,80px) var(--gutter)}
+  .making ol {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space) var(--gutter);margin-top:32px}
+  .making img,.making__share {margin-bottom:20px}
+  .making li p {margin-top:6px;line-height:1.8;text-wrap:pretty}
+  .making li:not(:first-child) {max-width:clamp(396px,56svh,460px);width:100%}
+  .making li:nth-child(even) {justify-self:end}
   .making {margin-bottom:0}
   .making li:first-child {display:flex;align-items:baseline;gap:var(--gutter)}
   .making li:first-child h3 {flex:none}
   .making li:first-child p {margin:0}
-  .making h3 {font-size:clamp(17px,1.6vw,25px);gap:12px}
-  .making__share {font-size:min(15vw,228px)}
+  .making h3 {font-size:clamp(17px,1.45vw,20px);gap:12px}
+  .making__share {font-size:min(12vw,154px)}
   .sap__head,.news__head {grid-template-columns:minmax(0,1fr)}
-  .sap__win {margin-inline:var(--side);aspect-ratio:2.1}
-  .sap__venues {inset:auto 4% 8%;gap:3%}
-  .venue b {font-size:clamp(26px,2.6vw,40px)}
-  .stat dd {font-size:min(5.6vw,86px);white-space:nowrap}
+  .sap__win {margin-inline:var(--side);margin-top:var(--space);aspect-ratio:2.75}
+  .venue b {font-size:clamp(24px,2.15vw,31px)}
+  .stat dd {font-size:min(4.6vw,64px);white-space:nowrap}
   .sched,.share {grid-template-columns:min(26%,300px) minmax(0,1fr);gap:var(--gutter)}
   .org,.works,.next,.rental {padding-top:var(--sec);padding-bottom:0}
   .org__grid {grid-template-columns:2fr 3fr;gap:var(--gutter)}
-  .org__name b {font-size:min(3vw,42px)}
+  .org__name b {font-size:min(2.5vw,32px)}
   .works__head {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--gutter);align-items:center}
   .works__head .btn {position:static;grid-area:1/2;margin:0}
-  .works__lead {grid-column:1/-1;max-width:45em;text-wrap:balance}
-  .works .cards {padding-inline:var(--side)}
-  .works .cards li:nth-child(even) {top:min(6vw,92px)}
-  .works .cards {padding-bottom:min(6vw,92px)}
-  .works .card__t {font-size:clamp(17px,1.45vw,23px)}
+  .works__lead {grid-column:1/-1;max-width:45em}
+  .works__lead span {display:block}
+  .works .cards {padding:0 var(--side);gap:40px clamp(24px,2.5vw,36px)}
+  .works .card__body {padding:16px 36px 0 0}
+  .works .card__t {font-size:clamp(16px,1.3vw,18px);letter-spacing:.025em}
+  .works .card__arrow {width:28px;height:28px;bottom:14px}
+  .works .card__box {padding-top:4px}
+  .stat {padding-block:24px}
+  .sap__venues {inset:auto 3% 7%;gap:3%}
+  .venue {padding:16px 22px}
+  .next__list li {padding-block:22px}
+  .next__list li > span {font-size:18px}
+  .next__list li > b,.sched h3 {font-size:24px}
+  .sched li > b {font-size:23px}
+  .bar {height:104px}
+  .bar b {font-size:32px}
+  .finale {padding-bottom:var(--sec)}
+  .finale__logo {max-width:800px;margin-inline:auto}
   .next,.rental {padding-bottom:var(--sec)}
-  .panel-wrap {padding:0 max(2.5vw,(100% - 1460px)/2)}
-  .partners .panel {padding:clamp(64px,6vw,96px) clamp(32px,4vw,70px)}
+  .panel-wrap {padding:0 max(2.5vw,(100% - 1240px)/2)}
+  .partners .panel {padding:clamp(48px,4.6vw,72px) clamp(32px,4.5vw,60px)}
   .panel > .hl {padding:0}
   .logos,.recruit,.partners .panel > .kari {margin-inline:0}
   .recruit {padding:clamp(28px,3vw,48px)}
-  .recruit h3 {font-size:clamp(22px,1.8vw,27px)}
+  .recruit h3 {font-size:clamp(20px,1.65vw,24px)}
   .step p {font-size:clamp(16px,1.35vw,20px);text-wrap:balance}
   .finale__btns .btn {width:min(380px,calc(50% - 12px))}
   .about,.org,.works,.next,.rental,.news,.finale,.sap {scroll-margin-top:-72px}
   #supporter,#process {scroll-margin-top:24px}
+}
+@media (min-width:768px) and (max-height:800px) {
+  .making ol {margin-top:24px;row-gap:28px}
+  .making img,.making__share {margin-bottom:16px}
 }
 @media (min-width:768px) and (max-aspect-ratio:1/1) {
   .hero__title {--logo-width:90vw;top:calc(40svh - 15vw)}
@@ -152,9 +181,7 @@
   .hero__kicker {font-size:4.2vw}
 }
 @media (min-width:768px) and (max-width:1099px) {
-  .making img,.making__share {margin-bottom:20px}
-  .making li p {font-size:15px}
-  .sap__win {aspect-ratio:1.65}
+  .sap__win {aspect-ratio:1.9}
   .sap__venues {inset:auto 20px 20px;gap:14px}
   .venue {padding:18px}
   .venue span {font-size:14px}
@@ -162,7 +189,6 @@
   .works__head .btn {width:230px;padding-inline:22px}
   .logos {gap:16px}
   .logos li {aspect-ratio:1.55}
-  .sap__lead,.rental .lede,.org__grid,.logos,.recruit,.cards,.next__list {margin-top:40px}
 }
 @media (min-width:768px) and (max-width:900px) {
   .about > div {display:grid;grid-template-columns:1fr 1.1fr;column-gap:28px}

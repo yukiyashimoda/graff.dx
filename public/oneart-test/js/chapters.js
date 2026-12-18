@@ -41,10 +41,10 @@
   if (window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     gsap.matchMedia().add(desktop.media, () => {
-      document.querySelectorAll('.works .cards li').forEach((el,i) => {
-        gsap.fromTo(el, {y:i%2 ? 38 : 12}, {y:i%2 ? -38 : -12, ease:'none',
-          scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:.45}});
-      });
+      // 行の基準線を保ちながら作品全体を少しだけ動かす。
+      const cards = document.querySelector('.works .cards');
+      gsap.fromTo(cards, {y:12}, {y:-12, ease:'none',
+        scrollTrigger:{trigger:cards,start:'top bottom',end:'bottom top',scrub:.45}});
     });
   }
   // 終章に近づいたときだけ水彩を用意。画面外での停止はインク側が行う。
