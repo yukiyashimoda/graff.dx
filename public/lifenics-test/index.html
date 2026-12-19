@@ -8,149 +8,181 @@
 <base href="/lifenics-test/">
 <title>株式会社ライフニックス 採用情報（デモ）</title>
 <meta name="description" content="札幌市東区の株式会社ライフニックスで、未経験から始める現場作業員と、資格を活かす消防設備点検・工事スタッフを募集しています。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* ライフニックス 求人ページ デモ 2026-12-19 案B（白）。design/gen8.py で作る。写真は Pexels の仮写真（design/stock/CREDITS.txt） */
-html{scroll-behavior:smooth}body{margin:0}
+#lf-film{--logo:url("img/logo.png");--sZdlS32KvNI:url("img/sZdlS32KvNI.webp");--7mtBqZo5G6I:url("img/7mtBqZo5G6I.webp");--p35:url("img/p35.webp");--p55:url("img/p55.webp");--f21812143:url("img/f21812143.webp");--f16442680:url("img/f16442680.webp");--f17842832:url("img/f17842832.webp");--f36595991:url("img/f36595991.webp");;container-type:inline-size;background:#fff;color:#151515;--red:#db231d;--pad:5.5cqw;--ease:cubic-bezier(.22,.76,.17,1);font:500 14px/1.75 "Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;overflow:hidden;color-scheme:light}
+#lf-film *{box-sizing:border-box}
+#lf-film :is(h1,h2,p,button,figure){font:inherit;letter-spacing:inherit;margin:0;padding:0;color:inherit}
+#lf-film button,#lf-film summary{border:0;background:none;cursor:pointer;text-align:left}
+#lf-film .flex{display:flex;align-items:center;justify-content:space-between}
+#lf-film .mast{padding:0 var(--pad);height:clamp(60px,8.2cqw,80px)}
+#lf-film .logo{width:clamp(105px,16cqw,152px);height:40px;background:var(--logo) left center/contain no-repeat}
+#lf-film .mast button{font-size:12px;font-weight:700;display:flex;align-items:center;gap:12px;height:46px}
+#lf-film .mast i{width:28px;height:28px;display:grid;place-items:center;background:var(--red);color:white;border-radius:50%;font:16px Arial}
+#lf-film .hero{height:clamp(430px,67cqw,690px);position:relative;isolation:isolate;overflow:hidden;--split:50%;--slant:3%;background:var(--red)}
+#lf-film .shot{position:absolute;inset:0;width:100%;height:100%;color:white;transition:clip-path .85s var(--ease);isolation:isolate}
+#lf-film .shot:before,#lf-film .shot:after{position:absolute;content:"";inset:0;z-index:-1}
+#lf-film .shot:before{width:58%;background:var(--portrait) var(--pos)/cover no-repeat;filter:saturate(.76) contrast(1.06);transition:width .85s var(--ease),transform .85s var(--ease);animation:lfOpen 1.35s var(--ease)}
+@keyframes lfOpen{from{transform:scale(1.09)}}
+#lf-film .shot:after{background:linear-gradient(0deg,#050a10db 0%,#050c16a6 22%,#15273500 66%)}
+#lf-film .one{--portrait:var(--sZdlS32KvNI);--pos:56% 44%;clip-path:polygon(0 0,calc(var(--split) + var(--slant) - 1.5px) 0,calc(var(--split) - var(--slant) - 1.5px) 100%,0 100%)}
+#lf-film .two{--portrait:var(--f21812143);--pos:60% 28%;clip-path:polygon(calc(var(--split) + var(--slant) + 1.5px) 0,100% 0,100% 100%,calc(var(--split) - var(--slant) + 1.5px) 100%)}
+#lf-film .two:before{left:auto}
+#lf-film .tag{position:absolute;bottom:5%;width:37%;left:5%;height:clamp(44px,6.6cqw,76px);border-top:1px solid #ffffff87;padding-top:12px;transition:left .85s var(--ease),width .85s var(--ease);font-size:clamp(14px,2.15cqw,23px);font-weight:700;line-height:1.4;white-space:nowrap}
+#lf-film .two .tag{left:54%;width:41%}
+#lf-film .arrow{width:clamp(30px,5.4cqw,52px);aspect-ratio:1;border:1px solid #ffffff94;border-radius:50%;display:grid;place-items:center;font:400 clamp(17px,3cqw,28px)/1 Arial;transition:.35s}
+#lf-film .shot:hover .arrow{background:#fff;color:#151515}
+#lf-film h1{position:absolute;bottom:21%;left:5%;color:#fff;pointer-events:none;font-weight:900;font-size:6.65cqw;line-height:1.22;letter-spacing:-.045em;-webkit-text-stroke:.02em;text-shadow:0 1px 22px #121b2633}
+#lf-film h1 em{font:700 1.19em/.8 Arial;letter-spacing:-.05em;margin-right:.04em}
+#lf-film .hero.open{--split:105%}
+#lf-film .hero.fire{--split:-5%}
+#lf-film .open .shot:before{width:100%}
+#lf-film .open .shot .tag{left:5%;width:90%}
+#lf-film .open .arrow{background:var(--red);color:white;border:0}
+#lf-film .hero .shot:focus-visible .tag{outline:2px solid #fff}
+@media(hover:hover){
+#lf-film .hero:not(.open):has(.one:hover){--split:57%}
+#lf-film .hero:not(.open):has(.one:hover) .two .tag{left:60%;width:35%}
+#lf-film .hero:not(.open):has(.two:hover){--split:43%}
+#lf-film .hero:not(.open):has(.two:hover) .one .tag{width:31%}
+#lf-film .hero:not(.open) .shot:hover:before{width:62%}
+}
+#lf-film .edit{padding:9cqw var(--pad) 8cqw}
+#lf-film .kicker{display:flex;align-items:center;gap:9px;font:700 10px/1.3 Arial;letter-spacing:.17em}
+#lf-film .kicker:before{content:"";height:7px;width:7px;background:var(--red);border-radius:50%}
+#lf-film h2{font-size:4.8cqw;line-height:1.4;letter-spacing:-.045em;font-weight:800;-webkit-text-stroke:.018em}
+#lf-film .edit h2{margin:2.2cqw 0 4.2cqw}
+#lf-film .frame{position:relative;height:44cqw;margin-right:calc(-1 * var(--pad));overflow:hidden;background:#172632}
+#lf-film .pic{position:absolute;inset:0;background:linear-gradient(30deg,#0714219c,transparent 52%),var(--pic) center var(--at)/cover}
+#lf-film .stamp{position:absolute;left:4%;bottom:5%;color:white;font:400 10cqw/.92 "Helvetica Neue",Arial;letter-spacing:-.065em}
+#lf-film .caption{padding-top:2.7cqw;gap:12px}
+#lf-film .caption p{font-size:clamp(13px,1.85cqw,18px);font-weight:600}
+#lf-film .control{display:flex;align-items:center;gap:7px}
+#lf-film .control button{height:44px;width:44px;border:1px solid #c9c9c9;font:21px Arial;text-align:center;border-radius:50%}
+#lf-film .control button:hover{color:white;background:#171717}
+#lf-film .future{background:var(--red);position:relative;isolation:isolate;overflow:hidden;min-height:36cqw;padding:6cqw var(--pad);color:white;display:flex;flex-direction:column;justify-content:space-between}
+#lf-film .future:before{content:"";position:absolute;inset:0 0 0 36%;background:var(--future) center 34%/cover;filter:grayscale(1) contrast(1.35);mix-blend-mode:multiply;z-index:-1;mask-image:linear-gradient(100deg,transparent,#000 70%)}
+#lf-film .future .kicker:before{display:none}
+#lf-film .future h2{font-size:5.3cqw;margin-top:6cqw}
+#lf-film .future p{font-size:clamp(12px,1.65cqw,16px);margin-top:1.4cqw;font-weight:600}
+#lf-film .jobs{padding:8cqw var(--pad)}
+#lf-film .jobs h2{margin-bottom:4cqw}
+#lf-film details{border-top:1px solid #ccc}
+#lf-film summary{display:flex;align-items:center;gap:12px;padding:22px 0;list-style:none;font-weight:700;font-size:clamp(14px,2.25cqw,22px)}
+#lf-film summary::-webkit-details-marker{display:none}
+#lf-film summary:after{content:"＋";margin-left:auto;color:var(--red);font-size:20px}
+#lf-film details[open] summary:after{content:"−"}
+#lf-film details p{font-size:14px;margin:0 0 24px;line-height:2}
+#lf-film .end{background:#161717;color:white;padding:3.5cqw var(--pad);font-size:12px}
+#lf-film .end button{min-height:44px}
+#lf-film .form{padding:20px 0}
+#lf-film input,#lf-film select{font-size:16px;background:white;color:black;display:block;width:100%;padding:10px;margin:6px 0 12px;border:1px solid #aaa}
+#lf-film .apply{width:100%;background:var(--red);font-size:16px;font-weight:700;padding:22px;text-align:center;color:white;margin-top:14px}
+#lf-film .compact{display:none}
+@container(max-width:560px){
+#lf-film .hero{height:clamp(415px,122cqw,570px);--slant:3%}
+#lf-film .hero .one{--pos:56% center}
+#lf-film .hero .two{--pos:64% center}
+#lf-film h1{font-size:10.5cqw;bottom:24%}
+#lf-film .hero .shot .tag{font-size:clamp(12px,3.85cqw,18px);height:52px;padding-top:10px;bottom:4%;gap:3px}
+#lf-film .hero .shot .arrow{width:26px}
+#lf-film .compact{display:inline}
+#lf-film .edit,#lf-film .jobs{padding-block:12cqw}
+#lf-film h2{font-size:7.4cqw}
+#lf-film .edit h2{margin:4cqw 0 6cqw}
+#lf-film .frame{height:78cqw}
+#lf-film .stamp{font-size:17cqw}
+#lf-film .caption{padding-top:5cqw}
+#lf-film .control{gap:2px}
+#lf-film .future{min-height:71cqw;padding-block:9cqw}
+#lf-film .future h2{font-size:8cqw}
+#lf-film .future p{margin-top:3cqw}
+#lf-film .future:before{left:25%}
+}
+@media(prefers-reduced-motion:reduce){#lf-film *,#lf-film *:before{transition:none!important;animation:none!important}}
 
-.w{--red:#d10800;--ink:#111;--sub:#555;--line:rgba(0,0,0,.12);container-type:inline-size;background:#fff;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-feature-settings:"palt"}
-.w *{box-sizing:border-box}.w p,.w h1,.w h2,.w h3{margin:0;word-break:auto-phrase}.w img{display:block;max-width:100%}
-.w .en{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.06em}
-.w .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#fff}
-.w .hd img{height:22px;width:auto}.w .hd .r{display:flex;gap:18px;align-items:center;font-size:13px;font-weight:700}.w .hd .nav{display:none}
-.w .ent{display:inline-flex;align-items:center;height:36px;padding:0 16px;background:var(--red);color:#fff;font-size:13px;font-weight:700}
-.w .kv{position:relative;height:440px;overflow:hidden}
-.w .kv img{width:100%;height:100%;object-fit:cover;object-position:40% 15%}
-.w .kv .k{position:absolute;left:16px;bottom:14px;color:#fff;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
-.w .ht{padding:28px 20px 8px}
-.w .ht h1{font-size:38px;line-height:1.3;font-weight:900;letter-spacing:.01em}
-.w .ht h1 .r{color:var(--red)}
-.w .ht .sub{margin-top:16px;font-size:14px;line-height:1.85;color:var(--sub)}
-.w .ht ol{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
-.w .ht li{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:700}
-.w .ht li .en{color:var(--red);font-size:18px;margin-right:12px}
-.w .job{position:relative;padding:48px 0 16px}
-.w .job .big{position:relative;height:420px;overflow:hidden}
-.w .job .big img{width:100%;height:100%;object-fit:cover}
-.w .job .no{position:absolute;left:16px;top:6px;font-size:120px;line-height:1;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.25)}
-.w .job .tx{padding:24px 20px 0}
-.w .job .lbl{font-size:14px;color:var(--red)}
-.w .job h3{margin-top:4px;font-size:28px;font-weight:900;line-height:1.35}
-.w .job .bd{margin-top:14px;font-size:15px;line-height:1.9;color:var(--sub)}
-.w .job dl{margin:22px 0 0;border-top:1px solid var(--ink)}
-.w .job dl div{display:grid;grid-template-columns:64px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
-.w .job dt{font-size:12px;color:#888;padding-top:3px}.w .job dd{margin:0;font-size:16px;font-weight:700}
-.w .job .nd{margin-top:14px;font-size:13px;line-height:1.7;color:var(--sub)}
-.w .job .more{margin-top:22px;display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 18px;border:1.5px solid var(--ink);font-size:14px;font-weight:700}
-.w .strip{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:56px}
-.w .strip img{width:100%;aspect-ratio:1;object-fit:cover}
-.w .sh{padding:64px 20px 8px}
-.w .sh .en{font-size:15px;color:var(--red)}.w .sh h2{margin-top:6px;font-size:26px;font-weight:900}
-.w .st{padding:20px 20px 64px;display:grid;grid-template-columns:1fr 1fr;gap:0}
-.w .st div{padding:18px 0;border-top:1px solid var(--ink)}
-.w .st b{display:block;font-size:30px;font-weight:900;line-height:1.2}
-.w .st span{display:block;margin-top:4px;font-size:13px;color:var(--sub);line-height:1.6;padding-right:10px}
-.w .cta{background:var(--red);color:#fff;padding:44px 20px 48px}
-.w .cta .en{font-size:56px;line-height:1}
-.w .cta p{margin-top:10px;font-size:15px;line-height:1.8}
-.w .cta .go{margin-top:22px;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 20px;background:#fff;color:var(--ink);font-weight:900;font-size:16px}
-@container (min-width:700px){
-  .w br.sp{display:none}
-  .w .hd{padding:16px 32px}.w .hd .nav{display:flex;gap:22px}
-  .w .kv{height:520px}.w .kv .k{left:40px;bottom:20px}
-  .w .ht{padding:44px 40px 8px}.w .ht h1{font-size:54px}
-  .w .ht ol{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
-  .w .job .big{height:500px}.w .job .no{left:32px;font-size:160px}.w .job .tx{padding:28px 40px 0}
-  .w .job .tx .cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-  .w .strip{grid-template-columns:repeat(4,1fr)}
-  .w .sh{padding:88px 40px 8px}.w .st{padding:24px 40px 88px;grid-template-columns:repeat(4,1fr);gap:0 24px}
-  .w .cta{padding:56px 40px}.w .cta .go{max-width:360px}
+body{margin:0}
+#lf-film dl{margin:0 0 32px;font-size:14px}
+#lf-film dl div{display:grid;grid-template-columns:minmax(86px,19%) 1fr;gap:10px;border-top:1px solid #eee;padding:14px 0}
+#lf-film dt{font-weight:700}#lf-film dd{margin:0}
+#lf-film .phone{text-align:center;font-size:12px;margin:-3cqw 0 5cqw}
+#lf-film .phone a{color:inherit;font-size:16px;display:inline-block;line-height:44px;font-weight:bold}
+#lf-film .submit{background:#191919;color:white;text-align:center;padding:14px;width:100%}
+#lf-film .form p{text-align:center;margin-top:12px}
+#lf-film .hero{height:clamp(510px, min(67cqw,88svh),1000px)}
+#lf-film .mast{height:clamp(62px,6.2cqw,98px)}
+#lf-film h1{font-size:min(6.65cqw,10svh);bottom:23%}
+#lf-film .shot .tag{height:clamp(54px,6.4cqw,10svh)}
+#lf-film .shot:focus-visible .tag{outline-offset:4px}
+#lf-film .edit,#lf-film .jobs{max-width:1500px;margin:auto}
+@container(max-width:560px){
+#lf-film .hero{height:clamp(415px,122cqw,570px)}
+#lf-film h1{font-size:10.5cqw;bottom:24%}
+#lf-film dl div{font-size:13px}
 }
-@container (min-width:1200px){
-  .w .hd{padding:18px 56px}
-  .w .kv{height:640px}.w .kv .k{left:72px;bottom:28px;font-size:16px}
-  .w .ht{padding:64px 72px 16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:72px;align-items:end}
-  .w .ht h1{font-size:76px}.w .ht ol{display:block;margin:0}
-  .w .jobs2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-  .w .job{padding-top:88px}.w .job .big{height:600px}.w .job .tx{padding:32px 56px 0}.w .job .tx .cols{display:block}
-  .w .strip{margin-top:88px}
-  .w .sh{padding:112px 72px 8px}.w .sh h2{font-size:36px}.w .st{padding:28px 72px 112px}.w .st b{font-size:40px}
-  .w .cta{padding:72px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}.w .cta .en{font-size:96px}.w .cta .go{width:400px}
-}
+@container(min-width:1100px){#lf-film .edit,#lf-film .jobs{padding-block:6cqw}#lf-film .frame{height:min(42cqw,680px)}}
 
-.w a{color:inherit;text-decoration:none}
-.w .ht li a{display:flex;justify-content:space-between;align-items:center;width:100%}
-.w .ben,.w .req{padding:64px 20px}
-.w .ben{background:#f4f4f2}
-.w .ben .en,.w .req .en{font-size:15px;color:var(--red)}.w .ben h2,.w .req h2{margin-top:6px;font-size:26px;font-weight:900}
-.w .ben dl{margin:24px 0 0;display:grid;gap:0;border-top:1px solid var(--ink)}
-.w .ben dl div{display:grid;grid-template-columns:96px 1fr;padding:16px 0;border-bottom:1px solid var(--line)}
-.w .ben dt{font-size:13px;font-weight:700}.w .ben dd{margin:0;font-size:14px;line-height:1.75;color:var(--sub)}
-.w .src{margin-top:14px;font-size:12px;color:#888;line-height:1.7}
-.w details{margin-top:24px;border-top:1px solid var(--ink)}
-.w summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:18px 0;font-size:18px;font-weight:900}
-.w summary::-webkit-details-marker{display:none}
-.w summary .en{color:var(--red);font-size:20px}
-.w summary i{margin-left:auto;width:14px;height:14px;position:relative;flex:none}
-.w summary i:before,.w summary i:after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--ink)}
-.w summary i:after{transform:rotate(90deg)}.w details[open] summary i:after{display:none}
-.w details dl{margin:0;border-top:1px solid var(--line)}
-.w details dl div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.w details dt{font-size:13px;font-weight:700}.w details dd{margin:0;font-size:14px;line-height:1.75;color:var(--sub)}
-.w .cta{display:block}
-.w .ctl p+p{margin-top:10px}
-.w .fm{margin-top:28px;display:grid;gap:16px}
-.w .fm fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
-.w .fm legend,.w .fm label{font-size:13px;font-weight:700}
-.w .fm legend{margin-bottom:8px}
-.w .fm label{display:grid;gap:8px}
-.w .fm .rd{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);font-size:15px}
-.w .fm .rd input{width:18px;height:18px;accent-color:#fff;margin:0}
-.w .fm input[type=text],.w .fm input[type=tel],.w .fm select{height:52px;padding:0 14px;border:0;border-radius:0;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:500}
-.w .fm .go{border:0;cursor:pointer;width:100%;margin-top:6px;font-family:inherit}
-.w .fm .msg{margin:0;font-size:13px}
-.w .tl{margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,.5)}
-.w .tl p{font-size:13px;font-weight:700}.w .tl a.en{display:block;margin-top:4px;font-size:40px;line-height:1.1;white-space:nowrap}.w .tl small{font-size:12px}
-.w .ft{padding:40px 20px 40px;display:grid;gap:16px}
-.w .ft img{height:26px;width:auto}.w .ft p{margin:0;font-size:13px;line-height:1.9;color:var(--sub)}
-.w .bar{position:static;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
-.w .bar a{display:flex;align-items:center;justify-content:center;height:50px;font-weight:900;font-size:15px}
-.w .bar .b1{background:var(--red);color:#fff}.w .bar .b2{border:1.5px solid var(--ink)}
-@container (min-width:700px){
-  .w .ben,.w .req{padding:88px 40px}
-  .w .ben dl{grid-template-columns:1fr 1fr;column-gap:32px}
-  .w details dl div{grid-template-columns:140px 1fr}
-  .w .fm{grid-template-columns:1fr 1fr}.w .fm fieldset,.w .fm .go,.w .fm .msg{grid-column:1/3}
-  .w .fm fieldset{grid-template-columns:1fr 1fr}.w .fm legend{grid-column:1/3}
-  .w .ft{padding:48px 40px 40px}
-}
-@container (min-width:1200px){
-  .w .ben,.w .req{padding:112px 72px}.w .ben h2,.w .req h2{font-size:36px}
-  .w .ben dl{grid-template-columns:repeat(3,1fr)}
-  .w .req{display:grid;grid-template-columns:320px 1fr;column-gap:72px;align-content:start}.w .req > .en{grid-column:1;grid-row:1}.w .req > h2{grid-column:1;grid-row:2}.w .req details,.w .req .src{grid-column:2}.w .req details#req01{grid-row:1/4;margin-top:0}.w .req details#req02{grid-row:4}.w .req .src{grid-row:5}
-  .w .cta{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;gap:0 72px;align-items:start}
-  .w .ctl{grid-column:1;grid-row:1}.w .fm{grid-column:2;grid-row:1/3;margin-top:0}.w .tl{grid-column:1;grid-row:2;align-self:end}
-  .w .fm .go{width:100%}
-  .w .ft{padding:56px 72px;grid-template-columns:auto 1fr;align-items:center;gap:40px}
-  .w .bar{display:none}
-}
+#lf-film .shot:before{top:-1px;bottom:-1px}
+#lf-film .open .one:before{background-position:54% 56%}
+#lf-film .open .two:before{background-position:60% 32%}
+#lf-film .shot:before{transition:width .85s var(--ease),transform .85s var(--ease),background-position .85s var(--ease)}
+#lf-film .open .compact{display:none}
+#lf-film .form{scroll-margin:20px}
+</style></head><body><div id="lf-film" lang="ja" aria-label="ライフニックス 採用サイト">
 
-.w{width:auto !important}
-.w .bar{position:fixed;left:0;right:0;bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
-.w .ft{padding-bottom:120px}
-</style>
-</head>
-<body>
-<div class="w"><header class="hd"><img src="img/logo.png" alt="株式会社ライフニックス"><div class="r"><span class="nav"><a href="#work">仕事</a><a href="#company">会社</a><a href="#req">募集要項</a></span><a class="ent" href="#apply">応募する</a></div></header><section class="kv"><img src="img/fpump.jpg" alt=""><p class="k en">RECRUIT ／ SAPPORO</p></section><section class="ht"><div><h1>5年後の自分が<br>胸を張れる<br class="sp">経験を</h1><p class="sub">未経験から始める現場作業員と、資格を活かす消防設備点検・工事スタッフを募集しています</p></div><ol><li><a href="#job01"><span><span class="en">01</span>現場作業員</span><span>→</span></a></li><li><a href="#job02"><span><span class="en">02</span>消防設備点検・工事スタッフ</span><span>→</span></a></li></ol></section><div class="jobs2" id="work"><article class="job" id="job01"><div class="big"><img src="img/p2.jpg" alt=""><span class="no en">01</span></div><div class="tx"><p class="lbl en">JOB 01</p><h3>現場作業員</h3><div class="cols"><p class="bd">ビルやマンションの調査・点検、外壁の改修、解体、内装材や断熱材の撤去。3〜5名の班で、片付けや先輩のサポートなど簡単な作業から始めます。</p><div><dl><div><dt>給与</dt><dd>年収350〜480万円</dd></div><div><dt>休日</dt><dd>完全週休2日</dd></div><div><dt>時間</dt><dd>8:00〜17:00 残業なし</dd></div></dl><p class="nd">応募の条件：学歴・経験・資格は問いません</p><a class="more" href="#req01">この仕事の募集要項<span>→</span></a></div></div></div></article><article class="job" id="job02"><div class="big"><img src="img/fpanel.jpg" alt=""><span class="no en">02</span></div><div class="tx"><p class="lbl en">JOB 02</p><h3>消防設備点検・工事スタッフ</h3><div class="cols"><p class="bd">消防設備の工事と点検に加え、建築設備の点検も行います。病院や大学、大型商業施設、延べ面積10万㎡を超える施設も担当します。</p><div><dl><div><dt>給与</dt><dd>月給30〜50万円</dd></div><div><dt>休日</dt><dd>土日祝</dd></div><div><dt>時間</dt><dd>8:00〜17:00</dd></div></dl><p class="nd">応募の条件：消防設備士 甲種4類と第二種電気工事士。工事の実務3年以上</p><a class="more" href="#req02">この仕事の募集要項<span>→</span></a></div></div></div></article></div><div class="strip"><img src="img/fbell.jpg" alt=""><img src="img/fpipe.jpg" alt=""><img src="img/p25.jpg" alt=""><img src="img/p35.jpg" alt=""></div><section class="sh" id="company"><p class="en">COMPANY</p><h2>ライフニックスで働く</h2></section><div class="st"><div><b>2006</b><span>年に札幌で設立</span></div><div><b>20</b><span>名の会社</span></div><div><b>職長</b><span>や現場管理者へ進める</span></div><div><b>自社の</b><span>キャンプ場とゴルフ練習場を使える</span></div></div><section class="ben"><p class="en">BENEFITS</p><h2>働きやすさ</h2><dl><div><dt>入社祝い金</dt><dd>10万円（現場作業員・試用期間のあとに支給）</dd></div><div><dt>出張</dt><dd>ホテル代と食事代は全額会社負担、1日1,000円の手当</dd></div><div><dt>休み</dt><dd>有給休暇の取得率100%。GW・夏季・年末年始・慶弔の休暇</dd></div><div><dt>通勤</dt><dd>車で通勤できます。無料の駐車場があります</dd></div><div><dt>自社の施設</dt><dd>キャンプ場とゴルフ練習場をいつでも使えます</dd></div><div><dt>観戦</dt><dd>北海道日本ハムファイターズの観戦チケット</dd></div></dl><p class="src">現場作業員の求人（エンゲージ）の福利厚生より</p></section><section class="req" id="req"><p class="en">RECRUITMENT</p><h2>募集要項</h2><details id="req01" open><summary><span class="en">01</span>現場作業員<i></i></summary><dl><div><dt>職種</dt><dd>現場作業員（正社員）</dd></div><div><dt>仕事内容</dt><dd>ビルやマンションの調査・点検、外壁の改修・修繕、解体、内装材や断熱材の撤去。3〜5名の班で、はじめは先輩のサポートや片付けなど簡単な作業から</dd></div><div><dt>応募資格</dt><dd>学歴・経験・資格は問いません。未経験の方を歓迎します</dd></div><div><dt>給与</dt><dd>年収350〜480万円。賞与・昇給あり</dd></div><div><dt>手当</dt><dd>交通費。出張時はホテル代と食事代を全額負担し、1日1,000円を支給</dd></div><div><dt>勤務時間</dt><dd>8:00〜17:00（休憩2時間：午前と午後に各30分・昼1時間）。残業なし</dd></div><div><dt>休日・休暇</dt><dd>完全週休2日。有給休暇（取得率100%）・GW・夏季・年末年始・慶弔の休暇</dd></div><div><dt>勤務地</dt><dd>札幌市東区東苗穂10条2丁目20-1（車通勤可・無料駐車場あり）</dd></div><div><dt>福利厚生</dt><dd>雇用保険・労災保険・健康保険・厚生年金。退職金共済。作業服や道具の貸与。入社祝い金10万円（試用期間満了後）。自社のキャンプ場とゴルフ練習場の利用。北海道日本ハムファイターズ観戦チケット</dd></div><div><dt>試用期間</dt><dd>あり</dd></div></dl></details><details id="req02" open><summary><span class="en">02</span>消防設備点検・工事スタッフ<i></i></summary><dl><div><dt>職種</dt><dd>消防設備点検・工事スタッフ（正社員）</dd></div><div><dt>仕事内容</dt><dd>消防設備の工事と点検、建築設備の点検。病院や大学、大型商業施設、延べ面積10万㎡を超える施設の点検整備も行います</dd></div><div><dt>応募資格</dt><dd>消防設備士 甲種4類と第二種電気工事士（必須）。自動火災報知設備の新設または受信機交換の工事の実務3年以上。高校卒業以上。普通自動車免許（AT限定可）</dd></div><div><dt>給与</dt><dd>月給30〜50万円</dd></div><div><dt>勤務時間</dt><dd>8:00〜17:00（休憩60分）</dd></div><div><dt>休日・休暇</dt><dd>土曜・日曜・祝日。有給休暇（6か月後に10日）</dd></div><div><dt>勤務地</dt><dd>札幌市東区東苗穂10条2丁目20-1</dd></div><div><dt>保険・制度</dt><dd>雇用保険・労災保険・健康保険・厚生年金。退職金制度あり（勤続10年以上）</dd></div><div><dt>雇用期間</dt><dd>定めなし</dd></div></dl></details><p class="src">現場作業員はエンゲージ、消防設備点検・工事スタッフはハローワークの求人の内容です</p></section><section class="cta" id="apply"><div class="ctl"><p class="en">ENTRY</p><p>下のフォームか電話で受け付けています。</p></div>
-<form class="fm" onsubmit="return false">
-<fieldset><legend>応募する職種</legend><label class="rd"><input type="radio" name="job" value="現場作業員" checked><span>現場作業員</span></label><label class="rd"><input type="radio" name="job" value="消防設備点検・工事スタッフ"><span>消防設備点検・工事スタッフ</span></label></fieldset>
-<label>お名前<input type="text" name="name" autocomplete="name"></label>
-<label>電話番号<input type="tel" name="tel" autocomplete="tel" inputmode="tel"></label>
-<label>連絡してよい時間<select name="time"><option>いつでも</option><option>午前</option><option>午後</option><option>夕方以降</option></select></label>
-<button class="go" type="button" onclick="this.nextElementSibling.hidden=false">送信する<span>→</span></button>
-<p class="msg" role="status" hidden>これはデモのページのため、送信はされません。</p>
-</form>
-<div class="tl"><p>電話での応募</p><a class="en" href="tel:0115226021">011-522-6021</a><small>受付 9:00〜18:00（日曜・祝日を除く）</small></div>
-</section><footer class="ft"><img src="img/logo.png" alt="株式会社ライフニックス"><p>株式会社ライフニックス<br>〒007-0810 札幌市東区東苗穂10条2丁目20-1<br>TEL 011-522-6021　FAX 011-522-6020</p></footer><div class="bar"><a class="b1" href="#apply">応募する</a><a class="b2" href="tel:0115226021">電話する</a></div></div>
-</body>
-</html>
+<div class="flex mast"><div class="logo" role="img" aria-label="ライフニックス"></div><button data-jump="jobs">募集要項<i>↓</i></button></div>
+<div class="hero">
+<button class="shot one"><span class="tag flex"><span>現場作業員</span><span class="arrow">↗</span></span></button>
+<button class="shot two"><span class="tag flex"><span>消防設備<span class="compact"><br></span>点検・工事</span><span class="arrow">↗</span></span></button>
+<h1><em>5</em>年後の自分が<br>胸を張れる経験を</h1>
+</div>
+<div id="work" class="edit" aria-live="polite">
+<div class="kicker">現場作業員の一日</div><h2>最初は、先輩の隣から。</h2>
+<figure class="frame"><div class="pic"></div><div class="stamp"></div></figure>
+<div class="caption flex"><p></p><div class="control"><button aria-label="前の場面">←</button><button aria-label="次の場面">→</button></div></div>
+</div>
+<div class="future"><div class="kicker">5 年 後 の 自 分</div><div><h2></h2><p></p></div></div>
+<div class="jobs" id="req"><h2>募集要項</h2>
+<details id="req01"><summary>現場作業員</summary><dl><div><dt>職種</dt><dd>現場作業員（正社員）</dd></div><div><dt>仕事内容</dt><dd>ビルやマンションの調査・点検、外壁の改修・修繕、解体、内装材や断熱材の撤去。3〜5名の班で、はじめは先輩のサポートや片付けなど簡単な作業から</dd></div><div><dt>応募資格</dt><dd>学歴・経験・資格は問いません。未経験の方を歓迎します</dd></div><div><dt>給与</dt><dd>年収350〜480万円。賞与・昇給あり</dd></div><div><dt>手当</dt><dd>交通費。出張時はホテル代と食事代を全額負担し、1日1,000円を支給</dd></div><div><dt>勤務時間</dt><dd>8:00〜17:00（休憩2時間：午前と午後に各30分・昼1時間）。残業なし</dd></div><div><dt>休日・休暇</dt><dd>完全週休2日。有給休暇（取得率100%）・GW・夏季・年末年始・慶弔の休暇</dd></div><div><dt>勤務地</dt><dd>札幌市東区東苗穂10条2丁目20-1（車通勤可・無料駐車場あり）</dd></div><div><dt>福利厚生</dt><dd>雇用保険・労災保険・健康保険・厚生年金。退職金共済。作業服や道具の貸与。入社祝い金10万円（試用期間満了後）。自社のキャンプ場とゴルフ練習場の利用。北海道日本ハムファイターズ観戦チケット</dd></div><div><dt>試用期間</dt><dd>あり</dd></div></dl></details><details id="req02"><summary>消防設備点検・工事スタッフ</summary><dl><div><dt>職種</dt><dd>消防設備点検・工事スタッフ（正社員）</dd></div><div><dt>仕事内容</dt><dd>消防設備の工事と点検、建築設備の点検。病院や大学、大型商業施設、延べ面積10万㎡を超える施設の点検整備も行います</dd></div><div><dt>応募資格</dt><dd>消防設備士 甲種4類と第二種電気工事士（必須）。自動火災報知設備の新設または受信機交換の工事の実務3年以上。高校卒業以上。普通自動車免許（AT限定可）</dd></div><div><dt>給与</dt><dd>月給30〜50万円</dd></div><div><dt>勤務時間</dt><dd>8:00〜17:00（休憩60分）</dd></div><div><dt>休日・休暇</dt><dd>土曜・日曜・祝日。有給休暇（6か月後に10日）</dd></div><div><dt>勤務地</dt><dd>札幌市東区東苗穂10条2丁目20-1</dd></div><div><dt>保険・制度</dt><dd>雇用保険・労災保険・健康保険・厚生年金。退職金制度あり（勤続10年以上）</dd></div><div><dt>雇用期間</dt><dd>定めなし</dd></div></dl></details><details id="company"><summary>会社と勤務地</summary><p>株式会社ライフニックス<br>札幌市東区東苗穂10条2丁目20-1<br>2006年設立　従業員20名</p></details>
+<button id="apply" class="apply" aria-expanded="false">応募する　↗</button>
+<div class="form" hidden><label>希望職種<select><option>現場作業員</option><option>消防設備点検・工事スタッフ</option></select></label><label>お名前<input autocomplete="off"></label><label>電話番号<input autocomplete="off" type="tel"></label><label>ご連絡の希望時間<select><option>いつでも</option><option>午前</option><option>午後</option><option>夕方以降</option></select></label><button class="submit">送信する</button><p role="status">デモのため送信されません。</p></div></div>
+<div class="phone"><a href="tel:0115226021">電話で応募　011-522-6021</a><br>受付 9:00〜18:00（日曜・祝日を除く）</div><div class="end flex">株式会社ライフニックス<button data-jump="mast">トップへ ↑</button></div>
+<script>
+(()=>{
+const r=document.getElementById('lf-film'),q=s=>r.querySelector(s),all=s=>Array.from(r.querySelectorAll(s)),motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const jobs=[
+{title:'現場作業員',heading:'最初は、先輩の隣から。',future:'教わる側から、<br>教える側へ。',path:'班をまとめる職長、現場管理者へ。',image:'sZdlS32KvNI',steps:[['p35','58%','3〜5人の班で、今日の現場へ。'],['7mtBqZo5G6I','58%','先輩の手伝いや片付けから始める。'],['p55','47%','残業なし。夕方からは、自分の時間。']]},
+{title:'消防設備点検・工事',heading:'その資格で、大きな現場へ。',future:'一台の受信機から、<br>建物全体へ。',path:'消防設備の経験を、建築設備の点検にも。',image:'f21812143',steps:[['f16442680','51%','今日の仕事は、大型施設の設備室から。'],['f17842832','48%','工事の経験を活かして、設備を点検。'],['f36595991','50%','定時は17時。土日と祝日はお休み。']]}
+];
+let role=0,open=false,step=0;
+function scene(animate){
+const [photo,at,text]=jobs[role].steps[step];
+q('.pic').style.setProperty('--pic','var(--'+photo+')');q('.pic').style.setProperty('--at',at);
+q('.stamp').textContent=['08:00','日中','17:00'][step];q('.caption p').textContent=text;
+if(motion&&animate)q('.pic').animate([{opacity:.45,transform:'scale(1.065)'},{opacity:1,transform:'scale(1)'}],{duration:600,easing:'ease-out'});
+}
+function draw(){
+let j=jobs[role];
+q('.hero').className='hero'+(open?role?' open fire':' open':'');
+all('.shot').forEach((b,i)=>{b.inert=open&&role!==i;b.setAttribute('aria-label',open?'職種選択へ戻る':jobs[i].title+'を見る');b.querySelector('.arrow').textContent=open?'×':'↗'});
+q('.edit .kicker').textContent=j.title+'の一日';q('.edit h2').textContent=j.heading;
+q('.future h2').innerHTML=j.future;q('.future p').textContent=j.path;q('.future').style.setProperty('--future','var(--'+j.image+')');
+q('.form select').selectedIndex=role;
+scene(false);
+}
+all('.shot').forEach((b,i)=>b.onclick=()=>{open=!open;role=i;all("details").forEach(d=>d.open=false);step=0;draw()});
+all('.control button').forEach((b,i)=>b.onclick=()=>{step=(step+(i?1:2))%3;scene(true)});
+all('summary').forEach((s,i)=>s.onclick=()=>{if(i<2&&!s.parentElement.open)q('.form select').selectedIndex=i});
+all('[data-jump]').forEach(b=>b.onclick=()=>q('.'+b.dataset.jump).scrollIntoView({behavior:motion?'smooth':'instant'}));
+q('.apply').onclick=()=>{const f=q('.form');f.hidden=!f.hidden;q('.apply').setAttribute('aria-expanded',!f.hidden);q('.apply').textContent=f.hidden?'応募する　↗':'閉じる　×';if(!f.hidden)q('.apply').scrollIntoView({block:'start',behavior:motion?'smooth':'instant'})};
+draw();
+q('.submit').onclick=()=>q('.form p').textContent='デモのため、入力内容は送信されていません。';
+const linked=location.hash.slice(1);
+if(['req01','req02','company'].includes(linked)){
+if(linked==='req02'){role=1;draw()}
+document.getElementById(linked).open=true;
+}
+if(linked==='apply') q('.apply').click();
+})();
+</script>
+</div>
+</body></html>
