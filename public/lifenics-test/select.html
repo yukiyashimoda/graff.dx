@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="format-detection" content="telephone=no">
 <title>仕事を選ぶ｜ライフニックス採用情報（デモ）</title>
-<link rel="stylesheet" href="select/style.css">
-<script src="select/app.js" defer></script>
+<link rel="stylesheet" href="select/style.css?v=3">
+<script src="select/app.js?v=3" defer></script>
 </head>
-<body>
+<body class="picking">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
 <defs>
 <symbol id="game" viewBox="0 0 24 24"><path d="M8 5h8c3 0 4 2 5 6l1 6c0 2-2.2 3-4 1l-3-3H9l-3 3c-1.8 2-4 1-4-1l1-6c1-4 2-6 5-6Z"/><path d="M6 10h4m-2-2v4m7-1h.3m2-2h.3"/></symbol>
@@ -51,31 +51,60 @@
 </span>
 <span class="figure"><span class="num">02</span><span class="pedestal"></span><img src="select/inspector.webp" alt="" draggable="false" fetchpriority="high"><span class="shine"></span></span>
 <span class="title"><small>資格を活かす</small>消防設備点検・工事</span>
-<span class="salary">月給 <b>30〜50</b>万円</span>
+<span class="salary">年収換算 <b>360〜600</b>万円</span>
 <span class="play">この仕事を見る<svg><use href="#arrow"/></svg></span>
 </button>
 </div>
 </div>
 </section>
+<div id="route" hidden>
+<div class="routeHead wrap"><a href="#choose">‹　職種を選び直す</a><span>ライフニックス 採用情報</span></div>
 <section id="profile" class="field" aria-label="仕事のプロフィール">
 <div class="bio">
 <div class="wrap"><div class="portrait"><span class="pedestal"></span><img src="select/builder.webp" alt=""></div>
-<div class="about" aria-live="polite"><div class="eyebrow">JOB PROFILE　/　01</div><h2 tabindex="-1"></h2><strong></strong><p></p></div>
+<div class="about" aria-live="polite"><div class="eyebrow">JOB PROFILE　/　01</div><h2 tabindex="-1"></h2><strong></strong><p></p><div class="strengths" aria-label="この仕事で活きる力"></div><div class="annual"></div><small class="source"></small></div>
 </div>
 </div>
-<div class="wrap detail"><div class="skill"><h3>仕事の特徴</h3><dl></dl></div>
-<div class="story"><h3></h3><p></p><h3></h3><p></p></div>
-</div>
-<div class="wrap actions"><a href="#choose">← 職種を選び直す</a><a class="benefits" href="#req">待遇を見る ↓</a></div>
+<div class="wrap profileLinks"><a href="#day">こんな1日 ↓</a><a href="#future">この仕事の将来 ↓</a></div>
+<section id="day" class="wrap">
+<div class="dayArt"><div class="eyebrow">A DAY AT WORK</div><h2>こんな<span>1日</span></h2>
+<img width="600" height="400" alt=""><small>ある日の例です。作業内容は現場によって変わります。</small></div>
+<ol class="timeline"></ol>
 </section>
+<section id="future">
+<div class="wrap">
+<div class="eyebrow">YOUR NEXT STEP</div><h2>この仕事の将来</h2>
+<div class="next"><div class="badgeHero"><img alt=""></div><div><h3></h3><p></p></div></div>
+<h3 class="licenseHead">次に狙える資格は？</h3>
+<div class="paths"></div>
+<p class="fine">いずれも入社後の選択肢の例です。受験・受講の条件は各資格の公式案内でご確認ください。</p>
+</div>
+</section>
+</section>
+<section id="company">
+<div class="wrap">
+<figure><img width="600" height="400" src="select/crew.webp" alt="札幌の街を背景に、2人のキャラクターが手を振るイラスト"></figure>
+<div class="companyText">
+<div class="eyebrow">ABOUT LIFENICS</div>
+<h2>ライフニックスは<br>こんな会社</h2>
+<p>札幌市東区を拠点に、20人で働く会社です。建物を調べる、直す、解体する。建築工事や環境対策工事のほか、建物の法定点検も手がけています。</p>
+<p class="branch"></p>
+<dl>
+<div><dt>会社名</dt><dd>株式会社ライフニックス</dd></div>
+<div><dt>設立</dt><dd>2006年10月</dd></div>
+<div><dt>所在地</dt><dd>〒007-0810<br>札幌市東区東苗穂10条2丁目20-1<br><a href="https://www.google.com/maps/search/?api=1&amp;query=札幌市東区東苗穂10条2丁目20-1" target="_blank" rel="noopener">地図で見る ↗</a></dd></div>
+<div><dt>電話</dt><dd><a href="tel:0115226021">011-522-6021</a></dd></div>
+</dl>
+</div></div></section>
 <section class="jobs wrap" id="req">
-<h2>待遇・募集要項</h2>
-<p>2職種とも正社員の募集です。勤務地は札幌市東区東苗穂10条2丁目20-1です。</p>
-<div class="compare">
+<div class="eyebrow">WORK STYLE</div><h2>待遇と応募条件</h2>
+<p>正社員　／　札幌市東区東苗穂10条2丁目20-1</p>
+<div id="terms"></div>
+<template id="fieldTerms">
 <article id="req01">
 <h3><img src="select/builder.webp" alt="">現場作業員</h3>
 <dl>
-<div><dt>給与</dt><dd><b>年収350万〜480万円</b><br>賞与・昇給あり</dd></div>
+<div><dt>月収換算</dt><dd><b>約29.2万〜40万円</b><br>掲載年収を12で割った平均額です。実際の月給とは異なる場合があります。<br>賞与・昇給あり</dd></div>
 <div><dt>仕事内容</dt><dd>ビルやマンションの調査・点検、外壁の改修・修繕、解体、内装材や断熱材の撤去</dd></div>
 <div><dt>応募資格</dt><dd>学歴・経験・資格不問</dd></div>
 <div><dt>勤務時間</dt><dd>8:00〜17:00　残業なし<br>休憩は午前・午後各30分と昼1時間</dd></div>
@@ -86,10 +115,12 @@
 <div><dt>福利厚生</dt><dd>作業服・道具の貸与、退職金共済、自社キャンプ場・ゴルフ練習場の利用、北海道日本ハムファイターズ観戦チケット</dd></div>
 </dl><a class="apply" href="#apply">現場作業員で応募する　↓</a>
 </article>
+</template>
+<template id="fireTerms">
 <article id="req02">
 <h3><img src="select/inspector.webp" alt="">消防設備点検・工事スタッフ</h3>
 <dl>
-<div><dt>給与</dt><dd><b>月給30万〜50万円</b></dd></div>
+<div><dt>月収</dt><dd><b>30万〜50万円</b>（掲載月給）</dd></div>
 <div><dt>仕事内容</dt><dd>消防設備の工事・点検、建築設備の点検。病院や大学、大型商業施設などを担当</dd></div>
 <div><dt>応募資格</dt><dd>消防設備士甲種4類と第二種電気工事士の両方が必須。高卒以上、普通自動車免許（AT限定可）</dd></div>
 <div><dt>実務経験</dt><dd>自動火災報知設備の新設または受信機交換の工事経験が3年以上必要です。</dd></div>
@@ -99,29 +130,22 @@
 <div><dt>福利厚生</dt><dd>退職金制度あり（勤続10年以上）</dd></div>
 </dl><a class="apply" href="#apply">消防設備点検・工事で応募する　↓</a>
 </article>
-</div>
-<p class="common">両職種とも雇用保険・労災保険・健康保険・厚生年金に加入します。</p>
+</template>
+<p class="common">雇用保険・労災保険・健康保険・厚生年金に加入します。</p>
 </section>
-<section id="company"><div class="wrap">
-<div><span class="label">会社情報</span><h2>株式会社<br>ライフニックス</h2></div>
-<dl>
-<div><dt>設立</dt><dd>2006年</dd></div>
-<div><dt>従業員</dt><dd>20名</dd></div>
-<div><dt>所在地</dt><dd>〒007-0810<br>札幌市東区東苗穂10条2丁目20-1<br><a href="https://www.google.com/maps/search/?api=1&amp;query=札幌市東区東苗穂10条2丁目20-1" target="_blank" rel="noopener">地図で見る ↗</a></dd></div>
-<div><dt>電話</dt><dd><a href="tel:0115226021">011-522-6021</a></dd></div>
-</dl>
-</div></section>
 <section class="wrap" id="apply"><h2>応募フォーム</h2>
-<div class="form"><label>希望職種<select><option>現場作業員</option><option>消防設備点検・工事スタッフ</option></select></label><label>お名前<input autocomplete="off"></label><label>電話番号<input autocomplete="off" type="tel"></label><label>ご連絡の希望時間<select><option>いつでも</option><option>午前</option><option>午後</option><option>夕方以降</option></select></label><button class="submit">送信する</button><p role="status">デモのため送信されません。</p></div>
+<div class="form"><div class="applicant"><small>応募職種</small><strong></strong></div><label>お名前<input autocomplete="off"></label><label>電話番号<input autocomplete="off" type="tel"></label><label>ご連絡の希望時間<select><option>いつでも</option><option>午前</option><option>午後</option><option>夕方以降</option></select></label><button class="submit">送信する</button><p role="status">デモのため送信されません。</p></div>
 </section>
 <div class="phone"><a href="tel:0115226021">電話で応募　011-522-6021</a><br>受付 9:00〜18:00（日曜・祝日を除く）</div><div class="end flex">株式会社ライフニックス<a href="#choose">トップへ ↑</a></div>
 <footer>採用サイトデモ　｜　募集条件は求人掲載時のものです。<br>現在の募集状況は確認中です。</footer>
+</div>
 </main>
-<nav aria-label="ページメニュー">
-<a href="#choose" aria-current="location"><svg><use href="#game"/></svg>職種選択</a>
-<a href="#profile"><svg><use href="#person"/></svg>仕事内容</a>
+<nav hidden aria-label="ページメニュー">
+<a href="#choose" aria-current="location"><svg><use href="#game"/></svg>職種</a>
+<a href="#profile"><svg><use href="#person"/></svg>仕事</a>
+<a href="#future"><svg viewBox="0 0 24 24"><path d="M3 18 10 11 14 15 21 6M14 6h7v7"/></svg>将来</a>
+<a href="#company"><svg><use href="#corp"/></svg>会社</a>
 <a href="#req"><svg><use href="#pay"/></svg>待遇</a>
-<a href="#company"><svg><use href="#corp"/></svg>会社情報</a>
 <a href="#apply"><svg><use href="#edit"/></svg>応募</a>
 </nav>
 </body></html>
