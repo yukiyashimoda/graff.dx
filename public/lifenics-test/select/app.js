@@ -23,7 +23,7 @@ const profiles=[
   {
     name:'消防設備点検・工事',theme:'fire',type:'小さな違いに気づく専門タイプ',
     intro:'「この表示、いつもと違うかも」。そんな気づきが活きる仕事です。病院や大学、大型商業施設で、消防設備の工事・点検と建築設備の点検を担当します。',
-    annual:'年収換算 360万〜600万円',note:'掲載月給の12か月分',strengths:['違いを見つける','照らし合わせる','記録する'],
+    annual:'年収換算 360万〜600万円',strengths:['違いを見つける','照らし合わせる','記録する'],
     dayAlt:'受信機の表示を確認し、点検票に記録する消防設備スタッフ',
     day:[
       ['8:00','今日の現場は病院','図面を広げて、点検するフロアと設備を確認します。'],
@@ -65,9 +65,8 @@ function setProfile(index){
   $('.about p').textContent=p.intro;
   portrait.src=players[index].querySelector('img').src;
   $('.annual').textContent=p.annual;
-  $('.source').textContent=p.note||'';
   $('.strengths').innerHTML=p.strengths.map(t=>'<span>'+t+'</span>').join('');
-  $('.dayArt img').src='select/'+p.theme+'day.webp';
+  $('.dayArt img').src='/lifenics-test/select/'+p.theme+'day.webp';
   $('.dayArt img').alt=p.dayAlt;
   $('.timeline').innerHTML=p.day.map(([time,title,body])=>
     '<li><b>'+time+'</b><div><h3>'+title+'</h3><p>'+body+'</p></div></li>').join('');
@@ -75,7 +74,7 @@ function setProfile(index){
   $('.next h3').innerHTML=p.goal;
   $('.next p').textContent=p.path;
   $('.paths').innerHTML=p.licenses.map(([want,name,detail,org,url],i)=>
-    '<section><span class="badge" aria-hidden="true">'+(i?'B':'A')+'</span><small>'+want+'</small><h3>'+name+'</h3><p>'+detail+'</p><a href="'+url+'" target="_blank" rel="noopener">'+org+' ↗</a></section>').join('');
+    '<section><span class="badge" aria-hidden="true">'+(i?'B':'A')+'</span><small>'+want+'</small><h3><a href="'+url+'" aria-label="'+name+'（'+org+'）" target="_blank" rel="noopener">'+name+' <span aria-hidden="true">↗</span></a></h3><p>'+detail+'</p></section>').join('');
   pop.disconnect();
   list('.timeline li,.paths section,.dayArt img,#company figure,.next').forEach(el=>pop.observe(el));
   $('#route').className=p.theme;
@@ -83,7 +82,7 @@ function setProfile(index){
 
   $('#company .branch').textContent=p.company;
   $('.applicant strong').textContent=p.name+(index?'スタッフ':'');
-  document.title=p.name+'｜ライフニックス 採用情報（デモ）';
+  document.title=p.name+'｜ライフニックス 採用情報';
 }
 function mark(){
   if(chosen<0)return;
@@ -105,7 +104,7 @@ function render(index,hash='#profile'){
   $('nav').hidden=first;
   if(first){
     chosen=-1;
-    document.title='仕事を選ぶ｜ライフニックス採用情報（デモ）';
+    document.title='仕事を選ぶ｜ライフニックス採用情報';
     window.scrollTo(0,0);
     return;
   }
@@ -165,7 +164,6 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();move(a.hash)}
 });
-$('.submit').onclick=()=>$('.form p').textContent='デモのため、入力内容は送信されていません。';
 window.addEventListener('popstate',restore);
 window.addEventListener('scroll',mark,{passive:true});
 window.addEventListener('resize',mark);

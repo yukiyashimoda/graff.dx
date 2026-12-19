@@ -94,10 +94,9 @@ article dl{margin-bottom:16px}
 .form{margin-top:25px}
 input,select{display:block;border:1px solid #9eaab5;border-radius:5px;width:100%;padding:13px 10px;background:white;color:inherit;font-size:16px;margin:6px 0 16px}
 .submit{width:100%;background:var(--red);font-size:18px}
-.phone,.form p{text-align:center;font-size:13px;margin:15px auto}
+.phone{text-align:center;font-size:13px;margin:15px auto}
 .phone a{font-size:18px;font-weight:800;line-height:44px}
-.end,footer{background:var(--ink);color:white;padding:24px var(--pad);font-size:14px;justify-content:space-between}
-footer{padding-top:0;font-size:12px}
+.end{background:var(--ink);color:white;padding:24px var(--pad);font-size:14px;justify-content:space-between}
 @media(max-width:740px){
 :root{--header:56px;--dock:calc(64px + var(--safe))}
 header{gap:9px;padding:0 4%}
@@ -188,8 +187,6 @@ article h3{font-size:5vw;padding:10px;gap:10px}
   .picking .arena{height:max(420px,calc(100svh - var(--header)));padding-bottom:var(--safe)}
 }
 .annual{font-size:clamp(20px,2vw,30px);font-weight:900;margin-top:18px;letter-spacing:-.04em}
-.source{color:var(--deep);font-size:12px}
-.source:empty{display:none}
 .profileLinks{display:flex;justify-content:center;gap:30px;border-bottom:1px solid #e0e7e9}
 .profileLinks a{display:inline-block;padding:18px 0;font-weight:800;color:var(--deep);font-size:clamp(13px,1.5vw,20px)}
 #day{display:grid;grid-template-columns:46% 1fr;gap:6%;align-items:center;padding-block:clamp(54px,6vw,96px)}
@@ -198,7 +195,6 @@ article h3{font-size:5vw;padding:10px;gap:10px}
 .dayArt h2,#future h2{margin:8px 0 28px;text-align:center}
 .dayArt h2 span{color:var(--deep);font-size:1.25em}
 .dayArt img,#company figure img{width:100%;height:auto;aspect-ratio:1.5;object-fit:contain;background:none;border-radius:0;box-shadow:none}
-.dayArt small{display:block;color:#51616d;font-size:12px;line-height:1.6;margin-top:16px}
 .timeline{margin:0;list-style:none;padding:0}
 .timeline li{display:grid;grid-template-columns:74px 1fr;gap:20px;align-items:start;position:relative;padding-bottom:28px}
 .timeline li:not(:last-child):before{content:"";width:0;border-left:3px dotted var(--shade);height:100%;left:35px;top:14px;position:absolute}
@@ -220,9 +216,6 @@ article h3{font-size:5vw;padding:10px;gap:10px}
 .paths .badge{position:absolute;right:24px;top:22px;color:var(--ink);display:grid;place-items:center;font:900 23px Arial;background:var(--base);width:48px;height:54px;clip-path:polygon(50% 0,100% 23%,100% 76%,50% 100%,0 76%,0 23%);transform:rotate(8deg)}
 .badge:before{content:"";position:absolute;inset:0;background:linear-gradient(30deg,#fff6,transparent 43%),linear-gradient(145deg,transparent 61%,#0001 61%)}
 .paths h3{margin:14px 0;font-size:clamp(20px,1.9vw,28px)}
-.paths p{margin-bottom:16px}
-.paths a{font-size:13px;margin-top:auto;color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.fine{margin:20px 0 0;color:#596672;font-size:13px}
 #company{background:white}
 #company .eyebrow,#req .eyebrow{justify-content:start}
 #company h2,#req h2{margin-top:10px}
@@ -242,7 +235,6 @@ nav a[aria-current]:not(:last-child){color:#b51d18}
   #day{align-items:stretch;gap:32px}
   .dayArt img{max-height:255px}
   .dayArt h2{margin-bottom:15px}
-  .dayArt small{margin:14px auto 0;max-width:26em}
   .timeline li{grid-template-columns:56px 1fr;gap:14px;padding-bottom:22px}
   .timeline li:not(:last-child):before{left:27px}
   .timeline b{font-size:13px}
@@ -268,3 +260,6 @@ nav a[aria-current]:not(:last-child){color:#b51d18}
 .strengths span{background:#ffffffad;color:var(--deep);font-size:clamp(12px,1.12vw,16px);font-weight:700;padding:4px 10px;border-radius:20px}
 .strengths span:before{content:"#";opacity:.7;margin-right:3px}
 @media(max-width:740px){.strengths{justify-content:center;gap:5px}.strengths span{font-size:clamp(10px,3vw,13px);padding:4px 6px}}
+.paths h3 a span{color:var(--deep);font-size:.7em}
+.paths h3 a:hover{text-decoration:underline}
+.submit:disabled{cursor:default;background:#55616c}
