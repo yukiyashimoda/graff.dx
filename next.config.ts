@@ -91,6 +91,11 @@ const nextConfig: NextConfig = {
       { source: "/hase-test/news/relocation/", destination: "/hase-test/news/relocation/index.html" },
       { source: "/lifenics-test", destination: "/lifenics-test/index.html" },
       { source: "/lifenics-test/", destination: "/lifenics-test/index.html" },
+      // 2026-12-19 A/B：a＝職種を選ぶ版（今の公開版と同じ）、b＝「壁を壊せ。」の版（f128290 を戻したもの）
+      { source: "/lifenics-test/a", destination: "/lifenics-test/index.html" },
+      { source: "/lifenics-test/a/", destination: "/lifenics-test/index.html" },
+      { source: "/lifenics-test/b", destination: "/lifenics-test/b/index.html" },
+      { source: "/lifenics-test/b/", destination: "/lifenics-test/b/index.html" },
       { source: "/cocodear-test", destination: "/cocodear-test/index.html" },
       { source: "/cocodear-test/", destination: "/cocodear-test/index.html" },
       { source: "/cocodear-test/recruit", destination: "/cocodear-test/recruit/index.html" },

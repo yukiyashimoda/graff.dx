@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no,address=no,email=no">
+<base href="/lifenics-test/b/">
+<title>株式会社ライフニックス 採用情報（デモ）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ライフニックス 求人ページ 動きの試作 2026-12-16 design/gen5.py で作る。写真は Pexels の仮写真（design/stock/CREDITS.txt） */
+
+.lf{--red:#d10800;--ink:#161616;--sub:#4d4d4d;--gray:#f2f2f2;container-type:inline-size;position:relative;overflow:clip;background:#fff;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-feature-settings:"palt"}
+.lf *{box-sizing:border-box}
+.lf p,.lf h1,.lf h2,.lf h3,.lf dd,.lf li,.lf span{word-break:auto-phrase}
+.lf a{color:inherit;text-decoration:none}
+.lf img{display:block;max-width:100%}
+.in{--rib:20px;--pad:calc(var(--rib) + 20px)}
+.dg{font-family:"Dela Gothic One",sans-serif;font-weight:400;letter-spacing:0}
+.tile{background-color:var(--red);background-image:linear-gradient(#fff 0 2px,transparent 2px),linear-gradient(90deg,#fff 0 2px,transparent 2px);background-size:48px 24px}
+.ph{width:100%;height:auto;object-fit:cover;border-radius:20px}
+
+/* 左右のふちに流れる文字 */
+.rib{position:absolute;top:0;bottom:0;z-index:40;width:var(--rib);overflow:hidden;background:var(--ink)}
+.rib.l{left:0}.rib.r{right:0;background:var(--red)}
+.rib .t{position:absolute;left:0;top:0;width:100%;writing-mode:vertical-rl;-webkit-text-orientation:sideways;text-orientation:sideways;white-space:nowrap;color:#fff;font-size:11px;line-height:var(--rib);text-align:center;animation:ribv 40s linear infinite}
+.rib.r .t{animation-direction:reverse}
+.rib .t b{font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:1.1em}
+@keyframes ribv{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+
+/* 丸いボタン */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;border:0;font-family:inherit;cursor:pointer}
+.lf .pill{color:#fff}
+.pill i{display:block;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.pill.red{background:var(--red)}.pill.red i{background:#fff}
+.pill.big{height:60px;min-width:240px;font-size:17px}
+
+/* ヘッダー */
+.hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;height:64px;padding:0 var(--pad);background:#fff}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .dg{color:var(--red);font-size:22px}
+.logo small{font-size:10px;font-weight:700;background:var(--ink);color:#fff;padding:3px 7px;border-radius:999px}
+.nav{display:none}
+.hd .pill{margin-left:auto;height:42px;padding:0 16px;gap:10px}
+
+/* 最初の画面 */
+.hero{padding:0 var(--pad) 0}
+.hv{position:relative;border-radius:24px;overflow:hidden;background:var(--ink)}
+.hv img{width:100%;aspect-ratio:3/4.3;object-fit:cover;object-position:62% 50%;border-radius:0}
+.hv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72) 100%)}
+.catch{position:absolute;left:18px;right:18px;bottom:20px;z-index:2;margin:0;color:#fff;font-size:24.5cqw;line-height:1.02}
+.catch .sp{display:inline}
+.stk{position:absolute;right:14px;top:14px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50%;background:#fff;color:var(--red);border:3px solid var(--red);transform:rotate(-10deg);text-align:center;line-height:1.1}
+.stk b{font-size:25px}.stk span{font-size:11px;font-weight:700;color:var(--ink);margin-top:4px}
+.hl{padding:28px 0 0}
+.co{margin:0;font-size:13px;font-weight:700}
+.hl h2{margin:10px 0 0;font-size:23px;line-height:1.5;font-weight:900}
+.facts{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.facts li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:14px 16px;border-radius:14px;background:var(--gray)}
+.facts b{font-size:18px;font-weight:900}
+.facts span{font-size:13px;color:var(--sub)}
+.cta{margin-top:24px}
+
+/* 見出し */
+.sec{position:relative;padding:80px var(--pad)}
+.lbl{margin:0;font-size:min(var(--mx,20cqw),130px,calc((100cqw - var(--pad)*2) / var(--n) * .98));line-height:1;color:var(--red)}
+.sub{display:block;margin-top:8px;font-size:13px;font-weight:700;letter-spacing:.2em}
+.bands{margin:22px 0 0;font-weight:900;font-size:22px;line-height:1}
+.bands span{display:block;width:fit-content;max-width:100%;background:var(--ink);color:#fff;padding:.32em .4em .3em;margin-top:6px}
+.bands.r span{background:var(--red)}
+.bands.w span{background:#fff;color:var(--red)}
+.lead{margin:22px 0 0;font-size:16px;line-height:1.95;max-width:38em}
+.note{margin:16px 0 0;font-size:13px;color:var(--sub)}
+.wrap{max-width:1200px;margin:0 auto;position:relative}
+
+/* 壁が割れる */
+.wall{padding:0 0 80px;overflow:hidden}
+.wt{height:120px;clip-path:polygon(0% 0%,100% 0%,100.0% 52%,95.8% 77%,89.0% 96%,83.0% 73%,76.3% 51%,68.0% 51%,61.9% 64%,52.9% 69%,44.5% 50%,37.6% 70%,31.9% 55%,25.3% 55%,19.7% 58%,12.5% 93%,5.2% 87%,1.9% 53%,0% 70%)}
+.shards{position:relative;height:540px;margin-top:-20px}
+.sh{position:absolute;width:calc(var(--s) * var(--k,1));height:calc(var(--s) * var(--k,1));transform:rotate(var(--r))}
+.wd{position:absolute;z-index:2;margin:0;-webkit-text-stroke:8px #fff;paint-order:stroke fill;font-size:30px;line-height:1.1;white-space:nowrap;transform:rotate(var(--r))}
+.wd:after{content:"";position:absolute;left:-4%;right:-4%;top:60%;height:3px;background:var(--red);transform:rotate(-4deg)}
+.wans{padding:0 var(--pad)}
+.wans .bands{font-size:30px}
+
+/* 仕事 */
+.jobs{margin-top:40px;display:grid;gap:22px}
+.job{border-radius:22px;background:var(--gray);overflow:hidden}
+.job .ph{border-radius:0;aspect-ratio:4/3}
+.job .b{padding:22px 22px 26px}
+.job .no{margin:0;font-size:40px;line-height:1;color:var(--red)}
+.job h3{margin:12px 0 0;font-size:22px;font-weight:900}
+.job p.d{margin:12px 0 0;font-size:15px;line-height:1.9;color:var(--sub)}
+
+/* ポイント */
+.points{background:var(--red);color:#fff}
+.points .grid{display:grid;gap:48px}
+.pt .k{margin:0;font-size:15px}
+.pt .bands{font-size:26px}
+.pt p{margin:18px 0 0;font-size:15px;line-height:1.9}
+
+/* 給与と働き方 */
+.cond{background:var(--gray)}
+.nums{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.n{padding:18px 14px 20px;border-radius:18px;background:#fff}
+.n .l{margin:0;font-size:13px;font-weight:700}
+.n .v{margin:10px 0 0;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.n .v .dg{font-size:40px;line-height:1;color:var(--red)}
+.n .v .dg.long{font-size:24px}
+.n .v span:last-child{font-size:13px;font-weight:900}
+.n .d{margin:10px 0 0;font-size:12px;line-height:1.7;color:var(--sub)}
+
+/* 札幌 */
+.sap-grid{display:grid;gap:36px}
+.list{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.list li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;padding:14px 16px;border-radius:14px;background:var(--gray);font-size:16px;line-height:1.7}
+.list .dg{font-size:15px;color:var(--red)}
+
+/* 表 */
+.tbl{margin:30px 0 0;border-radius:20px;background:var(--gray);padding:6px 20px}
+.tbl > div{display:grid;gap:4px;padding:16px 0;border-top:1px solid #d6d6d6}
+.tbl > div:first-child{border-top:0}
+.tbl dt{font-size:14px;font-weight:900;color:var(--red)}
+.tbl dd{margin:0;font-size:15px;line-height:1.85}
+
+/* 働く人 */
+.people{background:var(--ink);color:#fff}
+.ppl{margin-top:36px;display:grid;gap:16px}
+.ppl .helmet{aspect-ratio:4/3;object-position:50% 40%}
+.card{background:#fff;border-radius:20px;overflow:hidden;color:var(--ink)}
+.card .pic{position:relative;aspect-ratio:4/3;background:#e6e6e6;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.7;color:var(--sub)}
+.card .no{position:absolute;left:14px;top:12px;font-size:18px;color:var(--red)}
+.card .b{padding:18px 20px 22px}
+.card .b p{margin:0;font-size:15px;font-weight:900;line-height:1.7}
+.card .b p + p{margin-top:8px;font-size:13px;font-weight:400;color:var(--sub)}
+.card.more{display:none}
+
+/* 応募 */
+.entry{background:var(--red);color:#fff;padding-top:0}
+.mq{overflow:hidden;margin:0 calc(var(--pad) * -1);padding:36px 0 30px}
+.mq .t{display:flex;width:max-content;animation:mqh 30s linear infinite}
+.mq .t span{font-size:72px;line-height:1;white-space:nowrap;padding-right:.4em}
+.mq .t span small{font-size:.32em;margin-left:.3em;font-family:"Noto Sans JP",sans-serif;font-weight:900}
+@keyframes mqh{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.entry-grid{display:grid;gap:30px}
+.entry .lead{margin-top:0}
+.lf form{background:#fff;color:var(--ink);border-radius:22px;padding:24px}
+.lf label{display:block;font-size:15px;font-weight:700}
+.lf label + label{margin-top:20px}
+.lf input,.lf select{display:block;width:100%;height:54px;margin-top:8px;padding:0 14px;border:0;border-radius:12px;font-size:16px;font-family:inherit;background:var(--gray);color:var(--ink);-webkit-appearance:none;appearance:none}
+.lf form .pill{width:100%;height:60px;margin-top:28px;font-size:17px}
+.demo-msg{margin:12px 0 0;font-size:13px;color:var(--sub);display:none}
+.tel{border-radius:22px;background:var(--ink);padding:22px 24px}
+.tel p{margin:0;font-size:15px;font-weight:700}
+.tel a{display:block;margin:10px 0 0;font-size:26px;white-space:nowrap}
+.tel small{display:block;margin-top:8px;font-size:13px;color:#cfcfcf}
+
+/* フッター */
+.ft{background:var(--ink);color:#fff;padding:44px var(--pad) 48px}
+.ft .dg{margin:0;font-size:24px;color:var(--red)}
+.ft .nm{margin:14px 0 0;font-size:15px;font-weight:700}
+.ft .ad{margin:8px 0 0;font-size:14px;line-height:1.8;color:#cfcfcf}
+
+.nb{display:inline-block}
+@container (max-width:374px){.logo small{display:none}.facts b{font-size:17px}.hl h2{font-size:20px}.bands{font-size:20px}.wans .bands{font-size:24px}.pt .bands{font-size:22px}.lead{font-size:15px}}
+
+/* タブレット */
+@container (min-width:768px){
+  .in{--rib:30px;--pad:calc(var(--rib) + 40px)}
+  .rib .t{font-size:13px}
+  .hd{height:84px}
+  .logo .dg{font-size:28px}.logo small{font-size:11px}
+  .hv img{aspect-ratio:16/11}
+  .catch{left:32px;bottom:26px;font-size:16.2cqw;white-space:nowrap}
+  .catch .sp{display:none}
+  .stk{right:26px;top:26px;width:140px;height:140px}.stk b{font-size:34px}.stk span{font-size:13px}
+  .hl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;padding-top:36px}
+  .hl h2{font-size:28px}
+  .facts{margin-top:0}
+  .sec{padding:110px var(--pad)}
+  .sub{font-size:14px}
+  .bands{font-size:30px}
+  .lead{font-size:17px}
+  .shards{height:620px;--k:1.4}
+  .sap-grid .lbl{font-size:min(130px,calc((50cqw - var(--pad)) / var(--n) * .98))}
+  .wt{height:180px}
+  .wd{font-size:44px}
+  .wans .bands{font-size:46px}
+  .jobs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .job:first-child{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .job:first-child .ph{height:100%}
+  .points .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pt .bands{font-size:26px}
+  .nums{gap:14px}
+  .n{padding:24px 22px 26px}
+  .n .v .dg{font-size:64px}.n .v .dg.long{font-size:38px}
+  .n .v span:last-child{font-size:16px}
+  .n .d{font-size:13px}
+  .sap-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+  .tbl{padding:8px 32px}
+  .tbl > div{grid-template-columns:9em minmax(0,1fr);gap:24px;padding:20px 0}
+  .tbl dd{font-size:16px}
+  .ppl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card.more{display:block}
+  .mq .t span{font-size:120px}
+  .entry-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
+  .entry-grid form{grid-row:1 / span 2;grid-column:2}
+  .lf form{padding:36px}
+  .tel a{font-size:26px}
+  .ft{padding:56px var(--pad)}
+}
+/* パソコン */
+@container (min-width:1200px){
+  .in{--rib:36px;--pad:calc(var(--rib) + 64px)}
+  .rib .t{font-size:14px}
+  .hd{padding:0 var(--pad)}
+  .nav{display:flex;gap:26px;margin-left:auto}
+  .nav a{font-size:14px}
+  .hd .pill{margin-left:26px}
+  .hv img{aspect-ratio:16/8.4;object-position:50% 58%}
+  .catch{left:48px;bottom:30px;font-size:15.6cqw}
+  .stk{right:44px;top:40px;width:180px;height:180px}.stk b{font-size:44px}.stk span{font-size:15px}
+  .hl{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:48px;align-items:center;padding-top:44px}
+  .hl h2{font-size:32px}
+  .cta{margin-top:0}
+  .sec{padding:140px var(--pad)}
+  .bands{font-size:38px}
+  .shards{height:680px;--k:1.9}
+  .wt{height:220px}
+  .wd{font-size:58px}
+  .wans .bands{font-size:64px}
+  .wans{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:end;max-width:1300px;margin:0 auto}
+  .wans .lead{margin:0}
+  .jobs{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .job:first-child{grid-column:auto;display:block}
+  .job:first-child .ph{height:auto}
+  .points .grid{gap:80px}
+  .pt .bands{font-size:40px}
+  .tel a{font-size:34px}
+  .nums{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .n .v .dg{font-size:72px}.n .v .dg.long{font-size:40px}
+  .sap-grid{gap:80px}
+  .ppl{grid-template-columns:1.1fr 1fr 1fr 1fr}
+  .mq .t span{font-size:170px}
+  .entry-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:72px}
+  .lf form{padding:44px}
+}
+
+.in{--rib:0px}
+/* 最初の画面（壁） */
+.hero2{position:relative;height:calc(100svh - 64px);min-height:540px;overflow:hidden;background:var(--ink);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.slides img + img{clip-path:inset(0 0 0 100%)}
+.hero2 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%);opacity:0;transition:opacity .8s}
+.hero2.broken .shade{opacity:1}
+.wallc{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.ttl{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;z-index:3;pointer-events:none;color:#fff}
+.ttl .co2{margin:0;font-size:15px;font-weight:900;letter-spacing:.04em}
+.ttl h1{margin:8px 0 0;font-size:24.5cqw;line-height:1.02}
+.hint{position:absolute;left:50%;top:38%;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:14px;transform:translate(-50%,-50%);color:#fff;font-size:14px;font-weight:900;transition:opacity .3s}
+.hint i{position:relative;display:block;width:64px;height:64px;border-radius:50%;border:3px solid #fff}
+.hint i:before,.hint i:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #fff;animation:ring 1.6s ease-out infinite}
+.hint i:after{animation-delay:.8s}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.hint span{background:var(--ink);padding:6px 12px;border-radius:999px}
+.hero2.hit .hint{opacity:0}
+.hero2 .stk{top:16px;right:16px;transform:rotate(-10deg) scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) .3s}
+.hero2.broken .stk{transform:rotate(-10deg) scale(1)}
+.hl2{padding:30px var(--pad) 0}
+/* 働く人のカードを横に送る */
+.ppl2{margin-top:32px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scroll-padding:0 var(--pad)}
+.track::-webkit-scrollbar{display:none}
+.track > *{flex:none;width:76%;scroll-snap-align:start}
+.track .card.more{display:block}
+.track .helmet{aspect-ratio:auto;height:auto;align-self:stretch;object-fit:cover}
+@container (min-width:768px){
+  .hero2{height:calc(100svh - 84px)}
+  .ttl{bottom:44px}.ttl .co2{font-size:18px}
+  .ttl h1{font-size:16.2cqw;white-space:nowrap}
+  .ttl .sp{display:none}
+  .hero2 .stk{top:28px;right:40px}
+  .hl2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding-top:40px}
+  .track > *{width:42%}
+}
+@container (min-width:1200px){
+  .ttl{bottom:56px}.ttl .co2{font-size:20px}
+  .ttl h1{font-size:15.6cqw}
+  .hero2 .stk{top:44px;right:64px}
+  .hl2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:48px;align-items:center;padding-top:48px}
+  .track > *{width:30%}
+}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff}
+.lf .rib{position:fixed}
+.bar{display:none}
+@media (max-width:767px){
+  .bar{position:fixed;left:20px;right:20px;bottom:0;z-index:35;display:flex;align-items:center;gap:8px;height:76px;padding:0 10px calc(env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e3e3}
+  .bar .pill{flex:1;height:52px;font-size:16px}
+  .bar .call{height:52px;display:flex;align-items:center;padding:0 18px;border-radius:999px;border:1.5px solid #161616;font-weight:700;font-size:15px;white-space:nowrap;font-family:"Noto Sans JP",sans-serif;color:#161616;text-decoration:none}
+  .ft{padding-bottom:120px !important}
+}
+@media (prefers-reduced-motion:reduce){.rib .t,.mq .t{animation:none}}
+
+.lf .bar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;align-items:center;gap:8px;height:auto;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e3e3;transform:translateY(110%);transition:transform .55s cubic-bezier(.2,.9,.3,1)}
+.lf .bar.on{transform:none}
+.lf .bar .pill{flex:1.4;height:52px;font-size:16px}
+.lf .bar .call{flex:1;justify-content:center;height:52px;display:flex;align-items:center;padding:0 16px;border-radius:999px;border:1.5px solid #161616;font-weight:700;font-size:15px;white-space:nowrap;color:#161616}
+.lf .ft{padding-bottom:130px}
+.ttl{transition:bottom .55s cubic-bezier(.2,.9,.3,1)}
+.hero2.broken .ttl{bottom:104px}
+@container (min-width:768px){
+  .lf .bar{left:50%;right:auto;bottom:20px;width:520px;padding:10px;border:1px solid #e3e3e3;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translate(-50%,160%)}
+  .lf .bar.on{transform:translate(-50%,0)}
+  .hero2.broken .ttl{bottom:120px}
+}
+</style>
+</head>
+<body>
+<div class="lf in"><header class="hd"><a class="logo" href="#top"><span class="dg">LIFENICS</span><small>採用情報</small></a>
+<nav class="nav" aria-label="ページ内"><a href="#work">仕事</a><a href="#conditions">給与と働き方</a><a href="#sapporo">札幌で働く</a><a href="#company">会社</a><a href="#recruitment">募集要項</a></nav></header><main><section class="hero2" id="top" aria-label="壁を壊せ。">
+<div class="slides"><img src="img/p2.jpg" alt="解体の現場で働く人（仮の写真）" style="object-position:70% 50%"><img src="img/p55.jpg" alt="作業着の2人（仮の写真）" style="object-position:55% 40%"><img src="img/p35.jpg" alt="雪の札幌で作業する人（仮の写真）" style="object-position:50% 50%"></div>
+<div class="shade"></div>
+<canvas class="wallc" aria-hidden="true"></canvas>
+<p class="hint" aria-hidden="true"><i></i><span>タップして壁を壊す</span></p>
+<p class="stk"><b class="dg">未経験</b><span>歓迎します</span></p>
+<div class="ttl"><p class="co2">株式会社ライフニックス</p><h1 class="dg">壁を<br class="sp">壊せ。</h1></div>
+</section>
+<div class="hl hl2 rv"><div><p class="co">札幌市東区の株式会社ライフニックス</p><h2>建物の調査・改修・解体の<br><span class="nb">現場スタッフを</span><span class="nb">募集しています</span></h2></div>
+<ul class="facts"><li><b>月給25万円以上</b><span>年収例600万円（入社5年目）</span></li><li><b>8:00〜17:00</b><span>残業はありません</span></li><li><b>年間休日110日</b><span>日曜休み</span></li></ul></div><section class="wall" aria-label="学歴・経験・資格は問いません">
+<div class="wt tile" aria-hidden="true"></div>
+<div class="shards"><div class="sh tile" aria-hidden="true" style="left:76.9%;top:15.7%;--s:46px;--r:-18deg;clip-path:polygon(30% 0%,100% 39%,46% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:15.3%;top:10.3%;--s:43px;--r:35deg;clip-path:polygon(45% 53%,94% 57%,6% 16%,18% 22%,44% 36%)"></div><div class="sh tile" aria-hidden="true" style="left:37.0%;top:85.1%;--s:25px;--r:-2deg;clip-path:polygon(1% 52%,11% 74%,18% 80%,22% 59%)"></div><div class="sh tile" aria-hidden="true" style="left:85.7%;top:38.6%;--s:26px;--r:31deg;clip-path:polygon(50% 97%,46% 12%,23% 87%,95% 18%,66% 26%)"></div><div class="sh tile" aria-hidden="true" style="left:38.3%;top:37.1%;--s:61px;--r:21deg;clip-path:polygon(19% 0%,100% 31%,29% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:4.6%;top:65.4%;--s:36px;--r:18deg;clip-path:polygon(62% 61%,17% 75%,14% 45%,17% 26%)"></div><div class="sh tile" aria-hidden="true" style="left:44.0%;top:56.3%;--s:14px;--r:53deg;clip-path:polygon(1% 35%,27% 49%,21% 64%,86% 55%)"></div><div class="sh tile" aria-hidden="true" style="left:70.0%;top:61.3%;--s:18px;--r:-52deg;clip-path:polygon(14% 71%,58% 33%,31% 50%,11% 72%,4% 10%)"></div><div class="sh tile" aria-hidden="true" style="left:90.2%;top:25.3%;--s:19px;--r:-40deg;clip-path:polygon(35% 0%,100% 30%,17% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:42.5%;top:84.7%;--s:19px;--r:-54deg;clip-path:polygon(13% 0%,100% 55%,52% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:5.3%;top:91.4%;--s:13px;--r:-7deg;clip-path:polygon(44% 92%,85% 81%,88% 42%,87% 74%)"></div><div class="sh tile" aria-hidden="true" style="left:5.6%;top:4.7%;--s:77px;--r:-38deg;clip-path:polygon(5% 18%,33% 23%,14% 19%,36% 16%,2% 62%)"></div><div class="sh tile" aria-hidden="true" style="left:66.2%;top:3.3%;--s:70px;--r:-49deg;clip-path:polygon(70% 34%,59% 46%,87% 93%,46% 6%)"></div><div class="sh tile" aria-hidden="true" style="left:27.9%;top:70.9%;--s:28px;--r:25deg;clip-path:polygon(30% 0%,100% 61%,4% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:6.4%;top:89.2%;--s:10px;--r:31deg;clip-path:polygon(21% 84%,37% 3%,71% 4%,52% 26%,46% 8%)"></div><div class="sh tile" aria-hidden="true" style="left:68.7%;top:10.6%;--s:33px;--r:-33deg;clip-path:polygon(22% 0%,100% 41%,39% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:86.6%;top:85.9%;--s:31px;--r:-43deg;clip-path:polygon(30% 0%,100% 36%,30% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:68.7%;top:91.7%;--s:8px;--r:-1deg;clip-path:polygon(96% 99%,37% 13%,88% 69%,80% 96%)"></div><div class="sh tile" aria-hidden="true" style="left:77.0%;top:29.1%;--s:47px;--r:6deg;clip-path:polygon(75% 2%,47% 26%,66% 41%,14% 91%)"></div><div class="sh tile" aria-hidden="true" style="left:58.7%;top:62.1%;--s:45px;--r:39deg;clip-path:polygon(30% 0%,100% 51%,1% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:14.5%;top:75.5%;--s:20px;--r:24deg;clip-path:polygon(4% 34%,77% 80%,23% 44%,77% 23%,98% 51%)"></div><div class="sh tile" aria-hidden="true" style="left:31.1%;top:71.7%;--s:23px;--r:33deg;clip-path:polygon(34% 22%,30% 87%,59% 17%,50% 58%,99% 70%)"></div><div class="sh tile" aria-hidden="true" style="left:71.3%;top:22.7%;--s:38px;--r:51deg;clip-path:polygon(32% 43%,50% 64%,78% 73%,51% 29%,71% 12%)"></div><div class="sh tile" aria-hidden="true" style="left:2.7%;top:45.3%;--s:29px;--r:-8deg;clip-path:polygon(30% 0%,100% 26%,45% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:83.2%;top:18.5%;--s:32px;--r:-41deg;clip-path:polygon(26% 0%,100% 28%,6% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:22.6%;top:34.7%;--s:24px;--r:12deg;clip-path:polygon(72% 68%,49% 30%,72% 75%,60% 62%)"></div><div class="sh tile" aria-hidden="true" style="left:43.2%;top:4.0%;--s:38px;--r:24deg;clip-path:polygon(20% 36%,3% 36%,71% 47%,21% 54%)"></div><div class="sh tile" aria-hidden="true" style="left:1.5%;top:78.0%;--s:15px;--r:-19deg;clip-path:polygon(64% 89%,4% 55%,33% 32%,85% 63%)"></div><div class="sh tile" aria-hidden="true" style="left:48.9%;top:37.1%;--s:34px;--r:-39deg;clip-path:polygon(39% 0%,100% 61%,11% 100%)"></div><div class="sh tile" aria-hidden="true" style="left:87.4%;top:11.6%;--s:40px;--r:-40deg;clip-path:polygon(22% 0%,100% 60%,37% 100%)"></div>
+<p class="wd dg" style="left:8%;top:16%;--r:-7deg">経験がない</p>
+<p class="wd dg" style="right:7%;top:44%;--r:6deg">資格がない</p>
+<p class="wd dg" style="left:6%;top:74%;--r:-3deg">学歴に自信がない</p>
+</div>
+<div class="wans"><h2 class="bands r"><span>学歴・経験・資格は</span><span>問いません</span></h2>
+<p class="lead">はじめは先輩のサポートや片付けなど、簡単な作業から始めます。社員の平均は40代で、未経験から始めた人ばかりです。</p></div>
+</section><section class="sec" id="work"><div class="wrap">
+<p class="lbl dg" style="--n:4;">WORK</p><span class="sub">仕事の内容</span>
+<h2 class="bands "><span>ビルやマンションの</span><span>調査・改修・解体</span></h2>
+<div class="jobs">
+<article class="job"><img class="ph" src="img/p25.jpg" alt="" style="object-position:50% 50%"><div class="b"><p class="no dg">01</p><h3>調査・点検</h3><p class="d">外装タイルや塗装の傷みを、たたいて音で調べたり目で見て調べたりします。赤外線のカメラで外壁を診断することもあります。</p></div></article>
+<article class="job"><img class="ph" src="img/p7.jpg" alt="" style="object-position:40% 70%"><div class="b"><p class="no dg">02</p><h3>外壁の改修・修繕</h3><p class="d">外装タイルの張り替え、塗装の塗り替え、外壁の防水など。大きな建物から一般の住宅まで行います。</p></div></article>
+<article class="job"><img class="ph" src="img/p2.jpg" alt="" style="object-position:55% 60%"><div class="b"><p class="no dg">03</p><h3>解体</h3><p class="d">建物の解体工事の全般を行います。</p></div></article>
+</div></div></section><section class="sec points"><div class="wrap grid">
+<div class="pt"><p class="k dg">POINT 01</p><h2 class="bands w"><span>案件は</span><span>アスベスト除去が中心</span></h2><p>競合が少ないため、仕事の量は安定しています。</p></div>
+<div class="pt"><p class="k dg">POINT 02</p><h2 class="bands w"><span>はじめは</span><span>簡単な作業から</span></h2><p>先輩のサポートや片付けから始めます。3〜5名で作業するので、分からないことはすぐに聞けます。</p></div>
+</div></section><section class="sec cond" id="conditions"><div class="wrap">
+<p class="lbl dg" style="--n:10;--mx:12cqw;">CONDITIONS</p><span class="sub">給与と働き方</span>
+<h2 class="bands "><span>月給25万円以上</span><span>残業なし</span></h2>
+<div class="nums">
+<div class="n"><p class="l">年収例</p><p class="v"><span class="dg">600</span><span>万円</span></p><p class="d">入社5年目。月給40万円＋諸手当＋賞与</p></div>
+<div class="n"><p class="l">月給</p><p class="v"><span class="dg">25</span><span>万円以上</span></p><p class="d">運転手当・作業内容による手当あり</p></div>
+<div class="n"><p class="l">勤務時間</p><p class="v"><span class="dg long">8:00-17:00</span><span></span></p><p class="d">休憩2時間（午前30分・昼1時間・午後30分）。残業なし</p></div>
+<div class="n"><p class="l">年間休日</p><p class="v"><span class="dg">110</span><span>日</span></p><p class="d">日曜休み。GW・夏季・年末年始の休暇</p></div>
+<div class="n"><p class="l">賞与</p><p class="v"><span class="dg">2</span><span>回／年</span></p><p class="d">昇給もあります</p></div>
+<div class="n"><p class="l">有給休暇</p><p class="v"><span class="dg">10</span><span>日</span></p><p class="d">スムーズに取れます</p></div>
+<div class="n"><p class="l">入社祝い金</p><p class="v"><span class="dg">3-5</span><span>万円</span></p><p class="d">規定があります</p></div>
+<div class="n"><p class="l">出張手当</p><p class="v"><span class="dg long">1,000</span><span>円／日</span></p><p class="d">ホテル代と食事代は全額会社負担</p></div>
+</div><p class="note">2026年7月時点の採用情報より</p></div></section><section class="sec" id="sapporo"><div class="wrap sap-grid">
+<div><p class="lbl dg" style="--n:7;--mx:16cqw;">SAPPORO</p><span class="sub">札幌で働く</span>
+<h2 class="bands "><span>会社は札幌市東区</span></h2>
+<ul class="list">
+<li><span class="dg">01</span><span>会社は札幌市東区東苗穂にあります</span></li>
+<li><span class="dg">02</span><span>車で通勤できます。駐車場もあります</span></li>
+<li><span class="dg">03</span><span>出張のときのホテル代と食事代は、全額会社が負担します</span></li>
+<li><span class="dg">04</span><span>作業服や道具は会社が貸し出します</span></li></ul></div>
+<img class="ph" src="img/p35.jpg" alt="雪の札幌で作業する人（仮の写真）" style="aspect-ratio:4/3.4;object-position:50% 60%">
+</div></section><section class="sec" id="company" style="padding-top:0"><div class="wrap">
+<p class="lbl dg" style="--n:7;--mx:16cqw;">COMPANY</p><span class="sub">会社について</span>
+<h2 class="bands "><span>2006年に札幌で設立</span></h2>
+<p class="lead">建物の調査から外壁の改修、解体、アスベストの除去、法定点検まで、自社で行っています。</p>
+<dl class="tbl">
+<div><dt>設立</dt><dd>2006年10月</dd></div><div><dt>従業員</dt><dd>20名</dd></div>
+<div><dt>許可</dt><dd>特定建設業（北海道知事許可）・産業廃棄物収集運搬業</dd></div>
+<div><dt>事業</dt><dd>建築工事（調査・点検・外壁改修・解体）、環境対策工事（アスベスト除去・ダイオキシン対策）、建物の法定点検、アウトドア事業</dd></div>
+</dl></div></section><section class="sec people" id="people"><div class="wrap">
+<p class="lbl dg" style="--n:6;--mx:16cqw;">PEOPLE</p><span class="sub">働く人</span>
+<h2 class="bands r"><span>未経験から始めた</span><span>社員ばかり</span></h2>
+<p class="lead">社員の平均は40代です。</p>
+<div class="ppl2"><div class="track"><img class="ph helmet" src="img/p31.jpg" alt="名前を書いたヘルメット（仮の写真）"><article class="card"><div class="pic">先輩の写真<br>（撮影して入れます）<span class="no dg">01</span></div><div class="b"><p>[先輩の話]（取材して入れます）</p><p>[入社した年]　[前の仕事]</p></div></article><article class="card more"><div class="pic">先輩の写真<br>（撮影して入れます）<span class="no dg">02</span></div><div class="b"><p>[先輩の話]（取材して入れます）</p><p>[入社した年]　[前の仕事]</p></div></article><article class="card more"><div class="pic">先輩の写真<br>（撮影して入れます）<span class="no dg">03</span></div><div class="b"><p>[先輩の話]（取材して入れます）</p><p>[入社した年]　[前の仕事]</p></div></article></div></div>
+</div></section><section class="sec" id="recruitment"><div class="wrap">
+<p class="lbl dg" style="--n:11;--mx:12cqw;">RECRUITMENT</p><span class="sub">募集要項</span>
+<dl class="tbl">
+<div><dt>職種</dt><dd>建築・土木系の現場スタッフ</dd></div>
+<div><dt>仕事内容</dt><dd>建物の各種調査・点検、外壁の改修・修繕工事、解体工事など。案件はアスベスト除去が中心です。はじめは先輩のサポートや片付けなど簡単な作業から</dd></div>
+<div><dt>応募資格</dt><dd>学歴・経験・資格は問いません。未経験の方を歓迎します</dd></div>
+<div><dt>給与</dt><dd>月給25万円以上。年収例600万円（入社5年目・月給40万円＋諸手当＋賞与）</dd></div>
+<div><dt>手当</dt><dd>運転手当。出張時はホテル代と食事代を全額負担し、1日1,000円を支給。作業内容による手当</dd></div>
+<div><dt>昇給・賞与</dt><dd>昇給あり。賞与年2回</dd></div>
+<div><dt>勤務時間</dt><dd>8:00〜17:00（休憩2時間：午前と午後に各30分・昼1時間）。残業なし</dd></div>
+<div><dt>休日・休暇</dt><dd>日曜休み。年間休日110日。有給休暇10日。GW・夏季・年末年始の休暇</dd></div>
+<div><dt>勤務地</dt><dd>札幌市東区東苗穂10条2丁目20-1（車通勤OK）</dd></div>
+<div><dt>待遇</dt><dd>健康保険・厚生年金・雇用保険・労災保険。退職金共済。作業服や道具の貸与。日払い可（規定あり）。入社祝い金3万〜5万円（規定あり）</dd></div>
+<div><dt>試用期間</dt><dd>6か月（条件は本採用と同じ）</dd></div>
+</dl><p class="note">2026年7月時点の採用情報より</p></div></section><section class="sec entry" id="apply">
+<div class="mq" aria-hidden="true"><div class="t"><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span><span class="dg">ENTRY<small>応募</small></span></div></div>
+<div class="wrap entry-grid">
+<div><h2 class="bands w"><span>壁を壊すのは</span><span>今日から</span></h2><p class="lead" style="margin-top:22px"><span class="nb">下のフォームか電話で</span><span class="nb">受け付けています。</span></p></div>
+<form onsubmit="return false">
+<label>お名前<input type="text" name="name" autocomplete="name"></label>
+<label>電話番号<input type="tel" name="tel" autocomplete="tel" inputmode="tel"></label>
+<label>連絡してよい時間<select name="time"><option>いつでも</option><option>午前</option><option>午後</option><option>夕方以降</option></select></label>
+<button class="pill" type="button" onclick="this.nextElementSibling.style.display='block'">送信する<i></i></button>
+<p class="demo-msg" role="status">これはデモのページのため、送信はされません。</p>
+</form>
+<div class="tel"><p>電話での応募</p><a class="dg" href="tel:0115226021">011-522-6021</a><small>受付 9:00〜18:00（日曜・祝日を除く）</small></div>
+</div></section></main><footer class="ft"><p class="dg">LIFENICS</p><p class="nm">株式会社ライフニックス</p><p class="ad">〒007-0810 <span class="nb">札幌市東区東苗穂10条2丁目20-1</span><br><span class="nb">TEL 011-522-6021</span>　<span class="nb">FAX 011-522-6020</span></p></footer>
+<div class="bar"><a class="pill red" href="#apply">応募する<i></i></a><a class="call" href="#recruitment">採用条件</a></div>
+</div>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+var hero=document.querySelector('.hero2'),cv=hero.querySelector('.wallc'),ctx=cv.getContext('2d');
+var bar=document.querySelector('.bar');var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W,H,dpr,wall,pat,shards=[],holes=0,broken=false,raf=0;
+function tileCanvas(){var S=Math.round(160*dpr),t=document.createElement('canvas');t.width=S;t.height=S;var c=t.getContext('2d'),im=c.createImageData(S,S),d=im.data;
+  for(var i=0;i<d.length;i+=4){var v=(Math.random()-.5)*14,sp=Math.random()<.012?-22:0;d[i]=209+v+sp;d[i+1]=8+v*.3;d[i+2]=v*.3;d[i+3]=255}c.putImageData(im,0,0);return t}
+function setup(){dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  pat=ctx.createPattern(tileCanvas(),'repeat');pat.setTransform&&pat.setTransform(new DOMMatrix().scale(1/dpr));
+  wall=document.createElement('canvas');wall.width=W*dpr;wall.height=H*dpr;var w=wall.getContext('2d');w.setTransform(dpr,0,0,dpr,0,0);w.fillStyle=pat;w.fillRect(0,0,W,H);
+  draw()}
+function draw(){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(!broken||shards.length)ctx.drawImage(wall,0,0);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  for(var i=0;i<shards.length;i++){var s=shards[i];if(performance.now()<s.t0)continue;ctx.save();ctx.globalAlpha=Math.max(0,s.a);
+    if(s.dust){ctx.fillStyle='rgb(238,226,218)';ctx.beginPath();ctx.arc(s.cx+s.x,s.cy+s.y,s.rad*s.k,0,6.283);ctx.fill();ctx.restore();continue}
+    ctx.translate(s.cx+s.x,s.cy+s.y);ctx.rotate(s.r);ctx.scale(s.k,s.k);ctx.translate(-s.cx,-s.cy);
+    ctx.beginPath();ctx.moveTo(s.p[0][0],s.p[0][1]);for(var j=1;j<s.p.length;j++)ctx.lineTo(s.p[j][0],s.p[j][1]);ctx.closePath();ctx.fillStyle=pat;ctx.fill();if(s.sh==null)s.sh=Math.random()<.55?'rgba(0,0,0,'+rnd(.12,.32).toFixed(2)+')':'rgba(255,215,200,'+rnd(.1,.22).toFixed(2)+')';ctx.fillStyle=s.sh;ctx.fill();ctx.strokeStyle='rgba(60,0,0,.45)';ctx.lineWidth=1;ctx.stroke();ctx.restore()}}
+var cq=[];
+function polyPath(c,pts){c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.closePath()}
+function drawCracks(now){var w=wall.getContext('2d');for(var q=cq.length-1;q>=0;q--){var c=cq[q],el=now-c.t0;if(el<0)continue;
+  w.save();w.beginPath();w.rect(0,0,W,H);w.moveTo(c.pts[0][0],c.pts[0][1]);for(var i=1;i<c.pts.length;i++)w.lineTo(c.pts[i][0],c.pts[i][1]);w.closePath();w.clip('evenodd');w.lineCap='round';w.lineJoin='round';
+  while(c.done<c.segs.length&&c.segs[c.done][5]/2.2<=el){var s=c.segs[c.done++];
+    w.strokeStyle='rgba(255,175,155,.5)';w.lineWidth=Math.max(.5,s[4]*.45);w.beginPath();w.moveTo(s[0]+.8,s[1]+.9);w.lineTo(s[2]+.8,s[3]+.9);w.stroke();
+    w.strokeStyle='rgba(48,0,0,.92)';w.lineWidth=s[4];w.beginPath();w.moveTo(s[0],s[1]);w.lineTo(s[2],s[3]);w.stroke()}
+  w.restore();if(c.done>=c.segs.length)cq.splice(q,1)}}
+function tick(){var now=performance.now();if(cq.length)drawCracks(now);
+  for(var i=shards.length-1;i>=0;i--){var s=shards[i];if(now<s.t0)continue;s.vy+=s.g;s.x+=s.vx;s.y+=s.vy;s.vx*=s.dr||1;s.vy*=s.dr||1;s.r+=s.vr;s.k+=s.vk;s.a-=s.fa;if(s.a<=0||s.cy+s.y>H+200)shards.splice(i,1)}
+  draw();if(shards.length||cq.length)raf=requestAnimationFrame(tick);else{raf=0;if(broken)cv.style.display='none'}}
+function run(){if(!raf)raf=requestAnimationFrame(tick)}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function hole(x,y){var w=wall.getContext('2d'),R=Math.min(W,H)*rnd(.2,.25),n=20,pts=[],now=performance.now();
+  var pr=R*.85;for(var i=0;i<n;i++){var a=i/n*6.2832+rnd(-.12,.12);pr=Math.max(R*.6,Math.min(R*1.02,pr+R*rnd(-.2,.2)));pts.push([x+Math.cos(a)*pr,y+Math.sin(a)*pr])}
+  /* ヒビ：放射状に走り、先へ行くほど細く、枝分かれする。近くは輪のヒビでつなぐ */
+  var segs=[],rad=[],nr=Math.round(rnd(6,9)),a0=rnd(0,6.28);
+  function walk(px,py,a,len,wd,dep,t,rec){var st=13,steps=Math.max(2,Math.round(len/st)),base=a;for(var k=0;k<steps;k++){a+=Math.random()<.18?rnd(-.55,.55):rnd(-.1,.1);a=base+Math.max(-.6,Math.min(.6,a-base));var nx=px+Math.cos(a)*st*rnd(.6,1.4),ny=py+Math.sin(a)*st*rnd(.6,1.4),ww=wd*(1-k/steps*.88);
+    segs.push([px,py,nx,ny,ww,t]);if(rec)rec.push([nx,ny,Math.hypot(nx-x,ny-y)]);
+    if(dep<1&&k>1&&Math.random()<.08)walk(nx,ny,a+(Math.random()<.5?-1:1)*rnd(.45,1),len*(1-k/steps)*rnd(.35,.65),ww*.6,dep+1,t,null);
+    px=nx;py=ny;t+=st}}
+  for(var i=0;i<nr;i++){var a=a0+i/nr*6.2832+rnd(-.3,.3),r0=R*.6,rec=[];walk(x+Math.cos(a)*r0,y+Math.sin(a)*r0,a,R*(Math.random()<.35?rnd(.5,1):rnd(1.2,2.4)),rnd(2.2,3.2),0,0,rec);rad.push(rec)}
+  [1.3].forEach(function(f){var rr=R*f,ps=rad.map(function(rec){var b=null;rec.forEach(function(p){if(!b||Math.abs(p[2]-rr)<Math.abs(b[2]-rr))b=p});return b});
+    for(var i=0;i<ps.length;i++){var p=ps[i],q=ps[(i+1)%ps.length];if(!p||!q||Math.abs(p[2]-rr)>rr*.25||Math.abs(q[2]-rr)>rr*.25||Math.random()<.5)continue;var px=p[0],py=p[1],m=4;
+      for(var k=1;k<=m;k++){var tx=p[0]+(q[0]-p[0])*k/m,ty=p[1]+(q[1]-p[1])*k/m,ox=(tx-x)*rnd(.02,.09),oy=(ty-y)*rnd(.02,.09);if(k<m){tx+=ox;ty+=oy}segs.push([px,py,tx,ty,f<1.5?1.4:1,rr-R*.6+k*6]);px=tx;py=ty}}});
+  segs.sort(function(a,b){return a[5]-b[5]});cq.push({segs:segs,done:0,t0:now,pts:pts});
+  /* 穴を切り抜き、ふちに壁の厚みと奥への影を入れる */
+  var cx=x,cy=y,sh=function(f,ox,oy){return pts.map(function(p){return [cx+(p[0]-cx)*f+ox,cy+(p[1]-cy)*f+oy]})};
+  w.save();w.globalCompositeOperation='destination-out';w.fillStyle='#000';polyPath(w,pts);w.fill();w.restore();
+  w.save();polyPath(w,pts);w.clip();
+  w.fillStyle='rgba(0,0,0,.34)';polyPath(w,sh(.97,3,4));w.fill();w.globalCompositeOperation='destination-out';polyPath(w,sh(.8,9,11));w.fill();
+  w.globalCompositeOperation='source-over';w.fillStyle='#6a0500';polyPath(w,pts);w.fill();w.globalCompositeOperation='destination-out';polyPath(w,sh(.92,4,5));w.fill();w.restore();
+  w.save();polyPath(w,sh(.92,4,5));w.clip();w.fillStyle='rgba(0,0,0,.3)';polyPath(w,sh(.93,4,5));w.fill();w.globalCompositeOperation='destination-out';polyPath(w,sh(.8,10,12));w.fill();w.restore();
+  /* かけらと粉 */
+  for(var i=0;i<n;i++){var p1=pts[i],p2=pts[(i+1)%n],m=[x+rnd(-6,6),y+rnd(-6,6)],sx=(p1[0]+p2[0]+m[0])/3,sy=(p1[1]+p2[1]+m[1])/3,a=Math.atan2(sy-y,sx-x),sp=rnd(3,8);
+    shards.push({p:[p1,p2,m],cx:sx,cy:sy,x:0,y:0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-rnd(2,5),g:.55,r:0,vr:rnd(-.2,.2),k:1,vk:rnd(.004,.012),a:1,fa:.012,t0:now})}
+  for(var i=0;i<22;i++){var a=rnd(0,6.28),r=R*rnd(.5,1),px=x+Math.cos(a)*r,py=y+Math.sin(a)*r,s=rnd(2,6),sp=rnd(4,11);
+    shards.push({p:[[px,py],[px+s,py+rnd(-s,s)],[px+rnd(-s,s),py+s]],cx:px,cy:py,x:0,y:0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-rnd(1,4),g:.6,r:0,vr:rnd(-.4,.4),k:1,vk:0,a:1,fa:.02,t0:now})}
+  for(var i=0;i<40;i++){var a=rnd(0,6.28),r=R*rnd(.4,1);shards.push({dust:1,cx:x+Math.cos(a)*r,cy:y+Math.sin(a)*r,x:0,y:0,vx:Math.cos(a)*rnd(1,4),vy:Math.sin(a)*rnd(1,4)-rnd(.5,1.5),g:.08,dr:.96,r:0,vr:0,rad:rnd(.6,1.6),k:1,vk:0,a:rnd(.4,.8),fa:.014,t0:now+rnd(0,50)})}
+  cv.animate([{transform:'scale(1.02) translate(0,0)'},{transform:'scale(1.02) translate(-4px,3px)'},{transform:'scale(1.02) translate(3px,-3px)'},{transform:'scale(1.02) translate(-2px,1px)'},{transform:'none'}],{duration:180,easing:'ease-out'});
+  if(navigator.vibrate)navigator.vibrate(18)}
+function collapse(){if(broken)return;broken=true;hero.classList.add('hit');var cell=W<700?64:92,cols=Math.ceil(W/cell)+1,rows=Math.ceil(H/cell)+1,V=[],now=performance.now();
+  for(var r=0;r<=rows;r++){V[r]=[];for(var c=0;c<=cols;c++)V[r][c]=[c*cell+(c&&c<cols?rnd(-cell*.3,cell*.3):0),r*cell+(r&&r<rows?rnd(-cell*.3,cell*.3):0)]}
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var a=V[r][c],b=V[r][c+1],d=V[r+1][c+1],e=V[r+1][c],tris=Math.random()<.5?[[a,b,d],[a,d,e]]:[[a,b,e],[b,d,e]];
+    tris.forEach(function(p){var cx=(p[0][0]+p[1][0]+p[2][0])/3,cy=(p[0][1]+p[1][1]+p[2][1])/3;
+      shards.push({p:p,cx:cx,cy:cy,x:0,y:0,vx:rnd(-1.5,1.5),vy:rnd(-2,0),g:rnd(.5,.8),r:0,vr:rnd(-.06,.06),k:1,vk:0,a:1,fa:0,t0:now+(H-cy)*.35+rnd(0,140)})})}
+  wall.getContext('2d').clearRect(0,0,wall.width,wall.height);
+  hero.classList.add('broken');bar.classList.add('on');run();startSlides()}
+function tap(e){if(broken)return;var b=hero.getBoundingClientRect(),x=(e.clientX!=null?e.clientX:W/2)-b.left,y=(e.clientY!=null?e.clientY:H/2)-b.top;hero.classList.add('hit');hole(x,y);holes++;run();if(holes>=3)setTimeout(collapse,450)}
+hero.addEventListener('pointerdown',tap);
+addEventListener('scroll',function(){if(!broken&&scrollY>30)collapse()},{passive:true});
+var resizeT;addEventListener('resize',function(){if(broken)return;clearTimeout(resizeT);resizeT=setTimeout(function(){if(Math.abs(hero.clientWidth-W)>1){holes=0;shards=[];setup()}},200)});
+var slides=[].slice.call(hero.querySelectorAll('.slides img')),cur=0,started=false;
+function startSlides(){if(started||reduce)return;started=true;setInterval(function(){var a=slides[cur],n=(cur+1)%slides.length,b=slides[n];
+  slides.forEach(function(s,i){s.style.zIndex=i===n?1:(i===cur?0:-1)});gsap.fromTo(b,{clipPath:'inset(0 0 0 100%)',scale:1.12},{clipPath:'inset(0 0 0 0%)',scale:1,duration:1.1,ease:'power3.inOut'});cur=n},4000)}
+if(reduce){broken=true;hero.classList.add('hit','broken');bar.classList.add('on');cv.style.display='none'}else setup();
+
+/* スクロールで出る動き */
+if(reduce||!window.gsap)return;gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.sh').forEach(function(t,e){gsap.set(t,{autoAlpha:0});gsap.timeline({scrollTrigger:{trigger:t,start:'top bottom-=25%',once:true}}).to(t,{autoAlpha:1,duration:.4,ease:'power3.out'}).fromTo(t,{scale:.5},{scale:1,duration:.6,ease:'elastic.out(1,.6)'},'<');
+  var n=-80,i=100*(e%8+1)*.05;if(e%2===0){n=-50;i=250*(e%8+1)*.05}gsap.fromTo(t,{y:n},{y:i,ease:'none',scrollTrigger:{trigger:t,start:'top bottom',end:'bottom top',scrub:1}})});
+gsap.utils.toArray('.wd').forEach(function(t){gsap.set(t,{autoAlpha:0});gsap.to(t,{autoAlpha:1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:t,start:'top bottom-=20%',once:true}});gsap.fromTo(t,{y:10},{y:-30,ease:'none',scrollTrigger:{trigger:t,start:'top bottom',end:'bottom top',scrub:1}})});
+gsap.utils.toArray('.bands').forEach(function(b){var s=b.querySelectorAll('span');gsap.set(s,{clipPath:'inset(0 100% 0 0)'});gsap.to(s,{clipPath:'inset(0 0% 0 0)',duration:.7,ease:'power3.out',stagger:.14,scrollTrigger:{trigger:b,start:'top bottom-=12%',once:true}})});
+gsap.utils.toArray('.lbl').forEach(function(t){gsap.from(t,{y:50,autoAlpha:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:t,start:'top bottom-=8%',once:true}})});
+var items='.rv,.job,.n,.list li,.tbl,.lead,.pt p,.track > *,.lf form,.tel,.sap-grid > .ph,.note';
+gsap.set(items,{y:40,autoAlpha:0});ScrollTrigger.batch(items,{start:'top bottom-=6%',once:true,onEnter:function(b){gsap.to(b,{y:0,autoAlpha:1,duration:.8,ease:'power3.out',stagger:.08})}});
+/* 働く人のカードを3秒ごとに送る */
+var tr=document.querySelector('.track'),hold=false;tr.addEventListener('pointerdown',function(){hold=true;setTimeout(function(){hold=false},6000)});
+setInterval(function(){if(hold)return;var b=tr.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;var w=tr.children[1].getBoundingClientRect().width+14;
+  if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)tr.scrollTo({left:0,behavior:'smooth'});else tr.scrollBy({left:w,behavior:'smooth'})},3000);
+})();
+</script>
+</body>
+</html>
