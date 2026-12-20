@@ -29,7 +29,8 @@ main { overflow-x: clip; background: linear-gradient(180deg, #d6d5d1 0, var(--wa
 /* 壁：作品を目の高さに横一列で掛ける（パソコン3点・タブレット2点・スマホ1点） */
 .hang { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 40px 4vw 140px; }
 .piece { position: relative; height: clamp(440px, 60vh, 600px); display: flex; align-items: center; justify-content: center; }
-.hung { position: relative; display: flex; align-items: flex-end; gap: 22px; transform: translateY(6%); }
+/* 名札は作品の下（横に置くと狭い幅で隣に重なったため 2026-12-21） */
+.hung { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; transform: translateY(4%); }
 /* スポット：作品の上の端の少し上を中心にした楕円。作品の後ろの壁だけを照らす */
 .lit { position: relative; display: block; isolation: isolate; }
 .lit::before { content: ""; position: absolute; z-index: -1; left: -44%; right: -44%; top: -92%; bottom: -46%; pointer-events: none;
@@ -43,7 +44,7 @@ main { overflow-x: clip; background: linear-gradient(180deg, #d6d5d1 0, var(--wa
 .work:hover, .work:focus-visible { transform: translateY(-2px); outline: none; }
 .work:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; }
 /* 作品の横の名札 */
-.cap { position: relative; z-index: 2; width: 150px; padding-bottom: 2px; font-size: 11px; line-height: 1.55; color: #3a3a3a; letter-spacing: .03em; }
+.cap { position: relative; z-index: 2; width: 100%; max-width: 100%; padding-bottom: 2px; font-size: 11px; line-height: 1.55; color: #3a3a3a; letter-spacing: .03em; }
 .cap__no { display: block; font-family: var(--en); font-weight: 700; font-size: 10px; color: #7d7d79; letter-spacing: .08em; }
 .cap__t { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.45; word-break: auto-phrase; }
 .cap__p { display: block; margin-top: 3px; color: #5f5f5b; }
@@ -100,7 +101,7 @@ main { overflow-x: clip; background: linear-gradient(180deg, #d6d5d1 0, var(--wa
   .hang { grid-template-columns: 1fr; padding: 8px 0 96px; }
   .piece { height: auto; padding: 120px 20px 64px; }
   .lit::before { left: -30%; right: -30%; top: -75%; bottom: -40%; }
-  .hung { flex-direction: column; align-items: flex-start; gap: 16px; transform: none; }
+  .hung { transform: none; }
   .work img { height: auto; width: auto; max-width: 74vw; max-height: 64vw; }
   .is-tall .work img { max-width: 64vw; max-height: 90vw; }
   .cap { width: auto; max-width: 74vw; }
