@@ -163,7 +163,7 @@
   .panel-wrap {padding:0 max(2.5vw,(100% - 1240px)/2)}
   .partners .panel {padding:clamp(48px,4.6vw,72px) clamp(32px,4.5vw,60px)}
   .panel > .hl {padding:0}
-  .logos,.recruit,.partners .panel > .kari {margin-inline:0}
+  .logos,.logos__ttl,.recruit,.partners .panel > .kari {margin-inline:0}
   .recruit {padding:clamp(28px,3vw,48px)}
   .recruit h3 {font-size:clamp(20px,1.65vw,24px)}
   .step p {font-size:clamp(16px,1.35vw,20px);text-wrap:balance}
