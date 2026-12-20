@@ -30,6 +30,7 @@ export default function SiteFooter() {
         <div className="flex flex-col justify-between md:items-end">
           <div className="font-body-sm text-body-sm text-on-surface-variant md:text-right">
             Copyright © 2026 graff
+            <p className="mt-2 text-[11px] leading-relaxed">当サイトでは、サイト閲覧情報の分析のため、Google アナリティクスを使用しています。</p>
           </div>
           <div className="flex gap-4 mt-8 md:mt-0">
             <div className="w-10 h-10 border border-outline-variant flex items-center justify-center text-on-surface-variant hover:border-accent-neon hover:text-accent-neon transition-colors cursor-pointer">
