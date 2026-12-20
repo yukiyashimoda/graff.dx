@@ -75,6 +75,9 @@
     // 開始の希望日は明日から
     var t = new Date(Date.now() + 9 * 3600 * 1000 + 86400000).toISOString().slice(0, 10);
     $('start').min = t;
+    var dw = $('start').parentNode;
+    function syncDate() { dw.classList.toggle('has-v', !!$('start').value); }
+    $('start').addEventListener('input', syncDate); $('start').addEventListener('change', syncDate); syncDate();
     // カード払いは Stripe の鍵が入ったときだけ
     var card = form.querySelector('[data-card]');
     card.hidden = !state.card;

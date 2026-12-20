@@ -31,7 +31,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .form { margin-top: 56px; display: grid; gap: 36px; }
 .f { display: grid; gap: 12px; }
 .f > label, .f > legend { font-size: 15px; font-weight: 700; letter-spacing: .05em; display: flex; align-items: center; gap: 10px; }
-.req, .opt { font-size: 11px; font-weight: 700; letter-spacing: .05em; border-radius: 4px; padding: 1px 7px; line-height: 1.7; }
+/* 見出しと選ぶ枠の間（legend は grid の gap が効かないため） */
+.f > legend { margin-bottom: 12px; }
+.req, .opt { flex: none; white-space: nowrap; font-size: 11px; font-weight: 700; letter-spacing: .05em; border-radius: 4px; padding: 1px 7px; line-height: 1.7; }
 .req { background: var(--accent); border: 1px solid var(--ink); }
 .opt { color: var(--sub); border: 1px solid var(--line); }
 .in { width: 100%; height: 56px; padding: 0 18px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 16px; transition: border-color .2s; }
@@ -49,8 +51,8 @@ textarea.in { height: 200px; padding: 16px 18px; line-height: 1.8; resize: verti
 .opt-c:has(input:checked) { border-color: var(--ink); background: #fffbe0; }
 .opt-c:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-.agree { display: flex; align-items: center; gap: 12px; font-size: 15px; cursor: pointer; }
-.agree input { width: 20px; height: 20px; accent-color: var(--ink); }
+.agree { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.6; cursor: pointer; }
+.agree input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
 
 .err { font-size: 13px; color: var(--err); }
 .f.is-err .in, .f.is-err .opt-c { border-color: var(--err); }
@@ -81,7 +83,7 @@ textarea.in { height: 200px; padding: 16px 18px; line-height: 1.8; resize: verti
   .switch { margin-top: 36px; }
   .switch a { height: 48px; font-size: 14px; }
   .form { margin-top: 40px; gap: 30px; }
-  .two { grid-template-columns: 1fr; }
+  .two { grid-template-columns: 1fr; gap: 30px; }
   .send { width: 100%; }
   .ft { padding: 32px 20px 40px; }
 }

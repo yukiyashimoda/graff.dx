@@ -39,7 +39,13 @@
 .mini__total a { margin-left: auto; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; color: var(--sub); }
 .grp { margin-top: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: 17px; font-weight: 700; letter-spacing: .05em; }
 select.in { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231c1c1c' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 18px center; padding-right: 44px; }
-input[type="date"].in { appearance: none; min-width: 0; }
+input[type="date"].in { appearance: none; -webkit-appearance: none; display: block; min-width: 0; text-align: left; line-height: 54px; }
+input[type="date"].in::-webkit-date-and-time-value { text-align: left; }
+/* 日付が空のとき、iPhone は何も出さないので案内を重ねる */
+.date { position: relative; display: block; max-width: 220px; }
+.date .post { max-width: none; }
+.date__ph { position: absolute; left: 19px; top: 50%; transform: translateY(-50%); color: var(--mute); font-size: 16px; pointer-events: none; }
+.date.has-v .date__ph { display: none; }
 .form > .err { font-size: 14px; }
 .done__no { margin-top: 18px; font-size: 13px; color: var(--sub); }
 .done__no b { display: block; margin-top: 4px; font-family: var(--en); font-size: 22px; letter-spacing: .04em; color: var(--ink); }
