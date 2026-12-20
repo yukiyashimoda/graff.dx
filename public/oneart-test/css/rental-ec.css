@@ -45,7 +45,11 @@ input[type="date"].in::-webkit-date-and-time-value { text-align: left; }
 .date { position: relative; display: block; max-width: 220px; }
 .date .post { max-width: none; }
 .date__ph { position: absolute; left: 19px; top: 50%; transform: translateY(-50%); color: var(--mute); font-size: 16px; pointer-events: none; }
-.date.has-v .date__ph { display: none; }
+.date.has-v .date__ph, .date input:focus + .date__ph { display: none; }
+/* 空で触っていないあいだは、ブラウザの薄い日付（パソコンの Safari・Chrome・Firefox）を隠して案内だけを出す */
+.date:not(.has-v) input:not(:focus) { color: transparent; -webkit-text-fill-color: transparent; }
+.date:not(.has-v) input:not(:focus)::-webkit-datetime-edit { color: transparent; }
+.date:not(.has-v) input:not(:focus)::-webkit-datetime-edit-fields-wrapper { color: transparent; }
 .form > .err { font-size: 14px; }
 .done__no { margin-top: 18px; font-size: 13px; color: var(--sub); }
 .done__no b { display: block; margin-top: 4px; font-family: var(--en); font-size: 22px; letter-spacing: .04em; color: var(--ink); }
