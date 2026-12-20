@@ -6,7 +6,7 @@
   function show(i) {
     cur = (i + works.length) % works.length;
     var w = works[cur];
-    $('vImg').src = IMG + w.id + '-l.jpg';
+    $('vImg').src = IMG + w.id + '-l.webp';
     $('vImg').alt = '「' + w.title + '」' + w.artist;
     $('vNo').textContent = String(cur + 1).padStart(2, '0') + ' / ' + works.length;
     $('vTitle').textContent = w.title;
@@ -23,7 +23,7 @@
       b.type = 'button'; b.className = 'work';
       b.setAttribute('aria-label', '「' + w.title + '」' + w.artist);
       var img = document.createElement('img');
-      img.src = IMG + w.id + '-s.jpg'; img.alt = ''; img.loading = i < 8 ? 'eager' : 'lazy';
+      img.src = IMG + w.id + '-s.webp'; img.alt = ''; img.loading = i < 8 ? 'eager' : 'lazy';
       img.width = w.w; img.height = w.h;
       b.appendChild(img);
       b.addEventListener('click', function () { show(i); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
