@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@900&text=SAPPORO&display=swap">
 <style>
 /* ONEART LP 試作（2026-12-16）
    作り：onecruise.co.jp のトップを測った数値で写し、白い地にしたもの。
@@ -41,9 +40,10 @@ main { position: relative; overflow-x: clip; }
 .hd.is-solid { background: rgba(255,255,255,.86); }
 .hd > a:first-child { align-self: center; }
 .hd__logo { display: block; height: 40px; width: auto; }
-/* ONEART SAPPORO：ロゴの右に同じ系統の極太で SAPPORO（2026-12-21） */
-.hd__brand { display: flex; align-items: center; gap: 12px; }
-.hd__city { font-family: "League Spartan", var(--en); font-weight: 900; font-size: 31px; line-height: 1; letter-spacing: .01em; color: #000; transform: translateY(2px); }
+/* ONEART SAPPORO：ロゴと同じ書体（Avenir Next Condensed Bold）の輪郭の SVG。字の高さをロゴの文字（画像の高さの 435/728）にそろえる。
+   SVG の高さ＝字の高さ×746/708（丸い字のはみ出し分）。ロゴの字の中心は画像の中心より 2.3% 下。ロゴの画像の右の余白がそのまま字間になる（2026-12-21） */
+.hd__brand { display: flex; align-items: center; gap: 0; }
+.hd__city { display: block; height: 25.2px; width: auto; transform: translateY(.9px); }
 .hd__nav { display: flex; gap: 40px; align-items: center; }
 .hd__nav a { display: grid; gap: 2px; }
 .hd__nav b { font-family: var(--en); font-weight: 700; font-size: 16px; letter-spacing: .1em; line-height: 23px; }
@@ -415,8 +415,7 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
   html { scroll-padding-top: 64px; }
   .hd { height: 64px; padding: 0 16px; }
   .hd__logo { height: 28px; }
-  .hd__brand { gap: 8px; }
-  .hd__city { font-size: 21.5px; transform: translateY(1.5px); }
+  .hd__city { height: 17.6px; transform: translateY(.6px); }
   .hd__nav a { display: none; }
   .burger { margin-top: -2px; }
   .menu { padding: 90px 16px 40px; }
@@ -633,7 +632,7 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
 <div class="loader" id="loader" aria-hidden="true"><div class="loader__stack" id="loaderStack"><i class="loader__color"></i><i class="loader__color"></i><i class="loader__color"></i><img class="loader__logo" id="loaderLogo" src="/oneart-test/assets/img/oneart-logo.png" alt=""></div></div>
 
 <header class="hd">
-  <a class="hd__brand" href="/oneart-test/" aria-label="ONEART SAPPORO ページの先頭へ"><img class="hd__logo" src="/oneart-test/assets/img/oneart-logo.png" alt="ONEART"><span class="hd__city" aria-hidden="true">SAPPORO</span></a>
+  <a class="hd__brand" href="/oneart-test/" aria-label="ONEART SAPPORO ページの先頭へ"><img class="hd__logo" src="/oneart-test/assets/img/oneart-logo.png" alt="ONEART"><img class="hd__city" src="/oneart-test/assets/img/sapporo.svg" alt="SAPPORO"></a>
   <nav class="hd__nav" aria-label="主なメニュー">
     <a href="#about"><b>About</b><small>活動紹介</small></a>
     <a href="#sapporo"><b>Sapporo</b><small>札幌展</small></a>
@@ -717,7 +716,7 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
         <p>完成した作品を、各地のONEART展示会で発表します。</p></li>
       <li><div class="making__share" aria-hidden="true">60<small>%</small></div>
         <h3><span>05</span>奨学金をご家族へ届ける</h3>
-        <p>売上の60％を奨学金として、絵を描いた子どものご家族へ届けます。</p><p class="kari">割合の対象は確認中</p></li>
+        <p>売上の60％を奨学金として、絵を描いた子どものご家族へ届けます。</p></li>
     </ol>
   </section>
 
@@ -735,7 +734,6 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
         <div class="stat"><dt>参加施設</dt><dd>8<small>施設</small></dd></div>
         <div class="stat"><dt>2026 成約作品</dt><dd>13<small>点</small></dd></div>
       </dl>
-      <div class="sap__notes"><p class="kari">数値は原稿案の値。対象期間・掲載許可は確認中です。</p><p>1回の展示作品 24点（仮）</p></div>
     </div>
     <div class="sap__win">
       <div class="sap__photo"><img src="/oneart-test/assets/img/expo-1.jpg" alt="ONEART SAPPORO 2026 の会場" loading="lazy"></div>
@@ -745,15 +743,14 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
       </div>
     </div>
     <div class="inner">
-      <p class="kari" style="margin-top:14px">会場名の掲載可否は確認中（写真は公式サイトの札幌展の写真）</p>
 
       <div class="sched">
         <h3>ONEART<br>SAPPORO 2026</h3>
         <ol>
           <li><b>6月–7月頃</b><span>お絵描き活動<small>参加施設を訪問</small></span></li>
-          <li><b>8.20–8.22</b><span>展示会<small>BAR LOUNGE RUDAN（仮）</small></span></li>
-          <li><b>8.24–8.26</b><span>展示会<small>札幌駅前通地下歩行空間 チ・カ・ホ（仮）</small></span></li>
-          <li><b>結果</b><span>13点の作品が成約しました<br><small class="kari">掲載許可確認中</small></span></li>
+          <li><b>8.20–8.22</b><span>展示会<small>BAR LOUNGE RUDAN</small></span></li>
+          <li><b>8.24–8.26</b><span>展示会<small>札幌駅前通地下歩行空間 チ・カ・ホ</small></span></li>
+          <li><b>結果</b><span>13点の作品が成約しました</span></li>
         </ol>
       </div>
 
@@ -762,7 +759,6 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
         <img src="/oneart-test/assets/img/sap-visit-2026.jpg" alt="参加施設でのお絵描き" loading="lazy">
         <img src="/oneart-test/assets/img/expo-1.jpg" alt="ONEART SAPPORO 2026 の会場" loading="lazy">
       </div>
-      <p>札幌展の会場・施設でのお絵描き・札幌の会場</p>
 
       <div class="fac">
         <h3>ONEART2026 の参加施設（全20施設）</h3>
@@ -773,7 +769,6 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
           <details class="city"><summary><b>名古屋</b><small>3施設</small><i aria-hidden="true"></i></summary><ul><li>特定非営利活動法人 にこまる</li><li>社会福祉法人 ふれ愛名古屋</li><li>特定非営利活動法人 まいゆめ</li></ul></details>
           <details class="city"><summary><b>神戸</b><small>4施設</small><i aria-hidden="true"></i></summary><ul><li>HAPPINESS</li><li>ホザナ・ルーム</li><li>ぐんぐん</li><li>なないろ</li></ul></details>
         </div>
-        <p class="fac__note">出典：ゆめいく公式サイトの活動ブログ（2026年）。メディア掲載は下の「お知らせ・活動記録」にあります。</p>
       </div>
     </div>
   </section>
@@ -827,13 +822,12 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
     <div class="inner">
       <div class="hl"><p class="hl__en">NEXT STEP</p><h2 class="hl__ja">今後の案</h2></div>
       <ol class="next__list">
-        <li><b>01</b><span>スポーツの試合会場などで、特別展開催、popup展示</span><em class="pill">検討中</em></li>
-        <li><b>02</b><span>オンライン上での作品閲覧、成約、決済サイトの制作</span><em class="pill">検討中</em></li>
-        <li><b>03</b><span>作品のレプリカやグッズの制作・販売</span><em class="pill">検討中</em></li>
-        <li><b>04</b><span>サポーター企業様同士の交流会の開催</span><em class="pill">検討中</em></li>
-        <li><b>05</b><span>コラボアーティストの紹介ページの拡充</span><em class="pill">検討中</em></li>
+        <li><b>01</b><span>スポーツの試合会場などで、特別展開催、popup展示</span></li>
+        <li><b>02</b><span>オンライン上での作品閲覧、成約、決済サイトの制作</span></li>
+        <li><b>03</b><span>作品のレプリカやグッズの制作・販売</span></li>
+        <li><b>04</b><span>サポーター企業様同士の交流会の開催</span></li>
+        <li><b>05</b><span>コラボアーティストの紹介ページの拡充</span></li>
       </ol>
-      <div class="next__note"><p class="kari">すべて検討中。公開する項目は未定</p><p>上記は検討中の内容です。実施が決まった内容だけを公開します。</p></div>
     </div>
   </section>
 
@@ -847,7 +841,7 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
           <p class="recruit__en">SUPPORTER</p>
           <h3>サポーター企業／個人<wbr>募集内容</h3>
           <p>費用／特典（1年間）</p>
-          <a class="btn" href="#" aria-disabled="true">サポーターについて相談する<em>リンク未設定</em></a>
+          <a class="btn" href="#" aria-disabled="true">サポーターについて相談する</a>
         </div>
         <div class="tiers" id="tiers">
           <div class="tiers__tabs" role="tablist" aria-label="サポーターの金額">
@@ -863,11 +857,10 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
         <li><img src="/oneart-test/assets/img/partners/matsui.jpg" alt="松井ビルグループ" loading="lazy"></li>
         <li><img src="/oneart-test/assets/img/partners/hokuei-hd.svg" alt="HOKUEIホールディングス" loading="lazy"></li>
         <li><img src="/oneart-test/assets/img/partners/hokuei-denko.png" alt="北英電工" loading="lazy"></li>
-        <li><span>LOGO<small>仮</small></span></li>
-        <li><span>LOGO<small>仮</small></span></li>
-        <li><span>LOGO<small>仮</small></span></li>
+        <li><span>LOGO</span></li>
+        <li><span>LOGO</span></li>
+        <li><span>LOGO</span></li>
       </ul>
-      <p class="kari">サポーター名・ロゴは掲載許可の確認後に表示。上は仮の枠です</p>
     </section>
   </div>
 
@@ -884,17 +877,16 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
         <li class="step"><i aria-hidden="true">03</i><span class="visually-hidden">手順03</span><p>外部ページから申し込む</p></li>
       </ol>
       <div class="cta">
-        <a class="btn" href="#" aria-disabled="true">レンタルできる作品を見る<em>リンク未設定</em></a>
-        <a class="btn" href="#" aria-disabled="true">購入できる作品を見る<em>リンク未設定</em></a>
+        <a class="btn" href="#" aria-disabled="true">レンタルできる作品を見る</a>
+        <a class="btn" href="#" aria-disabled="true">購入できる作品を見る</a>
       </div>
-      <p>商品ページは準備中です。</p>
       <dl class="terms">
         <div><dt>料金</dt><dd>66,000円（税込）</dd></div>
         <div><dt>レンタル期間</dt><dd>12ヶ月</dd></div>
         <div><dt>申込方法</dt><dd>札幌展での申し込み<br>商品ページでのお申し込み（準備中）</dd></div>
       </dl>
       <div class="share">
-        <div><h3>売上の使い道</h3><p class="kari">対象と割合の確認中</p></div>
+        <div><h3>売上の使い道</h3></div>
         <div>
           <p class="share__text">作品の売上は60％を奨学金としてご家族へ届け、20％をアーティスト、20％を次回の展示や広報などの運営費に使用します。</p>
           <div class="bar"><div><b>60<small>%</small></b><span>奨学金</span></div><div><b>20<small>%</small></b><span>アーティスト</span></div><div><b>20<small>%</small></b><span>運営費</span></div></div>
@@ -931,7 +923,7 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
   <div><img class="ft__logo" src="/oneart-test/assets/img/oneart-logo.png" alt="ONEART"><p class="ft__co">運営：一般財団法人ゆめいく</p></div>
   <nav class="ft__col" aria-label="フッターのメニュー1"><a href="#about">活動紹介</a><a href="#sapporo">札幌展</a><a href="#org">運営法人</a><a href="#works">作品</a></nav>
   <nav class="ft__col" aria-label="フッターのメニュー2"><a href="#next">今後の案</a><a href="#partners">サポーター</a><a href="#rental">購入・レンタル</a><a href="#news">お知らせ</a><a href="/oneart-test/artists.html">参加アーティスト</a></nav>
-  <div class="ft__copy"><span>© ONEART／YUMEIKU</span><span>試作・仮の内容を含みます</span></div>
+  <div class="ft__copy"><span>© ONEART／YUMEIKU</span></div>
 </footer>
 
 <script>
