@@ -1,4 +1,5 @@
 import db from '@/app/lib/db'
+import { ONEART_MAIL_FROM, ONEART_SITE_URL } from '@/app/lib/oneart'
 import worksData from '@/public/oneart-test/data/rental-works.json'
 
 // ONEART SAPPORO の作品レンタル（EC）2026-12-21。流れは WBY と同じ：カート → 手続き → 確定（カードは Stripe の決済ページ）。
@@ -185,7 +186,7 @@ export async function sendOrderMails(order: RentalOrder, kind: 'received' | 'pai
       await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ from: 'ONEART SAPPORO <no-reply@graff-dx.dev>', to, subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+        body: JSON.stringify({ from: ONEART_MAIL_FROM, to, subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
       })
     } catch (e) {
       console.error('oneart_rental_mail_failed', e)
@@ -195,10 +196,10 @@ export async function sendOrderMails(order: RentalOrder, kind: 'received' | 'pai
   if (kind === 'received') {
     const next = order.payment === 'invoice' ? '内容を確認し、請求書と今後のご案内をお送りします。' : 'カードのお支払いが確認できしだい、ご案内をお送りします。'
     if (okEmail) await send([c.email], `【ONEART SAPPORO】作品レンタルのお申し込みを受け付けました（${order.order_no}）`, `${c.name} 様\n\n作品レンタルのお申し込みを受け付けました。${next}\n\n${body}\n`)
-    await send(staff, `【ONEART SAPPORO】作品レンタルの注文（${order.order_no}）`, `${body}\n\n管理画面：https://graff-dx.dev/admin/oneart/orders/${order.id}`, okEmail ? c.email : undefined)
+    await send(staff, `【ONEART SAPPORO】作品レンタルの注文（${order.order_no}）`, `${body}\n\n管理画面：${ONEART_SITE_URL}/admin/oneart/orders/${order.id}`, okEmail ? c.email : undefined)
   } else {
     if (okEmail) await send([c.email], `【ONEART SAPPORO】お支払いを確認しました（${order.order_no}）`, `${c.name} 様\n\nカードのお支払いを確認しました。設置の日程について、あらためてご連絡します。\n\n${body}\n`)
-    await send(staff, `【ONEART SAPPORO】カードの入金確認（${order.order_no}）`, `${body}\n\n管理画面：https://graff-dx.dev/admin/oneart/orders/${order.id}`)
+    await send(staff, `【ONEART SAPPORO】カードの入金確認（${order.order_no}）`, `${body}\n\n管理画面：${ONEART_SITE_URL}/admin/oneart/orders/${order.id}`)
   }
 }
 

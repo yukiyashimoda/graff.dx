@@ -4,6 +4,7 @@ import {
   claimWorks, getRentalOrder, initRentalSchema, isCardEnabled, newOrderNo, PREFECTURES, releaseWorks,
   RENTAL_MONTHS, RENTAL_PRICE, sendOrderMails, workById, type RentalCustomer,
 } from '@/app/lib/oneart-rental'
+import { ONEART_PAGES_PATH } from '@/app/lib/oneart'
 
 // 作品レンタルの注文を確定する（2026-12-21）。WBY の placeOrder と同じく、金額と空きはサーバーで計算し直す。
 // カード払い：注文を「注文受付」で作り、作品を押さえてから Stripe の決済ページへ。請求書払い：そのまま受付完了。
@@ -11,6 +12,7 @@ import {
 const s = (v: unknown, max = 300) => String(v ?? '').trim().slice(0, max)
 
 function origin(req: Request) {
+  if (process.env.ONEART_SITE_URL) return process.env.ONEART_SITE_URL.replace(/\/$/, '')
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')
   const h = req.headers
   const host = h.get('x-forwarded-host') ?? h.get('host') ?? 'localhost:3000'
@@ -85,7 +87,7 @@ export async function POST(req: Request) {
   }
 
   const base = origin(req)
-  const done = `${base}/oneart-test/rental-complete.html?no=${encodeURIComponent(orderNo)}&pay=${payment}`
+  const done = `${base}${ONEART_PAGES_PATH}/rental-complete.html?no=${encodeURIComponent(orderNo)}&pay=${payment}`
 
   if (payment === 'card') {
     // Stripe の決済ページ（30分で切れる。切れたら webhook で作品を空きに戻す）

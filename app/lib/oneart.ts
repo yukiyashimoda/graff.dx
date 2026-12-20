@@ -1,5 +1,13 @@
 import db from '@/app/lib/db'
 
+// ドメインの移管のときは、コードを直さずに Vercel の設定の値だけを変える（2026-12-21）
+// ONEART_SITE_URL：サイトの住所（メールの中の管理画面へのリンク・決済のあとの戻り先）
+// ONEART_PAGES_PATH：ONEART のページの置き場所（今は /oneart-test）
+// ONEART_MAIL_FROM：知らせのメールの送り元（Resend でドメインの確認が済んだもの）
+export const ONEART_SITE_URL = (process.env.ONEART_SITE_URL || 'https://graff-dx.dev').replace(/\/$/, '')
+export const ONEART_PAGES_PATH = (process.env.ONEART_PAGES_PATH || '/oneart-test').replace(/\/$/, '')
+export const ONEART_MAIL_FROM = process.env.ONEART_MAIL_FROM || 'ONEART SAPPORO <no-reply@graff-dx.dev>'
+
 // ONEART SAPPORO のサポーターのフォーム（お申し込み・ご相談）の受付（2026-12-21）
 // 届け先のメールは未定。ONEART_MAIL_TO（カンマ区切り）と RESEND_API_KEY が入ったときだけ知らせを送る。
 // 届いた内容は /admin/oneart で見る。

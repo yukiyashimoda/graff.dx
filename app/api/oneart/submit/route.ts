@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import db from '@/app/lib/db'
-import { initOneartSchema, ONEART_LABELS, ONEART_KIND_LABEL, type OneartKind } from '@/app/lib/oneart'
+import { initOneartSchema, ONEART_LABELS, ONEART_KIND_LABEL, ONEART_MAIL_FROM, ONEART_SITE_URL, type OneartKind } from '@/app/lib/oneart'
 
 // ONEART SAPPORO のサポーターのフォームの受け口（2026-12-21）。/oneart-test/apply.html と consult.html から送る。
 
@@ -59,14 +59,14 @@ async function notify(kind: OneartKind, data: Record<string, string>) {
   if (!key || !to.length) return
   const at = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' })
   const lines = Object.entries(ONEART_LABELS).filter(([k]) => data[k]).map(([k, label]) => `${label}：${data[k]}`)
-  const text = [`受付：${at}`, '', ...lines, '', '一覧：https://graff-dx.dev/admin/oneart'].join('\n')
+  const text = [`受付：${at}`, '', ...lines, '', `一覧：${ONEART_SITE_URL}/admin/oneart`].join('\n')
   const who = (data.company || data.name || '').replace(/[\r\n]+/g, ' ').slice(0, 40)
   try {
     await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
       body: JSON.stringify({
-        from: 'ONEART SAPPORO <no-reply@graff-dx.dev>',
+        from: ONEART_MAIL_FROM,
         to,
         subject: `【ONEART SAPPORO】サポーターの${ONEART_KIND_LABEL[kind]}（${who} 様）`,
         text,

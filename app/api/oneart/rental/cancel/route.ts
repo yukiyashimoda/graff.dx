@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import db from '@/app/lib/db'
 import { initRentalSchema, releaseWorks } from '@/app/lib/oneart-rental'
+import { ONEART_PAGES_PATH } from '@/app/lib/oneart'
 
 // カードの決済ページで「戻る」を押したとき：まだ支払っていない注文を取り消して作品を空きに戻し、手続きの画面へ（2026-12-21）
 export async function GET(req: Request) {
@@ -15,5 +16,5 @@ export async function GET(req: Request) {
     })
     if (r.rowsAffected) await releaseWorks(id)
   }
-  return NextResponse.redirect(new URL('/oneart-test/rental-checkout.html?canceled=1', u.origin), 303)
+  return NextResponse.redirect(new URL(`${ONEART_PAGES_PATH}/rental-checkout.html?canceled=1`, u.origin), 303)
 }
