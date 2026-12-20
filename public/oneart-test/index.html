@@ -299,7 +299,8 @@ html.motion .loader { display: block; position: fixed; inset: 0; z-index: 10000;
 .tier li small { font-size: 12px; color: var(--sub); letter-spacing: .04em; line-height: 1.6; }
 .recruit h3 { word-break: keep-all; overflow-wrap: anywhere; margin-top: 16px; font-size: 26px; font-weight: 700; letter-spacing: .1em; line-height: 1.6; }
 .recruit__copy > p:not(.kari) { margin-top: 20px; font-size: 14px; line-height: 2.2; letter-spacing: .06em; }
-.recruit__copy .btn { margin-top: 30px; width: 340px; }
+.recruit__copy .btn { display: flex; margin-top: 30px; width: 340px; }
+.recruit__copy .btn + .btn { margin-top: 14px; }
 
 /* 09 RENTAL */
 .rental { padding: 140px 0 140px; }
@@ -652,7 +653,7 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
       <li><a href="#works"><b>WORKS</b><small>作品</small></a></li>
       <li><a href="#next"><b>NEXT STEP</b><small>今後の案</small></a></li>
       <li><a href="#partners"><b>SUPPORTERS</b><small>サポーター</small></a></li>
-      <li><a href="#rental"><b>RENTAL</b><small>購入・レンタル</small></a></li>
+      <li><a href="#rental"><b>RENTAL</b><small>レンタル</small></a></li>
       <li><a href="#news"><b>NEWS</b><small>お知らせ・活動記録</small></a></li>
     </ul>
     <div class="menu__sub">
@@ -841,7 +842,8 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
           <p class="recruit__en">SUPPORTER</p>
           <h3>サポーター企業／個人<wbr>募集内容</h3>
           <p>費用／特典（1年間）</p>
-          <a class="btn" href="#" aria-disabled="true">サポーターについて相談する</a>
+          <a class="btn" href="/oneart-test/apply.html">お申し込み</a>
+          <a class="btn recruit__btn2" href="/oneart-test/consult.html">ご相談</a>
         </div>
         <div class="tiers" id="tiers">
           <div class="tiers__tabs" role="tablist" aria-label="サポーターの金額">
@@ -864,21 +866,20 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
     </section>
   </div>
 
-  <!-- 08 購入・レンタル -->
+  <!-- 08 レンタル -->
   <section class="sec rental" id="rental">
     <i class="sq sq--tl"></i><i class="sq sq--tr"></i>
     <div class="inner">
-      <div class="hl"><p class="hl__en">RENTAL</p><h2 class="hl__ja">作品を購入・レンタルする</h2></div>
-      <p class="lede"><span>法人と個人のどちらも、<wbr><span style="white-space:nowrap">購入・レンタル</span>できます</span></p>
+      <div class="hl"><p class="hl__en">RENTAL</p><h2 class="hl__ja">作品をレンタルする</h2></div>
+      <p class="lede"><span>法人と個人のどちらも、<wbr>レンタルできます</span></p>
       <p class="body rental__lead">受付中の作品と条件は、作品ページで確認できます。</p>
       <ol class="steps">
         <li class="step"><i aria-hidden="true">01</i><span class="visually-hidden">手順01</span><p>作品ページで受付中の作品を見る</p></li>
-        <li class="step"><i aria-hidden="true">02</i><span class="visually-hidden">手順02</span><p>購入またはレンタルの条件を確認する</p></li>
+        <li class="step"><i aria-hidden="true">02</i><span class="visually-hidden">手順02</span><p>レンタルの条件を確認する</p></li>
         <li class="step"><i aria-hidden="true">03</i><span class="visually-hidden">手順03</span><p>外部ページから申し込む</p></li>
       </ol>
       <div class="cta">
         <a class="btn" href="#" aria-disabled="true">レンタルできる作品を見る</a>
-        <a class="btn" href="#" aria-disabled="true">購入できる作品を見る</a>
       </div>
       <dl class="terms">
         <div><dt>料金</dt><dd>66,000円（税込）</dd></div>
@@ -922,7 +923,7 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
 <footer class="ft">
   <div><img class="ft__logo" src="/oneart-test/assets/img/oneart-logo.png" alt="ONEART"><p class="ft__co">運営：一般財団法人ゆめいく</p></div>
   <nav class="ft__col" aria-label="フッターのメニュー1"><a href="#about">活動紹介</a><a href="#sapporo">札幌展</a><a href="#org">運営法人</a><a href="#works">作品</a></nav>
-  <nav class="ft__col" aria-label="フッターのメニュー2"><a href="#next">今後の案</a><a href="#partners">サポーター</a><a href="#rental">購入・レンタル</a><a href="#news">お知らせ</a><a href="/oneart-test/artists.html">参加アーティスト</a></nav>
+  <nav class="ft__col" aria-label="フッターのメニュー2"><a href="#next">今後の案</a><a href="#partners">サポーター</a><a href="#rental">レンタル</a><a href="#news">お知らせ</a><a href="/oneart-test/artists.html">参加アーティスト</a></nav>
   <div class="ft__copy"><span>© ONEART／YUMEIKU</span></div>
 </footer>
 

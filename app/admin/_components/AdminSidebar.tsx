@@ -11,6 +11,7 @@ const NAV = [
   { href: '/admin/services',  label: 'Services' },
   { href: '/admin/news',      label: 'News' },
   { href: '/admin/contact',   label: 'Contact' },
+  { href: '/admin/oneart',    label: 'ONEART' },
 ]
 
 export default function AdminSidebar() {

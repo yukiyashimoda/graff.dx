@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>サポーターのご相談｜ONEART SAPPORO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&display=swap">
+<link rel="stylesheet" href="/oneart-test/css/form.css">
+</head>
+<body>
+<header class="hd">
+  <a class="hd__brand" href="/oneart-test/" aria-label="ONEART SAPPORO トップへ"><img class="hd__logo" src="/oneart-test/assets/img/oneart-logo.png" alt="ONEART"><img class="hd__city" src="/oneart-test/assets/img/sapporo.svg" alt="SAPPORO"></a>
+  <a class="hd__back" href="/oneart-test/#supporter">サポーター募集へ戻る</a>
+</header>
+<main class="wrap">
+  <p class="hl__en">CONTACT</p>
+  <h1 class="hl__ja">サポーターのご相談</h1>
+  <p class="lead">サポーターについてのご相談・ご質問はこちらから。内容を確認し、担当者からご連絡します。</p>
+  <nav class="switch" aria-label="フォームの切り替え">
+    <a href="/oneart-test/apply.html">お申し込み</a>
+    <a href="/oneart-test/consult.html" aria-current="page">ご相談</a>
+  </nav>
+  <form class="form" id="form" novalidate>
+    <input type="hidden" name="kind" value="consult">
+    <div class="hp" aria-hidden="true"><label>ウェブサイト<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <fieldset class="f">
+      <legend>区分<span class="req">必須</span></legend>
+      <div class="opts">
+        <label class="opt-c"><input type="radio" name="type" value="法人" checked><i></i>法人・団体</label>
+        <label class="opt-c"><input type="radio" name="type" value="個人"><i></i>個人</label>
+      </div>
+    </fieldset>
+    <div class="f" data-company>
+      <label for="company">会社名・団体名<span class="req">必須</span></label>
+      <input class="in" id="company" name="company" autocomplete="organization">
+    </div>
+    <div class="f">
+      <label for="name">お名前<span class="req">必須</span></label>
+      <input class="in" id="name" name="name" type="text" autocomplete="name">
+    </div>
+    <div class="two">
+      <div class="f">
+      <label for="email">メールアドレス<span class="req">必須</span></label>
+      <input class="in" id="email" name="email" type="email" autocomplete="email">
+    </div>
+      <div class="f">
+      <label for="phone">電話番号<span class="req">必須</span></label>
+      <input class="in" id="phone" name="phone" type="tel" autocomplete="tel">
+    </div>
+    </div>
+    <fieldset class="f">
+      <legend>検討中のプラン<span class="opt">任意</span></legend>
+      <div class="opts">
+        <label class="opt-c"><input type="radio" name="plan" value="30万円"><i></i><span>30万円<small>1年間</small></span></label>
+        <label class="opt-c"><input type="radio" name="plan" value="10万円"><i></i><span>10万円<small>1年間</small></span></label>
+        <label class="opt-c"><input type="radio" name="plan" value="未定"><i></i><span>未定</span></label>
+      </div>
+    </fieldset>
+    <div class="f">
+      <label for="message">ご相談内容<span class="req">必須</span></label>
+      <textarea class="in" id="message" name="message"></textarea>
+    </div>
+    <button class="send" type="submit">送信する</button>
+    <p class="msg" role="alert"></p>
+  </form>
+  <section class="done" id="done" hidden>
+    <h2>ご相談を受け付けました</h2>
+    <p>内容を確認し、担当者からご連絡します。</p>
+    <a href="/oneart-test/">トップへ戻る</a>
+  </section>
+</main>
+<footer class="ft">© ONEART／YUMEIKU</footer>
+<script src="/oneart-test/js/form.js"></script>
+</body>
+</html>
