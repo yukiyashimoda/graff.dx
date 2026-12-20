@@ -98,6 +98,52 @@ a{color:#1a3458}a:hover{color:#041a3b}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 }
 @container (max-width: 700px){.navlink{display:none !important}.navcta{padding:0 16px !important;font-size:12px;min-height:40px !important;white-space:nowrap}.hero-ring{display:none}.hero-side{top:108px !important}}
+
+/* 2026-12-21 先方の直し */
+.duty-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:6px 16px;font-size:14px;line-height:1.7}
+.duty-list li{display:flex;gap:10px;align-items:baseline}
+.duty-list.one{grid-template-columns:1fr}
+.duty-list li span{font-family:Jost,sans-serif;font-weight:500;color:#2a8aac;font-size:13px;flex:0 0 18px;text-align:right}
+.duty-list li.key{font-weight:700;color:#041a3b}
+.duty-list li.key em{font-style:normal;background:linear-gradient(transparent 62%,#bfe9f7 62%)}
+.doc-link{color:#041a3b;text-decoration:none;display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:0 10px;font-size:14px;font-weight:700;border-bottom:1px solid #2a8aac;padding-bottom:2px}
+.cf{background:#ffffff;color:#1e2a3a;border-radius:28px;padding:clamp(24px,3.2cqi,40px);display:flex;flex-direction:column;gap:20px}
+.cf-kind{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef3f8;border-radius:999px;padding:4px;border:0;margin:0}
+.cf-kind legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cf-kind input{position:absolute;opacity:0;pointer-events:none}
+.cf-kind label{min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-size:14px;font-weight:700;color:#5b6f8c;cursor:pointer;transition:background .2s,color .2s}
+.cf-kind input:checked + label{background:#041a3b;color:#ffffff}
+.cf-kind input:focus-visible + label{outline:2px solid #2a8aac;outline-offset:2px}
+.cf-row{display:flex;flex-direction:column;gap:8px}
+.cf-row > span{font-size:13px;font-weight:700;color:#041a3b;display:flex;align-items:center;gap:8px;letter-spacing:.06em}
+.cf-row > span b{font-size:11px;font-weight:700;color:#ffffff;background:#2a8aac;border-radius:4px;padding:0 6px;line-height:1.7;letter-spacing:.04em}
+.cf-row input,.cf-row select,.cf-row textarea{font:inherit;font-size:16px;letter-spacing:.02em;color:#1e2a3a;background:#f4f7fa;border:1px solid #dbe3ec;border-radius:12px;padding:12px 16px;min-height:52px;width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+.cf-row select{background-image:linear-gradient(45deg,transparent 50%,#5b6f8c 50%),linear-gradient(135deg,#5b6f8c 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+.cf-row textarea{min-height:132px;resize:vertical;line-height:1.8}
+.cf-row input:focus,.cf-row select:focus,.cf-row textarea:focus{outline:none;border-color:#2a8aac;background:#ffffff}
+.cf-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.cf .only-est{display:none}
+.cf:has(#cf-est:checked) .only-est{display:flex}
+.cf:has(#cf-est:checked) .cf-two.only-est{display:grid}
+.cf-send{font:inherit;font-weight:700;font-size:16px;letter-spacing:.08em;border:0;cursor:pointer;background:#041a3b;color:#ffffff;min-height:60px;border-radius:30px;display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.cf-note{margin:0;font-size:14px;line-height:1.8;color:#041a3b;background:#e6f4fa;border-radius:12px;padding:14px 18px}
+.cf-note[hidden]{display:none}
+.rule-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:24px 0}
+.rule-row + .rule-row{border-top:1px solid #e7edf4}
+.rule-head{flex:0 1 250px;min-width:0}
+.rule-years{flex:1 1 380px;min-width:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end}
+.rule-years .y{display:flex;flex-direction:column;gap:4px}
+.rule-years .y i{display:block;border-radius:8px;height:26px}
+.rule-years .y i.pm{background:#1a3458}
+.rule-years .y i.ck{background:#8fa6c6}
+.rule-years .y i.ld{background:#2a8aac}
+.rule-years .y i.ex{background:#041a3b;box-shadow:inset 0 0 0 2px #8fe0ff}
+.rule-years .y small{font-size:12px;color:#5b6f8c;text-align:center;line-height:1.6}
+.rule-legend{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px;color:#46566b;margin:0;padding:0;list-style:none}
+.rule-legend li{display:flex;align-items:center;gap:8px}
+.rule-legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.foot-logo{height:64px;width:auto;display:block}
+@container (max-width: 380px){.hd-sep,.hd-member{display:none !important}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important}.dot{background:#16345e;box-shadow:none}}
 </style>
 <style>html{scroll-behavior:smooth}</style>
@@ -113,14 +159,11 @@ a{color:#1a3458}a:hover{color:#041a3b}
 <header style="position: relative; z-index: 2">
 <div style="max-width: 1240px; margin: 0 auto; padding: 22px clamp(16px, 2.5cqi, 32px); display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px">
 <div style="display: flex; align-items: center; gap: clamp(10px, 1.7cqi, 22px)">
-<div style="display: flex; flex-direction: column; line-height: 1.25">
-<span style="font-family: Jost, sans-serif; font-size: 24px; letter-spacing: 0.16em; font-weight: 500">TAIKI</span>
-<span style="font-size: 10px; color: #d5deea; letter-spacing: 0.1em">株式会社大輝</span>
-</div>
-<span style="width: 1px; height: 32px; background: rgba(255,255,255,.4)"></span>
+<img src="/taiki-test/img/taiki-logo-white.png" alt="株式会社大輝（TAIKI CO., LTD.）" width="478" height="465" style="height: 56px; width: auto; display: block">
+<span class="hd-sep" style="width: 1px; height: 32px; background: rgba(255,255,255,.4)"></span>
 <div style="display: flex; align-items: center; gap: 8px">
 <span style="width: 30px; height: 30px; background: #ffffff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center"><img src="/taiki-test/img/kyokai-mark.jpg" alt="消防管理協会" style="width: 22px; height: 22px; object-fit: contain"></span>
-<span style="font-size: 11px; line-height: 1.5; white-space: nowrap">消防管理協会<br>会員</span>
+<span class="hd-member" style="font-size: 11px; line-height: 1.5; white-space: nowrap">消防管理協会<br>会員</span>
 </div>
 </div>
 <nav style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 13px">
@@ -193,16 +236,57 @@ a{color:#1a3458}a:hover{color:#041a3b}
 <p class="big-en" aria-hidden="true" style="margin: 0 0 24px; font-size: clamp(60px, 8cqi, 112px); color: #1a3458">Duty</p>
 <h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.4cqi, 30px); color: #041a3b; font-weight: 600; line-height: 1.7">点検と報告は<br>法律で決められています</h2>
 </div>
-<div style="flex: 1.5 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
-<div style="flex: 0 1 220px; background: #1a3458; color: #ffffff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<span style="font-size: 13px; color: #8fe0ff">総合点検</span>
-<span style="font-family: Jost, sans-serif; font-weight: 600; font-size: 88px; line-height: 0.9">1<span style="font-size: 22px; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; margin-left: 6px">回／年</span></span>
-<span style="font-size: 12px; color: #c9d4e3">負荷運転などで発電能力を確かめる</span>
-</div>
-<div style="flex: 1 1 280px; min-width: 0; background: #f4f7fa; border-radius: 24px; padding: clamp(28px, 3.5cqi, 44px); display: flex; flex-direction: column; gap: 16px">
+<div style="flex: 1.5 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0">スプリンクラーや屋内消火栓などの非常電源になっている自家発電設備は、消防用設備の一部として扱われます。</p>
-<p style="margin: 0">消防法（第17条の3の3）により、建物の関係者は定期に点検をおこない、消防署へ報告しなければなりません。</p>
+<p style="margin: 0">消防法（第17条の3の3）により、建物の関係者は定期に点検をおこない、消防署へ報告しなければなりません。点検の項目は、消防庁の告示で決められています。</p>
 </div>
+<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div style="flex: 1 1 340px; min-width: 0; background: #f4f7fa; border-radius: 24px; padding: clamp(28px, 3.5cqi, 44px); display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<strong class="serif" style="font-size: 20px; color: #041a3b">機器点検</strong>
+<span style="color: #1a3458; font-weight: 700; white-space: nowrap">半年に<span style="font-family: Jost, sans-serif; font-weight: 600; font-size: 40px; line-height: 1; margin: 0 4px">1</span>回</span>
+</div>
+<ol class="duty-list">
+<li><span>1</span>設置状況</li>
+<li><span>2</span>表示</li>
+<li><span>3</span>自家発電装置</li>
+<li><span>4</span>始動装置</li>
+<li><span>5</span>制御装置</li>
+<li><span>6</span>保護装置</li>
+<li><span>7</span>計器類</li>
+<li><span>8</span>燃料容器等</li>
+<li><span>9</span>冷却水タンク</li>
+<li><span>10</span>排気筒</li>
+<li><span>11</span>配管</li>
+<li><span>12</span>結線接続</li>
+<li><span>13</span>接地</li>
+<li><span>14</span>始動性能</li>
+<li><span>15</span>運転性能</li>
+<li><span>16</span>停止性能</li>
+<li><span>17</span>耐震措置</li>
+<li><span>18</span>予備品等</li>
+</ol>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; background: #f4f7fa; border-radius: 24px; padding: clamp(28px, 3.5cqi, 44px); display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<strong class="serif" style="font-size: 20px; color: #041a3b">総合点検</strong>
+<span style="color: #1a3458; font-weight: 700; white-space: nowrap">1年に<span style="font-family: Jost, sans-serif; font-weight: 600; font-size: 40px; line-height: 1; margin: 0 4px">1</span>回</span>
+</div>
+<ol class="duty-list one">
+<li><span>1</span>接地抵抗</li>
+<li><span>2</span>絶縁抵抗</li>
+<li><span>3</span>自家発電装置の接続部</li>
+<li><span>4</span>始動装置</li>
+<li><span>5</span>保護装置</li>
+<li class="key"><span>6</span><em><span style="white-space: nowrap">負荷運転または</span><span style="white-space: nowrap">内部観察等</span></em></li>
+<li><span>7</span>切替性能</li>
+</ol>
+<p style="margin: 0; font-size: 13px; color: #5b6f8c; line-height: 1.8">擬似負荷試験は、<span style="white-space: nowrap">6 の負荷運転です。</span></p>
+</div>
+</div>
+<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 12px 32px">
+<a class="doc-link" href="/taiki-test/doc/tenken-kaisei-leaflet.pdf" target="_blank" rel="noopener"><span style="white-space: nowrap">点検方法の改正</span><span style="white-space: nowrap">（消防庁のチラシ・PDF）</span><span aria-hidden="true" style="font-family: Jost, sans-serif">↗</span></a>
+<a class="doc-link" href="/taiki-test/doc/shoboyo-372.pdf" target="_blank" rel="noopener">通知 消防予第372号（PDF）<span aria-hidden="true" style="font-family: Jost, sans-serif">↗</span></a>
 </div>
 </div>
 </section>
@@ -324,44 +408,52 @@ a{color:#1a3458}a:hover{color:#041a3b}
 <div style="flex: 1 1 320px; min-width: 0">
 <p style="margin: 0 0 8px; font-size: 13px; color: #2a8aac; font-weight: 700; letter-spacing: 0.14em; display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="position: relative; width: 26px; height: 13px; border: 2px solid #2a8aac; border-bottom: 0; border-radius: 26px 26px 0 0; box-sizing: border-box; display: inline-block"><span class="mk-needle" style="position: absolute; left: 50%; bottom: -1px; width: 2px; height: 10px; margin-left: -1px; background: #2a8aac; transform-origin: bottom center"></span></span>点検の決まり</p>
 <p class="big-en" aria-hidden="true" style="margin: 0 0 24px; font-size: clamp(60px, 8cqi, 112px); color: #1a3458">Rules</p>
-<h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.4cqi, 30px); color: #041a3b; font-weight: 600; line-height: 1.7">整備を続けていれば<br>6年に1回にできます</h2>
+<h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.4cqi, 30px); color: #041a3b; font-weight: 600; line-height: 1.7">規制緩和で<br>点検の選択肢が増えました</h2>
 </div>
-<p style="flex: 1.4 1 420px; min-width: 0; margin: 0">平成30年6月の改正で、負荷運転の代わりに「内部観察等」も選べるようになりました。部品の点検と交換を決まった周期で続ける「予防的な保全策」をしていれば、負荷運転または内部観察等は6年に1回で足ります。</p>
-</div>
-<div role="img" aria-label="ふだんは毎年1回、予防的な保全策をしていれば6年に1回" style="background: #f4f7fa; border-radius: 28px; padding: clamp(24px, 3.5cqi, 52px); display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #e7edf4">
-<div style="flex: 0 0 230px">
-<strong style="color: #041a3b">ふだんの場合</strong>
-<p style="margin: 0; font-size: 13px; color: #5b6f8c">毎年 負荷運転 または 内部観察等</p>
-</div>
-<div style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
-<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: 0s">1年</div>
-<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: .55s">2年</div>
-<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: 1.1s">3年</div>
-<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: 1.65s">4年</div>
-<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: 2.2s">5年</div>
-<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: 2.75s">6年</div>
-<div class="yr" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #1a3458; color: #ffffff; animation-delay: 3.3s">7年</div>
+<div style="flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0">平成30年6月の改正で、負荷運転のほかに「内部観察等」も選べるようになりました。予防的な保全策をとれば、負荷運転の周期を6年に1回にすることもできます。</p>
+<p style="margin: 0">ただし、年1回の総合点検と半年ごとの機器点検は、どちらを選んでも毎年必要です。予防的な保全策は、毎年の確認と部品の交換を続けながら、<span style="white-space: nowrap">6年の中で</span>工程を分けて点検する方法です。毎年の手間と費用は大きくなります。</p>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0">
-<div style="flex: 0 0 230px">
-<strong style="color: #041a3b">予防的な保全策をしている場合</strong>
-<p style="margin: 0; font-size: 13px; color: #5b6f8c">6年に1回 負荷運転 または 内部観察等</p>
+<div role="img" aria-label="予防的な保全策をとる場合は、毎年の確認と部品の交換、総合点検に加えて、6年のうちに負荷運転または内部観察等。擬似負荷試験の場合は、毎年の総合点検で装置をつないで運転するだけ。" style="background: #f4f7fa; border-radius: 28px; padding: clamp(24px, 3.5cqi, 52px); display: flex; flex-direction: column; gap: 8px">
+<div class="rule-row">
+<div class="rule-head">
+<strong style="color: #041a3b">予防的な保全策をとる場合</strong>
+<p style="margin: 0; font-size: 13px; color: #5b6f8c; line-height: 1.8">毎年の確認と部品の交換に加えて、<span style="white-space: nowrap">6年の中で</span>工程を分けて点検します</p>
 </div>
-<div style="flex: 1 1 380px; min-width: 0; position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
-<div class="yr2" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #2a8aac; color: #ffffff">1年</div>
-<div style="height: 56px; border-radius: 12px; border: 1.5px dashed #c3ccd8; box-sizing: border-box"></div>
-<div style="height: 56px; border-radius: 12px; border: 1.5px dashed #c3ccd8; box-sizing: border-box"></div>
-<div style="height: 56px; border-radius: 12px; border: 1.5px dashed #c3ccd8; box-sizing: border-box"></div>
-<div style="height: 56px; border-radius: 12px; border: 1.5px dashed #c3ccd8; box-sizing: border-box"></div>
-<div style="height: 56px; border-radius: 12px; border: 1.5px dashed #c3ccd8; box-sizing: border-box"></div>
-<div class="next" style="height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #2a8aac; color: #ffffff">7年</div>
-<span class="hop" aria-hidden="true" style="position: absolute; top: 50%; left: 94%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #8fe0ff; box-shadow: 0 0 12px #2a8aac"></span>
+<div class="rule-years">
+<div class="y"><i class="pm"></i><i class="ck"></i><small>1年</small></div>
+<div class="y"><i class="pm"></i><i class="ck"></i><small>2年</small></div>
+<div class="y"><i class="pm"></i><i class="ck"></i><small>3年</small></div>
+<div class="y"><i class="pm"></i><i class="ck"></i><small>4年</small></div>
+<div class="y"><i class="pm"></i><i class="ck"></i><small>5年</small></div>
+<div class="y"><i class="pm"></i><i class="ex"></i><i class="ck"></i><small>6年</small></div>
+<div class="y"><i class="pm"></i><i class="ck"></i><small>7年</small></div>
 </div>
 </div>
+<div class="rule-row">
+<div class="rule-head">
+<strong style="color: #041a3b">擬似負荷試験の場合</strong>
+<p style="margin: 0; font-size: 13px; color: #5b6f8c; line-height: 1.8">毎年の総合点検で、装置をつないで運転するだけです。建物は停電しません</p>
 </div>
-<p style="margin: 0; font-size: 13px; color: #5b6f8c">どちらが合うかは、発電機の種類と整備の記録で決まります。原動機がガスタービンの発電設備は、負荷運転・内部観察等はいりません。</p>
+<div class="rule-years">
+<div class="y"><i class="ld"></i><small>1年</small></div>
+<div class="y"><i class="ld"></i><small>2年</small></div>
+<div class="y"><i class="ld"></i><small>3年</small></div>
+<div class="y"><i class="ld"></i><small>4年</small></div>
+<div class="y"><i class="ld"></i><small>5年</small></div>
+<div class="y"><i class="ld"></i><small>6年</small></div>
+<div class="y"><i class="ld"></i><small>7年</small></div>
+</div>
+</div>
+<ul class="rule-legend" style="padding-top: 16px; border-top: 1px solid #e7edf4">
+<li><i style="background: #1a3458"></i>予防的な保全策（確認・部品の交換）</li>
+<li><i style="background: #8fa6c6"></i>総合点検</li>
+<li><i style="background: #041a3b; box-shadow: inset 0 0 0 2px #8fe0ff"></i>負荷運転または内部観察等</li>
+<li><i style="background: #2a8aac"></i>総合点検（擬似負荷試験）</li>
+</ul>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5b6f8c">どちらが合うかは、発電機の種類と整備の記録で決まります。原動機がガスタービンの発電設備は、負荷運転・内部観察等はいりません。予防的な保全策の中身は、上の消防庁の<span style="white-space: nowrap">チラシに載っています。</span></p>
 </div>
 </section>
 
@@ -387,12 +479,12 @@ a{color:#1a3458}a:hover{color:#041a3b}
 <li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
 <span class="fdot" aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
 <span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">01</span>
-<div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">お問い合わせ</strong><p style="margin: 8px 0 0; color: #46566b">お電話かメールでご連絡ください。発電機の銘板（メーカー・出力）の写真があると、話が早く進みます。</p></div>
+<div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">お問い合わせ</strong><p style="margin: 8px 0 0; color: #46566b">お電話かフォームでご連絡ください。発電機の銘板（メーカー・出力）の写真があると、話が早く進みます。</p></div>
 </li>
 <li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
 <span class="fdot" aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
 <span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">02</span>
-<div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">現地の確認とお見積り</strong><p style="margin: 8px 0 0; color: #46566b">発電機の場所、装置を置く場所、ケーブルの通り道を確かめて、お見積りを出します。</p></div>
+<div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">現地の確認とお見積り</strong><p style="margin: 8px 0 0; color: #46566b">発電機の場所、装置を置く場所、ケーブルの通り道を確かめて、無料でお見積りを出します。</p></div>
 </li>
 <li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
 <span class="fdot" aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
@@ -402,7 +494,7 @@ a{color:#1a3458}a:hover{color:#041a3b}
 <li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
 <span class="fdot" aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
 <span class="num" style="font-size: 44px; color: #2a8aac; line-height: 1; flex: 0 0 60px">04</span>
-<div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">擬似負荷試験</strong><p style="margin: 8px 0 0; color: #46566b">装置をつないで運転し、電圧・電流・温度などを記録します。建物は停電しません。作業時間の目安は（仮）約○時間です。</p></div>
+<div style="flex: 1 1 auto; min-width: 0"><strong class="serif" style="font-size: 19px; color: #041a3b">擬似負荷試験</strong><p style="margin: 8px 0 0; color: #46566b">装置をつないで運転し、電圧・電流・温度などを記録します。建物は停電しません。作業時間の目安は、現地調査の際にご説明します。</p></div>
 </li>
 <li class="rise" style="position: relative; display: flex; gap: 24px; padding: 28px 0">
 <span class="fdot" aria-hidden="true" style="position: absolute; left: -36px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #2a8aac"></span>
@@ -431,8 +523,8 @@ a{color:#1a3458}a:hover{color:#041a3b}
 </div>
 </div>
 <div style="flex: 1.2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.4cqi, 30px); font-weight: 600; line-height: 1.7">大輝は、一般社団法人<br>消防管理協会の会員です</h2>
-<p style="margin: 0; color: #c9d4e3">消防管理協会は、自家発電設備の負荷運転点検を全国の加盟店とともにおこなう団体です。大輝は協会の会員として、協会の基準に沿って点検をおこないます。</p>
+<h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.4cqi, 30px); font-weight: 600; line-height: 1.7">当社は、一般社団法人<br>消防管理協会の会員です</h2>
+<p style="margin: 0; color: #c9d4e3">消防管理協会は、自家発電設備の負荷運転点検を全国の加盟店とともにおこなう団体です。当社は協会の会員として、協会の基準に沿って点検をおこないます。</p>
 <a href="https://fire-management.net" style="align-self: flex-start; color: #ffffff; text-decoration: none; border: 1px solid #8fa6c6; border-radius: 26px; padding: 0 28px; min-height: 52px; display: inline-flex; align-items: center; gap: 12px">消防管理協会のサイトへ<span aria-hidden="true" style="font-family: Jost, sans-serif">↗</span></a>
 </div>
 </div>
@@ -447,9 +539,9 @@ a{color:#1a3458}a:hover{color:#041a3b}
 </div>
 <div style="flex: 1.6 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="background: #f4f7fa; border-radius: 20px; padding: 28px 32px"><p style="margin: 0; font-weight: 700; color: #041a3b">点検中に、エレベーターや照明は止まりますか？</p><p style="margin: 8px 0 0; color: #46566b">止まりません。建物の配線は切り替えず、発電機と装置だけで試験をします。</p></div>
-<div style="background: #f4f7fa; border-radius: 20px; padding: 28px 32px"><p style="margin: 0; font-weight: 700; color: #041a3b">費用はどのくらいかかりますか？</p><p style="margin: 8px 0 0; color: #46566b">発電機の出力と設置場所で変わります。（仮）○○kVAまでの発電機で ○○円〜</p></div>
-<div style="background: #f4f7fa; border-radius: 20px; padding: 28px 32px"><p style="margin: 0; font-weight: 700; color: #041a3b">屋上や地下にある発電機でも頼めますか？</p><p style="margin: 8px 0 0; color: #46566b">現地でケーブルの通り道と、装置を置く場所を確かめてから方法をご提案します。</p></div>
-<div style="background: #f4f7fa; border-radius: 20px; padding: 28px 32px"><p style="margin: 0; font-weight: 700; color: #041a3b">どの地域まで来てもらえますか？</p><p style="margin: 8px 0 0; color: #46566b">（仮）札幌市とその近郊。そのほかの地域もご相談ください。</p></div>
+<div style="background: #f4f7fa; border-radius: 20px; padding: 28px 32px"><p style="margin: 0; font-weight: 700; color: #041a3b">費用はどのくらいかかりますか？</p><p style="margin: 8px 0 0; color: #46566b">発電機の出力と設置場所で変わります。現地調査のうえ、適切なお見積りをお出しします。</p></div>
+<div style="background: #f4f7fa; border-radius: 20px; padding: 28px 32px"><p style="margin: 0; font-weight: 700; color: #041a3b">屋上や地下にある発電機でも頼めますか？</p><p style="margin: 8px 0 0; color: #46566b">大丈夫です。置き場所を現地調査にて確認し、ご提案します。</p></div>
+<div style="background: #f4f7fa; border-radius: 20px; padding: 28px 32px"><p style="margin: 0; font-weight: 700; color: #041a3b">どの地域まで来てもらえますか？</p><p style="margin: 8px 0 0; color: #46566b">札幌市はもちろん、全道に対応いたします。東北以南もぜひご相談ください。</p></div>
 </div>
 </div>
 </section>
@@ -458,26 +550,47 @@ a{color:#1a3458}a:hover{color:#041a3b}
 <section id="contact" data-photo="portrait" style="background: linear-gradient(90deg, rgba(42,138,172,.95) 0%, rgba(42,138,172,.86) 50%, rgba(42,138,172,.62) 100%), url(/taiki-test/img/portrait.jpg) 70% 30% / cover no-repeat #2a8aac; color: #ffffff; position: relative; overflow: hidden">
 <div class="hex" aria-hidden="true" style="position: absolute; right: -8%; top: -24%; width: 40%; aspect-ratio: 0.866 / 1; background: rgba(143,224,255,.16)"></div>
 <div class="hex" aria-hidden="true" style="position: absolute; left: -6%; bottom: -30%; width: 22%; aspect-ratio: 0.866 / 1; background: rgba(4,26,59,.18)"></div>
-<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10cqi, 150px) 32px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-end">
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10cqi, 150px) 32px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <p class="big-en" aria-hidden="true" style="margin: 0; font-size: clamp(60px, 9cqi, 128px); color: #ffffff">Contact</p>
 <h2 class="serif" style="margin: 0; font-size: clamp(22px, 2.6cqi, 32px); font-weight: 600; line-height: 1.6">お見積りは無料です</h2>
 <p style="margin: 0; color: #e6f4fa">点検の時期が近い方も、前回いつ点検したか分からない方も、まずはご相談ください。</p>
 </div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <a href="tel:0115581757" style="text-decoration: none; color: #ffffff; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,.4); border-bottom: 1px solid rgba(255,255,255,.4)">
 <span style="font-size: 13px">専用ダイヤル<br>平日 10:00〜18:00</span>
 <span class="num" style="font-size: clamp(32px, 4cqi, 52px); letter-spacing: 0.06em; line-height: 1.2; font-weight: 400">011-558-1757</span>
 </a>
-<a href="mailto:fire.management.taiki@gmail.com?subject=%E8%A6%8B%E7%A9%8D%E3%82%8A%E3%81%AE%E3%81%94%E4%BE%9D%E9%A0%BC" style="text-decoration: none; background: #041a3b; color: #ffffff; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 32px; font-weight: 700; border-radius: 32px">メールで見積りを依頼する<span aria-hidden="true" style="font-family: Jost, sans-serif">→</span></a>
-<p style="margin: 0; font-size: 14px; color: #e6f4fa; overflow-wrap: anywhere">fire.management.taiki@gmail.com</p>
+<form class="cf" id="contact-form" action="#" method="post" novalidate>
+<fieldset class="cf-kind">
+<legend>ご用件</legend>
+<input type="radio" name="kind" id="cf-ask" value="お問い合わせ"><label for="cf-ask">お問い合わせ</label>
+<input type="radio" name="kind" id="cf-est" value="見積り依頼" checked><label for="cf-est">見積り依頼</label>
+</fieldset>
+<label class="cf-row"><span>会社名・建物名</span><input type="text" name="company" autocomplete="organization"></label>
+<div class="cf-two">
+<label class="cf-row"><span>お名前<b>必須</b></span><input type="text" name="name" autocomplete="name" required></label>
+<label class="cf-row"><span>電話番号<b>必須</b></span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" required></label>
+</div>
+<label class="cf-row"><span>メールアドレス<b>必須</b></span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+<div class="cf-two only-est">
+<label class="cf-row"><span>建物の所在地</span><input type="text" name="address" autocomplete="street-address"></label>
+<label class="cf-row"><span>発電機の場所</span><select name="place"><option value="">選んでください</option><option>屋上</option><option>地下</option><option>屋内（地上の階）</option><option>屋外</option><option>分からない</option></select></label>
+</div>
+<label class="cf-row"><span>内容</span><textarea name="message" placeholder="発電機のメーカー・出力、前回の点検の時期など、分かる範囲でご記入ください"></textarea></label>
+<button type="submit" class="cf-send">送信する<span aria-hidden="true" style="font-family: Jost, sans-serif">→</span></button>
+<p class="cf-note" id="cf-note" role="status" hidden>フォームからの送信は準備中です。お手数ですが、お電話（011-558-1757・平日 10:00〜18:00）でご連絡ください。</p>
+</form>
 </div>
 </div>
 </section>
 
 <footer style="background: #021130; color: #9fb0c8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 12px; line-height: 2">
-<p style="margin: 0">株式会社大輝　北海道札幌市中央区南七条西13-3-21 エフォート南7条1F<br>北海道知事許可（般-7）石第25376号</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center">
+<img class="foot-logo" src="/taiki-test/img/taiki-logo-white.png" alt="株式会社大輝（TAIKI CO., LTD.）" width="478" height="465">
+<p style="margin: 0">株式会社大輝　<span style="white-space: nowrap">北海道札幌市中央区南七条西13-3-21</span> <span style="white-space: nowrap">エフォート南7条1F</span><br>北海道知事許可（般-7）石第25376号<br>TEL <a href="tel:0115581757" style="color: #ffffff; text-decoration: none">011-558-1757</a>（平日 10:00〜18:00）<br>MAIL <a href="mailto:fire.management.taiki@gmail.com" style="color: #ffffff; text-decoration: none; overflow-wrap: anywhere">fire.management.taiki@gmail.com</a></p>
+</div>
 <div style="display: flex; gap: 24px; flex-wrap: wrap">
 <a href="https://www.taiki-pro.com" style="color: #ffffff">大輝 公式サイト</a>
 <a href="https://fire-management.net" style="color: #ffffff">消防管理協会</a>

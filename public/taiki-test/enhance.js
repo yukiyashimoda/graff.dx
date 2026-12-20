@@ -83,3 +83,14 @@
     targets.forEach(function (s) { io.observe(s); });
   })();
 })();
+
+/* お問い合わせフォーム（2026-12-21）：送信はドメインを取ってからつなぐ。今は電話を案内する */
+(function () {
+  var f = document.getElementById('contact-form');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var note = document.getElementById('cf-note');
+    if (note) { note.hidden = false; note.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  });
+})();
