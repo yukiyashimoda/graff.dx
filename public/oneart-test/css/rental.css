@@ -1,7 +1,5 @@
-/* 作品レンタル（仮）2026-12-21：白い壁に作品が等間隔に掛かる。色・書体はトップと同じ */
-:root { /* ナチュラルウッドの額（明るいオーク・細い木目）2026-12-21 */
-  --oak: repeating-linear-gradient(90deg, rgba(110,72,34,.07) 0 1px, transparent 1px 3px, rgba(110,72,34,.05) 3px 4px, transparent 4px 9px), repeating-linear-gradient(90deg, rgba(255,240,215,.10) 0 2px, transparent 2px 13px), linear-gradient(145deg, #e3cba5 0%, #d2b285 48%, #c09c6c 100%);
-  --ink: #1c1c1c; --sub: #6b6b6b; --line: rgba(28,28,28,.14); --wall: #fbfbf9; --accent: #fbe214;
+/* 作品レンタル（仮）2026-12-21：ギャラリーの壁に、白の細い額の作品が上からのスポットを受けて掛かる。光は壁だけで、作品の上には重ねない。色・書体はトップと同じ */
+:root { --ink: #1c1c1c; --sub: #6b6b6b; --line: rgba(28,28,28,.14); --wall: #dddcd8; --accent: #fbe214;
   --en: "Chillax", sans-serif; --ja: "Noto Sans JP", "Hiragino Sans", sans-serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -26,23 +24,38 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .price dd { margin-top: 6px; font-size: 20px; font-weight: 700; letter-spacing: .04em; }
 .price small { font-size: 12px; font-weight: 400; }
 
-/* 壁：作品を同じ幅で等間隔に掛ける。影は壁から少し浮いた額の影 */
-.wall { padding: 88px 8vw 160px; }
-.wall__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 96px 72px; align-items: center; }
-/* 額装：白い余白なしで、作品のすぐ外にナチュラルウッドの細い額縁。内側に額の段差の薄い影（2026-12-21） */
-.work { position: relative; display: block; width: 100%; padding: clamp(7px, .75vw, 11px); background: var(--oak); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 1px 2px rgba(0,0,0,.12), 0 16px 30px -12px rgba(0,0,0,.35); transition: transform .35s ease, box-shadow .35s ease; }
-.work img { width: 100%; height: auto; }
-.work::after { content: ""; position: absolute; inset: clamp(7px, .75vw, 11px); box-shadow: inset 0 0 0 1px rgba(90,60,30,.35), inset 1px 1px 3px rgba(60,40,20,.22); pointer-events: none; }
-.work:hover, .work:focus-visible { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 2px 4px rgba(0,0,0,.12), 0 24px 38px -14px rgba(0,0,0,.4); outline: none; }
-.work:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+main { overflow-x: clip; background: linear-gradient(180deg, #d6d5d1 0, var(--wall) 160px); }
+.intro { padding-bottom: 24px; }
+/* 壁：作品を目の高さに横一列で掛ける（パソコン3点・タブレット2点・スマホ1点） */
+.hang { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 40px 4vw 140px; }
+.piece { position: relative; height: clamp(440px, 60vh, 600px); display: flex; align-items: center; justify-content: center; }
+.hung { position: relative; display: flex; align-items: flex-end; gap: 22px; transform: translateY(6%); }
+/* スポット：作品の上の端の少し上を中心にした楕円。作品の後ろの壁だけを照らす */
+.lit { position: relative; display: block; isolation: isolate; }
+.lit::before { content: ""; position: absolute; z-index: -1; left: -44%; right: -44%; top: -92%; bottom: -46%; pointer-events: none;
+  background: radial-gradient(ellipse closest-side at 50% 47%, rgba(255,254,250,1) 0%, rgba(255,253,248,.98) 50%, rgba(253,251,246,.9) 64%, rgba(247,246,241,.5) 78%, rgba(240,239,235,.12) 90%, rgba(240,239,235,0) 100%); }
+/* 白の細い額：上が明るく、下と右がわずかに沈む。影は右上からの光で左下に短く */
+.work { position: relative; z-index: 1; display: block; border: 7px solid; border-color: #ffffff #ecebe8 #e0dfdb #f7f7f5; background: #fafaf9; cursor: pointer; transition: transform .4s ease;
+  box-shadow: 0 1px 1px rgba(0,0,0,.20), -2px 8px 10px -5px rgba(0,0,0,.30), -6px 22px 30px -14px rgba(0,0,0,.26); }
+.work__in { display: block; box-shadow: 0 0 0 1px rgba(0,0,0,.10); }
+.work img { display: block; height: clamp(170px, 13vw, 240px); width: auto; max-width: none; }
+.is-tall .work img { height: clamp(230px, 17.5vw, 320px); }
+.work:hover, .work:focus-visible { transform: translateY(-2px); outline: none; }
+.work:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; }
+/* 作品の横の名札 */
+.cap { position: relative; z-index: 2; width: 150px; padding-bottom: 2px; font-size: 11px; line-height: 1.55; color: #3a3a3a; letter-spacing: .03em; }
+.cap__no { display: block; font-family: var(--en); font-weight: 700; font-size: 10px; color: #7d7d79; letter-spacing: .08em; }
+.cap__t { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.45; word-break: auto-phrase; }
+.cap__p { display: block; margin-top: 3px; color: #5f5f5b; }
+.cap__p span { display: inline-block; white-space: nowrap; }
 
 /* 選んだ作品 */
 .view { width: min(1180px, calc(100vw - 64px)); max-width: none; max-height: calc(100dvh - 64px); padding: 0; border: 0; border-radius: 20px; background: #fff; color: var(--ink); overflow: hidden; }
 .view::backdrop { background: rgba(20,20,20,.55); }
 .view__in { position: relative; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); max-height: calc(100dvh - 64px); }
-.view__fig { background: var(--wall); display: grid; place-items: center; padding: 48px; min-height: 0; }
-.view__frame { position: relative; display: block; max-width: 100%; padding: 12px; background: var(--oak); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 1px 2px rgba(0,0,0,.12), 0 16px 30px -12px rgba(0,0,0,.35); }
-.view__frame::after { content: ""; position: absolute; inset: 12px; box-shadow: inset 0 0 0 1px rgba(90,60,30,.35), inset 1px 1px 3px rgba(60,40,20,.22); pointer-events: none; }
+.view__fig { background: radial-gradient(ellipse 55% 70% at 50% 30%, rgba(255,253,248,1) 0%, rgba(253,250,244,.75) 55%, rgba(240,239,235,0) 100%), var(--wall); display: grid; place-items: center; padding: 48px; min-height: 0; }
+.view__frame { position: relative; display: block; max-width: 100%; border: 10px solid; border-color: #ffffff #ecebe8 #e0dfdb #f7f7f5; background: #fafaf9; box-shadow: 0 1px 1px rgba(0,0,0,.2), -2px 8px 10px -5px rgba(0,0,0,.3), -6px 22px 30px -14px rgba(0,0,0,.26); }
+.view__frame::after { content: ""; position: absolute; inset: 0; box-shadow: 0 0 0 1px rgba(0,0,0,.10); pointer-events: none; }
 .view__fig img { display: block; max-width: 100%; max-height: calc(100dvh - 184px); width: auto; height: auto; }
 .view__info { padding: 56px 44px 40px; display: flex; flex-direction: column; overflow-y: auto; }
 .view__no { font-family: var(--en); font-weight: 700; font-size: 14px; letter-spacing: .08em; color: var(--sub); }
@@ -63,10 +76,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .view__x::before { transform: translate(-50%, -50%) rotate(45deg); }
 .view__x::after { transform: translate(-50%, -50%) rotate(-45deg); }
 
-.ft { padding: 40px 50px; font-size: 11px; border-top: 1px solid rgba(28,28,28,.06); background: #fff; }
+.ft { position: relative; padding: 40px 50px; font-size: 11px; border-top: 1px solid rgba(28,28,28,.06); background: #fff; }
 
 @media (max-width: 1100px) {
-  .wall__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 72px 48px; }
+  .hang { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work img { height: clamp(160px, 19vw, 220px); }
+  .is-tall .work img { height: clamp(210px, 25vw, 290px); }
   /* 縦に並べるときは段を中身の高さどおりに（Safari が画像の段を縮めて下の題名に重ねたため 2026-12-21） */
   .view__in { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: start; overflow-y: auto; }
   .view__fig { padding: 32px; min-height: auto; }
@@ -82,13 +97,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .intro__ja { font-size: 19px; }
   .price { grid-column: 1; grid-row: auto; margin-top: 8px; gap: 28px; }
   .price dd { font-size: 17px; }
-  .wall { padding: 48px 20px 100px; }
-  .wall__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+  .hang { grid-template-columns: 1fr; padding: 8px 0 96px; }
+  .piece { height: auto; padding: 120px 20px 64px; }
+  .lit::before { left: -30%; right: -30%; top: -75%; bottom: -40%; }
+  .hung { flex-direction: column; align-items: flex-start; gap: 16px; transform: none; }
+  .work img { height: auto; width: auto; max-width: 74vw; max-height: 64vw; }
+  .is-tall .work img { max-width: 64vw; max-height: 90vw; }
+  .cap { width: auto; max-width: 74vw; }
   .view { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; }
   .view__in { max-height: 100dvh; height: 100%; }
   .view__fig { padding: 64px 20px 24px; }
-  .view__frame { padding: 8px; }
-  .view__frame::after { inset: 8px; }
+  .view__frame { border-width: 7px; }
   .view__fig img { max-height: 42dvh; }
   .view__info { padding: 24px 20px 32px; }
   .view__title { font-size: 22px; }
