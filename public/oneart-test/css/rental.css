@@ -1,5 +1,5 @@
 /* 作品レンタル（仮）2026-12-21：1画面のギャラリー。大きく1点を壁に掛け（白の細い額・上からのスポット・名札）、横のスワイプで移る。下に24点を小さく並べる。光は壁だけで、作品の上には重ねない。色・書体はトップと同じ */
-:root { --ink: #1c1c1c; --sub: #6b6b6b; --line: rgba(28,28,28,.14); --wall: #dddcd8; --accent: #fbe214;
+:root { --ink: #1c1c1c; --sub: #6b6b6b; --line: rgba(28,28,28,.14); --wall: #ecebe8; --accent: #fbe214;
   --en: "Chillax", sans-serif; --ja: "Noto Sans JP", "Hiragino Sans", sans-serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -23,7 +23,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 
 /* 部屋：上の1行・舞台・下の一覧で1画面 */
-.room { flex: 1; min-height: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, #d6d5d1 0, var(--wall) 120px); }
+.room { flex: 1; min-height: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, #e6e5e2 0, var(--wall) 120px); }
 .bar { flex: none; display: flex; align-items: baseline; gap: 10px 20px; flex-wrap: wrap; padding: 22px 50px 0; }
 .bar__en { font-family: var(--en); font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: -.01em; }
 .bar__ja { font-size: 15px; font-weight: 700; letter-spacing: .05em; }
@@ -84,7 +84,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stage__nav:disabled { opacity: .3; cursor: default; }
 
 /* 下の一覧：横にスワイプ。押すとその作品へ */
-.thumbs { flex: none; background: #fff; border-top: 1px solid rgba(28,28,28,.06); padding: 14px 0 10px; }
+.thumbs { flex: none; background: #fff; border-top: 1px solid rgba(28,28,28,.06); padding: 18px 0 calc(12px + env(safe-area-inset-bottom)); }
 .thumbs__list { position: relative; display: flex; gap: 12px; overflow-x: auto; padding: 4px 50px 8px; scrollbar-width: none; }
 .thumbs__list::-webkit-scrollbar { display: none; }
 .thumb { position: relative; flex: none; display: block; padding: 3px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.10); opacity: .6; transition: opacity .2s ease; }
@@ -93,9 +93,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .thumb[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--ink); }
 .thumb.is-rented::after, .is-rented .card__fig::after { content: "成約済み"; position: absolute; left: 3px; right: 3px; bottom: 3px; background: rgba(28,28,28,.78); color: #fff; font-size: 9px; font-weight: 700; text-align: center; line-height: 16px; letter-spacing: .04em; }
 .thumbs { position: relative; }
-.thumbs__grip { position: absolute; left: 50%; top: -1px; transform: translate(-50%, -100%); display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 16px; border-radius: 12px 12px 0 0; background: #fff; border: 1px solid rgba(28,28,28,.06); border-bottom: 0; font-size: 11px; font-weight: 700; letter-spacing: .05em; }
+.thumbs__grip { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; width: 88px; height: 18px; }
 .thumbs__grip i { width: 28px; height: 4px; border-radius: 2px; background: rgba(28,28,28,.25); }
-.thumbs__ft { padding: 2px 50px 0; font-size: 10px; color: var(--sub); }
 
 /* 全作品のシート：下からせり上がる。スマホ2列 */
 .sheet { position: fixed; inset: 0; z-index: 50; }
@@ -162,11 +161,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .sheet__head { padding: 10px 20px 12px; }
   .sheet__x { right: 14px; top: 16px; }
   .sheet__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; padding: 18px 20px calc(28px + env(safe-area-inset-bottom)); }
-  .thumbs__grip { height: 26px; }
   .stage__nav { display: none; }
-  .thumbs { padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); }
+  .thumbs { padding: 16px 0 calc(8px + env(safe-area-inset-bottom)); }
   .thumbs__list { gap: 8px; padding: 4px 20px 6px; }
   .thumb img { height: 44px; }
-  .thumbs__ft { padding: 0 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .stage__track { scroll-behavior: auto; } }
