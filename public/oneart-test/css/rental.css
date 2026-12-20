@@ -1,5 +1,7 @@
 /* 作品レンタル（仮）2026-12-21：白い壁に作品が等間隔に掛かる。色・書体はトップと同じ */
-:root { --ink: #1c1c1c; --sub: #6b6b6b; --line: rgba(28,28,28,.14); --wall: #fbfbf9; --accent: #fbe214;
+:root { /* ナチュラルウッドの額（明るいオーク・細い木目）2026-12-21 */
+  --oak: repeating-linear-gradient(90deg, rgba(110,72,34,.07) 0 1px, transparent 1px 3px, rgba(110,72,34,.05) 3px 4px, transparent 4px 9px), repeating-linear-gradient(90deg, rgba(255,240,215,.10) 0 2px, transparent 2px 13px), linear-gradient(145deg, #e3cba5 0%, #d2b285 48%, #c09c6c 100%);
+  --ink: #1c1c1c; --sub: #6b6b6b; --line: rgba(28,28,28,.14); --wall: #fbfbf9; --accent: #fbe214;
   --en: "Chillax", sans-serif; --ja: "Noto Sans JP", "Hiragino Sans", sans-serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -27,11 +29,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* 壁：作品を同じ幅で等間隔に掛ける。影は壁から少し浮いた額の影 */
 .wall { padding: 88px 8vw 160px; }
 .wall__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 96px 72px; align-items: center; }
-/* 額装：白い余白なしで、作品のすぐ外に細い黒の額縁。内側に額の段差の影（2026-12-21） */
-.work { position: relative; display: block; width: 100%; padding: clamp(7px, .75vw, 11px); background: linear-gradient(145deg, #3a3633 0%, #1d1b19 45%, #121110 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,.12), 0 16px 30px -12px rgba(0,0,0,.35); transition: transform .35s ease, box-shadow .35s ease; }
+/* 額装：白い余白なしで、作品のすぐ外にナチュラルウッドの細い額縁。内側に額の段差の薄い影（2026-12-21） */
+.work { position: relative; display: block; width: 100%; padding: clamp(7px, .75vw, 11px); background: var(--oak); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 1px 2px rgba(0,0,0,.12), 0 16px 30px -12px rgba(0,0,0,.35); transition: transform .35s ease, box-shadow .35s ease; }
 .work img { width: 100%; height: auto; }
-.work::after { content: ""; position: absolute; inset: clamp(7px, .75vw, 11px); box-shadow: inset 0 0 0 1px rgba(0,0,0,.55), inset 2px 2px 5px rgba(0,0,0,.35); pointer-events: none; }
-.work:hover, .work:focus-visible { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), 0 2px 4px rgba(0,0,0,.12), 0 24px 38px -14px rgba(0,0,0,.4); outline: none; }
+.work::after { content: ""; position: absolute; inset: clamp(7px, .75vw, 11px); box-shadow: inset 0 0 0 1px rgba(90,60,30,.35), inset 1px 1px 3px rgba(60,40,20,.22); pointer-events: none; }
+.work:hover, .work:focus-visible { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 2px 4px rgba(0,0,0,.12), 0 24px 38px -14px rgba(0,0,0,.4); outline: none; }
 .work:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
 /* 選んだ作品 */
@@ -39,8 +41,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .view::backdrop { background: rgba(20,20,20,.55); }
 .view__in { position: relative; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); max-height: calc(100dvh - 64px); }
 .view__fig { background: var(--wall); display: grid; place-items: center; padding: 48px; min-height: 0; }
-.view__frame { position: relative; display: block; max-width: 100%; padding: 12px; background: linear-gradient(145deg, #3a3633 0%, #1d1b19 45%, #121110 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,.12), 0 16px 30px -12px rgba(0,0,0,.35); }
-.view__frame::after { content: ""; position: absolute; inset: 12px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.55), inset 2px 2px 5px rgba(0,0,0,.35); pointer-events: none; }
+.view__frame { position: relative; display: block; max-width: 100%; padding: 12px; background: var(--oak); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 1px 2px rgba(0,0,0,.12), 0 16px 30px -12px rgba(0,0,0,.35); }
+.view__frame::after { content: ""; position: absolute; inset: 12px; box-shadow: inset 0 0 0 1px rgba(90,60,30,.35), inset 1px 1px 3px rgba(60,40,20,.22); pointer-events: none; }
 .view__fig img { display: block; max-width: 100%; max-height: calc(100dvh - 184px); width: auto; height: auto; }
 .view__info { padding: 56px 44px 40px; display: flex; flex-direction: column; overflow-y: auto; }
 .view__no { font-family: var(--en); font-weight: 700; font-size: 14px; letter-spacing: .08em; color: var(--sub); }
