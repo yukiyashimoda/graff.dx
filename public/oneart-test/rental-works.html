@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>レンタルできる作品｜ONEART SAPPORO</title>
 <!-- 作品レンタルの EC の仮のページ（2026-12-21）。今のページのどこからもつながない -->
@@ -15,36 +15,22 @@
 <header class="hd">
   <a class="hd__brand" href="/oneart-test/" aria-label="ONEART SAPPORO トップへ"><img class="hd__logo" src="/oneart-test/assets/img/oneart-logo.png" alt="ONEART"><img class="hd__city" src="/oneart-test/assets/img/sapporo.svg" alt="SAPPORO"></a>
 </header>
-<main>
-  <section class="intro">
-    <p class="intro__en">RENTAL</p>
-    <h1 class="intro__ja">レンタルできる作品</h1>
+<main class="room">
+  <section class="bar">
+    <p class="bar__en">RENTAL</p>
+    <h1 class="bar__ja">レンタルできる作品</h1>
     <dl class="price"><div><dt>レンタル料金</dt><dd>一律 66,000円<small>（税込）</small></dd></div><div><dt>期間</dt><dd>12ヶ月</dd></div></dl>
   </section>
-  <section aria-label="作品の一覧">
-    <ul class="hang" id="wall"></ul>
+  <section class="stage" aria-label="作品" aria-roledescription="カルーセル">
+    <ul class="stage__track" id="track"></ul>
+    <button class="stage__nav stage__nav--prev" type="button" id="prev" aria-label="前の作品"></button>
+    <button class="stage__nav stage__nav--next" type="button" id="next" aria-label="次の作品"></button>
   </section>
+  <nav class="thumbs" aria-label="作品の一覧">
+    <ul class="thumbs__list" id="thumbs"></ul>
+    <p class="thumbs__ft">© ONEART／YUMEIKU</p>
+  </nav>
 </main>
-<dialog class="view" id="view" aria-labelledby="vTitle">
-  <div class="view__in">
-    <figure class="view__fig"><span class="view__frame"><img id="vImg" alt=""></span></figure>
-    <div class="view__info">
-      <p class="view__no" id="vNo"></p>
-      <h2 class="view__title" id="vTitle"></h2>
-      <dl class="view__dl">
-        <div><dt>コラボした子ども</dt><dd id="vChild"></dd></div>
-        <div><dt>アーティスト</dt><dd id="vArtist"></dd></div>
-      </dl>
-      <a class="view__link" id="vLink" target="_blank" rel="noopener noreferrer">アーティストのページ</a>
-      <div class="view__nav">
-        <button type="button" id="vPrev" aria-label="前の作品"></button>
-        <button type="button" id="vNext" aria-label="次の作品"></button>
-      </div>
-    </div>
-    <button class="view__x" type="button" id="vClose" aria-label="閉じる"></button>
-  </div>
-</dialog>
-<footer class="ft">© ONEART／YUMEIKU</footer>
 <script src="/oneart-test/js/rental.js"></script>
 </body>
 </html>
