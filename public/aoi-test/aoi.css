@@ -2,3 +2,36 @@
 .flow.plain li{ grid-template-columns:1fr }
 /* 募集中の職種が3つなので、パソコン幅は3列 */
 @media (min-width:760px){ .quick{ grid-template-columns:repeat(3,1fr) } }
+/* タブレット幅（760〜1023px）：PC の並びのままだと窮屈なので、余白と列を詰める */
+@media (min-width:760px) and (max-width:1023px){
+  .nav{ display:none }
+  .head-cta{ margin-left:auto }
+  .hero-stage{ margin:0 16px }
+  .quick li a{ padding:10px 12px; gap:4px 8px; font-size:14.5px }
+  .quick li a b{ white-space:nowrap; font-size:11.5px }
+  .card-label{ padding-left:12px }
+  .hero-card{ padding:22px 16px 14px; margin-left:16px; margin-right:16px }
+  .about-msg{ padding:140px 24px 50px }
+  .nums{ gap:12px }
+  .nums b{ font-size:60px }
+  .panel{ margin:90px 16px 0; padding:90px 32px 80px; border-radius:48px }
+  .sec{ padding:130px 24px 30px }
+  .feats{ gap:60px }
+  .feat{ gap:36px }
+  .feat-txt h3{ font-size:24px }
+  .day{ margin-top:90px; padding:40px 32px; column-gap:28px; grid-template-columns:1fr 1.15fr }
+  .mid-h{ font-size:22px }
+  .joblist{ grid-template-columns:1fr }
+  .tiles{ gap:12px }
+  .tiles li{ padding:26px 18px 22px }
+  .tiles b{ font-size:38px }
+  .road{ gap:10px }
+  .road li{ padding:76px 14px 22px }
+  .road li::before{ left:14px }
+  .road li b{ font-size:14px }
+  .track{ grid-auto-columns:calc((100% - 20px) / 2.25) }
+  .fac-body{ gap:32px }
+  .entry{ padding:130px 16px 40px }
+  .entry-card{ padding:64px 48px 56px; border-radius:48px }
+}
+@media (min-width:1024px) and (max-width:1199px){ .feat-txt h3{ font-size:26px } .feat{ gap:56px } }
