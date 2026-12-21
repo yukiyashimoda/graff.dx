@@ -23,7 +23,7 @@ WAIT = 2.0  # 礼儀としてのリクエスト間隔(秒)
 OUT = Path(__file__).resolve().parent.parent / "data" / "news.json"
 
 # 種別ごとの保存件数(LP側はさらにこの範囲で表示する)
-KEEP = {"blog": 6, "report": 6, "press": 4, "media": 40, "gallery": 12}
+KEEP = {"blog": 6, "report": 6, "press": 4, "media": 40}
 
 # 活動(activity)のうち ONEART の投稿は URL が /activity/oneart/ 配下。
 # 開催結果報告 = 分類「展示会のまとめ」(activity_report=12)。
@@ -41,6 +41,27 @@ MEDIA_ERA_END = "2022-12-31"
 OTHER_BUSINESS_RE = re.compile(r"トー横|能登|ボランティア|農業新聞|週刊SPA|弁護士JP|あさイチ")
 # サイト共通の代替画像(記事固有でない)は、サムネイルとして使わない
 GENERIC_IMG = ("fb-cover.png",)
+
+# ギャラリーに出す札幌展(2025・2026)の作品。画像はこのページの中のファイル。
+_W = "/oneart-test/assets/img/works/"
+SAPPORO_GALLERY = [
+    {"type": "gallery", "title": "Ace of Cups", "date": "2026-08-21", "url": "https://you-make.org/gallery/20260821_12020/",
+     "image": _W + "g-ace.jpg", "thumbnail": _W + "g-ace.jpg", "excerpt": ""},
+    {"type": "gallery", "title": "カラフルモンスター", "date": "2026-08-21", "url": "https://you-make.org/gallery/20260821_12004/",
+     "image": _W + "g-monster.jpg", "thumbnail": _W + "g-monster.jpg", "excerpt": ""},
+    {"type": "gallery", "title": "冬を越すイルカーmusubi", "date": "2026-08-21", "url": "https://you-make.org/gallery/20260821_12052/",
+     "image": _W + "g-iruka.jpg", "thumbnail": _W + "g-iruka.jpg", "excerpt": ""},
+    {"type": "gallery", "title": "Flower Flow", "date": "2026-08-21", "url": "https://you-make.org/gallery/20260821_11984/",
+     "image": _W + "g-flower.jpg", "thumbnail": _W + "g-flower.jpg", "excerpt": ""},
+    {"type": "gallery", "title": "FUJIYAMA", "date": "2026-04-09", "url": "https://you-make.org/gallery/20260409_11330/",
+     "image": _W + "g-fujiyama.jpg", "thumbnail": _W + "g-fujiyama.jpg", "excerpt": ""},
+    {"type": "gallery", "title": "nonno", "date": "2026-04-09", "url": "https://you-make.org/gallery/20260409_11380/",
+     "image": _W + "g-nonno.jpg", "thumbnail": _W + "g-nonno.jpg", "excerpt": ""},
+    {"type": "gallery", "title": "移ろい、変化に身を任せ", "date": "2026-04-09", "url": "https://you-make.org/gallery/20260409_11401/",
+     "image": _W + "g-utsuroi.jpg", "thumbnail": _W + "g-utsuroi.jpg", "excerpt": ""},
+    {"type": "gallery", "title": "カンパーイ！", "date": "2026-04-09", "url": "https://you-make.org/gallery/20260409_11363/",
+     "image": _W + "g-kanpai.jpg", "thumbnail": _W + "g-kanpai.jpg", "excerpt": ""},
+]
 
 _last = [0.0]
 
@@ -113,16 +134,14 @@ def main():
         if kind:
             out[kind].append(item(kind, p))
 
-    # 3) ギャラリー (最新から。ギャラリーは ONEART の作品掲載)
-    gal = get("/gallery", {"per_page": KEEP["gallery"], "orderby": "date", "order": "desc",
-                            "_fields": f})
-    out["gallery"] = [item("gallery", p) for p in gal]
-
     for k in out:
         out[k] = sorted(out[k], key=lambda x: x["date"], reverse=True)[: KEEP[k]]
 
+    # 3) ギャラリーは取りこまない。札幌展(2025・2026)の作品を決めた並びで出す(SAPPORO_GALLERY)。
+    out["gallery"] = [dict(g) for g in SAPPORO_GALLERY]
+
     # 4) 画像の小さいサイズを引く(原寸が2000px級のことがあるため)
-    ids = sorted({x["_id"] for k in out for x in out[k]})
+    ids = sorted({x["_id"] for k in out for x in out[k] if "_id" in x})
     sizes = {}
     if ids:
         media = get("/media", {"parent[]": ids, "per_page": 100,
@@ -135,6 +154,8 @@ def main():
             }
     for k in out:
         for x in out[k]:
+            if "_id" not in x:
+                continue
             sz = sizes.get(x["image"])
             if sz:
                 x["thumbnail"] = sz["thumbnail"] or x["image"]
