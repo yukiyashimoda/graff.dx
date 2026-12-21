@@ -628,7 +628,36 @@ body { font-size: 16px; line-height: 1.8; letter-spacing: .05em; font-weight: 45
 <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
 // 起動の演出はタブを閉じるまで最初の1回だけ（2026-12-21）
 try { if (sessionStorage.getItem('oneartIntro')) document.documentElement.classList.add('intro-seen'); } catch (e) {}</script>
-<style>.intro-seen .loader { display: none !important; }</style>
+<style>.intro-seen .loader { display: none !important; }
+/* 2026-12-21 先方の修正：サポーターの枠の中に NEXT STEP、見出しの下の一文、準備中のボタン、ロゴのリンク */
+.hl__en--long { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; font-size: calc(var(--u) * 64) !important; line-height: 1.4 !important; }
+.hl__sub { margin-top: 28px; font-size: 20px; font-weight: 600; letter-spacing: .06em; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+.pnext { position: relative; margin: 40px calc(var(--u) * 30) 0; background: #fff; border-radius: 20px; padding: 50px; scroll-margin-top: 90px; }
+.pnext__head h3 { margin-top: 16px; font-size: 26px; font-weight: 700; letter-spacing: .1em; line-height: 1.6; }
+.pnext__sub { margin-top: 10px; font-size: 16px; font-weight: 600; letter-spacing: .05em; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+.pnext .next__list { margin-top: 36px; }
+.pnext .next__list li { align-items: start; grid-template-columns: 90px 1fr; padding: 26px 0; }
+.pnext .next__list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.next__list li > span small { display: block; margin-top: 8px; font-size: 14.5px; font-weight: 500; letter-spacing: .04em; line-height: 1.8; color: var(--sub); }
+.logos li a { display: grid; place-items: center; width: 100%; height: 100%; transition: opacity .25s; }
+.logos li a:hover { opacity: .7; }
+.btn--soon { border-color: #bdbdbd; border-style: dashed; color: var(--mute); background: transparent; cursor: default; }
+.btn--soon::after { background: #dcdcdc; box-shadow: 0 0 0 1px #bdbdbd; }
+.btn__tag { position: absolute; left: 22px; top: -13px; display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 6px 0 12px; border-radius: 13px; background: var(--ink); color: #fff; font-family: var(--en); font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; }
+.btn__tag b { display: inline-grid; place-items: center; height: 18px; padding: 0 9px; border-radius: 9px; background: var(--accent); color: var(--ink); font-family: var(--ja); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.rental .cta { padding-top: 13px; }
+@media (max-width: 1100px) { .hl__en--long { font-size: 44px !important; } .pnext { margin-left: 30px; margin-right: 30px; } }
+@media (max-width: 767px) {
+  .hl__en--long { font-size: 27px !important; line-height: 1.5 !important; }
+  .hl__sub { margin-top: 18px; font-size: 15px; }
+  .pnext { margin: 24px 12px 0; padding: 30px 20px; }
+  .pnext__head h3 { font-size: 21px; }
+  .pnext__sub { font-size: 14px; }
+  .pnext .next__list { margin-top: 24px; }
+  .pnext .next__list li { grid-template-columns: 40px 1fr; padding: 20px 0; }
+  .next__list li > span small { font-size: 13px; margin-top: 6px; }
+}
+</style>
 <link rel="stylesheet" href="/oneart-test/css/exhibition.css?v=1218b">
 </head>
 <body>
@@ -653,8 +682,8 @@ try { if (sessionStorage.getItem('oneartIntro')) document.documentElement.classL
       <li><a href="#sapporo"><b>SAPPORO</b><small>札幌展</small></a></li>
       <li><a href="#org"><b>ORGANIZATION</b><small>運営法人</small></a></li>
       <li><a href="#works"><b>WORKS</b><small>作品</small></a></li>
-      <li><a href="#next"><b>NEXT STEP</b><small>今後の案</small></a></li>
       <li><a href="#partners"><b>SUPPORTERS</b><small>サポーター</small></a></li>
+      <li><a href="#next"><b>NEXT STEP</b><small>今後の案</small></a></li>
       <li><a href="#rental"><b>RENTAL</b><small>レンタル</small></a></li>
       <li><a href="#news"><b>NEWS</b><small>お知らせ・活動記録</small></a></li>
     </ul>
@@ -819,26 +848,11 @@ try { if (sessionStorage.getItem('oneartIntro')) document.documentElement.classL
     </div>
   </dialog>
 
-  <!-- 06 今後の案 -->
-  <section class="sec next" id="next">
-    <svg class="rings rings--dash" viewBox="0 0 760 700" aria-hidden="true"><circle cx="280" cy="350" r="280"/><circle cx="480" cy="350" r="280"/></svg>
-    <div class="inner">
-      <div class="hl"><p class="hl__en">NEXT STEP</p><h2 class="hl__ja">今後の案</h2></div>
-      <ol class="next__list">
-        <li><b>01</b><span>スポーツの試合会場などで、特別展開催、popup展示</span></li>
-        <li><b>02</b><span>オンライン上での作品閲覧、成約、決済サイトの制作</span></li>
-        <li><b>03</b><span>作品のレプリカやグッズの制作・販売</span></li>
-        <li><b>04</b><span>サポーター企業様同士の交流会の開催</span></li>
-        <li><b>05</b><span>コラボアーティストの紹介ページの拡充</span></li>
-      </ol>
-    </div>
-  </section>
-
   <!-- 07 サポーター -->
   <div class="panel-wrap partners" id="partners">
     <section class="sec panel">
       <div class="panel__guides" aria-hidden="true"></div>
-      <div class="hl"><h2 class="hl__en hl__en--ja">もっと広めたい！<br>サポーター募集！</h2></div>
+      <div class="hl"><h2 class="hl__en hl__en--ja hl__en--long">ONEARTを<wbr>札幌から<wbr>北海道全体へ！<br>サポーター大募集！</h2><p class="hl__sub">応援していただける<wbr>企業・個人の方を<wbr>募集しております！</p></div>
       <div class="recruit" id="supporter">
         <div class="recruit__copy">
           <p class="recruit__en">SUPPORTER</p>
@@ -855,11 +869,25 @@ try { if (sessionStorage.getItem('oneartIntro')) document.documentElement.classL
           <section class="tier" id="tier10" role="tabpanel" aria-labelledby="tab10" hidden><ul><li><b>コラボレプリカ作品の進呈</b><small>子供達＆けみ芥見</small></li><li><b>ポスター＆パンフレットの進呈</b><small>社名ロゴ入り</small></li><li><b>名刺や HP にロゴ使用権</b><small>「ONEART札幌を応援しています」など</small></li><li><b>オフィスにグッズ販売ブース設置</b><small>設置依頼</small></li><li><b>サポーター同士の交流会</b><small>年1度開催予定</small></li></ul></section>
         </div>
       </div>
+      <div class="pnext" id="next">
+        <div class="pnext__head">
+          <p class="recruit__en">NEXT STEP</p>
+          <h3>今後の案</h3>
+          <p class="pnext__sub">ご支援いただいた財源は<wbr>以下の案などに<wbr>使わせていただきます！</p>
+        </div>
+        <ol class="next__list">
+          <li><b>01</b><span>スポーツの試合会場などで、特別展開催、POP UP展示<small>年1度の札幌展だけではなく、もっと様々な場所でたくさんの方に観てもらいたいのです！</small></span></li>
+          <li><b>02</b><span>オンライン上での作品閲覧、成約、決済サイトの制作<small>会場に来られない方からの声で生まれました　過去作品の閲覧もしてもらいたいです！</small></span></li>
+          <li><b>03</b><span>作品のレプリカやグッズの制作・販売<small>より多くの方に賛同してもらえるように、グッズ制作をしたいです！</small></span></li>
+          <li><b>04</b><span>サポーター企業様同士の交流会の開催<small>サポーター様同士の交流が出来る機会を設けたいです！</small></span></li>
+          <li><b>05</b><span>コラボアーティストの紹介ページの拡充<small>協力してくれているONEアーティスト達の紹介をもっとしていきたいです！</small></span></li>
+        </ol>
+      </div>
       <h3 class="logos__ttl">サポーター紹介</h3>
       <ul class="logos">
-        <li><img src="/oneart-test/assets/img/partners/matsui.jpg" alt="松井ビルグループ" loading="lazy"></li>
+        <li><a href="https://www.matsui-bld.co.jp/" target="_blank" rel="noopener"><img src="/oneart-test/assets/img/partners/matsui.jpg" alt="松井ビルグループ（別のタブで開きます）" loading="lazy"></a></li>
         <li><img src="/oneart-test/assets/img/partners/hokuei-hd.svg" alt="HOKUEIホールディングス" loading="lazy"></li>
-        <li><img src="/oneart-test/assets/img/partners/hokuei-denko.png" alt="北英電工" loading="lazy"></li>
+        <li><a href="https://www.hokuei-gr.com/" target="_blank" rel="noopener"><img src="/oneart-test/assets/img/partners/hokuei-denko.png" alt="北英電工（別のタブで開きます）" loading="lazy"></a></li>
         <li><span>LOGO</span></li>
         <li><span>LOGO</span></li>
         <li><span>LOGO</span></li>
@@ -880,12 +908,12 @@ try { if (sessionStorage.getItem('oneartIntro')) document.documentElement.classL
         <li class="step"><i aria-hidden="true">03</i><span class="visually-hidden">手順03</span><p>外部ページから申し込む</p></li>
       </ol>
       <div class="cta">
-        <a class="btn" href="#" aria-disabled="true">レンタルできる作品を見る</a>
+        <a class="btn btn--soon" href="#" aria-disabled="true"><i class="btn__tag">NEXT STEP 02<b>準備中</b></i>レンタルできる作品を見る</a>
       </div>
       <dl class="terms">
         <div><dt>料金</dt><dd>66,000円（税込）</dd></div>
         <div><dt>レンタル期間</dt><dd>12ヶ月</dd></div>
-        <div><dt>申込方法</dt><dd>札幌展での申し込み<br>商品ページでのお申し込み（準備中）</dd></div>
+        <div><dt>申込方法</dt><dd>札幌展でのお申し込み<br>商品ページでのお申し込み（準備中）</dd></div>
       </dl>
       <div class="share">
         <div><h3>売上の使い道</h3></div>
@@ -924,7 +952,7 @@ try { if (sessionStorage.getItem('oneartIntro')) document.documentElement.classL
 <footer class="ft">
   <div><img class="ft__logo" src="/oneart-test/assets/img/oneart-logo.png" alt="ONEART"><p class="ft__co">運営：一般財団法人ゆめいく</p></div>
   <nav class="ft__col" aria-label="フッターのメニュー1"><a href="#about">活動紹介</a><a href="#sapporo">札幌展</a><a href="#org">運営法人</a><a href="#works">作品</a></nav>
-  <nav class="ft__col" aria-label="フッターのメニュー2"><a href="#next">今後の案</a><a href="#partners">サポーター</a><a href="#rental">レンタル</a><a href="#news">お知らせ</a><a href="/oneart-test/artists.html">参加アーティスト</a></nav>
+  <nav class="ft__col" aria-label="フッターのメニュー2"><a href="#partners">サポーター</a><a href="#next">今後の案</a><a href="#rental">レンタル</a><a href="#news">お知らせ</a><a href="/oneart-test/artists.html">参加アーティスト</a></nav>
   <div class="ft__copy"><span>© ONEART／YUMEIKU</span></div>
 </footer>
 
