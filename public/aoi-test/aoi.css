@@ -1,0 +1,4 @@
+/* あおいシリーズ版：時刻のない仕事の一覧 */
+.flow.plain li{ grid-template-columns:1fr }
+/* 募集中の職種が3つなので、パソコン幅は3列 */
+@media (min-width:760px){ .quick{ grid-template-columns:repeat(3,1fr) } }
