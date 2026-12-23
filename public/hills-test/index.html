@@ -91,6 +91,18 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
 .s4 .big{position:absolute;right:0;top:20px;width:70%;height:452px;object-fit:cover;object-position:50% 62%}
 .s4 .ph{position:absolute;left:var(--side);bottom:8px;width:40%;aspect-ratio:3/4;object-fit:cover;object-position:50% 60%;border:6px solid #fff;border-left:0;border-bottom:0}
 .s4 .tate{left:26px;top:66px;padding-left:0}
+/* お店 */
+.rooms,.why,.wel{padding-top:104px}
+.rooms .g{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin-top:22px;align-items:start}
+.rooms .r1{grid-column:1/-1;margin:0 calc(var(--side)*-1)}.rooms .r1 .cap{padding:9px var(--side) 0}
+.rooms .p{grid-column:1/-1;margin:0}
+.rooms .r1 img{width:100%;aspect-ratio:3/2;object-fit:cover}.rooms .r2 img{width:100%;aspect-ratio:3/4;object-fit:cover}.rooms .r3{margin-top:46px}.rooms .r3 img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.rooms .r4{grid-column:1/-1}.rooms .r4 img{width:100%;aspect-ratio:16/9;object-fit:cover}.rooms .cap{margin-top:8px}.rooms .r1 .cap{margin-top:0}
+.why ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:4px}
+.why li{border-bottom:1px solid var(--hair);padding:24px 0 20px}.why li .en{font-size:44px;letter-spacing:-.03em;white-space:nowrap}.why li .en small{font-size:17px;font-style:italic;letter-spacing:0;color:var(--goldt);margin-left:5px}
+.why h3{font-size:15.5px;font-weight:600;line-height:1.6;margin-top:14px}.why li p:last-child{font-size:13px;line-height:1.8;color:var(--sub);margin-top:4px}
+.wel .g{display:grid;grid-template-columns:1fr;gap:24px;margin-top:22px}.wel img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.wel li{border-bottom:1px solid var(--hair);padding:14px 0 13px;font-weight:500;font-size:15.5px;line-height:1.7}
 /* お給料 */
 .pay{padding-top:104px}
 .ttl{border-top:1px solid var(--gold);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
@@ -126,16 +138,19 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
 .dock{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.7fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--wine)}
 .dock a{height:60px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;letter-spacing:.06em}
 .dock a:first-child{background:var(--wine);color:#fff}.dock a:last-child{background:#fff;border-top:1px solid var(--ink)}
-.s1 .ph,.s4 .ph,.pay .ph img{outline:1px solid var(--gold);outline-offset:5px}
+.s1 .ph,.s4 .ph,.pay .ph,.wel img{outline:1px solid var(--gold);outline-offset:5px}
 .s4 .ph{outline-offset:-1px}
 .dock{border-top:2px solid var(--gold)}.dock a:last-child{border-top:0!important}
-/* 出てくる動き */
-.js .mv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
-.js .cut.mv{transform:translate(var(--x,0),26px)}.js .cut.mv.on{transform:translate(var(--x,0),0)}
-.js .mv.on{opacity:1;transform:none}
-.s1 .cut,.s3 .cut{--x:-50%}
-@media (prefers-reduced-motion:reduce){.js .mv{transition:none;opacity:1;transform:none}.js .cut.mv{transform:translate(var(--x,0),0)}html{scroll-behavior:auto}}
-@media (max-width:350px){:root{--side:20px}.cover h1{font-size:21px}.sp h2{font-size:21px}.time .n{font-size:66px}.cover .fig{right:-10px}.pay dd{font-size:34px}.ttl .en{font-size:38px}}
+/* ふわっと出てくる動き */
+.js .fx{opacity:0;transform:translate(var(--x,0),24px);transition:opacity 1.2s ease var(--d,0s),transform 1.5s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+.js .fx.is-shown{opacity:1;transform:translate(var(--x,0),0)}
+.js .plane.fx{transform:translateX(var(--px,28px))}.js .plane.fx.is-shown{transform:none}
+.zm{width:100%}.js .zm{overflow:hidden}.js .zm img{transform:scale(1.07);transition:transform 2.4s cubic-bezier(.16,1,.3,1)}.js .zm.is-shown img{transform:none}
+.s1 .cut,.s3 .cut{--x:-50%}.s1 .plane{--px:-28px}
+@keyframes sway{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.js .c-sway{animation:sway 7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.js .fx,.js .plane.fx{transition:none;opacity:1;transform:translate(var(--x,0),0)}.js .zm img{transition:none;transform:none}.js .c-sway{animation:none}html{scroll-behavior:auto}}
+@media (max-width:350px){:root{--side:20px}.cover h1{font-size:21px}.sp h2{font-size:21px}.time .n{font-size:66px}.cover .fig{right:-10px}.pay dd{font-size:34px}.ttl .en{font-size:38px}.sp .ttl h2{font-size:14px}.why ul{gap:0 16px}.why li .en{font-size:36px}.why li .en small{font-size:14px;margin-left:3px}}
 
 /* タブレット */
 @media (min-width:700px){
@@ -149,6 +164,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
  .s3 .cut{height:730px;top:30px}.s3 .duo{gap:20px;margin-left:0;margin-right:0}
  .tate{font-size:16px;padding:16px 9px 14px}.s1 .tate,.s4 .tate,.s2 .tate{right:auto}.s1 .tate{left:78%}.s4 .tate{left:48px}.s2 .b .tate{left:48px}
  .cap{font-size:13px}.visit .ph img{aspect-ratio:4/3;object-position:50% 70%}.visit .ph .en{font-size:104px}.visit .ph .on{top:54px}.visit .ph h2{font-size:30px}
+ .why li .en{font-size:62px}.why li .en small{font-size:22px}.why li p:last-child{font-size:14.5px}.wel .g{grid-template-columns:1fr 1fr;align-items:center;gap:36px}
  .btns{grid-template-columns:1fr 1fr}.ttl .en{font-size:74px}.ttl h2{font-size:18px}.pay dd{font-size:66px}.info th{width:150px}.info th,.info td{font-size:15.5px;padding:18px 0}
 }
 /* パソコン：左右の見開き */
@@ -179,7 +195,10 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
  .s4 .stage{grid-column:2;grid-row:2;height:840px!important;margin:-120px calc(var(--side)*-1) 0 0}.s4 .big{height:720px;width:78%;top:30px}.s4 .plane{width:100%;top:210px;height:600px}
  .s4 .ph{left:0;right:auto;bottom:40px;width:270px;border-width:10px}.s4 .tate{left:4%;top:60px;padding-left:9px}
  .s4 .txt{grid-column:1;grid-row:2;padding-top:90px}
- .pay,.visit,.qa,.info{padding-top:180px}.pay .g,.visit .g{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:start}
+ .sp.pay,.sp.visit,.sp.qa,.sp.info,.sp.rooms,.sp.why,.sp.wel{padding-top:180px}
+ .rooms .g{grid-template-columns:1.62fr 1fr;gap:56px 48px;margin-top:40px}.rooms .r1{grid-column:1;grid-row:1/3;margin:0 0 0 calc(var(--side)*-1)}.rooms .r1 img{aspect-ratio:auto;height:720px}.rooms .r1 .cap{padding-left:var(--side);padding-right:0}.rooms .p{grid-column:2;grid-row:1;padding-top:20px}.rooms .r2{grid-column:2;grid-row:2;align-self:end}.rooms .r2 img{aspect-ratio:4/5}.rooms .r4{grid-column:1;grid-row:3}.rooms .r3{grid-column:2;grid-row:3;margin-top:0}.rooms .r3 img,.rooms .r4 img{aspect-ratio:auto;height:460px}
+ .why ul{grid-template-columns:repeat(4,1fr);gap:0 36px}.why li{border-bottom:0;padding:44px 0 0}.why li .en{font-size:74px}.why li .en small{font-size:26px}.why h3{font-size:19px;margin-top:26px}.why li p:last-child{font-size:14.5px;margin-top:8px}
+ .wel .g{grid-template-columns:1fr 1fr;gap:0 72px;align-items:center;margin-top:36px}.wel img{aspect-ratio:auto;height:640px}.wel li{font-size:20px;padding:24px 0 22px}.pay .g,.visit .g{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:start}
  .pay .ph{margin-top:34px}.pay dl{margin-top:16px}.pay dl div{padding:30px 0 22px}.ttl .en{font-size:104px}
  .visit .ph{margin:0 0 0 calc(var(--side)*-1)}.visit .ph img{aspect-ratio:auto;height:820px;object-position:50% 60%}.visit .ph .on{top:70px}.visit .ph .en{font-size:128px}.visit .ph h2{font-size:34px}
  .visit .r{padding-top:120px}.visit li{grid-template-columns:86px 1fr;padding:28px 0 24px}.visit li .en{font-size:62px}.visit li b{font-size:20px}.visit li span{font-size:15px}
@@ -203,55 +222,80 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
 
 <section class="sp v s1" id="t1">
  <p class="time"><span class="n en">12:00</span><span class="w en">Daytime</span></p>
- <div class="stage"><div class="plane"></div><img class="cut mv" src="/hills-test/img/n-walk.webp" alt="水色のカーディガンとスカートで歩く女性"><img class="ph" src="/hills-test/img/g4.webp" alt="青空の下で笑う女性"><span class="tate">いつもの服で出かける</span></div>
+ <div class="stage"><div class="plane"></div><img class="cut" src="/hills-test/img/n-walk.webp" alt="水色のカーディガンとスカートで歩く女性"><img class="ph" src="/hills-test/img/g4.webp" alt="青空の下で笑う女性"><span class="tate">いつもの服で出かける</span></div>
  <div class="txt"><h2>昼は いつもの仕事</h2><p class="p">アパレル、医療、事務、コールセンター。昼の仕事と両立しているスタッフがいます。学生も歓迎です。</p>
  <ul class="hit"><b>My pace</b><li>月1回から</li><li>平日だけ、週末だけもOK</li><li>長期休みの間だけもOK</li></ul></div>
 </section>
 
 <section class="sp v s2" id="t2">
  <p class="time"><span class="n en">19:30</span><span class="w en">Dress up</span></p>
- <div class="stage a"><img class="cut mv" src="/hills-test/img/n-gowns.webp" alt="シャンパン、ローズ、ネイビーのロングドレス"></div>
+ <div class="stage a"><img class="cut" src="/hills-test/img/n-gowns.webp" alt="シャンパン、ローズ、ネイビーのロングドレス"></div>
  <div class="abc"><p class="cap"><span class="en">a</span>つやのある<br>シャンパン</p><p class="cap"><span class="en">b</span>やわらかい<br>ローズ</p><p class="cap"><span class="en">c</span>落ち着いた<br>ネイビー</p></div>
- <div class="stage b"><div class="plane"></div><img class="cut mv" src="/hills-test/img/n-ear.webp" alt="シャンパン色のドレスで鏡を見ながらイヤリングをつける女性"><span class="tate">ドレスは無料で借りられる</span></div>
+ <div class="stage b"><div class="plane"></div><img class="cut" src="/hills-test/img/n-ear.webp" alt="シャンパン色のドレスで鏡を見ながらイヤリングをつける女性"><span class="tate">ドレスは無料で借りられる</span></div>
  <div class="txt"><h2>ドレスを選んで<br>髪とメイクを整える</h2><p class="p">お店に着いたら着がえます。ドレスは貸し出しがあるので、持っていなくても大丈夫です。</p>
  <ul class="hit"><b>Nothing to bring</b><li>ドレス無料貸し出し</li><li>ヘアメイクあり</li><li>ロッカー完備</li></ul></div>
 </section>
 
 <section class="sp s3" id="t3">
  <p class="time"><span class="n en">20:00</span><span class="w en">Open</span></p>
- <div class="stage"><div class="plane"></div><img class="cut mv" src="/hills-test/img/n-glass.webp" alt="緑のドレスでグラスを持ち、話を聞く女性"></div>
- <div class="in"><div class="txt"><h2>お酒を作って 話をする</h2><p class="p">お客様との会話を楽しみながら、ドリンクを出す仕事です。作り方も接客の基本も教えます。</p>
- <ul class="hit"><b>No pressure</b><li>ノルマなし</li><li>お酒が飲めなくてもOK</li><li>未経験の方を歓迎</li></ul></div>
+ <div class="stage"><div class="plane"></div><img class="cut" src="/hills-test/img/n-glass.webp" alt="緑のドレスでグラスを持ち、話を聞く女性"></div>
+ <div class="in"><div class="txt"><h2>お酒を作って 話をする</h2><p class="p">お客様との会話を楽しみながら、ドリンクを出す仕事です。未経験の方にも、接客の基本から教えます。</p>
+ <ul class="hit"><b>No pressure</b><li>ノルマなし</li><li>お酒が飲めなくてもOK</li><li>新人バックアップ制度あり</li></ul></div>
  <div class="duo"><figure><img src="/hills-test/img/n-bar.webp" alt="カウンターでスタッフの説明を聞く女性" loading="lazy"><figcaption class="cap">お酒の作り方はスタッフが教える</figcaption></figure><figure><img src="/hills-test/img/n-two.webp" alt="ドレスを着てソファで話す2人" loading="lazy"><figcaption class="cap">開店前にスタッフとひと息</figcaption></figure></div></div>
  <figure class="room"><img src="/hills-test/img/05_hall_center.webp" alt="HILLSの店内。赤いアーチとシャンデリア" loading="lazy"><figcaption class="cap">HILLSの店内（すすきの駅から徒歩3分）</figcaption></figure>
 </section>
 
 <section class="sp v s4" id="t4">
  <p class="time"><span class="n en">23:30</span><span class="w en">Going home</span></p>
- <div class="stage"><div class="plane"></div><img class="big mv" src="/hills-test/img/g3.webp" alt="夜の街を歩く女性" loading="lazy"><img class="ph" src="/hills-test/img/g7.webp" alt="夜の街で振り返って笑う女性" loading="lazy"><span class="tate">明日も朝から</span></div>
- <div class="txt"><h2>終電で帰る</h2><p class="p">営業は1:00までですが、終電に合わせて帰れます。遅い時間からの出勤も相談できます。</p>
+ <div class="stage"><div class="plane"></div><img class="big" src="/hills-test/img/g3.webp" alt="夜の街を歩く女性" loading="lazy"><img class="ph" src="/hills-test/img/g7.webp" alt="夜の街で振り返って笑う女性" loading="lazy"><span class="tate">明日も朝から</span></div>
+ <div class="txt"><h2>終電で帰る</h2><p class="p">営業は1:00までですが、終電に合わせて帰れます。残業はありません。遅い時間からの出勤も相談できます。</p>
  <ul class="hit"><b>After work</b><li>終電までの勤務OK</li><li>給与は日払いOK</li><li>日曜・祝日は休み</li></ul></div>
+</section>
+
+<section class="sp rooms">
+ <div class="ttl"><p class="en">The Room</p><h2>お店のこと</h2></div>
+ <div class="g"><figure class="r1"><img src="/hills-test/img/r-vip.webp" alt="VIPルームのソファ席とシャンパンの棚" loading="lazy"><figcaption class="cap"><span class="en">a</span>VIPルーム。個室は4部屋あり、すべてカラオケつきです。</figcaption></figure>
+ <p class="p">赤いアーチの天井と、額縁の写真が並ぶ壁。落ち着いた雰囲気の中で、お客様がゆったりとお酒を楽しむお店です。</p>
+ <figure class="r2"><img src="/hills-test/img/r-frames.webp" alt="額縁の写真が並ぶソファ席" loading="lazy"><figcaption class="cap"><span class="en">b</span>額縁の写真とソファ席</figcaption></figure>
+ <figure class="r3"><img src="/hills-test/img/r-chandelier.webp" alt="店内のシャンデリア" loading="lazy"><figcaption class="cap"><span class="en">c</span>店内のシャンデリア</figcaption></figure>
+ <figure class="r4"><img src="/hills-test/img/r-sign.webp" alt="HILLS new lounge の看板" loading="lazy"><figcaption class="cap"><span class="en">d</span>お店の看板</figcaption></figure></div>
+</section>
+
+<section class="sp why">
+ <div class="ttl"><p class="en">Why</p><h2>HILLSの良いところ</h2></div>
+ <ul><li><p class="en">20<small>years</small></p><h3>すすきので20年</h3><p>長く続いてきたお店です。はじめての方も安心して働けます。</p></li>
+ <li><p class="en">Look<small>first</small></p><h3>見学だけでもOK</h3><p>お店の雰囲気を見てから、働くかどうかを決められます。</p></li>
+ <li><p class="en">No<small>quota</small></p><h3>ノルマなし</h3><p>自分のペースで続けられます。お酒が飲めない方も歓迎です。</p></li>
+ <li><p class="en">Sun.<small>off</small></p><h3>日曜・祝日は休み</h3><p>働く日は月1回から選べます。家庭の用事での休みも調整できます。</p></li></ul>
 </section>
 
 <section class="sp pay">
  <div class="ttl"><p class="en">Pay</p><h2>働く日数と月の収入</h2></div>
  <div class="g"><figure class="ph"><img src="/hills-test/img/g2.webp" alt="街を見つめるショートヘアの女性" loading="lazy"></figure>
- <div><dl><div><dt>時給<small>指名料・同伴料は別につきます</small></dt><dd>5,000<small>円〜</small></dd></div><div><dt>週1日<small>5時間 × 月4日</small></dt><dd>100,000<small>円</small></dd></div><div><dt>しっかり働く月<small>5時間 × 月25日</small></dt><dd>625,000<small>円</small></dd></div></dl>
+ <div><dl><div><dt>時給<small>指名料・同伴料は別につきます</small></dt><dd>5,000<small>円〜</small></dd></div><div><dt>週1日<small>5時間 × 月4日</small></dt><dd>100,000<small>円</small></dd></div><div><dt>週2日<small>5時間 × 月8日</small></dt><dd>200,000<small>円</small></dd></div><div><dt>しっかり働く月<small>5時間 × 月25日</small></dt><dd>625,000<small>円</small></dd></div></dl>
  <p class="cap">時給5,000円で計算した例です。経験のある方は、希望の給与を聞いて相談します。</p></div></div>
 </section>
 
 <section class="sp visit" id="visit">
  <div class="g"><div class="ph"><img src="/hills-test/img/04_hall_red.webp" alt="HILLSの店内。赤い壁と額縁" loading="lazy"><div class="on"><p class="en">Come<br>and see</p><h2>見学だけでも<br>どうぞ</h2></div></div>
- <div class="r"><ol><li><span class="en">1</span><div><b>LINEか電話で連絡</b><span>質問だけでもかまいません。</span></div></li><li><span class="en">2</span><div><b>お店を見る</b><span>雰囲気や働いている人を見てから決められます。</span></div></li><li><span class="en">3</span><div><b>1日体験してみる</b><span>1日だけの体験入店ができます。友だちと一緒でもOK。</span></div></li></ol>
+ <div class="r"><ol><li><span class="en">1</span><div><b>LINEか電話で連絡</b><span>質問だけでもかまいません。</span></div></li><li><span class="en">2</span><div><b>お店を見る</b><span>雰囲気や働いている人を見てから決められます。</span></div></li><li><span class="en">3</span><div><b>1日体験してみる</b><span>1日だけの体験入店ができます。友だちと一緒でもOK。</span></div></li><li><span class="en">4</span><div><b>働きはじめる</b><span>新人手当と新人保証の制度があります。接客の基本から教えます。</span></div></li><li><span class="en">5</span><div><b>続けて、時給を上げる</b><span>昇給は随時です。経験のある方は給与を優遇します。</span></div></li></ol>
  <div class="btns"><a class="btn k" href="#visit">LINEで見学を申し込む</a><a class="btn" href="tel:0115326771">電話する<small>16時以降</small></a></div></div></div>
+</section>
+
+<section class="sp wel">
+ <div class="ttl"><p class="en">Welcome</p><h2>こんな方へ</h2></div>
+ <div class="g"><figure><img src="/hills-test/img/g1.webp" alt="ソファに座る女性" loading="lazy"></figure>
+ <ul><li>人と話すのが好きな方</li><li>笑顔や気遣いを大切にできる方</li><li>昼の仕事や学校と両立したい方</li><li>未経験から始めてみたい方</li><li>経験を活かしたい方</li></ul></div>
 </section>
 
 <section class="sp qa">
  <div class="ttl"><p class="en">Q&amp;A</p><h2>よくある質問</h2></div>
  <dl>
- <div><dt><span class="en">Q</span><span>夜の仕事がはじめてです</span></dt><dd>未経験の方を歓迎しています。接客の基本から教えます。新人保証の制度もあります。</dd></div>
+ <div><dt><span class="en">Q</span><span>夜の仕事がはじめてです</span></dt><dd>未経験の方を歓迎しています。接客の基本から教えます。新人バックアップ制度と新人保証もあります。</dd></div>
  <div><dt><span class="en">Q</span><span>お酒が飲めません</span></dt><dd>飲めない方も働けます。</dd></div>
  <div><dt><span class="en">Q</span><span>まわりに知られたくありません</span></dt><dd>秘密は守ります。気になることは、見学のときに相談してください。</dd></div>
+ <div><dt><span class="en">Q</span><span>どんな人が働いていますか</span></dt><dd>女性が多い職場で、20代から40代まで幅広く働いています。昼の仕事と両立している方もいます。</dd></div>
+ <div><dt><span class="en">Q</span><span>急な用事で休めますか</span></dt><dd>家庭の用事などでの休みも調整できます。シフトは1〜2週ごとに出します。</dd></div>
  <div><dt><span class="en">Q</span><span>髪色やネイルに決まりはありますか</span></dt><dd>髪型も髪色も自由です。ネイルとピアスもOKです。</dd></div>
  </dl>
 </section>
@@ -261,10 +305,14 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
  <table>
  <tr><th>職種</th><td>フロアレディ（アルバイト・パート）</td></tr>
  <tr><th>給与</th><td>アルバイト 時給5,000円〜6,000円<br>レギュラー 日給30,000円以上<br>短期アルバイト 時給3,500円<br>指名料・同伴料は別</td></tr>
- <tr><th>時間</th><td>20:00〜翌1:00<br>終電まで、遅い時間からの出勤も相談OK</td></tr>
- <tr><th>休み</th><td>日曜・祝日</td></tr>
+ <tr><th>時間</th><td>20:00〜翌1:00<br>終電まで、遅い時間からの出勤も相談OK<br>残業なし</td></tr>
+ <tr><th>休み</th><td>日曜・祝日<br>月1回、週1日から。長期休みだけもOK</td></tr>
+ <tr><th>研修</th><td>接客の基本から教えます<br>新人バックアップ制度</td></tr>
  <tr><th>待遇</th><td>日払いOK、指名・同伴・特別・新人手当、新人保証、随時昇給、ドレス無料貸し出し、ヘアメイク、ロッカー</td></tr>
  <tr><th>資格</th><td>20歳以上（店内で喫煙ができるため）<br>未経験OK、学歴不問、WワークOK</td></tr>
+ <tr><th>歓迎</th><td>人と話すのが好きな方<br>笑顔や気遣いを大切にできる方<br>経験のある方は給与優遇</td></tr>
+ <tr><th>職場</th><td>女性が多い職場です<br><span class="nb">20代〜40代が活躍中</span><br>店内は喫煙できます</td></tr>
+ <tr><th>選考</th><td>LINEか電話 → 見学・面接<br>→ 1日体験 → 入店</td></tr>
  <tr><th>勤務地</th><td>札幌市中央区南5条西3丁目<br>北専プラザ2F<br>すすきの駅・豊水すすきの駅から徒歩3分</td></tr>
  </table>
 </section>
@@ -273,12 +321,20 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
 <nav class="dock" aria-label="応募"><a href="#visit">見学だけ申し込む</a><a href="tel:0115326771">電話する</a></nav>
 <script>
 document.documentElement.classList.add('js');
-(function(){var e=document.querySelectorAll('.mv');if(!('IntersectionObserver'in window)){e.forEach(function(x){x.classList.add('on')});return}
-var o=new IntersectionObserver(function(r){r.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});e.forEach(function(x){o.observe(x)})})();
+(function(){
+var q=function(x){return [].slice.call(document.querySelectorAll(x))};
+// 少しずつ遅らせて出す
+[['.cover .mast span',.18,.1],['.cover .plane',0,.35],['.cover .fig',0,.5],['.cover .lead',0,.8],['.cover .lines li',.12,1],['.toc a',.08,.2]].forEach(function(g){q(g[0]).forEach(function(e,i){e.classList.add('fx');e.style.setProperty('--d',(g[2]+g[1]*i).toFixed(2)+'s')})});
+q('.time,.stage .plane,.stage .cut,.stage .tate,.stage .ph,.stage .big,.txt h2,.txt .p,.hit,.ttl,.pay dl div,.visit .on,.visit li,.btns,.rooms .p,.qa dl div,.cap,.wel li').forEach(function(e){e.classList.add('fx')});
+q('.stage .tate,.stage .ph').forEach(function(e){e.style.setProperty('--d','.35s')});q('.stage .cut').forEach(function(e){e.style.setProperty('--d','.15s')});
+q('.why li,.abc .cap').forEach(function(e,i){e.classList.add('fx');e.style.setProperty('--d',(i%4*.12)+'s')});
+q('.room,.duo figure,.rooms figure,.pay .ph,.visit .ph').forEach(function(f){var w=document.createElement('span'),m=f.querySelector('img');w.className='zm';w.style.display='block';m.parentNode.insertBefore(w,m);w.appendChild(m)});
+var all=q('.fx,.zm');if(!('IntersectionObserver'in window)){all.forEach(function(x){x.classList.add('is-shown')});return}
+var o=new IntersectionObserver(function(r){r.forEach(function(x){if(x.isIntersecting){x.target.classList.add('is-shown');o.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});all.forEach(function(x){o.observe(x)})})();
 /* Safari は言葉の途中で改行するので、言葉の切れ目にだけ改行の印を入れる */
 (function(){if(CSS.supports('word-break','auto-phrase')||!window.Intl||!Intl.Segmenter)return;
 var seg=new Intl.Segmenter('ja',{granularity:'word'}),head=/^[\u4E00-\u9FFF\u3005\u30A1-\u30FAA-Za-z0-9「（]/;
-document.querySelectorAll('.p,.cap,.qa dd,.qa dt span:last-child,.info td,.visit li span:not(.en),.hit li').forEach(function(el){
+document.querySelectorAll('.p,.cap,.why li p:last-child,.wel li,.qa dd,.qa dt span:last-child,.info td,.visit li span:not(.en),.hit li').forEach(function(el){
 var w=document.createTreeWalker(el,4),t=[],n;while(n=w.nextNode())t.push(n);
 t.forEach(function(n){var f=document.createDocumentFragment(),i=0;for(var x of seg.segment(n.data)){if(i++&&head.test(x.segment))f.append(document.createElement('wbr'));f.append(x.segment)}n.replaceWith(f)});
 el.style.wordBreak='keep-all';el.style.overflowWrap='anywhere'})})();
