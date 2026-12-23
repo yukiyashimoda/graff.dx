@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
       // otherwise — or inside an in-app browser like LINE's — this
       // standalone page offers an "open in app" button and install steps.
       { source: "/i/:token", destination: "/airsig/invite.html" },
+      { source: "/hills-test", destination: "/hills-test/index.html" },
+      { source: "/hills-test/", destination: "/hills-test/index.html" },
       { source: "/oneart-test", destination: "/oneart-test/index.html" },
       { source: "/oneart-test/", destination: "/oneart-test/index.html" },
       { source: "/lc-hotel-test-b", destination: "/lc-hotel-test-b/index.html" },
