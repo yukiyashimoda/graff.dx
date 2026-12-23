@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1c1a1a;--sub:#5d5757;--wine:#6a1f28;--hair:#cfc9c9;
+:root{--ink:#1c1a1a;--sub:#5d5757;--wine:#6a1f28;--gold:#c8ab72;--goldt:#9a7a3e;--hair:#cfc9c9;
  --day:#dce4eb;--rose:#ecd8d6;--night:#5b1a23;--home:#ccd2db;
  --en:"Bodoni Moda","Bodoni 72","Didot",serif;--ja:"Noto Sans JP","Hiragino Sans",sans-serif;--side:24px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -26,20 +26,20 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
 .hd .en{font-size:13px;letter-spacing:.14em}
 
 /* 表紙 */
-.cover{position:relative;height:640px;margin:0 var(--side);border-top:1px solid var(--ink)}
+.cover{position:relative;height:640px;margin:0 var(--side);border-top:1px solid var(--gold)}
 .cover .mast{position:absolute;left:-4px;right:0;top:14px;font-size:clamp(92px,28.5vw,150px);line-height:.84;letter-spacing:-.045em}
 .cover .mast span{display:block}.cover .mast span+span{padding-left:.02em}
-.cover .plane{position:absolute;right:calc(var(--side)*-1);top:210px;width:66%;height:360px;background:var(--rose);clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+.cover .plane{right:calc(var(--side)*-1);top:210px;width:66%;height:360px;--bg:var(--rose);--cp:polygon(16% 0,100% 0,100% 100%,0 100%)}
 .cover .fig{position:absolute;right:6px;top:86px;height:548px;width:auto;max-width:none}
 .cover .lead{position:absolute;left:0;top:268px;width:52%}
 .cover h1{font-size:25px;font-weight:600;line-height:1.5;letter-spacing:.05em}
 .cover .to{font-size:13px;line-height:1.75;margin-top:10px;color:var(--sub)}
 .cover .lines{position:absolute;left:0;bottom:8px;width:52%}
-.cover .lines li{border-top:1px solid var(--ink);padding:9px 0 8px;font-size:12.5px;line-height:1.5;font-weight:500}
+.cover .lines li{border-top:1px solid var(--gold);padding:9px 0 8px;font-size:12.5px;line-height:1.5;font-weight:500}
 .cover .lines .en{display:block;font-size:27px;letter-spacing:-.01em;margin-bottom:2px}
 
 /* 目次 */
-.toc{margin:26px var(--side) 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.toc{margin:26px var(--side) 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
 .toc a{padding:12px 0 11px;font-size:11.5px;line-height:1.5;border-left:1px solid var(--hair);padding-left:10px}
 .toc a:first-child{border-left:0;padding-left:0}.toc .en{display:block;font-size:20px;margin-bottom:4px}
 
@@ -47,23 +47,23 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
 .sp{position:relative;padding:92px var(--side) 0}
 .time{display:flex;align-items:flex-end;gap:12px}
 .time .n{font-size:78px;letter-spacing:-.045em;line-height:.8}
-.time .w{font-size:19px;font-style:italic;padding-bottom:1px}
+.time .w{font-size:19px;font-style:italic;padding-bottom:1px;color:var(--goldt)}
 .stage{position:relative;height:500px;margin:0 calc(var(--side)*-1)}
-.plane{position:absolute}
+.plane{position:absolute;filter:drop-shadow(-2px 0 0 var(--gold))}.plane::before{content:"";position:absolute;inset:0;background:var(--bg);clip-path:var(--cp)}
 .cut{position:absolute;width:auto;max-width:none}
 .tate{position:absolute;writing-mode:vertical-rl;background:#fff;padding:12px 6px 10px;font-size:13px;line-height:1.5;font-weight:500;letter-spacing:.12em;white-space:nowrap}
 .sp h2{font-size:24px;font-weight:600;line-height:1.55;letter-spacing:.05em}
 .sp .p{margin-top:12px}
-.hit{margin-top:22px;border:1px solid var(--ink);padding:18px 18px 15px;background:#fff;position:relative}
-.hit b{position:absolute;left:14px;top:-9px;background:#fff;padding:0 8px;font-family:var(--en);font-weight:400;font-style:italic;font-size:16px;line-height:1;letter-spacing:0}
+.hit{margin-top:22px;border:1px solid var(--gold);padding:18px 18px 15px;background:#fff;position:relative}
+.hit b{position:absolute;left:14px;top:-9px;background:#fff;padding:0 8px;font-family:var(--en);font-weight:400;font-style:italic;font-size:16px;line-height:1;letter-spacing:0;color:var(--goldt)}
 .hit li{display:flex;gap:10px;font-weight:500;line-height:1.75;font-size:14.5px}
-.hit li::before{content:"";flex:none;width:11px;height:11px;border:1px solid var(--ink);margin-top:.5em;background:linear-gradient(var(--wine),var(--wine)) center/5px 5px no-repeat}
+.hit li::before{content:"";flex:none;width:11px;height:11px;border:1px solid var(--gold);margin-top:.5em;background:var(--gold);box-shadow:inset 0 0 0 2.5px #fff}
 .cap{font-size:11.5px;line-height:1.75;color:var(--sub);letter-spacing:.03em}
-.cap .en{font-style:italic;font-size:15px;color:var(--ink);margin-right:5px}
+.cap .en{font-style:italic;font-size:15px;color:var(--goldt);margin-right:5px}
 
 /* 12:00 */
 .s1 .stage{height:520px;margin-top:6px}
-.s1 .plane{left:0;top:88px;width:78%;height:340px;background:var(--day);clip-path:polygon(0 0,100% 12%,88% 100%,0 100%)}
+.s1 .plane{filter:drop-shadow(2px 0 0 var(--gold));left:0;top:88px;width:78%;height:340px;--bg:var(--day);--cp:polygon(0 0,100% 12%,88% 100%,0 100%)}
 .s1 .cut{height:506px;left:36%;top:4px;transform:translateX(-50%)}
 .s1 .ph{position:absolute;right:var(--side);bottom:30px;width:40%;aspect-ratio:4/5;object-fit:cover;object-position:46% 50%}
 .s1 .tate{right:26px;top:66px}
@@ -72,13 +72,13 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
 .s2 .a .cut{width:88%;left:6%;top:0}
 .s2 .abc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
 .s2 .stage.b{height:388px;margin-top:44px}
-.s2 .b .plane{right:0;top:50px;width:84%;height:338px;background:var(--rose);clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
+.s2 .b .plane{right:0;top:50px;width:84%;height:338px;--bg:var(--rose);--cp:polygon(10% 0,100% 0,100% 100%,0 100%)}
 .s2 .b .cut{height:384px;right:8px;bottom:0}
 .s2 .b .tate{left:26px;top:26px}
 .s2 .txt{margin-top:30px}
 /* 20:00 */
 .s3 .stage{height:422px;margin-top:-6px;overflow:hidden}
-.s3 .plane{inset:70px 0 0 0;background:var(--night);clip-path:polygon(0 14%,100% 0,100% 100%,0 100%)}
+.s3 .plane{filter:drop-shadow(0 -2px 0 var(--gold));inset:70px 0 0 0;--bg:var(--night);--cp:polygon(0 14%,100% 0,100% 100%,0 100%)}
 .s3 .cut{height:404px;left:50%;top:18px;transform:translateX(-50%)}
 .s3 .time{position:relative;z-index:2}
 .s3 .in{padding:30px 0 44px}
@@ -87,13 +87,13 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
 .room{margin:0 calc(var(--side)*-1)}.room img{width:100%;aspect-ratio:3/2;object-fit:cover}.room .cap{padding:9px var(--side) 0}
 /* 23:30 */
 .s4 .stage{height:520px;margin-top:4px}
-.s4 .plane{right:0;top:120px;width:84%;height:392px;background:var(--home);clip-path:polygon(18% 0,100% 0,100% 88%,0 100%)}
+.s4 .plane{right:0;top:120px;width:84%;height:392px;--bg:var(--home);--cp:polygon(18% 0,100% 0,100% 88%,0 100%)}
 .s4 .big{position:absolute;right:0;top:20px;width:70%;height:452px;object-fit:cover;object-position:50% 62%}
 .s4 .ph{position:absolute;left:var(--side);bottom:8px;width:40%;aspect-ratio:3/4;object-fit:cover;object-position:50% 60%;border:6px solid #fff;border-left:0;border-bottom:0}
 .s4 .tate{left:26px;top:66px;padding-left:0}
 /* お給料 */
 .pay{padding-top:104px}
-.ttl{border-top:1px solid var(--ink);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.ttl{border-top:1px solid var(--gold);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .ttl .en{font-size:46px;letter-spacing:-.03em}.ttl h2{font-size:15px;letter-spacing:.06em}
 .pay .ph{margin-top:22px}.pay .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .pay dl{margin-top:8px}.pay dl div{display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:1px solid var(--hair);padding:18px 0 13px}
@@ -108,24 +108,27 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
 .visit .ph .en{font-size:62px;letter-spacing:-.04em;line-height:.9}
 .visit .ph h2{margin-top:16px;font-size:22px}
 .visit ol{list-style:none;margin-top:10px}.visit li{display:grid;grid-template-columns:46px 1fr;border-bottom:1px solid var(--hair);padding:18px 0 16px;align-items:start}
-.visit li .en{font-size:36px;line-height:.95;color:var(--wine)}.visit li b{display:block;font-weight:600;font-size:16px;line-height:1.6}.visit li span{font-size:13.5px;line-height:1.8;color:var(--sub);display:block}
+.visit li .en{font-size:36px;line-height:.95;color:var(--goldt)}.visit li b{display:block;font-weight:600;font-size:16px;line-height:1.6}.visit li span{font-size:13.5px;line-height:1.8;color:var(--sub);display:block}
 .btns{display:grid;gap:10px;margin-top:26px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:58px;font-weight:600;font-size:15.5px;letter-spacing:.06em;border:1px solid var(--ink);line-height:1.4;text-align:center}
 .btn.k{background:var(--wine);border-color:var(--wine);color:#fff}
 .btn small{font-weight:400;font-size:12px;margin-left:8px}
 /* 質問・要項 */
 .qa{padding-top:104px}.qa dl{margin-top:4px}.qa dl div{border-bottom:1px solid var(--hair);padding:18px 0 17px;display:grid;grid-template-columns:30px 1fr}
-.qa dt{display:contents;font-weight:600}.qa dt .en{font-size:23px;font-style:italic;color:var(--wine);line-height:1.2}.qa dt span:last-child{font-size:15.5px;line-height:1.65}
+.qa dt{display:contents;font-weight:600}.qa dt .en{font-size:23px;font-style:italic;color:var(--goldt);line-height:1.2}.qa dt span:last-child{font-size:15.5px;line-height:1.65}
 .qa dd{grid-column:2;font-size:14px;line-height:1.85;color:#3d3838;margin-top:4px}
 .info{padding-top:104px}.info table{width:100%;border-collapse:collapse;margin-top:6px}
 .info th,.info td{border-bottom:1px solid var(--hair);padding:14px 0;text-align:left;vertical-align:top;font-size:14px;line-height:1.85;font-weight:400}
 .info th{width:86px;font-weight:600}
-.ft{margin-top:104px;border-top:1px solid var(--ink);padding:36px var(--side) 48px}
+.ft{margin-top:104px;border-top:1px solid var(--gold);padding:36px var(--side) 48px}
 .ft img{width:150px;filter:brightness(0)}.ft p{margin-top:18px;font-size:13px;line-height:1.9}
 /* 下の帯 */
 .dock{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.7fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--wine)}
 .dock a{height:60px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;letter-spacing:.06em}
 .dock a:first-child{background:var(--wine);color:#fff}.dock a:last-child{background:#fff;border-top:1px solid var(--ink)}
+.s1 .ph,.s4 .ph,.pay .ph img{outline:1px solid var(--gold);outline-offset:5px}
+.s4 .ph{outline-offset:-1px}
+.dock{border-top:2px solid var(--gold)}.dock a:last-child{border-top:0!important}
 /* 出てくる動き */
 .js .mv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .js .cut.mv{transform:translate(var(--x,0),26px)}.js .cut.mv.on{transform:translate(var(--x,0),0)}
@@ -169,7 +172,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
  .s2 .abc{grid-column:1;grid-row:3;margin-top:-64px}
  .s2 .stage.b{grid-column:2;grid-row:2;height:660px!important;margin:34px calc(var(--side)*-1) 0 0}.s2 .b .cut{height:620px;right:0;left:auto}.s2 .b .plane{width:100%;top:120px;height:540px}.s2 .b .tate{left:0;top:40px}
  .s2 .txt{grid-column:2;grid-row:3;margin-top:44px}
- .s3{padding-top:180px}.s3 .stage{height:820px!important;margin-top:-150px}.s3 .plane{inset:240px 0 0 0;clip-path:polygon(0 14%,100% 0,100% 100%,0 100%)}.s3 .cut{height:800px;left:66%;top:20px}
+ .s3{padding-top:180px}.s3 .stage{height:820px!important;margin-top:-150px}.s3 .plane{inset:240px 0 0 0;--cp:polygon(0 14%,100% 0,100% 100%,0 100%)}.s3 .cut{height:800px;left:66%;top:20px}
  .s3 .in{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;padding-top:64px;padding-bottom:110px;align-items:start}.s3 .in .duo{margin-top:0;grid-template-columns:1fr 1fr;gap:20px}
  .s3 .in .txt{padding-top:0}.s3 .in .duo img{aspect-ratio:3/4}
  .room img{aspect-ratio:auto;height:760px;object-position:50% 60%}.room .cap{padding-top:14px}
@@ -192,7 +195,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
 <section class="cover">
  <p class="mast en" aria-hidden="true"><span>One</span><span>Day</span></p>
  <div class="plane"></div>
- <img class="fig" src="/hills-test/img/m-cover.webp" alt="緑のロングドレスで振り返る女性">
+ <img class="fig" src="/hills-test/img/n-cover.webp" alt="緑のロングドレスで振り返る女性">
  <div class="lead"><h1>HILLSで<br>働く1日</h1><p class="to">夜の仕事が<br>はじめての方へ</p></div>
  <ul class="lines"><li><span class="en">5,000<small style="font-size:.6em">〜</small>6,000</span>時給（円）</li><li><span class="en">1 day</span>月1回から</li><li><span class="en">Just look</span>見学だけでもOK</li></ul>
 </section>
@@ -200,26 +203,26 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-st
 
 <section class="sp v s1" id="t1">
  <p class="time"><span class="n en">12:00</span><span class="w en">Daytime</span></p>
- <div class="stage"><div class="plane"></div><img class="cut mv" src="/hills-test/img/m-walk.webp" alt="白いニットとグレーのパンツで歩く女性"><img class="ph" src="/hills-test/img/g4.webp" alt="青空の下で笑う女性"><span class="tate">いつもの服で出かける</span></div>
+ <div class="stage"><div class="plane"></div><img class="cut mv" src="/hills-test/img/n-walk.webp" alt="水色のカーディガンとスカートで歩く女性"><img class="ph" src="/hills-test/img/g4.webp" alt="青空の下で笑う女性"><span class="tate">いつもの服で出かける</span></div>
  <div class="txt"><h2>昼は いつもの仕事</h2><p class="p">アパレル、医療、事務、コールセンター。昼の仕事と両立しているスタッフがいます。学生も歓迎です。</p>
  <ul class="hit"><b>My pace</b><li>月1回から</li><li>平日だけ、週末だけもOK</li><li>長期休みの間だけもOK</li></ul></div>
 </section>
 
 <section class="sp v s2" id="t2">
  <p class="time"><span class="n en">19:30</span><span class="w en">Dress up</span></p>
- <div class="stage a"><img class="cut mv" src="/hills-test/img/c-gowns.webp" alt="シャンパン、ローズ、ネイビーのロングドレス"></div>
+ <div class="stage a"><img class="cut mv" src="/hills-test/img/n-gowns.webp" alt="シャンパン、ローズ、ネイビーのロングドレス"></div>
  <div class="abc"><p class="cap"><span class="en">a</span>つやのある<br>シャンパン</p><p class="cap"><span class="en">b</span>やわらかい<br>ローズ</p><p class="cap"><span class="en">c</span>落ち着いた<br>ネイビー</p></div>
- <div class="stage b"><div class="plane"></div><img class="cut mv" src="/hills-test/img/m-ear.webp" alt="シャンパン色のドレスでイヤリングをつける女性"><span class="tate">ドレスは無料で借りられる</span></div>
+ <div class="stage b"><div class="plane"></div><img class="cut mv" src="/hills-test/img/n-ear.webp" alt="シャンパン色のドレスで鏡を見ながらイヤリングをつける女性"><span class="tate">ドレスは無料で借りられる</span></div>
  <div class="txt"><h2>ドレスを選んで<br>髪とメイクを整える</h2><p class="p">お店に着いたら着がえます。ドレスは貸し出しがあるので、持っていなくても大丈夫です。</p>
  <ul class="hit"><b>Nothing to bring</b><li>ドレス無料貸し出し</li><li>ヘアメイクあり</li><li>ロッカー完備</li></ul></div>
 </section>
 
 <section class="sp s3" id="t3">
  <p class="time"><span class="n en">20:00</span><span class="w en">Open</span></p>
- <div class="stage"><div class="plane"></div><img class="cut mv" src="/hills-test/img/m-glass.webp" alt="緑のドレスでグラスを持って笑う女性"></div>
+ <div class="stage"><div class="plane"></div><img class="cut mv" src="/hills-test/img/n-glass.webp" alt="緑のドレスでグラスを持ち、話を聞く女性"></div>
  <div class="in"><div class="txt"><h2>お酒を作って 話をする</h2><p class="p">お客様との会話を楽しみながら、ドリンクを出す仕事です。作り方も接客の基本も教えます。</p>
  <ul class="hit"><b>No pressure</b><li>ノルマなし</li><li>お酒が飲めなくてもOK</li><li>未経験の方を歓迎</li></ul></div>
- <div class="duo"><figure><img src="/hills-test/img/m-bar.webp" alt="カウンターでスタッフに教わる女性" loading="lazy"><figcaption class="cap">お酒の作り方はスタッフが教える</figcaption></figure><figure><img src="/hills-test/img/m-two.webp" alt="ドレスを着てソファで笑う2人" loading="lazy"><figcaption class="cap">開店前にスタッフとひと息</figcaption></figure></div></div>
+ <div class="duo"><figure><img src="/hills-test/img/n-bar.webp" alt="カウンターでスタッフの説明を聞く女性" loading="lazy"><figcaption class="cap">お酒の作り方はスタッフが教える</figcaption></figure><figure><img src="/hills-test/img/n-two.webp" alt="ドレスを着てソファで話す2人" loading="lazy"><figcaption class="cap">開店前にスタッフとひと息</figcaption></figure></div></div>
  <figure class="room"><img src="/hills-test/img/05_hall_center.webp" alt="HILLSの店内。赤いアーチとシャンデリア" loading="lazy"><figcaption class="cap">HILLSの店内（すすきの駅から徒歩3分）</figcaption></figure>
 </section>
 
