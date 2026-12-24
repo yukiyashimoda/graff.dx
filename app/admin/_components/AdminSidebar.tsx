@@ -12,6 +12,7 @@ const NAV = [
   { href: '/admin/news',      label: 'News' },
   { href: '/admin/contact',   label: 'Contact' },
   { href: '/admin/oneart',    label: 'ONEART' },
+  { href: '/admin/shindan',   label: '求人診断' },
 ]
 
 export default function AdminSidebar() {

@@ -1,0 +1,61 @@
+/* 求人23項目の回答フォーム（2026-12-24）。白地・水色から緑のグラデーション・ピル型・選んだものは緑の枠 */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap");
+body:has(.kk){background:#fff;overflow-x:clip}
+.kk{
+  --e:#10a873;--ed:#0a6b4c;--l:#dde6e3;--sub:#55645f;--gr:linear-gradient(100deg,#6fd3f5,#3ed598);--so:linear-gradient(100deg,#e2f5fd,#dff8ec);
+  max-width:1240px;margin:0 auto;padding:0 20px calc(56px + env(safe-area-inset-bottom));min-height:100vh;background:#fff;color:#13211d;
+  font-family:"Noto Sans JP","Hiragino Sans",sans-serif;font-size:15px;line-height:1.8;letter-spacing:.02em;font-feature-settings:"palt";line-break:strict;text-wrap:pretty;
+  *{box-sizing:border-box}
+  button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+  button{cursor:pointer}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--e);outline-offset:3px}
+  a{color:inherit}
+  .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:68px;padding:12px 0;font-size:13px;line-height:1.5;color:#4b5b56;b{font-size:15px;color:#13211d}span{white-space:nowrap}.bad{color:#b3261e;font-weight:700}}
+  h1{margin-top:28px;font-size:28px;font-weight:700;line-height:1.45;letter-spacing:.03em}
+  .lead{margin-top:12px;color:#3b4a46}
+  .lead,.kp,.cr{word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line}
+  .pr{display:flex;align-items:baseline;gap:8px;margin-top:32px;font-weight:700;b{font-size:68px;line-height:1;letter-spacing:-.03em}}
+  .st{display:grid;grid-template-columns:repeat(27,1fr);gap:3px;margin-top:16px;i{height:12px;border-radius:99px;background:#e6edeb;transition:background .3s}}
+  .nt{margin-top:16px;font-size:13px;color:var(--sub);line-height:1.75}
+  .jump{display:none}
+  .g{margin-top:56px;scroll-margin-top:16px}
+  .gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding-bottom:14px;h2{font-size:20px;font-weight:700}span{font-size:13px;color:var(--sub)}}
+  .it,.ok{border:1px solid var(--l);border-radius:20px;margin-top:10px;background:#fff}
+  .it.open,.ok.sel{border-color:var(--e);box-shadow:inset 0 0 0 1px var(--e)}
+  .su{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:0 6px;align-items:center;width:100%;min-height:68px;padding:12px 16px 12px 18px;border:0;border-radius:20px;background:none;text-align:left}
+  .no{font-weight:700;color:var(--ed);font-size:13px}
+  .nm{font-size:15px;font-weight:700;line-height:1.55}
+  .go{font-size:13px;font-weight:700;line-height:1.8;background:var(--so);color:#0a4f3a;border:0;border-radius:99px;padding:7px 17px;white-space:nowrap}
+  .dn{font-size:13px;color:var(--ed);white-space:nowrap}.cl{font-size:13px;color:var(--sub)}
+  .bd{padding:4px 18px 22px}
+  .qa{display:grid;gap:14px;margin-bottom:24px;dt{font-size:12px;font-weight:700;color:var(--sub)}dd{margin-top:2px}}
+  .cr{margin:-8px 0 16px}
+  textarea,input{border:1px solid #8fa19b;border-radius:14px;background:#fff;width:100%;padding:11px 14px;font-size:16px;line-height:1.6}
+  textarea{display:block;resize:none;overflow:hidden}
+  textarea:focus,input:focus{outline:2px solid var(--e);outline-offset:-1px}
+  ::placeholder{color:#6a7974;opacity:1}
+  .fd{display:grid;gap:14px;min-width:0}
+  .nums{display:flex;flex-wrap:wrap;gap:12px 16px}
+  .num{display:grid;grid-template-columns:96px auto;gap:2px 8px;align-items:center;span{grid-column:1/-1;font-size:13px;font-weight:700}i{font-style:normal}input{text-align:right}}
+  .sh{display:grid;gap:2px;span{font-size:13px;font-weight:700}}
+  .ch{display:flex;flex-wrap:wrap;gap:8px;button{border:1px solid #b4c3be;background:#fff;border-radius:99px;min-height:44px;padding:6px 18px;font-size:14px}[aria-pressed="true"]{border-color:var(--e);box-shadow:inset 0 0 0 1px var(--e);font-weight:700;color:var(--ed)}}
+  .rw{display:grid;gap:8px;>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px}}
+  .add{justify-self:start;border:0;background:none;padding:0;min-height:44px;font-size:14px;font-weight:700;color:var(--ed)}
+  .ac{display:grid;gap:14px;margin-top:20px}
+  .bt{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:99px;min-height:54px;padding:0 32px;background:var(--gr);color:#06382b;font-weight:700;&:disabled{opacity:.6;cursor:default}}
+  .ok{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 6px;padding:16px 18px 18px;.tx,.ch,.in{grid-column:2}.tx{color:#3b4a46}.ch{margin-top:10px}.in{margin-top:12px}.in .ch{margin-top:0}}
+  .end{margin-top:56px;text-align:center;.bt{width:100%;min-height:62px;margin-top:18px;font-size:16px}.er{margin-top:14px;color:#b3261e;font-weight:700}}
+  .narrow{max-width:680px;margin:0 auto;padding-top:12px}
+  .stop{padding-top:44px}
+  .rest li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;margin-top:10px;padding:10px 14px 10px 20px;border:1px solid var(--l);border-radius:20px;line-height:1.55}
+  .back{margin-top:36px}
+}
+@media (max-width:359px){.kk{padding-inline:16px;.hd b{font-size:14px}.hd{font-size:12px}.su{padding-inline:14px 12px;grid-template-columns:30px minmax(0,1fr) auto}.bd{padding-inline:14px}h1{font-size:25px}.rw>div{grid-template-columns:70px minmax(0,1fr);gap:6px}.rw input{padding-inline:10px}}}
+@media (min-width:700px){.kk{padding-inline:64px;.bd{padding:4px 28px 28px 58px}.qa{grid-template-columns:1fr 1fr;gap:24px}.ac{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center}.end .bt{width:auto;padding:0 72px}.narrow{padding-top:44px}.stop{padding-top:92px}}}
+@media (min-width:1100px){.kk{padding-inline:20px;padding-bottom:96px;
+  .two{display:grid;grid-template-columns:360px minmax(0,1fr);gap:0 88px;padding-top:28px}
+  .intro{position:sticky;top:0;align-self:start;padding-bottom:28px}
+  .two>div>.g:first-child{margin-top:28px}
+  h1{font-size:34px}
+  .jump{display:grid;gap:8px;margin-top:36px;list-style:none;a{display:flex;justify-content:space-between;padding:12px 20px;font-weight:700;border:1px solid var(--l);border-radius:99px}span{font-weight:400;color:var(--sub)}}}}
+@media (prefers-reduced-motion:reduce){.kk .st i{transition:none}}

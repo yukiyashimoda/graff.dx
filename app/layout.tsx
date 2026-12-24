@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
-import { Analytics } from '@vercel/analytics/next'
-import Script from 'next/script'
 import './globals.css'
 import SmoothScrollProvider from './components/SmoothScrollProvider'
+import SiteAnalytics from './components/SiteAnalytics'
 
 const sora = localFont({
   src: [
@@ -74,12 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScrollProvider>
           {children}
         </SmoothScrollProvider>
-        <Analytics />
-        {/* GA4（2026-12-20） */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-4W327SMZ6E" strategy="afterInteractive" />
-        <Script id="ga4" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4W327SMZ6E');`}
-        </Script>
+        <SiteAnalytics />
       </body>
     </html>
   )

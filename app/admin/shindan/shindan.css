@@ -1,0 +1,59 @@
+/* 求人診断の管理画面（2026-12-24）。このページだけ背景を白にする */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap");
+main:has(.sdn){background:#fff}
+.sdn{
+  padding-top:20px;
+  --e:#10a873;--ed:#0a6b4c;--l:#dde6e3;--sub:#55645f;--gr:linear-gradient(100deg,#6fd3f5,#3ed598);
+  max-width:1160px;padding-bottom:64px;line-break:strict;color:#13211d;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;font-size:13px;line-height:1.75;
+  *{box-sizing:border-box}
+  i,em{font-style:normal}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  h1{font-size:22px;font-weight:700;line-height:1.5}
+  :focus-visible{outline:2px solid var(--e);outline-offset:2px}
+  .mt{margin-top:22px}
+  .sm{font-size:12px;color:var(--sub)}
+  .ln{text-decoration:underline;text-underline-offset:4px;margin-right:12px}
+  .co{font-size:15px;font-weight:700;line-height:1.55}
+  .er{margin-top:18px;color:#b3261e;font-weight:700}
+  .tp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:4px 0}
+  .bs{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #b4c3be;border-radius:99px;background:#fff;white-space:nowrap;&:disabled{opacity:.6;cursor:default}}
+  .b.p{border:0;background:var(--gr);color:#06382b;font-weight:700;padding:0 24px}
+  .b.s{min-height:40px;padding:0 16px}
+  .url{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:22px;padding:14px 16px 14px 20px;border:1px solid var(--l);border-radius:20px;code{flex:1 1 280px;min-width:0;overflow-wrap:anywhere;font-family:var(--ff-jetbrains),monospace}}
+  .fs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;a{display:flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid #b4c3be;border-radius:99px}[aria-current]{border-color:var(--e);box-shadow:inset 0 0 0 1px var(--e);color:var(--ed);font-weight:700}}
+  .bx{display:grid;gap:10px;margin-top:22px}
+  .row{display:grid;gap:8px;padding:16px 18px;border:1px solid var(--l);border-radius:20px;>span{min-width:0;overflow-wrap:anywhere}}
+  a.row:hover{border-color:var(--e)}
+  .head{display:none}
+  .list .sm{display:block}.cnt b{font-weight:400;margin-right:14px}
+  .br{display:block;height:8px;border-radius:99px;overflow:hidden;background:#e6edeb;margin-top:8px;max-width:220px;i{display:block;height:100%;border-radius:99px;background:var(--gr)}}
+  .detail .row{position:relative}
+  .detail .row>span:first-child{padding-right:64px;.sm{margin-right:12px}}
+  .stt{position:absolute;right:18px;top:18px;font-size:12px;color:var(--sub)}
+  .k{display:inline-block;margin-right:10px;font-size:12px;line-height:1.5;padding:3px 11px;border-radius:99px;white-space:nowrap}
+  .a1{background:#d5f6e6;color:#0a5a40}.b1{background:#dcf2fc;color:#14536b}.c1{background:#edf1f0;color:#4b5b56}
+  .tx{white-space:pre-line;text-wrap:pretty}
+  .an{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .nw{background:linear-gradient(100deg,#e2f5fd,#dff8ec);border-radius:8px;padding:2px 8px;font-weight:500}
+  .f{display:grid;gap:6px;align-content:start;min-width:0;border:0;span,legend{font-size:12px;color:var(--sub)}legend{padding-bottom:6px}input[type=text],input[type=date],textarea{border:1px solid #8fa19b;border-radius:14px;background:#fff;padding:9px 14px;width:100%;min-height:46px;font-size:16px;line-height:1.6}textarea{display:block;field-sizing:content}}
+  .top,.tw{display:grid;gap:14px 20px}
+  .top{margin:22px 0 26px}
+  .cd{display:grid;gap:14px;margin-top:12px;padding:18px;border:1px solid var(--l);border-radius:20px}
+  .ih{display:grid;gap:10px}
+  .sg{display:flex;gap:6px;label{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;border:1px solid #b4c3be;border-radius:99px;background:#fff;white-space:nowrap;cursor:pointer}input{position:absolute;opacity:0;inset:0;cursor:pointer}label:has(:checked){border-color:var(--e);box-shadow:inset 0 0 0 1px var(--e);color:var(--ed);font-weight:700}label:has(:focus-visible){outline:2px solid var(--e);outline-offset:2px}}
+}
+/* 共通の管理画面は md 以上で上の余白が 0 になるので、ここで足す */
+@media (min-width:768px){.sdn{padding-top:32px}}
+@media (min-width:1000px){.sdn{
+  .tw{grid-template-columns:1fr 1fr}.top{grid-template-columns:2fr 1fr}.ih{display:flex;justify-content:space-between;align-items:center}.ih .sg{width:360px}
+  .bx{display:block;border:1px solid var(--l);border-radius:20px;overflow:clip}
+  .row{border:0;border-radius:0;border-bottom:1px solid var(--l);gap:0 20px;padding:16px 20px}.row:last-child{border-bottom:0}
+  .head{display:grid;font-size:12px;color:var(--sub);padding-block:12px}
+  .list .row{grid-template-columns:24fr 18fr 24fr 20fr 14fr}.cnt b{display:block;margin:0}.lb{display:none}
+  a.row:hover{background:#f6fbf9}
+  .detail .row{grid-template-columns:26fr 32fr 32fr 10fr}.detail .row>span:first-child{padding-right:0;.sm{display:block;margin:0}}
+  .detail .k{display:table;margin:0 0 6px}
+  .stt{position:static;font-size:13px;color:inherit}
+}}
