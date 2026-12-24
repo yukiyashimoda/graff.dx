@@ -8,36 +8,56 @@
 <title>NEST｜紹介制の異業種交流コミュニティ</title>
 <meta name="description" content="NEST は会員の紹介と運営の承認で入る異業種交流コミュニティです。交流会・専門家の無料相談・会員どうしのつながりをスマホのアプリで使えます。月会費 11,000円（税込）">
 <link rel="icon" href="/nest-test-b/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..700&family=Murecho:wght@200..700&display=swap">
 <link rel="stylesheet" href="/nest-test-b/tokens.css">
 <link rel="stylesheet" href="/nest-test-b/site.css">
 <link rel="stylesheet" href="/nest-test-b/lp.css">
-<link rel="stylesheet" href="/nest-test-b/story.css">
+<link rel="stylesheet" href="/nest-test-b/nest.css">
+<script type="importmap">{"imports":{"three":"/nest-test-b/vendor/three.module.js"}}</script>
 <script>/* 動きをつけるのは、止める指定（?still・動きを減らす設定）がないときだけ */
 if(!/still/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a href="/nest-test-b/" aria-label="NEST"><span class="logo"></span></a>
+    <a href="/nest-test-b/" aria-label="NEST" class="brand-swap"><span class="logo"></span><span class="kana" aria-hidden="true">ネスト</span></a>
     <nav aria-label="ページ内"><a href="#features">できること</a><a href="#flow">入会の流れ</a><a href="#price">月会費</a><a href="#contact">お問い合わせ</a></nav>
     <a class="pill" href="#flow">入会について</a>
   </div>
 </header>
 
-<section class="story" id="story" data-base="/nest-test-b">
+<section class="nest" id="story" aria-label="NEST">
   <div class="pin">
-    <canvas aria-hidden="true"></canvas>
-    <div class="cap c0" data-a="0" data-b="0.12">
-      <span class="chip">紹介と承認で入る会員制</span>
-      <h1 class="b-h1">紹介制の<br>異業種交流<br>コミュニティ</h1>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="cap c0" data-a="0" data-b="0.16" data-ch="01　NEST">
+      <div class="eyebrow"><b>01</b>紹介と承認で入る会員制</div>
+      <h1>紹介制の<br>異業種交流<br>コミュニティ</h1>
       <p class="lead">NEST は会員の紹介と運営の承認で入る事業者どうしのコミュニティです。交流会・専門家への相談・会員どうしのつながりをアプリで使えます。</p>
-      <div class="cta"><a class="btn" href="#flow">入会の流れを見る</a><a class="btn sub" href="#price">月会費</a></div>
     </div>
-    <div class="cap mid" data-a="0.14" data-b="0.32"><span class="eyebrow">01</span><p class="b-big">会員の紹介でだけ<br>入会できます</p><p class="sub-lead">オーナーから子へ 子から孫へ<br>紹介でつながった人だけが入れます</p></div>
-    <div class="cap mid" data-a="0.34" data-b="0.48"><span class="eyebrow">02</span><p class="b-big">会員は100人まで</p><p class="sub-lead">申込の内容を運営が確認して<br>承認した事業者だけが会員になります</p></div>
-    <div class="cap mid" data-a="0.50" data-b="0.68"><span class="eyebrow">03</span><p class="b-big">交流会で会って<br>QR でつながる</p><p class="sub-lead">マイQRコードを読み合うと<br>相手の名前と事業が見えるようになります</p></div>
-    <div class="cap mid" data-a="0.72" data-b="1.01"><span class="eyebrow">04</span><p class="b-big">業種をこえて<br>つながる</p><p class="sub-lead">税理士・美容・建築・Web 制作・飲食<br>ほかの業種の事業者に相談や仕事を頼めます</p></div>
-    <span class="scroll" aria-hidden="true"><i></i>SCROLL</span>
+    <div class="cap" data-a="0.18" data-b="0.46" data-ch="02　INVITATION" data-fill="0.62">
+      <div class="eyebrow"><b>02</b>紹介制</div>
+      <p class="big"><span class="fill">会員の紹介でだけ入会できます</span></p>
+      <p class="sub">オーナーから子へ 子から孫へ<br>紹介でつながった事業者だけの 100人までの会です</p>
+    </div>
+    <div class="cap" data-a="0.50" data-b="0.70" data-ch="03　CONNECTION">
+      <div class="eyebrow"><b>03</b>つながり</div>
+      <p class="big">業種をこえて<br>つながる</p>
+      <p class="sub">交流会で会ってマイQRコードを読み合うと<br>相手の名前と事業が見えるようになります</p>
+      <div class="tags"><span>税理士</span><span>美容</span><span>建築・工務店</span><span>Web 制作</span><span>飲食</span><span>不動産</span><span>保険</span><span>社労士</span></div>
+    </div>
+    <div class="cap" data-a="0.74" data-b="1.01" data-ch="04　WHAT YOU GET">
+      <div class="eyebrow"><b>04</b>会員になると使えること</div>
+      <div class="list">
+        <div class="it on"><small>01</small><p>月1回の交流会</p><div class="d">会員だけの交流会を月に一度開きます。受付ではチケットの QR を見せます。</div></div>
+        <div class="it"><small>02</small><p>専門家の無料相談</p></div>
+        <div class="it"><small>03</small><p>メンバーとつながり</p></div>
+        <div class="it"><small>04</small><p>掲示板と事業ページ</p></div>
+      </div>
+    </div>
+    <div class="bar"><b>01　NEST</b><span>SCROLL</span></div>
   </div>
 </section>
 
@@ -148,6 +168,9 @@ if(document.documentElement.classList.contains("js")){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));}
 </script>
-<script src="/nest-test-b/story.js"></script>
+<script>/* ロゴの入れかえ：7秒ごと */
+if(document.documentElement.classList.contains("js")){const b=document.querySelector(".brand-swap");setInterval(()=>{b.classList.remove("on");void b.offsetWidth;b.classList.add("on")},7000);}
+</script>
+<script type="module" src="/nest-test-b/nest.js"></script>
 </body>
 </html>

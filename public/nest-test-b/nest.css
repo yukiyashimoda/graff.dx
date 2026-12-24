@@ -1,0 +1,43 @@
+/* 審査用サイトの頭：巣の玉の場面（2026-12-25）。スクロールの長さぶん画面に貼りつけて場面を進める */
+.nest{position:relative;height:800vh;background:#000}
+.nest .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.nest canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nest .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.6) 45%,rgba(0,0,0,0) 68%);transition:opacity .3s}
+@media (min-width:900px){.nest .shade{background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 62%)}}
+.nest.inv .shade{opacity:0}
+.nest .cap{position:absolute;z-index:2;left:var(--ds-page-x);right:var(--ds-page-x);bottom:96px;opacity:0;visibility:hidden;will-change:opacity,filter}
+@media (min-width:900px){.nest .cap{left:max(var(--ds-page-x-wide),calc((100vw - 1120px)/2 + var(--ds-page-x-wide)));right:auto;width:min(760px,52vw);bottom:auto;top:50%;transform:translateY(-50%)}.nest .cap.c0{top:auto;bottom:110px;transform:none}}
+.nest .eyebrow{font-family:Outfit,var(--ds-font);font-size:11px;letter-spacing:.24em;color:var(--ds-text-2);font-weight:400}
+.nest .eyebrow b{color:var(--ds-white);font-weight:400;margin-right:10px}
+.nest h1,.nest .big{font-weight:200;line-height:1.18;word-break:auto-phrase;color:var(--ds-white);margin:var(--ds-s-4) 0 0}
+.nest h1{font-size:clamp(40px,10.6vw,108px)}
+.nest .big{font-size:clamp(34px,8.4vw,84px)}
+.nest .lead,.nest .sub{margin:22px 0 0;max-width:30em;font-size:15px;line-height:1.95;font-weight:300;word-break:auto-phrase}
+.nest .lead{color:#cfcfd3}.nest .sub{color:var(--ds-text-2)}
+@media (min-width:900px){.nest .lead,.nest .sub{font-size:16px}}
+.nest .cta{margin-top:var(--ds-s-6)}
+.nest .fill{background:linear-gradient(90deg,var(--ds-white) var(--k,0%),#3c3c42 var(--k,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nest.inv .eyebrow{color:#55555b}.nest.inv .eyebrow b,.nest.inv .big{color:#000}.nest.inv .sub{color:#45454b}
+.nest .tags{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:#45454b}
+.nest .list{margin-top:26px;max-width:540px}
+.nest .it{border-top:1px solid #2a2a2e;padding:16px 0 18px;position:relative}
+.nest .it.on:before{content:"";position:absolute;top:-1px;left:0;width:58%;height:1px;background:var(--ds-white)}
+.nest .it small{font-family:Outfit,var(--ds-font);font-size:11px;letter-spacing:.2em;color:var(--ds-text-2);font-weight:400}
+.nest .it p{margin:6px 0 0;font-size:21px;font-weight:300;color:#4a4a50}
+.nest .it.on p{color:var(--ds-white)}.nest .it .d{margin-top:8px;font-size:14px;line-height:1.85;color:#a9a9ae}
+.nest .bar{position:absolute;z-index:2;left:var(--ds-page-x);right:var(--ds-page-x);bottom:24px;display:flex;justify-content:space-between;font-family:Outfit,var(--ds-font);font-size:11px;letter-spacing:.24em;font-weight:400;color:var(--ds-text-2);mix-blend-mode:difference}
+.nest .bar b{color:var(--ds-white);font-weight:400}
+@media (min-width:900px){.nest .bar{left:max(var(--ds-page-x-wide),calc((100vw - 1120px)/2 + var(--ds-page-x-wide)));right:max(var(--ds-page-x-wide),calc((100vw - 1120px)/2 + var(--ds-page-x-wide)));bottom:34px}}
+/* 止めるとき（?still・動きを減らす設定・描けない端末）：貼りつけず、頭の1画面だけ */
+.nest.still{height:100svh}
+.nest.still .cap.c0{opacity:1;visibility:visible}
+.nest.still .bar span:last-child{display:none}
+.nest.nogl{background:radial-gradient(60% 50% at 70% 40%,#26262b,#000)}
+/* ロゴ：ときどき NEST がネストに入れかわる（動きを止めるときは入れかえない） */
+.top .brand-swap{position:relative;display:inline-flex;align-items:center}
+.top .brand-swap .kana{position:absolute;left:0;top:50%;transform:translateY(-50%);font-family:Murecho,var(--ds-font);font-weight:600;font-size:17px;letter-spacing:.08em;color:var(--ds-white);opacity:0;white-space:nowrap;pointer-events:none}
+.js .top .brand-swap.on .logo{animation:b-out 1.6s steps(1) both}
+.js .top .brand-swap.on .kana{animation:b-in 1.6s steps(1) both}
+@keyframes b-out{0%,4%{opacity:1;transform:translateX(0)}2%{transform:translateX(2px)}6%,88%{opacity:0}92%{opacity:1;transform:translateX(-2px)}100%{opacity:1;transform:none}}
+@keyframes b-in{0%,4%{opacity:0}6%{opacity:1;transform:translate(-2px,-50%)}8%,86%{opacity:1;transform:translate(0,-50%)}90%,100%{opacity:0}}
+.nest-inv .top{filter:invert(1)}

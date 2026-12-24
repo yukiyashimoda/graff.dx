@@ -1,3 +1,5 @@
+/* 字：欧文 Outfit・和文 Murecho（2026-12-25 決定）。値の元は tokens.css の --ds-font を上書き */
+:root{--ds-font:Outfit,Murecho,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
 /* NEST（仮）公開サイト。色・字・角・余白は tokens.css（アプリと同じ値）だけを使う。2026-12-24 */
 @import url("https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;600;700&display=swap");
 *{box-sizing:border-box}

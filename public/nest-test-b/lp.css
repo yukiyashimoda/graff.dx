@@ -34,7 +34,7 @@
 @keyframes b-slide{to{transform:translateX(-50%)}}
 
 /* 大きな言葉＋数字 */
-.b-big{font-size:clamp(34px,7vw,80px);font-weight:300;line-height:1.12;letter-spacing:-.01em;margin:0}
+.b-big{font-size:clamp(34px,7vw,80px);font-weight:200;line-height:1.12;letter-spacing:-.01em;margin:0}
 .b-big em{font-style:normal;color:var(--ds-text-2)}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--ds-s-3);margin-top:var(--ds-s-12)}
 @media (min-width:1024px){.stats{grid-template-columns:repeat(4,1fr)}}
