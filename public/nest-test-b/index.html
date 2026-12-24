@@ -161,7 +161,7 @@ if(!/still/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)
 </footer>
 <script>/* 画面に入ったら下からふわっと出す */
 if(document.documentElement.classList.contains("js")){
-const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add("on");io.unobserve(e.target)}}}}),{{rootMargin:"0px 0px -8% 0px"}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));}
 </script>
 </body>
