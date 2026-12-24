@@ -1,5 +1,5 @@
 /* トップだけの動きと組み方（黒白のまま、動きと写真で。2026-12-24） */
-.b-hero{position:relative;min-height:100svh;max-height:1000px;display:flex;align-items:flex-end;overflow:hidden;background:var(--ds-bg-photo)}
+.b-hero{position:relative;min-height:min(100svh,1000px);display:flex;align-items:flex-end;overflow:hidden;background:var(--ds-bg-photo)}
 .b-hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:var(--ds-photo-filter) brightness(.78);transform:scale(1.08);animation:b-zoom 14s var(--ds-ease-out) forwards}
 .b-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,14,.35) 0%,rgba(12,12,14,0) 28%,rgba(12,12,14,.45) 50%,rgba(12,12,14,.94) 80%,var(--ds-bg) 100%)}
 @keyframes b-zoom{to{transform:scale(1)}}
