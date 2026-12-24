@@ -215,6 +215,7 @@ export default function KakuninForm({ token, company, kind, diagnosedOn, diagnos
                       <div className={`ok${done(item.key) ? ' sel' : ''}`} id={`i-${item.key}`} key={item.key}>
                         <span className="no">{noLabel(item.key)}</span><h3 className="nm">{item.name}</h3>
                         <p className="tx kp"><Phrase>{dg.now}</Phrase></p>
+                        {dg.add && <dl className="qa ad"><div><dt>足すとよいこと</dt><dd className="kp"><Phrase>{dg.add}</Phrase></dd></div></dl>}
                         <div className="ch">
                           <button type="button" aria-pressed={ok} onClick={() => { setOpen((o) => { const n = new Set(o); n.delete(item.key); return n }); mark(item, 'ok') }}>このままでよい</button>
                           <button type="button" aria-pressed={edit && !ok} onClick={() => {

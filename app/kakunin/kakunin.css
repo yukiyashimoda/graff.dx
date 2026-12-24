@@ -43,7 +43,7 @@ body:has(.kk){background:#fff;overflow-x:clip}
   .add{justify-self:start;border:0;background:none;padding:0;min-height:44px;font-size:14px;font-weight:700;color:var(--ed)}
   .ac{display:grid;gap:14px;margin-top:20px}
   .bt{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:99px;min-height:54px;padding:0 32px;background:var(--gr);color:#06382b;font-weight:700;&:disabled{opacity:.6;cursor:default}}
-  .ok{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 6px;padding:16px 18px 18px;.tx,.ch,.in{grid-column:2}.tx{color:#3b4a46}.ch{margin-top:10px}.in{margin-top:12px}.in .ch{margin-top:0}}
+  .ok{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 6px;padding:16px 18px 18px;.tx,.ch,.in{grid-column:2}.tx{color:#3b4a46}.ch{margin-top:10px}.in{margin-top:12px}.in .ch{margin-top:0}.ad{grid-column:2;display:block;margin:10px 0 0}}
   .end{margin-top:56px;text-align:center;.bt{width:100%;min-height:62px;margin-top:18px;font-size:16px}.er{margin-top:14px;color:#b3261e;font-weight:700}}
   .narrow{max-width:680px;margin:0 auto;padding-top:12px}
   .stop{padding-top:44px}
