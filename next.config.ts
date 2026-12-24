@@ -18,6 +18,15 @@ const nextConfig: NextConfig = {
       // otherwise — or inside an in-app browser like LINE's — this
       // standalone page offers an "open in app" button and install steps.
       { source: "/i/:token", destination: "/airsig/invite.html" },
+      // 会員制SNS（NEST・仮）の Stripe 審査用サイト（2026-12-24）
+      { source: "/nest-test", destination: "/nest-test/index.html" },
+      { source: "/nest-test/", destination: "/nest-test/index.html" },
+      { source: "/nest-test/tokushoho", destination: "/nest-test/tokushoho/index.html" },
+      { source: "/nest-test/tokushoho/", destination: "/nest-test/tokushoho/index.html" },
+      { source: "/nest-test/terms", destination: "/nest-test/terms/index.html" },
+      { source: "/nest-test/terms/", destination: "/nest-test/terms/index.html" },
+      { source: "/nest-test/privacy", destination: "/nest-test/privacy/index.html" },
+      { source: "/nest-test/privacy/", destination: "/nest-test/privacy/index.html" },
       { source: "/hills-test", destination: "/hills-test/index.html" },
       { source: "/hills-test/", destination: "/hills-test/index.html" },
       { source: "/oneart-test", destination: "/oneart-test/index.html" },
