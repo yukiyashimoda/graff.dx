@@ -1,176 +1,136 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEST 紹介でつながる事業者の会</title>
+<meta name="description" content="会員の紹介で入る、事業者の会です。月に一度の交流会、専門家への相談、入会の流れと月会費をご案内します。">
+<meta name="robots" content="noindex"><link rel="icon" href="/nest-test-b/img/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="format-detection" content="telephone=no,email=no,address=no">
-<title>NEST｜紹介制の異業種交流コミュニティ</title>
-<meta name="description" content="NEST は会員の紹介と運営の承認で入る異業種交流コミュニティです。交流会・専門家の無料相談・会員どうしのつながりをスマホのアプリで使えます。月会費 11,000円（税込）">
-<link rel="icon" href="/nest-test-b/img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..700&family=Murecho:wght@200..700&display=swap">
-<link rel="stylesheet" href="/nest-test-b/tokens.css">
-<link rel="stylesheet" href="/nest-test-b/site.css">
-<link rel="stylesheet" href="/nest-test-b/lp.css">
-<link rel="stylesheet" href="/nest-test-b/nest.css">
-<script type="importmap">{"imports":{"three":"/nest-test-b/vendor/three.module.js"}}</script>
-<script>/* 動きをつけるのは、止める指定（?still・動きを減らす設定）がないときだけ */
-if(!/still/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap">
+<style>
+:root{--ink:#22264a;--deep:#262b50;--pale:#e4e6ef;--white:#f6f6fa;--side:clamp(24px,5vw,72px);--gap:clamp(180px,30vh,300px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--white);font:400 15px/2.15 "Zen Old Mincho","Hiragino Mincho ProN",serif;letter-spacing:.04em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+i{font-style:normal;display:inline-block}
+/* 遠く：止まったままの景色。いちばん奥がロゴと水滴 */
+.far,.home,.deep,.pale,.deep *,.pale *{position:absolute;inset:0;width:100%;height:100%}
+.far{position:fixed;height:100lvh;z-index:-1;overflow:hidden}
+.far img{object-fit:cover;height:134%}
+.home{background:linear-gradient(170deg,#f4f5f8,#e2e4eb)}
+.mark{position:absolute;left:50%;top:50svh;width:min(66vw,1180px);aspect-ratio:1850/520;margin-left:calc(min(66vw,1180px)/-2);margin-top:calc(min(66vw,1180px)*-.1405);background:#1d1f43;-webkit-mask:url(/nest-test-b/img/logo.png) center/100% 100% no-repeat;mask:url(/nest-test-b/img/logo.png) center/100% 100% no-repeat}
+#drops{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.on #drops{opacity:1}
+.deep{opacity:0;background:var(--deep)}
+.deep img{filter:contrast(1.15);mix-blend-mode:soft-light;opacity:.62;transform:scale(1.03)}
+.pale{opacity:0;background:var(--pale)}
+.pale img{mix-blend-mode:soft-light;opacity:.5;transform:scale(1.03)}
+.top{height:100svh}
+h1{white-space:nowrap;position:absolute;right:clamp(40px,13vw,210px);top:0;writing-mode:vertical-rl;font-weight:400;font-size:clamp(20px,1.7vw,25px);line-height:2.2;letter-spacing:.24em}
+/* 章 */
+main{padding:46svh var(--side) 0}
+section{position:relative;padding-bottom:var(--gap)}
+h2{font-weight:400;font-size:clamp(20px,1.65vw,24px);line-height:1.8;letter-spacing:.1em;margin-bottom:30px}
+p+p{margin-top:1.5em}
+.t{width:min(100%,400px)}
+figure{background:#20254a;isolation:isolate}
+figure img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);mix-blend-mode:screen}
+.a{width:min(54vw,840px);aspect-ratio:4/3;margin-left:calc(var(--side)*-1)}
+.who .t{margin:clamp(110px,18vh,190px) 0 0 52%}
+.b{position:absolute;left:clamp(24px,13vw,200px);bottom:var(--gap);width:min(18vw,270px);aspect-ratio:4/5}
+.meet{display:grid;grid-template-columns:1fr min(50vw,780px);align-items:end}
+.meet .t{padding-bottom:12%;margin-left:clamp(0px,7vw,110px)}
+.meet figure{aspect-ratio:4/3;margin-right:calc(var(--side)*-1)}
+.link figure{width:min(46vw,700px);aspect-ratio:3/2;margin:0 auto 0 26%}
+.link .t{margin:64px 0 0 26%}
+.ask{display:grid;grid-template-columns:min(20vw,300px) 1fr;column-gap:clamp(56px,14vw,230px);align-items:end;margin-left:clamp(0px,8vw,130px)}
+.ask figure{aspect-ratio:4/5}
+.ask ul{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-wrap:wrap;gap:0 34px;font-size:18px;letter-spacing:.1em}
+.small{font-size:13px;line-height:2;opacity:.82}
+/* 入会 */
+.join{color:var(--ink);padding:88vh 0 var(--gap);display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(48px,9vw,150px);margin:0 clamp(0px,8vw,130px)}
+ol{list-style:none;padding:0;counter-reset:n}
+ol li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;padding:16px 0;border-top:1px solid rgba(34,38,74,.2);line-height:1.9}
+ol li:last-child{border-bottom:1px solid rgba(34,38,74,.2)}
+ol li::before{content:counter(n);opacity:.6}
+#enter{scroll-margin-top:16vh}
+.fee{font-size:clamp(34px,3.2vw,46px);line-height:1.3;letter-spacing:.02em;margin-bottom:26px}.fee small{font-size:14px;letter-spacing:.06em;margin-left:10px}
+dl{display:grid;grid-template-columns:5.5em 1fr;gap:10px 0;font-size:14px;line-height:1.95}
+footer{color:var(--ink);padding:0 var(--side) 40px;font-size:13px;line-height:2}
+footer>div{border-top:1px solid rgba(34,38,74,.2);padding-top:34px;display:flex;flex-wrap:wrap;gap:22px 56px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:0 26px}footer nav a{line-height:40px}
+@media (max-width:1000px){.join{margin:0;column-gap:48px}}
+@media (max-width:760px){
+  .mark{width:84vw;margin-left:-42vw;margin-top:-11.8vw}
+  h1{position:static;margin:0 0 72px auto;font-size:20px}
+  section{padding-bottom:150px}
+  .a{width:calc(100% - 24px)}
+  .who .t{margin:72px 0 0}
+  .b{position:static;width:54%;margin:72px 0 0 auto}
+  .meet{display:block}.meet figure{margin-left:24px}.meet .t{margin:0 0 56px;padding:0}
+  .link figure{width:100%;margin:0}.link .t{margin:48px 0 0}
+  .ask{display:block;margin:0}.ask figure{width:54%;margin-bottom:56px}.ask ul{gap:0 26px;font-size:17px}
+  .join{display:block;margin:0;padding:88vh 0 110px}.join>div+div{margin-top:96px}
+  footer>div{display:block}footer nav{margin-bottom:22px}
+}
+@media (prefers-reduced-motion:reduce){#drops{transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a href="/nest-test-b/" aria-label="NEST" class="brand-swap"><span class="logo"></span><span class="kana" aria-hidden="true">ネスト</span></a>
-    <nav aria-label="ページ内"><a href="#features">できること</a><a href="#flow">入会の流れ</a><a href="#price">月会費</a><a href="#contact">お問い合わせ</a></nav>
-    <a class="pill" href="#flow">入会について</a>
-  </div>
-</header>
-
-<section class="nest" id="story" aria-label="NEST">
-  <div class="pin">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="shade"></div>
-    <div class="cap c0" data-a="0" data-b="0.16" data-ch="01　NEST">
-      <div class="eyebrow"><b>01</b>紹介と承認で入る会員制</div>
-      <h1>紹介制の<br>異業種交流<br>コミュニティ</h1>
-      <p class="lead">NEST は会員の紹介と運営の承認で入る事業者どうしのコミュニティです。交流会・専門家への相談・会員どうしのつながりをアプリで使えます。</p>
-    </div>
-    <div class="cap" data-a="0.18" data-b="0.46" data-ch="02　INVITATION" data-fill="0.62">
-      <div class="eyebrow"><b>02</b>紹介制</div>
-      <p class="big"><span class="fill">会員の紹介でだけ入会できます</span></p>
-      <p class="sub">オーナーから子へ 子から孫へ<br>紹介でつながった事業者だけの 100人までの会です</p>
-    </div>
-    <div class="cap" data-a="0.50" data-b="0.70" data-ch="03　CONNECTION">
-      <div class="eyebrow"><b>03</b>つながり</div>
-      <p class="big">業種をこえて<br>つながる</p>
-      <p class="sub">交流会で会ってマイQRコードを読み合うと<br>相手の名前と事業が見えるようになります</p>
-      <div class="tags"><span>税理士</span><span>美容</span><span>建築・工務店</span><span>Web 制作</span><span>飲食</span><span>不動産</span><span>保険</span><span>社労士</span></div>
-    </div>
-    <div class="cap" data-a="0.74" data-b="1.01" data-ch="04　WHAT YOU GET">
-      <div class="eyebrow"><b>04</b>会員になると使えること</div>
-      <div class="list">
-        <div class="it on"><small>01</small><p>月1回の交流会</p><div class="d">会員だけの交流会を月に一度開きます。受付ではチケットの QR を見せます。</div></div>
-        <div class="it"><small>02</small><p>専門家の無料相談</p></div>
-        <div class="it"><small>03</small><p>メンバーとつながり</p></div>
-        <div class="it"><small>04</small><p>掲示板と事業ページ</p></div>
-      </div>
-    </div>
-    <div class="bar"><b>01　NEST</b><span>SCROLL</span></div>
-  </div>
-</section>
-
-<div class="marquee" aria-label="会員の業種の例"><div class="track"><span>税理士</span><span>美容</span><span>建築・工務店</span><span>Web 制作</span><span>飲食</span><span>不動産</span><span>保険</span><span>デザイン</span><span>コンサルティング</span><span>士業</span><span>医療</span><span>人材</span><span>税理士</span><span>美容</span><span>建築・工務店</span><span>Web 制作</span><span>飲食</span><span>不動産</span><span>保険</span><span>デザイン</span><span>コンサルティング</span><span>士業</span><span>医療</span><span>人材</span></div></div>
-
+<div class="far" aria-hidden="true"><div class="home" id="home"><div class="mark" id="mark"></div><canvas id="drops" data-logo="/nest-test-b/img/logo.png"></canvas></div>
+<div class="deep" id="deep"><picture><source media="(max-aspect-ratio:4/5)" srcset="/nest-test-b/img/far_t.jpg"><img src="/nest-test-b/img/far_w.jpg" alt=""></picture></div>
+<div class="pale" id="pale"><picture><source media="(max-aspect-ratio:4/5)" srcset="/nest-test-b/img/far_t.jpg"><img src="/nest-test-b/img/far_w.jpg" alt=""></picture></div></div>
+<header class="top" role="img" aria-label="NEST"></header>
 <main>
-<section class="blk">
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat rv"><span class="v">月1<small>回</small></span><span class="k">会員だけの交流会</span></div>
-      <div class="stat rv d1"><span class="v">4<small>分野</small></span><span class="k">税務・労務・法務・補助金の専門家</span></div>
-      <div class="stat rv d2"><span class="v">0<small>円</small></span><span class="k">専門家への相談（月1回まで）</span></div>
-      <div class="stat rv d3"><span class="v">100<small>人</small></span><span class="k">会員の定員</span></div>
-    </div>
+  <section class="who">
+    <h1>紹介でつながる<br>事業者の会</h1>
+    <figure class="a"><img src="/nest-test-b/img/near.webp" alt="大きな窓の前で話す3人"></figure>
+    <div class="t"><h2>ここにいる人たち</h2>
+      <p>税理士、設計士、料理人、<i>工場の経営者。</i><br>会員の仕事はさまざまです。</p>
+      <p>同じなのは、すでにいる会員から<br>「会ってほしい人がいる」と<br>紹介されたことです。</p>
+      <p>紹介のあと、運営が<i>一人ずつ確認します。</i></p></div>
+    <figure class="b"><img src="/nest-test-b/img/room.webp" alt="窓の明るい部屋で席につく人たち"></figure>
+  </section>
+  <section class="meet">
+    <div class="t"><h2>月に一度の交流会</h2>
+      <p>会員だけが集まる交流会を<br>月に一度開きます。</p>
+      <p>話した人とQRコードを読み合うと<br>アプリの中でもつながります。</p></div>
+    <figure><img src="/nest-test-b/img/table.webp" alt="長い木のテーブルに置かれた2つのカップ"></figure>
+  </section>
+  <section class="link">
+    <figure><img src="/nest-test-b/img/alone.webp" alt="窓の前に立つ人の後ろ姿"></figure>
+    <div class="t"><h2>つながった人にだけ見える</h2>
+      <p>名前と事業の内容は<br>つながった人にだけ見えます。</p>
+      <p>まだ会っていない人は<br>会員番号だけが並びます。</p></div>
+  </section>
+  <section class="ask">
+    <figure><img src="/nest-test-b/img/chairs.webp" alt="窓辺の打ち合わせの机と椅子"></figure>
+    <div class="t"><h2>専門家に相談する</h2>
+      <ul><li>税務</li><li>労務</li><li>法務</li><li>補助金</li></ul>
+      <p>月に1回まで無料です。<br>オンラインで30分話せます。</p>
+      <p class="small">2回目からは別料金です。<br>専門家から直接ご請求します。</p></div>
+  </section>
+  <div class="join" id="join">
+    <div id="enter"><h2>入会の流れ</h2>
+      <ol><li><span>会員から<i>招待のリンクを</i><i>受け取る</i></span></li><li><span>LINEでログインして<i>名前・会社・</i><i>事業の内容を書く</i></span></li><li>運営が内容を確認する</li><li><span>承認のあと<i>月会費を</i><i>カードで払う</i></span></li><li>会員番号が付き、すぐに使える</li></ol></div>
+    <div><h2>月会費</h2>
+      <p class="fee">11,000円<small>税込</small></p>
+      <dl><dt>入会金</dt><dd>かかりません</dd><dt>含むもの</dt><dd>交流会の参加、<i>月1回の専門家への相談</i></dd><dt>更新</dt><dd>毎月、はじめに払った日と<i>同じ日に自動で更新</i></dd><dt>解約</dt><dd>アプリからいつでも。<i>更新日の前日までの解約で</i><i>次の月はかかりません</i></dd><dt>返金</dt><dd>月の途中の解約に<i>日割りの返金はありません</i></dd></dl></div>
   </div>
-</section>
-
-<section class="screens" aria-label="アプリの画面">
-  <div class="row">
-    <div class="sc"><img src="/nest-test-b/img/app/home.jpg" alt="ホーム" loading="lazy"></div>
-    <div class="sc"><img src="/nest-test-b/img/app/experts_tax.jpg" alt="専門家" loading="lazy"></div>
-    <div class="sc"><img src="/nest-test-b/img/app/zukan.jpg" alt="メンバー" loading="lazy"></div>
-    <div class="sc"><img src="/nest-test-b/img/app/events_e003_ticket.jpg" alt="チケット" loading="lazy"></div>
-    <div class="sc"><img src="/nest-test-b/img/app/qr.jpg" alt="マイQRコード" loading="lazy"></div>
-    <div class="sc"><img src="/nest-test-b/img/app/board.jpg" alt="掲示板" loading="lazy"></div>
-  </div>
-</section>
-
-<section class="blk">
-  <div class="wrap">
-    <div class="eyebrow rv" id="features">FEATURES</div>
-    <h2 class="rv">会員になると使えること</h2>
-    <div class="feat">
-      <div class="fc photo rv"><img src="/nest-test-b/img/e4.jpg" alt="" loading="lazy"><span class="n">01</span><b>交流会</b><p>会員だけの交流会を月に一度開きます。受付ではチケットの QR を見せます。</p></div>
-      <div class="fc photo rv d1"><img src="/nest-test-b/img/x-tax.jpg" alt="" loading="lazy" style="object-position:center 25%"><span class="n">02</span><b>専門家の無料相談</b><p>税務・労務・法務・補助金の専門家に月1回まで無料で相談できます。</p></div>
-      <div class="fc rv d2"><span class="n">03</span><div class="faces"><img src="/nest-test-b/img/p1.jpg" alt=""><img src="/nest-test-b/img/p4.jpg" alt=""><img src="/nest-test-b/img/p7.jpg" alt=""><img src="/nest-test-b/img/p8.jpg" alt=""></div><b>メンバー</b><p>つながった人だけ名前と事業が見える会員の一覧です。</p></div>
-      <div class="fc rv"><img class="mini" src="/nest-test-b/img/app/board.jpg" alt="" loading="lazy"><span class="n">04</span><b>掲示板</b><p>仕事の募集やお知らせを投稿できます。運営が確認した投稿だけが載ります。</p></div>
-      <div class="fc rv d1"><img class="mini" src="/nest-test-b/img/app/members_2.jpg" alt="" loading="lazy"><span class="n">05</span><b>事業ページ</b><p>自分の事業を写真つきで紹介できます。公開にすると会員でない人にも見てもらえます。</p></div>
-      <div class="fc rv d2"><img class="mini" src="/nest-test-b/img/app/events_e003_ticket.jpg" alt="" loading="lazy"><span class="n">06</span><b>チケット</b><p>申し込んだ交流会のチケットです。受付でこの画面を見せます。</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="blk" id="flow">
-  <div class="wrap">
-    <div class="eyebrow">HOW TO JOIN</div>
-    <h2>入会の流れ</h2>
-    <p class="sub-lead">会員からの紹介でだけ入会できます。お支払いは、運営が承認したあとです。</p>
-    <ol class="flow rv">
-      <li><span class="n">1</span><div><b>紹介を受ける</b><p>会員から、招待のリンクを受け取ります。リンクは1人用で、7日間使えます。</p></div></li>
-      <li><span class="n">2</span><div><b>申し込む</b><p>LINE でログインし、お名前・会社・事業の内容を入力します。</p></div></li>
-      <li><span class="n">3</span><div><b>運営が確認</b><p>運営が申込の内容を確認し、承認のお知らせを LINE で送ります。</p></div></li>
-      <li><span class="n">4</span><div><b>月会費を払う</b><p>承認のあと、カードで月会費を払います。まだ料金はかかっていません。</p></div></li>
-      <li><span class="n">5</span><div><b>会員になる</b><p>会員番号が付き、すぐに使えます。</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="blk" id="price">
-  <div class="wrap">
-    <div class="eyebrow">MEMBERSHIP</div>
-    <h2>月会費</h2>
-    <div class="price rv">
-      <div>
-        <div class="eyebrow">正会員</div>
-        <div class="yen"><span class="v">11,000</span><span class="u">円／月（税込）</span></div>
-        <p class="sub-lead">入会金はかかりません。交流会の参加と、専門家への月1回の相談が含まれます。</p>
-      </div>
-      <ul class="terms-list">
-        <li><span class="k">お支払い</span><span>クレジットカード（Visa・Mastercard・JCB・American Express）</span></li>
-        <li><span class="k">請求の日</span><span>はじめは承認後のお支払いの日。以後、毎月同じ日に自動で更新します。</span></li>
-        <li><span class="k">解約</span><span>アプリの「プロフィール」からいつでも。次の更新日の前日までに解約すると、次の月の会費はかかりません。</span></li>
-        <li><span class="k">返金</span><span>月の途中で解約しても、日割りの返金はありません。</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="blk" id="contact">
-  <div class="wrap">
-    <div class="eyebrow">CONTACT</div>
-    <h2>お問い合わせ</h2>
-    <div class="contact rv">
-      <div><div class="eyebrow">メール</div><div class="mail">support@nest-members.jp</div></div>
-      <p class="sub-lead" style="margin:0">平日 10:00〜18:00 に順にお返事します。</p>
-    </div>
-  </div>
-</section>
-
-<section class="end">
-  <img src="/nest-test-b/img/e2.jpg" alt="" loading="lazy">
-  <div class="wrap">
-    <p class="b-big rv">入会は会員の紹介から</p>
-    <div class="cta rv d1"><a class="btn" href="#flow">入会の流れを見る</a></div>
-  </div>
-</section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span class="logo"></span>
-    <nav aria-label="書類"><a href="/nest-test-b/tokushoho/">特定商取引法に基づく表記</a><a href="/nest-test-b/terms/">利用規約</a><a href="/nest-test-b/privacy/">プライバシーポリシー</a><a href="/nest-test-b/#contact">お問い合わせ</a></nav>
-    <small>運営：株式会社クオン</small>
-  </div>
-</footer>
-<script>/* 画面に入ったら下からふわっと出す */
-if(document.documentElement.classList.contains("js")){
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
-document.querySelectorAll(".rv").forEach(el=>io.observe(el));}
+<footer id="contact"><div>
+  <p>お問い合わせ<br><a href="mailto:support@nest-members.jp">support@nest-members.jp</a><br>平日 10:00〜18:00</p>
+  <div><nav><a href="/nest-test-b/tokushoho">特定商取引法に基づく表記</a><a href="/nest-test-b/terms">利用規約</a><a href="/nest-test-b/privacy">プライバシーポリシー</a></nav><p>運営 株式会社クオン</p></div>
+</div></footer>
+<script>
+// 送った量で、最初の画面 → 夜 → 明るい空、と遠くの景色だけを変える
+const $=i=>document.getElementById(i),ss=x=>(x=Math.min(1,Math.max(0,x)))*x*(3-2*x);let r=0;
+const f=()=>{r=0;const h=innerHeight,q=(scrollY/h-.12)/.5;$('deep').style.opacity=ss(q);$('pale').style.opacity=ss((h*.27-$('join').getBoundingClientRect().top)/(h*.32))};
+addEventListener('scroll',()=>{r||=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
 </script>
-<script>/* ロゴの入れかえ：7秒ごと */
-if(document.documentElement.classList.contains("js")){const b=document.querySelector(".brand-swap");setInterval(()=>{b.classList.remove("on");void b.offsetWidth;b.classList.add("on")},7000);}
-</script>
-<script type="module" src="/nest-test-b/nest.js"></script>
+<script src="/nest-test-b/drops.js?v=6c632209" async></script>
 </body>
 </html>
