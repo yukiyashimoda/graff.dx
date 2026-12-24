@@ -4,7 +4,8 @@ import { getItems, noLabel, STATE_LABEL, TOTAL, valueToLines } from '@/app/lib/s
 
 const FROM = '求人診断 <no-reply@graff-dx.dev>'
 
-// 「この内容で送る」。送った時点の写しを残してから、担当者（SHINDAN_MAIL_TO、カンマ区切り）にメールする
+// 「この内容で送る」。送った時点の写しを残してから、担当者にメールする。
+// 宛先は会社ごと（SHINDAN_MAIL_TO_BY_COMPANY、{"会社の番号":"a@x,b@y"} の JSON）。対応表に無い会社は SHINDAN_MAIL_TO（カンマ区切り）
 export async function POST(_: Request, { params }: { params: Promise<{ token: string }> }) {
   const { token } = await params
   const round = await getRoundByToken(token)
@@ -28,7 +29,7 @@ export async function POST(_: Request, { params }: { params: Promise<{ token: st
 
 async function sendMail(round: NonNullable<Awaited<ReturnType<typeof getRoundByToken>>>, answers: Awaited<ReturnType<typeof getAnswers>>, at: string) {
   const key = process.env.RESEND_API_KEY
-  const to = (process.env.SHINDAN_MAIL_TO ?? '').split(',').map((v) => v.trim()).filter(Boolean)
+  const to = mailTo(round.company_id)
   if (!key || !to.length) { console.error('shindan_mail_not_configured'); return 'not_configured' }
 
   const items = getItems(round.kind)
@@ -58,4 +59,11 @@ async function sendMail(round: NonNullable<Awaited<ReturnType<typeof getRoundByT
     console.error('shindan_mail_failed', e instanceof Error ? e.name : 'error')
   }
   return 'failed'
+}
+
+function mailTo(companyId: string) {
+  let map: Record<string, unknown> = {}
+  try { map = JSON.parse(process.env.SHINDAN_MAIL_TO_BY_COMPANY || '{}') } catch { console.error('shindan_mail_map_invalid') }
+  const v = typeof map[companyId] === 'string' ? (map[companyId] as string) : (process.env.SHINDAN_MAIL_TO ?? '')
+  return v.split(',').map((x) => x.trim()).filter(Boolean)
 }
