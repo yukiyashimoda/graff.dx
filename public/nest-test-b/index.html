@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/nest-test-b/tokens.css">
 <link rel="stylesheet" href="/nest-test-b/site.css">
 <link rel="stylesheet" href="/nest-test-b/lp.css">
+<link rel="stylesheet" href="/nest-test-b/story.css">
 <script>/* 動きをつけるのは、止める指定（?still・動きを減らす設定）がないときだけ */
 if(!/still/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js");</script>
 </head>
@@ -23,16 +24,20 @@ if(!/still/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)
   </div>
 </header>
 
-<section class="b-hero">
-  <img class="ph" src="/nest-test-b/img/e3.jpg" alt="" width="1200" height="750">
-  <div class="float f1"><img src="/nest-test-b/img/p2.jpg" alt=""><span>佐藤 美穂 さんと<small>つながりました</small></span></div>
-  <div class="float f2"><span class="date">1/15</span><span>1月の新年会<small>残り 12席</small></span></div>
-  <div class="float f3"><img src="/nest-test-b/img/p5.jpg" alt=""><span>税理士に相談<small>今月あと1回 無料</small></span></div>
-  <div class="wrap">
-    <span class="chip b-in">紹介と承認で入る会員制</span>
-    <h1 class="b-h1"><span class="ln"><span>紹介制の</span></span><span class="ln"><span>異業種交流</span></span><span class="ln"><span>コミュニティ</span></span></h1>
-    <p class="lead b-in">NEST は会員の紹介と運営の承認で入る事業者どうしのコミュニティです。交流会・専門家への相談・会員どうしのつながりをアプリで使えます。</p>
-    <div class="cta b-in"><a class="btn" href="#flow">入会の流れを見る</a><a class="btn sub" href="#price">月会費</a></div>
+<section class="story" id="story" data-base="/nest-test-b">
+  <div class="pin">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cap c0" data-a="0" data-b="0.12">
+      <span class="chip">紹介と承認で入る会員制</span>
+      <h1 class="b-h1">紹介制の<br>異業種交流<br>コミュニティ</h1>
+      <p class="lead">NEST は会員の紹介と運営の承認で入る事業者どうしのコミュニティです。交流会・専門家への相談・会員どうしのつながりをアプリで使えます。</p>
+      <div class="cta"><a class="btn" href="#flow">入会の流れを見る</a><a class="btn sub" href="#price">月会費</a></div>
+    </div>
+    <div class="cap mid" data-a="0.14" data-b="0.32"><span class="eyebrow">01</span><p class="b-big">会員の紹介でだけ<br>入会できます</p><p class="sub-lead">オーナーから子へ 子から孫へ<br>紹介でつながった人だけが入れます</p></div>
+    <div class="cap mid" data-a="0.34" data-b="0.48"><span class="eyebrow">02</span><p class="b-big">会員は100人まで</p><p class="sub-lead">申込の内容を運営が確認して<br>承認した事業者だけが会員になります</p></div>
+    <div class="cap mid" data-a="0.50" data-b="0.68"><span class="eyebrow">03</span><p class="b-big">交流会で会って<br>QR でつながる</p><p class="sub-lead">マイQRコードを読み合うと<br>相手の名前と事業が見えるようになります</p></div>
+    <div class="cap mid" data-a="0.72" data-b="1.01"><span class="eyebrow">04</span><p class="b-big">業種をこえて<br>つながる</p><p class="sub-lead">税理士・美容・建築・Web 制作・飲食<br>ほかの業種の事業者に相談や仕事を頼めます</p></div>
+    <span class="scroll" aria-hidden="true"><i></i>SCROLL</span>
   </div>
 </section>
 
@@ -41,32 +46,11 @@ if(!/still/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)
 <main>
 <section class="blk">
   <div class="wrap">
-    <p class="b-big rv">会員は紹介と承認を<br>通った事業者だけ</p>
     <div class="stats">
       <div class="stat rv"><span class="v">月1<small>回</small></span><span class="k">会員だけの交流会</span></div>
       <div class="stat rv d1"><span class="v">4<small>分野</small></span><span class="k">税務・労務・法務・補助金の専門家</span></div>
       <div class="stat rv d2"><span class="v">0<small>円</small></span><span class="k">専門家への相談（月1回まで）</span></div>
       <div class="stat rv d3"><span class="v">100<small>人</small></span><span class="k">会員の定員</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="blk" id="features">
-  <div class="wrap">
-    <div class="eyebrow rv">HOW IT WORKS</div>
-    <h2 class="rv">QR でつながる</h2>
-    <div class="meet">
-      <div class="stage rv">
-        <img class="bg" src="/nest-test-b/img/e2.jpg" alt="">
-        <div class="card a"><div class="hid"><i></i>No.005</div><div class="face"><img src="/nest-test-b/img/p3.jpg" alt=""><b>中村 葵</b><span>Web 制作</span></div></div>
-        <div class="card b"><div class="hid"><i></i>No.046</div><div class="face"><img src="/nest-test-b/img/p6.jpg" alt=""><b>西村 由佳</b><span>建築・工務店</span></div></div>
-        <div class="beam">QR</div>
-        <div class="toast"><span class="pill">つながりました</span></div>
-      </div>
-      <div class="rv d1">
-        <p class="sub-lead" style="font-size:16px;margin:0">つながっていない会員は番号だけが見えます。交流会で会ってマイQRコードを読み合うと名前と事業が見えるようになります。</p>
-        <p class="sub-lead">自分の情報は項目ごとに「公開・つながり・自分のみ」から見せる相手を選べます。</p>
-      </div>
     </div>
   </div>
 </section>
@@ -84,7 +68,7 @@ if(!/still/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)
 
 <section class="blk">
   <div class="wrap">
-    <div class="eyebrow rv">FEATURES</div>
+    <div class="eyebrow rv" id="features">FEATURES</div>
     <h2 class="rv">会員になると使えること</h2>
     <div class="feat">
       <div class="fc photo rv"><img src="/nest-test-b/img/e4.jpg" alt="" loading="lazy"><span class="n">01</span><b>交流会</b><p>会員だけの交流会を月に一度開きます。受付ではチケットの QR を見せます。</p></div>
@@ -164,5 +148,6 @@ if(document.documentElement.classList.contains("js")){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));}
 </script>
+<script src="/nest-test-b/story.js"></script>
 </body>
 </html>

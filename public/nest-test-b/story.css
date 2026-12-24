@@ -1,0 +1,20 @@
+/* 光の点の話（2026-12-24）。スクロールの長さぶん画面に貼りつけて、場面を進める */
+.story{position:relative;height:720vh;background:var(--ds-bg)}
+.story .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.story canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.story .pin:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+@media (min-width:900px){.story .pin:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(13,14,17,.7) 0%,rgba(13,14,17,.35) 38%,rgba(13,14,17,0) 58%)}}
+.cap{position:absolute;z-index:2;left:0;right:0;opacity:0;visibility:hidden;will-change:opacity,filter,transform;padding:0 var(--ds-page-x)}
+@media (min-width:768px){.cap{padding:0 max(var(--ds-page-x-wide),calc((100vw - 1120px)/2 + var(--ds-page-x-wide)))}}
+.cap.c0{bottom:var(--ds-s-14)}
+.cap.mid{top:50%;translate:0 -50%}
+@media (max-width:899px){.cap.mid{top:auto;bottom:var(--ds-s-14);translate:none}}
+.cap .b-h1{margin-top:var(--ds-s-4);font-size:clamp(44px,12vw,120px)}
+.cap .b-big{margin-top:var(--ds-s-3);color:var(--ds-white);text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.cap .sub-lead{text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.scroll{position:absolute;z-index:2;right:var(--ds-page-x);bottom:var(--ds-s-6);display:flex;align-items:center;gap:var(--ds-s-2);font-size:var(--ds-fs-label);font-weight:700;letter-spacing:.2em;color:var(--ds-text-2)}
+.scroll i{display:block;width:1px;height:40px;background:linear-gradient(var(--ds-text-2),transparent);animation:s-drop 2s ease-in-out infinite}
+@keyframes s-drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* 止めるとき（?p・?still・動きを減らす設定）：貼りつけず1画面だけ */
+.story.still{height:100svh}
+.story.still .scroll{display:none}
