@@ -9,6 +9,7 @@
 <meta name="format-detection" content="telephone=no,email=no,address=no">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap">
+<link rel="stylesheet" href="/nest-test-b/head.css?v=10448a63">
 <style>
 :root{--ink:#22264a;--deep:#262b50;--pale:#e4e6ef;--white:#f6f6fa;--side:clamp(24px,5vw,72px);--gap:clamp(180px,30vh,300px)}
 *{box-sizing:border-box;margin:0}
@@ -56,7 +57,7 @@ ol{list-style:none;padding:0;counter-reset:n}
 ol li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;padding:16px 0;border-top:1px solid rgba(34,38,74,.2);line-height:1.9}
 ol li:last-child{border-bottom:1px solid rgba(34,38,74,.2)}
 ol li::before{content:counter(n);opacity:.6}
-#enter{scroll-margin-top:16vh}
+section,#enter{scroll-margin-top:max(16vh,116px)}
 .fee{font-size:clamp(34px,3.2vw,46px);line-height:1.3;letter-spacing:.02em;margin-bottom:26px}.fee small{font-size:14px;letter-spacing:.06em;margin-left:10px}
 dl{display:grid;grid-template-columns:5.5em 1fr;gap:10px 0;font-size:14px;line-height:1.95}
 footer{color:var(--ink);padding:0 var(--side) 40px;font-size:13px;line-height:2}
@@ -83,9 +84,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 26px}footer nav a{line-height:40px}
 <div class="far" aria-hidden="true"><div class="home" id="home"><div class="mark" id="mark"></div><canvas id="drops" data-logo="/nest-test-b/img/logo.png"></canvas></div>
 <div class="deep" id="deep"><picture><source media="(max-aspect-ratio:4/5)" srcset="/nest-test-b/img/far_t.jpg"><img src="/nest-test-b/img/far_w.jpg" alt=""></picture></div>
 <div class="pale" id="pale"><picture><source media="(max-aspect-ratio:4/5)" srcset="/nest-test-b/img/far_t.jpg"><img src="/nest-test-b/img/far_w.jpg" alt=""></picture></div></div>
-<header class="top" role="img" aria-label="NEST"></header>
+<div class="hd" id="hd"><a class="lg" href="#top" aria-label="NEST トップへ"><span></span></a>
+<button type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+<nav id="menu" aria-label="メニュー"><a href="#who">会員</a><a href="#meet">交流会</a><a href="#link">つながり</a><a href="#ask">専門家への相談</a><a href="#enter">入会と月会費</a><a href="#contact">お問い合わせ</a><div class="lw"><a href="/nest-test-b/tokushoho">特定商取引法に基づく表記</a><a href="/nest-test-b/terms">利用規約</a><a href="/nest-test-b/privacy">プライバシーポリシー</a></div></nav></div>
+<header class="top" id="top" role="img" aria-label="NEST"></header>
 <main>
-  <section class="who">
+  <section class="who" id="who">
     <h1>紹介でつながる<br>事業者の会</h1>
     <figure class="a"><img src="/nest-test-b/img/near.webp" alt="大きな窓の前で話す3人"></figure>
     <div class="t"><h2>ここにいる人たち</h2>
@@ -94,19 +98,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 26px}footer nav a{line-height:40px}
       <p>紹介のあと、運営が<i>一人ずつ確認します。</i></p></div>
     <figure class="b"><img src="/nest-test-b/img/room.webp" alt="窓の明るい部屋で席につく人たち"></figure>
   </section>
-  <section class="meet">
+  <section class="meet" id="meet">
     <div class="t"><h2>月に一度の交流会</h2>
       <p>会員だけが集まる交流会を<br>月に一度開きます。</p>
       <p>話した人とQRコードを読み合うと<br>アプリの中でもつながります。</p></div>
     <figure><img src="/nest-test-b/img/table.webp" alt="長い木のテーブルに置かれた2つのカップ"></figure>
   </section>
-  <section class="link">
+  <section class="link" id="link">
     <figure><img src="/nest-test-b/img/alone.webp" alt="窓の前に立つ人の後ろ姿"></figure>
     <div class="t"><h2>つながった人にだけ見える</h2>
       <p>名前と事業の内容は<br>つながった人にだけ見えます。</p>
       <p>まだ会っていない人は<br>会員番号だけが並びます。</p></div>
   </section>
-  <section class="ask">
+  <section class="ask" id="ask">
     <figure><img src="/nest-test-b/img/chairs.webp" alt="窓辺の打ち合わせの机と椅子"></figure>
     <div class="t"><h2>専門家に相談する</h2>
       <ul><li>税務</li><li>労務</li><li>法務</li><li>補助金</li></ul>
@@ -128,9 +132,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 26px}footer nav a{line-height:40px}
 <script>
 // 送った量で、最初の画面 → 夜 → 明るい空、と遠くの景色だけを変える
 const $=i=>document.getElementById(i),ss=x=>(x=Math.min(1,Math.max(0,x)))*x*(3-2*x);let r=0;
-const f=()=>{r=0;const h=innerHeight,q=(scrollY/h-.12)/.5;$('deep').style.opacity=ss(q);$('pale').style.opacity=ss((h*.27-$('join').getBoundingClientRect().top)/(h*.32))};
+const f=()=>{r=0;const h=innerHeight,q=(scrollY/h-.12)/.5;d=ss(q),p=ss((h*.27-$('join').getBoundingClientRect().top)/(h*.32)),s=$('hd');$('deep').style.opacity=d;$('pale').style.opacity=p;s.style.setProperty('--d',d*(1-p));s.style.setProperty('--p',p);s.classList.toggle('w',d>.4&&p<.5)};
 addEventListener('scroll',()=>{r||=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
 </script>
 <script src="/nest-test-b/drops.js?v=6c632209" async></script>
+<script src="/nest-test-b/head.js?v=3c12a7d4"></script>
 </body>
 </html>

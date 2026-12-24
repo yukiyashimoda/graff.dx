@@ -4,10 +4,8 @@
 body{background:var(--pale);color:var(--ink);font:400 15px/2.1 "Zen Old Mincho","Hiragino Mincho ProN",serif;letter-spacing:.04em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-wrap:anywhere;line-break:strict}
 a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 :focus-visible{outline:1px solid currentColor;outline-offset:5px}
-header{display:flex;justify-content:space-between;align-items:center;padding:clamp(20px,3.4vw,44px) var(--side)}
-header a{display:block;line-height:44px;font-size:13px}
-.logo{display:block;width:clamp(92px,8vw,116px);aspect-ratio:1850/520;background:currentColor;-webkit-mask:url(/nest-test-b/img/logo.png) center/contain no-repeat;mask:url(/nest-test-b/img/logo.png) center/contain no-repeat}
-main{width:min(100% - var(--side)*2,680px);margin:clamp(64px,12vh,130px) auto clamp(110px,18vh,190px)}
+.hd{--p:1}
+main{width:min(100% - var(--side)*2,680px);margin:clamp(150px,24vh,230px) auto clamp(110px,18vh,190px)}
 h1{font-weight:400;font-size:clamp(20px,1.65vw,24px);line-height:1.8;letter-spacing:.1em}
 .date{font-size:13px;opacity:.75;margin:6px 0 48px}
 h3{font-weight:400;font-size:17px;line-height:1.9;letter-spacing:.06em;margin:52px 0 12px}
