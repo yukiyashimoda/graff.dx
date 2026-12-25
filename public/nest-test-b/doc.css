@@ -1,8 +1,8 @@
-/* 書類の3ページ。トップと同じ明るいグレー */
-:root{--ink:#22264a;--line:rgba(34,38,74,.2);--side:clamp(24px,5vw,72px)}
+/* 書類の3ページ。トップの文章の所と同じ深いグラデーション */
+:root{--ink:#fff;--line:rgba(255,255,255,.3);--side:clamp(24px,5vw,72px)}
 *{box-sizing:border-box;margin:0}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(170deg,#f4f5f8,#e2e4eb)}
-body{background:#eceef3;color:var(--ink);font:400 15px/2.1 "Zen Old Mincho","Hiragino Mincho ProN",serif;letter-spacing:.04em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-wrap:anywhere;line-break:strict}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(80% 40% at 90% 62%,rgba(132,116,142,.9),transparent),radial-gradient(90% 40% at 40% 104%,rgba(70,132,150,.9),transparent),linear-gradient(#4e778c,#677a92 55%,#497c8f)}
+body{background:#4e778c;color:var(--ink);font:500 15px/2.1 "Zen Old Mincho","Hiragino Mincho ProN",serif;letter-spacing:.04em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-wrap:anywhere;line-break:strict}
 a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 :focus-visible{outline:1px solid currentColor;outline-offset:5px}
 .hd{--p:1}
