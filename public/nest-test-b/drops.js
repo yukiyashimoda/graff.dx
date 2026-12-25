@@ -6,7 +6,7 @@ const box=document.getElementById('home'),cv=document.getElementById('drops'),ma
 const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return;
 const N=8,F=7,FS=`#version 300 es
 precision highp float;
-uniform vec2 S;uniform float px;uniform vec4 L;uniform float K;uniform vec4 B[${N}];uniform vec3 M[${N}];uniform vec4 G[${F}];uniform float A,Q;uniform sampler2D T;out vec4 o;
+uniform vec2 S;uniform float px;uniform vec4 L;uniform float K;uniform vec4 B[${N}];uniform vec3 M[${N}];uniform vec4 G[${F}];uniform float A,Q,V;uniform sampler2D T;out vec4 o;
 const vec3 INK=vec3(.112,.122,.262);
 vec3 paper(vec2 p){return mix(vec3(.957,.96,.972),vec3(.885,.895,.922),clamp(p.y/S.y*.8+p.x/S.x*.2,0.,1.));}
 float logo(vec2 p){vec2 u=(p-L.xy)/L.zw;float a=texture(T,u).a;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return 0.;return A*clamp((a-.5)/clamp(fwidth(a),.02,1.)+.5,0.,1.);}
@@ -14,7 +14,7 @@ float logo(vec2 p){vec2 u=(p-L.xy)/L.zw;float a=texture(T,u).a;if(u.x<0.||u.y<0.
 vec3 back(vec2 p){vec3 c=paper(p);for(int i=0;i<${F};i++){vec2 e=(p-G[i].xy)/G[i].z;float d=length(e),w=G[i].w,s=.62-.38*e.y;if(d>1.+w*3.)continue;
  float z=(d-.93)/w,l=exp(-z*z)*.17*s+smoothstep(.45,1.,d)*smoothstep(1.+w,1.-w,d)*.10*s; // ぼけた細い輪郭と、縁の沈み
  vec3 v=c*(1.-l*vec3(1.,.95,.8))+.022*smoothstep(1.,.2,length(e-vec2(.1,.45)))*smoothstep(1.,.8,d);
- v+=.10*smoothstep(.34,0.,length((e-vec2(-.36,-.5))*vec2(.8,1.15)));c=mix(c,v,1.-.6*Q);}return c;}
+ v+=.10*smoothstep(.34,0.,length((e-vec2(-.36,-.5))*vec2(.8,1.15)));c=mix(c,v,1.-(.6+.24*V)*Q);}return c;}
 // 高さの2乗（xは値、yzは傾き）
 vec3 field(vec2 p){float s=0.;vec2 g=vec2(0);float m=-1e9;float q[${N}];vec2 d[${N}];
  for(int i=0;i<${N};i++){vec2 e=p-B[i].xy;vec2 c=vec2(M[i].x*e.x+M[i].y*e.y,M[i].y*e.x+M[i].z*e.y);q[i]=B[i].z-dot(e,c);d[i]=c;m=max(m,q[i]);}
@@ -41,13 +41,13 @@ void main(){
  w*=1.-.42*smoothstep(.72,.985,c)*(.62-.38*n.y);                         // 細い輪郭
  vec2 q=vec2(dot(n,normalize(vec3(.83,-.56,0))),dot(n,normalize(vec3(-.46,-.68,.57))));
  float hl=smoothstep(.93,.965,q.y)*smoothstep(.42,.2,abs(q.x+.02));w=mix(w,vec3(1),hl*.62);
- col=mix(col,w,edge);col=mix(col,b0,Q*.52*(1.-logo(p)));
+ col=mix(col,w,edge);col=mix(col,b0,Q*(.52+.32*V)*(1.-logo(p)));
  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
  o=vec4(col,1);}`;
 const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.log('描画の式の誤り',gl.getShaderInfoLog(x));return x};
 const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,`#version 300 es
 void main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}`));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return;gl.useProgram(P);
-const U={};for(const k of ['S','px','L','K','B','M','T','G','A','Q'])U[k]=gl.getUniformLocation(P,k);
+const U={};for(const k of ['S','px','L','K','B','M','T','G','A','Q','V'])U[k]=gl.getUniformLocation(P,k);
 let W,H,R0,dpr=Math.min(devicePixelRatio||1,2),ready=false,raf=0,t0=0,T=Number(new URLSearchParams(location.search).get('t'))||6,slow=0,cnt=0;
 // 大きさ、通り道の広さ、速さ、ずれ
 const D=[[.128,.24,.13,.105,.083,0,1.2],[.108,.30,.16,.088,.117,2.1,.3],[.090,.34,.12,.097,.094,4.0,2.6],[.070,.38,.22,.076,.109,1.0,4.4],[.056,.20,.15,.119,.121,5.2,.9],[.112,.36,.20,.071,.064,3.1,3.7],[.042,.31,.10,.113,.127,.6,5.5],[.034,.27,.18,.121,.102,2.8,2.0]];
@@ -66,7 +66,7 @@ function draw(){const ay=Math.min(H,W*1.6),l=(a,b)=>a+(b-a)*q;
   const a=T*.11+p1+p2,e=.13*Math.sin(T*.37+p1)+.05,co=Math.cos(2*a)*e,si=Math.sin(2*a)*e;
   b.set([x,y,r*r-R0*R0*.02*(C[i][0]?0:q*q),0],i*4);m.set([1+co,si,1-co],i*3)});
  E.forEach((e,i)=>g.set([W*(e[0]+.05*Math.sin(T*e[4]*1.6+e[5])),H*(e[1]+.05*Math.sin(T*e[4]*2+e[5]*2)),e[2]*R0,e[3]],i*4));
- gl.uniform4fv(U.G,g);gl.uniform1f(U.A,window.nestA??1);gl.uniform1f(U.Q,q);gl.uniform4fv(U.B,b);gl.uniform3fv(U.M,m);gl.drawArrays(gl.TRIANGLES,0,3)}
+ gl.uniform4fv(U.G,g);gl.uniform1f(U.A,window.nestA??1);gl.uniform1f(U.Q,q);gl.uniform1f(U.V,window.nestV??0);gl.uniform4fv(U.B,b);gl.uniform3fv(U.M,m);gl.drawArrays(gl.TRIANGLES,0,3)}
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 const off=()=>document.hidden||still.matches;
 let odd=0;
