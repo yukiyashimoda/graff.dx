@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/nest-test-b/head.css?v=e5a8c67c">
 <script>document.documentElement.classList.add("js")</script>
 <style>
-:root{--ink:#22414d;--side:clamp(24px,5vw,72px);--gap:clamp(180px,30vh,300px)}
+:root{--sm:min(18vw,270px);--ink:#22414d;--side:clamp(24px,5vw,72px);--gap:clamp(180px,30vh,300px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{background:#648a9b;color:#fff;font:500 15px/2.15 "Zen Old Mincho","Hiragino Mincho ProN",serif;letter-spacing:.04em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -44,22 +44,23 @@ figure::after{content:"";position:absolute;inset:0;background:linear-gradient(20
 figure.mono img{filter:grayscale(1) contrast(.78) brightness(1.2);opacity:.78}
 .a{width:min(60vw,980px);aspect-ratio:3/2;margin-left:calc(var(--side)*-1);border-radius:0 clamp(22px,2.4vw,36px) clamp(22px,2.4vw,36px) 0}
 .who .t{margin:clamp(110px,18vh,190px) 0 0 52%}
-.b{position:absolute;left:clamp(24px,13vw,200px);bottom:var(--gap);width:min(18vw,270px);aspect-ratio:4/5}
+/* 小さい写真とアプリの画面は、どれも同じ幅・同じ縦横比（--sm・4:5）にそろえる */
+.b{position:absolute;left:clamp(24px,13vw,200px);bottom:var(--gap);width:var(--sm);aspect-ratio:4/5}
 .meet{display:grid;grid-template-columns:1fr min(50vw,780px);align-items:end;margin-bottom:clamp(90px,9vw,150px)}
 .meet .t{align-self:start;padding-top:4%;margin-left:clamp(0px,7vw,110px)}
 .meet figure{aspect-ratio:4/3;margin-right:calc(var(--side)*-1);border-radius:clamp(22px,2.4vw,36px) 0 0 clamp(22px,2.4vw,36px)}
 .link figure{width:min(54vw,820px);aspect-ratio:3/2;margin:0 auto 0 26%}
 .link .t{margin:64px 0 0 26%}
-.ask{display:grid;grid-template-columns:min(20vw,300px) 1fr auto;column-gap:clamp(40px,7vw,120px);align-items:end;margin:0 clamp(0px,5vw,80px) 0 clamp(0px,8vw,130px)}
+.ask{display:grid;grid-template-columns:var(--sm) 1fr auto;column-gap:clamp(40px,7vw,120px);align-items:end;margin:0 clamp(0px,5vw,80px) 0 clamp(0px,8vw,130px)}
 .ask figure{aspect-ratio:4/5}
 .ask ul{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-wrap:wrap;gap:0 34px;font-size:18px;letter-spacing:.1em}
 /* アプリの画面。試し用の実物を撮ったもの */
-.ph{display:block;width:clamp(190px,19.5vw,290px);aspect-ratio:390/844;height:auto;border-radius:clamp(22px,2.1vw,32px);box-shadow:0 0 0 1px rgba(255,255,255,.28),0 36px 70px -26px rgba(20,44,56,.55)}
+.ph{display:block;width:var(--sm);aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% var(--y,0%);border-radius:clamp(22px,2.4vw,36px);box-shadow:0 0 0 1px rgba(255,255,255,.28),0 36px 70px -26px rgba(20,44,56,.55)}
 .app{display:grid;grid-template-columns:1fr auto auto;column-gap:clamp(24px,3.4vw,52px);align-items:start;margin:0 clamp(0px,5vw,80px) 0 clamp(0px,8vw,130px)}
-.app .t{align-self:center}.app .ph+.ph{margin-top:clamp(70px,9vw,140px)}
-.meet .m{position:relative}.meet .ph{position:absolute;left:clamp(-90px,-5vw,-40px);bottom:clamp(-150px,-9vw,-90px)}
+.app .t{align-self:center}.app .ph+.ph{margin-top:clamp(36px,4.4vw,68px)}
+.meet .m{position:relative}.meet .ph{position:absolute;left:clamp(-130px,-8vw,-50px);bottom:clamp(-110px,-6vw,-50px)}
 .pair{display:flex;gap:clamp(24px,3.4vw,52px);margin:clamp(90px,14vh,150px) 0 0 26%}
-.pair div+div{margin-top:clamp(50px,6vw,96px)}.pair p{margin-top:18px;font-size:13px;line-height:2}
+.pair div+div{margin-top:clamp(36px,4.4vw,68px)}.pair p{margin-top:18px;font-size:13px;line-height:2}
 .small{font-size:13px;line-height:2;opacity:.9}
 /* 入会 */
 .join{padding:92vh 0 var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2vw,32px);margin:0 clamp(0px,4vw,70px)}
@@ -77,22 +78,21 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 26px}footer nav a{line-height:40px}
 @media (max-width:1000px){.join{margin:0}
   .app{grid-template-columns:auto auto 1fr;column-gap:40px;margin-right:0}.app .t{grid-column:1/-1;margin-bottom:64px}
   .meet .t{margin-left:0}.meet .ph{left:0}
-  .ask{grid-template-columns:min(16vw,150px) 1fr auto;column-gap:36px;margin:0}.ask ul{gap:0 18px;font-size:17px}}
+  .ask{grid-template-columns:var(--sm) 1fr auto;column-gap:36px;margin:0}.ask ul{gap:0 18px;font-size:17px}}
 @media (max-width:760px){
+  :root{--sm:calc(50vw - 32px)}
   .mark{width:66vw}
   h1{position:static;margin:0 0 72px auto;font-size:20px}
   section{padding-bottom:150px}
   .a{width:calc(100% - 24px)}
   .who .t{margin:72px 0 0}
-  .b{position:relative;left:0;bottom:0;width:54%;margin:72px 0 0 auto}
+  .b{position:relative;left:0;bottom:0;margin:72px 0 0 auto}
   .meet{display:block}.meet .m{margin-left:24px}.meet .t{margin:0 0 56px;padding:0}
-  .ph{width:min(62vw,270px);border-radius:26px}
-  .app{display:block;margin:0}.app .t{margin-bottom:64px}.app .ph+.ph{margin:-34% 0 0 auto}
-  .meet{margin-bottom:0}.meet .ph{position:relative;left:0;bottom:0;margin:-24% 0 0}
-  .pair{display:block;margin:72px 0 0}.pair div+div{margin:56px 0 0 auto;width:min(62vw,270px)}
-  .ask .ph{margin:64px 0 0 auto}
+  .app{grid-template-columns:auto auto;justify-content:space-between;column-gap:0;margin:0}.app .t{margin-bottom:56px}.app .ph+.ph{margin-top:36px}
+  .meet{margin-bottom:0}.meet .ph{position:relative;left:0;bottom:0;margin:-18% 0 0}
+  .pair{justify-content:space-between;gap:0;margin:64px 0 0}.pair div{width:var(--sm)}.pair div+div{margin-top:36px}
   .link figure{width:100%;margin:0}.link .t{margin:48px 0 0}
-  .ask{display:block;margin:0}.ask figure{width:54%;margin-bottom:56px}.ask ul{gap:0 26px;font-size:17px}
+  .ask{grid-template-columns:auto auto;justify-content:space-between;align-items:start;gap:52px 0;margin:0}.ask figure{width:var(--sm)}.ask .t{grid-area:2/1/3/3}.ask .ph{margin-top:36px}.ask ul{gap:0 26px;font-size:17px}
   .join{display:block;margin:0 -10px;padding:92vh 0 110px}.join>div{padding:38px 24px 40px}.join>div+div{margin-top:20px}
   footer>div{display:block}footer nav{margin-bottom:22px}
 }
@@ -121,21 +121,21 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 26px}footer nav a{line-height:40px}
       <p>ホーム画面に追加すると<br>アイコンを押すだけで開きます。<br>ストアでのダウンロードは不要です。</p>
       <p class="small">画面は見本です。<br>人物と内容は架空のものです。</p></div>
     <img class="ph" src="/nest-test-b/img/app_home.webp" alt="アプリのホーム。次の交流会と専門家が並ぶ" width="390" height="844" loading="lazy">
-    <img class="ph" src="/nest-test-b/img/app_board.webp" alt="アプリの掲示板と、セミナーやゴルフなどの案内" width="390" height="844" loading="lazy">
+    <img class="ph" style="--y:2%" src="/nest-test-b/img/app_board.webp" alt="アプリの掲示板と、セミナーやゴルフなどの案内" width="390" height="844" loading="lazy">
   </section>
   <section class="meet" id="meet">
     <div class="t"><h2>月に一度の交流会</h2>
       <p>会員だけが集まる交流会を<br>月に一度開きます。</p>
       <p>話した人とQRコードを読み合うと<br>アプリの中でもつながります。</p></div>
-    <div class="m"><figure class="dim"><img src="/nest-test-b/img/toast.webp" alt="グラスを合わせる人たちの手元" loading="lazy"></figure><img class="ph" src="/nest-test-b/img/app_qr.webp" alt="アプリの自分のQRコード" width="390" height="844" loading="lazy"></div>
+    <div class="m"><figure class="dim"><img src="/nest-test-b/img/toast.webp" alt="グラスを合わせる人たちの手元" loading="lazy"></figure><img class="ph" style="--y:14%" src="/nest-test-b/img/app_qr.webp" alt="アプリの自分のQRコード" width="390" height="844" loading="lazy"></div>
   </section>
   <section class="link" id="link">
     <figure><img src="/nest-test-b/img/lake.webp" alt="湖の前に立つ人の後ろ姿" loading="lazy"></figure>
     <div class="t"><h2>つながった人にだけ見える</h2>
       <p>名前と事業の内容は<br>つながった人にだけ見えます。</p>
       <p>まだ会っていない人は<br>会員番号だけが並びます。</p></div>
-    <div class="pair"><div><img class="ph" src="/nest-test-b/img/app_zukan.webp" alt="会員の一覧。つながった人だけ名前と写真が見える" width="390" height="844" loading="lazy"><p>会員の一覧</p></div>
-    <div><img class="ph" src="/nest-test-b/img/app_member.webp" alt="つながった会員のプロフィール" width="390" height="844" loading="lazy"><p>つながった人のプロフィール</p></div></div>
+    <div class="pair"><div><img class="ph" style="--y:5%" src="/nest-test-b/img/app_zukan.webp" alt="会員の一覧。つながった人だけ名前と写真が見える" width="390" height="844" loading="lazy"><p>会員の一覧</p></div>
+    <div><img class="ph" style="--y:27%" src="/nest-test-b/img/app_member.webp" alt="つながった会員のプロフィール" width="390" height="844" loading="lazy"><p>つながった会員</p></div></div>
   </section>
   <section class="ask" id="ask">
     <figure><img src="/nest-test-b/img/mugs.webp" alt="カップを手に向かい合って話す2人の手元" loading="lazy"></figure>
@@ -143,7 +143,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 26px}footer nav a{line-height:40px}
       <ul><li>税務</li><li>労務</li><li>法務</li><li>補助金</li></ul>
       <p>月に1回まで無料です。<br>オンラインで30分話せます。</p>
       <p class="small">2回目からは別料金です。<br>専門家から直接ご請求します。</p></div>
-    <img class="ph" src="/nest-test-b/img/app_expert.webp" alt="税理士のページ。相談するボタンがある" width="390" height="844" loading="lazy">
+    <img class="ph" style="--y:18%" src="/nest-test-b/img/app_expert.webp" alt="税理士のページ。相談するボタンがある" width="390" height="844" loading="lazy">
   </section>
   <div class="join" id="join">
     <div id="enter"><h2>入会の流れ</h2>
