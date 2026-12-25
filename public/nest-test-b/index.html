@@ -5,12 +5,12 @@
 <title>NEST 紹介でつながる事業者の会</title>
 <meta name="description" content="会員の紹介で入る、事業者の会です。月に一度の交流会、専門家への相談、入会の流れと月会費をご案内します。">
 <meta name="robots" content="noindex"><link rel="icon" href="/nest-test-b/img/icon.png">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no,email=no,address=no">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500&display=swap">
 <meta name="theme-color" content="#648a9b">
-<link rel="stylesheet" href="/nest-test-b/head.css?v=e5a8c67c">
+<link rel="stylesheet" href="/nest-test-b/head.css?v=abac4f02">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 :root{--sm:min(18vw,270px);--ink:#22414d;--side:clamp(24px,5vw,72px);--gap:clamp(180px,30vh,300px)}
@@ -21,9 +21,12 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-unde
 :focus-visible{outline:1px solid currentColor;outline-offset:5px}
 i{font-style:normal;display:inline-block}
 /* 地：止まったままのグラデーション。描けない端末では下の色で代わりにする */
-.far{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;overflow:hidden;background:radial-gradient(60% 40% at 82% 60%,#c9c2cc,transparent),radial-gradient(70% 36% at 20% 74%,#c0cbbc,transparent),radial-gradient(90% 40% at 60% 104%,#8dbac6,transparent),linear-gradient(#60889a,#9aaeb8 50%,#6f959f)}
+/* iPhone の Safari で上下の帯の所まで色が続くよう、画面の外へ120pxずつ広げる */
+.far{position:fixed;inset:-120px 0 auto;width:100%;height:calc(100lvh + 240px);z-index:-1;overflow:hidden}
+/* 描けない端末だけに付ける色。いつも付けておくと、iPhone の Safari が上の帯をこの色で塗ってしまう */
+.nogl .far{background:radial-gradient(60% 40% at 82% 60%,#c9c2cc,transparent),radial-gradient(70% 36% at 20% 74%,#c0cbbc,transparent),radial-gradient(90% 40% at 60% 104%,#8dbac6,transparent),linear-gradient(#60889a,#9aaeb8 50%,#6f959f)}
 #grad{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
-.mark{position:absolute;left:50%;top:50svh;width:min(50vw,820px);aspect-ratio:1850/520;transform:translate(-50%,-50%);opacity:var(--a,1);background:#fff;-webkit-mask:url(/nest-test-b/img/logo.png) center/100% 100% no-repeat;mask:url(/nest-test-b/img/logo.png) center/100% 100% no-repeat}
+.mark{position:absolute;left:50%;top:calc(50svh + 120px);width:min(50vw,820px);aspect-ratio:1850/520;transform:translate(-50%,-50%);opacity:var(--a,1);background:#fff;-webkit-mask:url(/nest-test-b/img/logo.png) center/100% 100% no-repeat;mask:url(/nest-test-b/img/logo.png) center/100% 100% no-repeat}
 /* ふわっと現れる */
 .js .rv{opacity:0;transform:translateY(34px);filter:blur(16px);transition:opacity 1.5s cubic-bezier(.2,.6,.2,1),transform 1.7s cubic-bezier(.2,.7,.2,1),filter 1.5s cubic-bezier(.2,.6,.2,1);transition-delay:var(--w,0s)}
 .js .rv.on{opacity:1;transform:none;filter:none}
@@ -63,7 +66,7 @@ figure.mono img{filter:grayscale(1) contrast(.78) brightness(1.2);opacity:.78}
 .pair div+div{margin-top:clamp(36px,4.4vw,68px)}.pair p{margin-top:18px;font-size:13px;line-height:2}
 .small{font-size:13px;line-height:2;opacity:.9}
 /* 入会 */
-.join{padding:92vh 0 var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2vw,32px);margin:0 clamp(0px,4vw,70px)}
+.join{padding:0 0 var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2vw,32px);margin:0 clamp(0px,4vw,70px)}
 .join>div{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);border-radius:clamp(30px,3.2vw,48px);padding:clamp(30px,3.8vw,60px)}
 ol{list-style:none;padding:0;counter-reset:n}
 ol li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;padding:16px 0;border-top:1px solid rgba(255,255,255,.3);line-height:1.9}
@@ -93,7 +96,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 26px}footer nav a{line-height:40px}
   .pair{justify-content:space-between;gap:0;margin:64px 0 0}.pair div{width:var(--sm)}.pair div+div{margin-top:36px}
   .link figure{width:100%;margin:0}.link .t{margin:48px 0 0}
   .ask{grid-template-columns:auto auto;justify-content:space-between;align-items:start;gap:52px 0;margin:0}.ask figure{width:var(--sm)}.ask .t{grid-area:2/1/3/3}.ask .ph{margin-top:36px}.ask ul{gap:0 26px;font-size:17px}
-  .join{display:block;margin:0 -10px;padding:92vh 0 110px}.join>div{padding:38px 24px 40px}.join>div+div{margin-top:20px}
+  .join{display:block;margin:0 -10px;padding:0 0 110px}.join>div{padding:38px 24px 40px}.join>div+div{margin-top:20px}
   footer>div{display:block}footer nav{margin-bottom:22px}
 }
 @media (prefers-reduced-motion:reduce){#grad,.js .rv{transition:none}.js .rv{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
@@ -158,17 +161,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 26px}footer nav a{line-height:40px}
   <div><nav><a href="/nest-test-b/tokushoho">特定商取引法に基づく表記</a><a href="/nest-test-b/terms">利用規約</a><a href="/nest-test-b/privacy">プライバシーポリシー</a></nav><p>運営 株式会社クオン</p></div>
 </div></footer>
 <script>
-// 送った量で、ロゴの濃さ・グラデーションのずれ（nestY）と深さ（nestD）を決める。ロゴは最初の画面と、入会の手前の空いた所だけ。2度目のロゴのときに、最初の画面と同じ色の並びへ戻る
+// 送った量で、ロゴの濃さ・グラデーションのずれ（nestY）と深さ（nestD）を決める。ロゴは最初の画面だけ
 var nestY=0,nestD=0;const $=i=>document.getElementById(i),ss=x=>(x=Math.min(1,Math.max(0,x)))*x*(3-2*x);let r=0;
-const f=()=>{r=0;const h=innerHeight,y=scrollY/h,k=$('ask'),m=$('mark'),t=h/2-m.offsetHeight/2,b=t+m.offsetHeight,u=k.getBoundingClientRect().bottom-parseFloat(getComputedStyle(k).paddingBottom),e=$('enter').getBoundingClientRect().top;
-const a=Math.max(1-ss((y-.1)/.45),Math.min(ss((t-u)/(h*.24)),ss((e-b)/(h*.24))));m.style.setProperty('--a',a);nestD=1-a;const j=(k.getBoundingClientRect().bottom+scrollY)/h-.35;nestY=y*Math.max(1,Math.round(j*.17))/j;$('hd').style.setProperty('--p',ss((y-.7)/.3))};
+const f=()=>{r=0;const y=scrollY/innerHeight,a=1-ss((y-.1)/.45);$('mark').style.setProperty('--a',a);nestD=1-a;nestY=y*.17;$('hd').style.setProperty('--p',ss((y-.7)/.3))};
 addEventListener('scroll',()=>{r||=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
 // 写真と説明は、見える所まで来たらふわっと現れる
 (()=>{const L=document.querySelectorAll('h1,figure,.t,.ph,.pair p,.join>div,footer>div');if(!('IntersectionObserver'in window))return;
 const o=new IntersectionObserver(E=>{let i=0;E.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty('--w',i++*.16+'s');e.target.classList.add('on');o.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.05});
 L.forEach(e=>{e.classList.add('rv');o.observe(e)})})();
 </script>
-<script src="/nest-test-b/grad.js?v=69be84dc" async></script>
+<script src="/nest-test-b/grad.js?v=772437b0" async></script>
 <script src="/nest-test-b/head.js?v=3c12a7d4"></script>
 </body>
 </html>

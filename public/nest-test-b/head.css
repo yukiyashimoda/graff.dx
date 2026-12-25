@@ -1,6 +1,6 @@
 /* 上のロゴとメニュー。全ページ共通。写真に重なっても読めるよう、後ろをぼかす */
 .hd{position:fixed;inset:0 0 auto;z-index:10;height:clamp(76px,7vw,100px);padding:0 var(--side);display:flex;justify-content:space-between;align-items:center;color:#fff;pointer-events:none}
-.hd::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;opacity:var(--p,0);background:rgba(82,122,142,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 48%,transparent);mask:linear-gradient(#000 48%,transparent)}
+.hd::before{content:"";position:absolute;inset:-120px 0 -34px;z-index:-1;opacity:var(--p,0);background:rgba(82,122,142,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 calc(120px + (100% - 120px)*.48),transparent);mask:linear-gradient(#000 calc(120px + (100% - 120px)*.48),transparent)}
 .hd a,.hd button{pointer-events:auto;color:inherit}
 .hd .lg{position:relative;z-index:2;display:block;padding:14px 0;width:clamp(88px,7.4vw,108px)}
 .hd .lg span{display:block;aspect-ratio:1850/520;background:currentColor;-webkit-mask:url(/nest-test-b/img/logo.png) center/contain no-repeat;mask:url(/nest-test-b/img/logo.png) center/contain no-repeat}

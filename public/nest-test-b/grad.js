@@ -1,8 +1,8 @@
 // 地のグラデーション。くすんだ青・藤色・淡い緑・水色がゆっくり溶け合う。
 // 送るにつれて色の帯がずれ、文章の所（nestD）では白い字が読めるよう同じ色みのまま深くなる。
 (()=>{
-const cv=document.getElementById('grad');if(!cv)return;
-const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return;
+const cv=document.getElementById('grad');if(!cv)return;const no=b=>document.documentElement.classList.toggle('nogl',b);
+const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return no(true);
 const FS=`#version 300 es
 precision highp float;uniform vec2 S;uniform float t,Y,D;out vec4 o;
 const int N=8;
@@ -24,7 +24,7 @@ void main(){vec2 u=vec2(gl_FragCoord.x,S.y-gl_FragCoord.y)/S;float a=S.x/S.y;vec
  o=vec4(c,1);}`;
 const sh=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.log('描画の式の誤り',gl.getShaderInfoLog(x));return x};
 const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,`#version 300 es
-void main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}`));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return;gl.useProgram(P);
+void main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}`));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return no(true);gl.useProgram(P);
 const U={};for(const k of ['S','t','Y','D'])U[k]=gl.getUniformLocation(P,k);
 let T=Number(new URLSearchParams(location.search).get('t'))||4,raf=0,t0=0,y=null,d=null,odd=0;
 const tgt=()=>[window.nestY||0,window.nestD||0];
@@ -37,5 +37,5 @@ const go=()=>{if(!raf&&!document.hidden&&!still.matches){t0=0;raf=requestAnimati
 [y,d]=tgt();size();draw();cv.style.opacity=1;go();
 addEventListener('resize',()=>{size();draw()});document.addEventListener('visibilitychange',go);
 addEventListener('scroll',()=>{if(still.matches){requestAnimationFrame(()=>{[y,d]=tgt();draw()})}else go()},{passive:true});
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=1;cv.style.opacity=0});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=1;cv.style.opacity=0;no(true)});
 })();
