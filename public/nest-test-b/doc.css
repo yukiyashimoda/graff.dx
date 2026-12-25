@@ -1,7 +1,8 @@
-/* 書類の3ページ。トップの「入会」の明るい空と同じ色 */
-:root{--ink:#22264a;--pale:#e4e6ef;--line:rgba(34,38,74,.2);--side:clamp(24px,5vw,72px)}
+/* 書類の3ページ。トップと同じ明るいグレー */
+:root{--ink:#22264a;--line:rgba(34,38,74,.2);--side:clamp(24px,5vw,72px)}
 *{box-sizing:border-box;margin:0}
-body{background:var(--pale);color:var(--ink);font:400 15px/2.1 "Zen Old Mincho","Hiragino Mincho ProN",serif;letter-spacing:.04em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-wrap:anywhere;line-break:strict}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(170deg,#f4f5f8,#e2e4eb)}
+body{background:#eceef3;color:var(--ink);font:400 15px/2.1 "Zen Old Mincho","Hiragino Mincho ProN",serif;letter-spacing:.04em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-wrap:anywhere;line-break:strict}
 a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 :focus-visible{outline:1px solid currentColor;outline-offset:5px}
 .hd{--p:1}

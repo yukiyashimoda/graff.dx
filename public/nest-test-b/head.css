@@ -1,8 +1,6 @@
-/* 上のロゴとメニュー。全ページ共通。地の明るさに合わせて字の色を変える */
-.hd{position:fixed;inset:0 0 auto;z-index:10;height:clamp(76px,7vw,100px);padding:0 var(--side);display:flex;justify-content:space-between;align-items:center;color:#22264a;transition:color .35s;pointer-events:none}
-.hd.w{color:#f6f6fa}
-.hd::before,.hd::after{content:"";position:absolute;inset:0 0 -34px;z-index:-1;opacity:var(--d,0);background:linear-gradient(rgba(49,56,98,.96) 45%,rgba(49,56,98,0))}
-.hd::after{opacity:var(--p,0);background:linear-gradient(rgba(228,230,239,.97) 45%,rgba(228,230,239,0))}
+/* 上のロゴとメニュー。全ページ共通。写真に重なっても読めるよう、後ろに地の色をうすく敷く */
+.hd{position:fixed;inset:0 0 auto;z-index:10;height:clamp(76px,7vw,100px);padding:0 var(--side);display:flex;justify-content:space-between;align-items:center;color:#22264a;pointer-events:none}
+.hd::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;opacity:var(--p,0);background:linear-gradient(rgba(243,244,248,.97) 45%,rgba(243,244,248,0))}
 .hd a,.hd button{pointer-events:auto;color:inherit}
 .hd .lg{position:relative;z-index:2;display:block;padding:14px 0;width:clamp(88px,7.4vw,108px)}
 .hd .lg span{display:block;aspect-ratio:1850/520;background:currentColor;-webkit-mask:url(/nest-test-b/img/logo.png) center/contain no-repeat;mask:url(/nest-test-b/img/logo.png) center/contain no-repeat}
@@ -13,10 +11,10 @@
   .hd button{display:block;position:relative;z-index:2;width:48px;height:48px;margin-right:-12px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .hd button i{position:absolute;left:11px;width:26px;height:1px;background:currentColor;transition:transform .3s,top .3s}
   .hd button i:first-child{top:19px}.hd button i:last-child{top:28px}
-  .hd nav{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:safe center;gap:4px;margin:0;padding:92px var(--side) 40px;background:#262b50;color:#f6f6fa;font-size:18px;letter-spacing:.1em;overflow-y:auto;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .hd nav{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:safe center;gap:4px;margin:0;padding:92px var(--side) 40px;background:linear-gradient(170deg,#f4f5f8,#e2e4eb);font-size:18px;letter-spacing:.1em;overflow-y:auto;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
   .hd nav a{padding:0;line-height:54px}
   .hd .lw{display:block;margin-top:26px;font-size:13px;letter-spacing:.04em}.hd .lw a{display:block;line-height:44px}
-  .open{overflow:hidden}.open .hd{color:#f6f6fa}.open .hd nav{opacity:1;visibility:visible}
+  .open{overflow:hidden}.open .hd nav{opacity:1;visibility:visible}
   .open .hd button i{top:24px;transform:rotate(32deg)}.open .hd button i:last-child{transform:rotate(-32deg)}
 }
 @media (prefers-reduced-motion:reduce){.hd,.hd *{transition:none!important}}
