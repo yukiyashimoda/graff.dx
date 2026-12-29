@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
       { source: "/nest-test-b/privacy/", destination: "/nest-test-b/privacy/index.html" },
       { source: "/abientot-test", destination: "/abientot-test/index.html" },
       { source: "/abientot-test/", destination: "/abientot-test/index.html" },
+      { source: "/hibana-test", destination: "/hibana-test/index.html" },
+      { source: "/hibana-test/", destination: "/hibana-test/index.html" },
       { source: "/hills-test", destination: "/hills-test/index.html" },
       { source: "/hills-test/", destination: "/hills-test/index.html" },
       { source: "/lc-hotel-test-b", destination: "/lc-hotel-test-b/index.html" },
