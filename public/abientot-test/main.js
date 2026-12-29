@@ -1,11 +1,11 @@
-// A bientot furano ほか 採用ページのデモ：言語の切りかえ・職種の開閉・出てくる動き・応募フォーム（送信はつないでいない）
+// A bientot furano ほか 採用ページのデモ：言語の切りかえ・下の応募ボタン・応募フォーム（送信はつないでいない）
 (() => {
   const root = document.documentElement
   const els = [...document.querySelectorAll('[data-en]')]
   els.forEach(e => { e.dataset.ja = e.innerHTML })
   const alts = [...document.querySelectorAll('[data-en-alt]')]
   alts.forEach(e => { e.dataset.jaAlt = e.alt })
-  const titles = { ja: document.title, en: 'Join our team | Furano wagyu sukiyaki A bientot furano & sister restaurants' }
+  const titles = { ja: document.title, en: 'Staff wanted | Furano wagyu sukiyaki A bientot furano' }
 
   function setLang(l) {
     root.lang = l; root.dataset.lang = l
@@ -17,23 +17,13 @@
     history.replaceState(null, '', u)
   }
   document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)))
-  const q = new URLSearchParams(location.search).get('lang')
-  if (q === 'en') setLang('en')
+  if (new URLSearchParams(location.search).get('lang') === 'en') setLang('en')
 
-  document.querySelectorAll('.job-h').forEach(b => b.addEventListener('click', () => {
-    const j = b.closest('.job'), open = !j.classList.contains('open')
-    j.classList.toggle('open', open); b.setAttribute('aria-expanded', open)
-  }))
-
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' })
-  document.querySelectorAll('.reveal').forEach(e => io.observe(e))
-
-  const head = document.getElementById('head'), float = document.querySelector('.float'), entry = document.getElementById('entry')
+  const float = document.querySelector('.float'), hero = document.querySelector('.hero-actions'), entry = document.getElementById('entry')
   const onScroll = () => {
-    const y = scrollY
-    head.classList.toggle('solid', y > 40)
-    const r = entry.getBoundingClientRect()
-    float.classList.toggle('show', y > innerHeight * .8 && r.top > innerHeight)
+    const past = hero.getBoundingClientRect().bottom < 0
+    const atForm = entry.getBoundingClientRect().top < innerHeight
+    float.classList.toggle('show', past && !atForm)
   }
   addEventListener('scroll', onScroll, { passive: true }); onScroll()
 
@@ -41,9 +31,9 @@
   form.addEventListener('submit', ev => {
     ev.preventDefault()
     let ok = true
-    form.querySelectorAll('.fld').forEach(f => { const bad = !f.querySelector('input').value.trim(); f.classList.toggle('err', bad); if (bad) ok = false })
+    form.querySelectorAll('.field').forEach(f => { const bad = !f.querySelector('input').value.trim(); f.classList.toggle('err', bad); if (bad) ok = false })
     if (!ok) return
-    form.querySelector('.send').hidden = true
+    form.querySelector('.btn').hidden = true
     form.querySelector('.done').hidden = false
   })
 })()
