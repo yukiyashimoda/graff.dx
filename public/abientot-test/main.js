@@ -1,4 +1,4 @@
-// A bientot furano ほか 採用ページのデモ：言語の切りかえ・下の応募ボタン・応募フォーム（送信はつないでいない）
+// A bientot furano ほか 採用ページのデモ：言語の切りかえ・頭の色・条件のシート・下の応募ボタン・応募フォーム（送信はつないでいない）
 (() => {
   const root = document.documentElement
   const els = [...document.querySelectorAll('[data-en]')]
@@ -19,11 +19,28 @@
   document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)))
   if (new URLSearchParams(location.search).get('lang') === 'en') setLang('en')
 
-  const float = document.querySelector('.float'), hero = document.querySelector('.hero-actions'), entry = document.getElementById('entry')
+  // 条件のシート
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.open).showModal()))
+  document.querySelectorAll('.card').forEach(c => {
+    const b = c.querySelector('[data-open]')
+    c.querySelector('figure').addEventListener('click', () => b.click())
+    c.querySelector('figure').style.cursor = 'pointer'
+  })
+  document.querySelectorAll('dialog.sheet').forEach(d => {
+    d.querySelector('.close').addEventListener('click', () => d.close())
+    d.addEventListener('click', e => { if (e.target === d) d.close() })
+    d.querySelector('[data-pick]').addEventListener('click', e => {
+      const r = document.querySelector(`input[name="job"][value="${e.currentTarget.dataset.pick}"]`)
+      if (r) r.checked = true
+      d.close()
+    })
+  })
+
+  const head = document.getElementById('head'), hero = document.querySelector('.hero'), float = document.querySelector('.float'), entry = document.getElementById('entry')
   const onScroll = () => {
-    const past = hero.getBoundingClientRect().bottom < 0
-    const atForm = entry.getBoundingClientRect().top < innerHeight
-    float.classList.toggle('show', past && !atForm)
+    const past = hero.getBoundingClientRect().bottom < 72
+    head.classList.toggle('on', past)
+    float.classList.toggle('show', past && entry.getBoundingClientRect().top > innerHeight)
   }
   addEventListener('scroll', onScroll, { passive: true }); onScroll()
 
@@ -33,7 +50,7 @@
     let ok = true
     form.querySelectorAll('.field').forEach(f => { const bad = !f.querySelector('input').value.trim(); f.classList.toggle('err', bad); if (bad) ok = false })
     if (!ok) return
-    form.querySelector('.btn').hidden = true
+    form.querySelector('.send').hidden = true
     form.querySelector('.done').hidden = false
   })
 })()
