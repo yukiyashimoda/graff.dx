@@ -33,7 +33,9 @@ i{font-style:normal;display:inline-block}
 /* 上のロゴは、中央のロゴが消えてから出す（同じ画面に2つ見せない） */
 .js .hd .lg{opacity:var(--p,0)}.js.open .hd .lg{opacity:1}
 /* ふわっと現れる */
-.js .rv{opacity:0;transform:translateY(34px);filter:blur(16px);transition:opacity 1.5s cubic-bezier(.2,.6,.2,1),transform 1.7s cubic-bezier(.2,.7,.2,1),filter 1.5s cubic-bezier(.2,.6,.2,1);transition-delay:var(--w,0s)}
+/* 読むのを待たせない。ぼかしは浅く先に消す。写真とアプリの画面は重いのでぼかさず、濃さだけで出す */
+.js .rv{opacity:0;transform:translateY(12px);filter:blur(5px);transition:opacity .45s ease-out,transform .55s cubic-bezier(.2,.7,.2,1),filter .35s ease-out;transition-delay:var(--w,0s)}
+.js figure.rv,.js .ph.rv,.js .join>.rv{filter:none}
 .js .rv.on{opacity:1;transform:none;filter:none}
 .top{height:100svh}
 h1{white-space:nowrap;position:absolute;right:clamp(40px,13vw,210px);top:0;writing-mode:vertical-rl;font-weight:400;font-size:clamp(20px,1.7vw,25px);line-height:2.2;letter-spacing:.24em}
@@ -154,37 +156,37 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 26px}footer nav a{line-height:40px}
       <p>税理士、設計士、料理人、<i>工場の経営者。</i><br>会員の仕事はさまざまです。</p>
       <p>同じなのは、すでにいる会員から<br>「会ってほしい人がいる」と<br>紹介されたことです。</p>
       <p>紹介のあと、運営が<i>一人ずつ確認します。</i></p></div>
-    <figure class="b mono"><img src="/nest-test-b/img/drip.webp" alt="コーヒーをいれる手元" loading="lazy"></figure>
+    <figure class="b mono"><img src="/nest-test-b/img/drip.webp" alt="コーヒーをいれる手元" loading="lazy" decoding="async"></figure>
   </section>
   <section class="app" id="app">
     <div class="t"><h2>会のことはアプリで</h2>
       <p>次の交流会への申し込みも<br>専門家への相談も<br>ひとつの画面から始められます。</p>
       <p>ホーム画面に追加すると<br>アイコンを押すだけで開きます。<br>ストアでのダウンロードは不要です。</p>
       <p class="small">画面は見本です。<br>人物と内容は架空のものです。</p></div>
-    <img class="ph" src="/nest-test-b/img/app_home.webp" alt="アプリのホーム。次の交流会と専門家が並ぶ" width="390" height="844" loading="lazy">
-    <img class="ph" style="--y:2%" src="/nest-test-b/img/app_board.webp" alt="アプリの掲示板と、セミナーやゴルフなどの案内" width="390" height="844" loading="lazy">
+    <img class="ph" src="/nest-test-b/img/app_home.webp" alt="アプリのホーム。次の交流会と専門家が並ぶ" width="390" height="844" loading="lazy" decoding="async">
+    <img class="ph" style="--y:2%" src="/nest-test-b/img/app_board.webp" alt="アプリの掲示板と、セミナーやゴルフなどの案内" width="390" height="844" loading="lazy" decoding="async">
   </section>
   <section class="ask" id="ask">
-    <figure><img src="/nest-test-b/img/mugs.webp" alt="カップを手に向かい合って話す2人の手元" loading="lazy"></figure>
+    <figure><img src="/nest-test-b/img/mugs.webp" alt="カップを手に向かい合って話す2人の手元" loading="lazy" decoding="async"></figure>
     <div class="t"><h2>専門家に相談する</h2>
       <ul><li>税務</li><li>労務</li><li>法務</li><li>補助金</li></ul>
       <p>月に1回まで無料です。<br>オンラインで30分話せます。</p>
       <p class="small">2回目からは別料金です。<br>専門家から直接ご請求します。</p></div>
-    <img class="ph" style="--y:18%" src="/nest-test-b/img/app_expert.webp" alt="税理士のページ。相談するボタンがある" width="390" height="844" loading="lazy">
+    <img class="ph" style="--y:18%" src="/nest-test-b/img/app_expert.webp" alt="税理士のページ。相談するボタンがある" width="390" height="844" loading="lazy" decoding="async">
   </section>
   <section class="meet" id="meet">
     <div class="t"><h2>月に一度の交流会</h2>
       <p>会員だけが集まる交流会を<br>月に一度開きます。</p>
       <p>話した人とQRコードを読み合うと<br>アプリの中でもつながります。</p></div>
-    <div class="m"><figure class="dim"><img src="/nest-test-b/img/toast.webp" alt="グラスを合わせる人たちの手元" loading="lazy"></figure><img class="ph" style="--y:14%" src="/nest-test-b/img/app_qr.webp" alt="アプリの自分のQRコード" width="390" height="844" loading="lazy"></div>
+    <div class="m"><figure class="dim"><img src="/nest-test-b/img/toast.webp" alt="グラスを合わせる人たちの手元" loading="lazy" decoding="async"></figure><img class="ph" style="--y:14%" src="/nest-test-b/img/app_qr.webp" alt="アプリの自分のQRコード" width="390" height="844" loading="lazy" decoding="async"></div>
   </section>
   <section class="link" id="link">
-    <figure><img src="/nest-test-b/img/lake.webp" alt="湖の前に立つ人の後ろ姿" loading="lazy"></figure>
+    <figure><img src="/nest-test-b/img/lake.webp" alt="湖の前に立つ人の後ろ姿" loading="lazy" decoding="async"></figure>
     <div class="t"><h2>つながった人にだけ見える</h2>
       <p>名前と事業の内容は<br>つながった人にだけ見えます。</p>
       <p>まだ会っていない人は<br>会員番号だけが並びます。</p></div>
-    <div class="pair"><div><img class="ph" style="--y:5%" src="/nest-test-b/img/app_zukan.webp" alt="会員の一覧。つながった人だけ名前と写真が見える" width="390" height="844" loading="lazy"><p>会員の一覧</p></div>
-    <div><img class="ph" style="--y:27%" src="/nest-test-b/img/app_member.webp" alt="つながった会員のプロフィール" width="390" height="844" loading="lazy"><p>つながった会員</p></div></div>
+    <div class="pair"><div><img class="ph" style="--y:5%" src="/nest-test-b/img/app_zukan.webp" alt="会員の一覧。つながった人だけ名前と写真が見える" width="390" height="844" loading="lazy" decoding="async"><p>会員の一覧</p></div>
+    <div><img class="ph" style="--y:27%" src="/nest-test-b/img/app_member.webp" alt="つながった会員のプロフィール" width="390" height="844" loading="lazy" decoding="async"><p>つながった会員</p></div></div>
   </section>
   <div class="end"><h2>仕事はスマートに<br>遊びは本気に</h2><p>大人のクローズドサロン EnZ</p></div>
   <div class="join" id="join">
@@ -209,8 +211,9 @@ const f=()=>{r=0;const y=scrollY/innerHeight,a=1-ss((y-.1)/.45);$('mark').style.
 addEventListener('scroll',()=>{r||=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
 // 写真と説明は、見える所まで来たらふわっと現れる
 (()=>{const L=document.querySelectorAll('h1,figure,.t,.ph,.pair p,.en li,.en>.small,.end,.join>div,footer>div');if(!('IntersectionObserver'in window))return;
-const o=new IntersectionObserver(E=>{let i=0;E.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty('--w',i++*.16+'s');e.target.classList.add('on');o.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.05});
-L.forEach(e=>{e.classList.add('rv');o.observe(e)})})();
+const o=new IntersectionObserver(E=>{let i=0;E.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty('--w',Math.min(i++,2)*.05+'s');e.target.classList.add('on');o.unobserve(e.target)}})},{rootMargin:'0px 0px 4% 0px'});
+L.forEach(e=>{e.classList.add('rv');o.observe(e)});
+addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('img[loading=lazy]').forEach(m=>m.loading='eager'),300))})();
 </script>
 <script src="/nest-test-b/grad.js?v=772437b0" async></script>
 <script src="/nest-test-b/head.js?v=6630b810"></script>
