@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/shokudai-test", destination: "https://shokudai-recruit.com/", permanent: true },
       { source: "/shokudai-test/:path*", destination: "https://shokudai-recruit.com/:path*", permanent: true },
+      // 会員制コミュニティ EnZ のデモは 2027-01-02 から Cloudflare Pages（enz-demo.pages.dev）。行き先は変わりうるので一時の転送にする
+      { source: "/nest-test-b", destination: "https://enz-demo.pages.dev/", permanent: false },
+      { source: "/nest-test-b/:path*", destination: "https://enz-demo.pages.dev/:path*", permanent: false },
     ];
   },
 
